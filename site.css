@@ -50,6 +50,8 @@ nav { gap: .55rem; font-size: .95rem }
 nav a { gap: .5rem; min-height: 2.8rem; padding: .55rem .9rem; white-space: nowrap; border-radius: .45rem; color: inherit; text-decoration: none; font-weight: 600 }
 nav a:hover { background: #ffffff17; color: var(--pale) }
 nav a[aria-current] { box-shadow: inset 0 0 0 1px #e5bc69a8; color: var(--pale) }
+nav .discord { background: var(--gold); color: var(--pine); font-weight: 700 }
+nav .discord:hover, nav .discord:focus-visible { background: var(--pale); color: var(--pine) }
 .footer-inner { flex-wrap: wrap; gap: .35rem 2rem; margin-top: 2.75rem; padding-block: 1.3rem; border-top: 1px solid var(--rule); font-size: .875rem; color: var(--dim) }
 
 .browse { padding-block: 2.25rem 1.4rem; gap: 1.25rem }
@@ -137,6 +139,9 @@ output { display: block; color: var(--ochre); font-size: clamp(1.45rem, 3vw, 2re
   .library, .stops { gap: 1rem }
   .library article > :not(.photo) { margin-inline: 1rem }
 }
+@media (max-width: 72rem) {
+  nav svg { display: none }
+}
 @media (max-width: 60rem) {
   .wrap { width: calc(100% - 2.5rem) }
   .masthead { min-height: 5.6rem; gap: .75rem }
@@ -144,20 +149,22 @@ output { display: block; color: var(--ochre); font-size: clamp(1.45rem, 3vw, 2re
   .brand { font-size: 1.48rem }
   .brand small { font-size: .7rem; letter-spacing: .12em }
   nav a { padding-inline: .6rem }
-  nav svg { display: none }
   .library { grid-template-columns: repeat(2, minmax(0,1fr)) }
   .browse { padding-block: 1.5rem 1.1rem }
   .search { width: 46% }
   kbd { display: none }
 }
+@media (max-width: 54rem) {
+  .masthead { flex-direction: column; padding-block: 1rem .75rem; gap: .8rem }
+  nav svg { display: block }
+}
 @media (max-width: 46rem) {
-  .masthead, .browse { flex-direction: column; align-items: stretch; gap: 1rem }
-  .masthead { padding-block: 1rem .75rem; gap: .8rem }
+  .masthead { align-items: stretch }
+  .browse { flex-direction: column; align-items: stretch; gap: 1rem }
   .brand { justify-content: center; gap: .75rem }
   .brand img { width: 5.5rem }
   .brand span { padding-left: .75rem }
   nav { justify-content: center; gap: .75rem }
-  nav svg { display: block }
   .browse, .inner { padding-top: 1.25rem }
   .search { width: 100% }
   .stops, .calculator { grid-template-columns: minmax(0, 1fr) }
@@ -181,6 +188,10 @@ output { display: block; color: var(--ochre); font-size: clamp(1.45rem, 3vw, 2re
   .search { gap: .5rem; padding-inline: .7rem }
   button { padding-inline: .8rem }
   .footer-inner { flex-direction: column; text-align: center }
+}
+@media (max-width: 28rem) {
+  nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem }
+  nav a { justify-content: center; padding-inline: .25rem }
 }
 .symbols { position: absolute; pointer-events: none }
 .filters, .filters > div, .filters label, .actions { display: flex; align-items: center; gap: .65rem; flex-wrap: wrap }
