@@ -1,6 +1,6 @@
 # BMR Modding
 
-Bear Mountain Railway publishes a small, independent Railroader resource site. The home page links to the Maintenance of Way editions on Nexus Mods. The switching guide covers Stenzel Manufacturing and Scott Tie Plant. The prop rotation calculator runs entirely in the browser.
+Bear Mountain Railway publishes an independent Railroader resource site at [bmr-modding.com](https://bmr-modding.com/). Search by mod, town or freight on the home page. Press the slash key to focus the search box. The results link to the Maintenance of Way editions on Nexus Mods. The [switching guide](https://bmr-modding.com/guide/) covers Stenzel Manufacturing and Scott Tie Plant. The [prop rotation calculator](https://bmr-modding.com/tools/) runs entirely in the browser.
 
 ## Publishing
 

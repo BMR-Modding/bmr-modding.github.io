@@ -16,53 +16,65 @@
   <meta property="og:image:alt" content="Bear Mountain Railway steam locomotives in the yard">
   <link rel="icon" type="image/png" href="./assets/bmr-round.png">
   <link rel="stylesheet" href="./site.css">
+  <script src="library.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
   <header>
     <div class="wrap masthead">
-      <a class="brand" href="./"><img src="./assets/bmr-wide.png" width="572" height="191" alt="BMR Modding home"></a>
+      <a class="brand" href="./" aria-label="BMR Modding home">
+        <img src="./assets/bmr-oval.png" width="540" height="278" alt="BMR Modding">
+        <span><small>Railroader &nbsp; / &nbsp; Mods &amp; tools</small>Bear Mountain Railway</span>
+      </a>
       <nav aria-label="Main">
-        <a href="./" aria-current="page">Mods</a>
-        <a href="./guide/">Switching guide</a>
-        <a href="./tools/">Map tools</a>
+        <a href="./" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.3"/><rect x="14" y="3" width="7" height="7" rx="1.3"/><rect x="3" y="14" width="7" height="7" rx="1.3"/><rect x="14" y="14" width="7" height="7" rx="1.3"/></svg>Mods</a>
+        <a href="./guide/"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Switching guide</a>
+        <a href="./tools/"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m3 16 13-13 5 5-13 13-5-5Z M6.5 12.5l3 3m.5-6.5 2 2m1.5-5.5 3 3"/></svg>Map tools</a>
       </nav>
     </div>
   </header>
   <main id="content">
-    <div class="hero">
-      <img src="assets/bear-mountain-railway.jpg" fetchpriority="high" width="1500" height="882" alt="Two Bear Mountain Railway steam locomotives passing a passenger car in the yard">
-      <div class="wrap">
-        <div class="title">
-          <p class="kicker">Mods &amp; tools for Railroader</p>
-          <h1>Bear Mountain <br>Railway</h1>
-          <svg width="152" height="14" viewBox="0 0 152 14" aria-hidden="true"><path d="M0 7h62m28 0h62" stroke="currentColor"/><path d="M68 7l8-6 8 6-8 6Z" fill="currentColor"/></svg>
-        </div>
+    <div class="wrap browse">
+      <div class="collection">
+        <h1>Maintenance of Way</h1>
+        <span id="count" role="status" aria-live="polite">3 mods</span>
       </div>
+      <label class="search" hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input type="search" aria-label="Search mods" placeholder="Search by mod, town or freight" id="search">
+        <kbd aria-hidden="true">/</kbd>
+      </label>
     </div>
     <section class="wrap library" aria-label="Featured Maintenance of Way mods">
       <article>
-        <p class="kicker">Industrial switching</p>
+        <div class="photo"><img src="assets/whittier-central.webp" width="960" height="528" alt="Boxcars at the loading dock of Stenzel Manufacturing in Whittier"></div>
+        <p class="kicker">Whittier · Industry</p>
         <h2>Whittier Central</h2>
         <p>Bring metal stock and lubricating oil to Stenzel Manufacturing. Collect machinery, repair parts and steel bridge beams.</p>
         <p class="note">Requires <a href="https://www.nexusmods.com/railroader/mods/1708?tab=description">Load Dictionary</a> 3.2.0+ (MoW)</p>
         <a class="download" href="https://www.nexusmods.com/railroader/mods/2073" aria-label="Whittier Central on Nexus Mods">View on Nexus Mods</a>
       </article>
       <article>
-        <p class="kicker">Trackwork</p>
+        <div class="photo"><img src="assets/scott-tie-plant.webp" width="960" height="540" alt="Locomotive No. 100 switching freight cars at Scott Tie Plant"></div>
+        <p class="kicker">Sylva · Trackwork</p>
         <h2>Scott Tie Plant</h2>
         <p>Switch tank cars and log cars on separate tracks in Sylva. Two longer tracks give crews more room to load ties.</p>
-        <p class="note">Maintenance of Way</p>
+        <p class="note"><a href="./guide/#sylva">Scott Tie Plant switching guide</a></p>
         <a class="download" href="https://www.nexusmods.com/railroader/mods/1990" aria-label="Scott Tie Plant on Nexus Mods">View on Nexus Mods</a>
       </article>
       <article>
-        <p class="kicker">Shared dependency</p>
+        <div class="photo"><img src="assets/bear-mountain-railway.jpg" width="1500" height="882" alt="Two Bear Mountain Railway locomotives in the yard"></div>
+        <p class="kicker">Freight · Dependency</p>
         <h2>Load Dictionary</h2>
         <p>Add the freight types used by Whittier Central. Choose the MoW file for Railroader’s built-in mod loader.</p>
-        <p class="note">Maintenance of Way · 3.2.0 or later</p>
+        <p class="note">Whittier Central needs version 3.2.0 or later</p>
         <a class="download" href="https://www.nexusmods.com/railroader/mods/1708?tab=description" aria-label="BMR Load Dictionary on Nexus Mods">View on Nexus Mods</a>
       </article>
     </section>
+    <div class="wrap empty" hidden>
+      <p>No mods match this search.</p>
+      <button type="button" id="clear">Show all mods</button>
+    </div>
   </main>
   <footer>
     <div class="wrap footer-inner">
