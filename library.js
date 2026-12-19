@@ -16,7 +16,7 @@ function normalize(text) {
 const mods = [...document.querySelectorAll('.catalogue article')].map(card => {
   const mode = card.closest('[data-edition]').dataset.edition;
   const author = card.querySelector('.uploader').textContent;
-  const game = mode === 'pre' ? '' : 'maintenance of way';
+  const game = mode === 'mow' || mode === 'both' ? 'maintenance of way' : '';
   const keywords = normalize([card.id, card.textContent, card.dataset.tags, 'BMR', game].join(' '));
   return { card, mode, author, keywords };
 });
@@ -27,12 +27,13 @@ function filterMods() {
   const words = normalize(search.value).replace(/\bpre mow\b/g, 'premow').split(' ');
   let visible = 0;
   for (const { card, mode, author, keywords } of mods) {
-    const matchesEdition = edition === 'all' || mode === 'both' || mode === edition;
+    const matchesEdition = edition === 'all' || mode === edition ||
+      (mode === 'both' && edition !== 'unknown');
     const matchesAuthor = !uploader.value || author === uploader.value;
     const matchesText = words.every(word => {
       if (nexusIds.has(word)) return card.id === 'mod-' + word;
-      if (word === 'mow') return mode !== 'pre';
-      if (word === 'premow') return mode !== 'mow';
+      if (word === 'mow') return mode === 'mow' || mode === 'both';
+      if (word === 'premow') return mode === 'pre' || mode === 'both';
       return keywords.includes(word);
     });
     card.hidden = !(matchesEdition && matchesAuthor && matchesText);
@@ -85,6 +86,7 @@ viewer.addEventListener('close', () => frame.replaceChildren());
 
 for (const { card } of mods) {
   const photo = card.querySelector('.photo');
+  if (!photo) continue;
   const cover = photo.querySelector('img');
   function handleMissingCover() {
     if (cover.hasAttribute('srcset')) {

@@ -1,0 +1,55 @@
+name: Sync Nexus Mods
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: bmr-nexus-sync
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Test the importer
+        run: python3 -B .github/scripts/test_sync_mods.py
+      - name: Check the four Railroader profiles
+        run: python3 -B .github/scripts/sync_mods.py
+      - name: Commit new releases and publish through the configured Pages branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if ! git diff --quiet -- index.html; then
+            git diff --check -- index.html
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add -- index.html
+            git commit -m 'Add new Railroader releases from Nexus Mods' -- index.html
+            git push origin HEAD:main
+          fi
+
+          # A push made with GITHUB_TOKEN does not start a branch-based Pages build.
+          # Retry a missed bot build on the next scheduled check. Manual runs also
+          # exercise the Pages build request when the catalogue is already current.
+          pages="repos/$GITHUB_REPOSITORY/pages"
+          head=$(git rev-parse HEAD)
+          if [[ "$GITHUB_EVENT_NAME" != workflow_dispatch ]]; then
+            if [[ $(git log -1 --format=%ae) != '41898282+github-actions[bot]@users.noreply.github.com' ]]; then
+              exit 0
+            fi
+            read -r commit status < <(gh api "$pages/builds/latest" --jq '[.commit, .status] | @tsv')
+            if [[ "$commit" == "$head" && "$status" != errored ]]; then
+              exit 0
+            fi
+          fi
+          gh api --method POST "$pages/builds" --jq '.status'

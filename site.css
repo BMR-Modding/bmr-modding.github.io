@@ -268,6 +268,9 @@ body:has(#viewer[open]) { overflow: hidden }
   .actions .download { padding-inline: .75rem; font-size: .875rem }
 }
 @media (max-width: 46rem) {
+  .filters > div, .filters label { width: 100% }
+  .filters select { flex: 1; min-width: 0 }
+  .filters button { flex: 1 0 5.5rem; padding-inline: .25rem }
   .shared { display: flex; flex-direction: column; align-items: stretch; gap: 1rem }
   .shared .actions { align-self: stretch }
   .viewer-frame img { height: auto; max-height: 68vh }

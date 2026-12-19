@@ -10,6 +10,16 @@ GitHub Pages serves the root of the main branch. Changes to the site go live aft
 
 Use a static web server rooted at this directory to preview the site. No build or package installation is required.
 
+## Hourly Nexus updates
+
+[Sync Nexus Mods](https://github.com/BMR-Modding/bmr-modding.github.io/actions/workflows/sync-nexus.yml) checks for new public Railroader releases at minute 17 of each hour. GitHub hosts the schedule. It can delay scheduled runs and [disable them after 60 days of repository inactivity](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule). Re-enable the workflow in Actions if needed. Use **Run workflow** on main to check immediately and request a fresh Pages build.
+
+The importer queries the [Nexus Mods API](https://graphql.nexusmods.com/) by game and account ID for BjornS87, AShadowbox, Malidene and TechnicallySpeaking. Only published, non-adult listings are eligible. It adds new IDs with the title, summary, uploader, image and original links. It leaves existing entries intact, including earlier releases and shared dependencies. Edit existing cards manually for corrections, updates or withdrawals. A removed card will return if its ID is still eligible on Nexus.
+
+The script looks for explicit edition labels. Ambiguous releases go under **Edition unconfirmed**. Move a confirmed article to the appropriate library in `index.html`, keeping its ID. Preserve the three `nexus:` insertion comments. Hide the unconfirmed section and button again when empty.
+
+Run `python3 -B .github/scripts/test_sync_mods.py` for offline tests and `python3 -B .github/scripts/sync_mods.py --check` to preview additions. A scheduled check with no new IDs makes no commit. A failed query leaves the site untouched. The workflow uses the repository's built-in token to commit only `index.html` and request a Pages build.
+
 ## Updating the site
 
 - Verify Nexus links, edition names and dependency minimums against the public release pages. Keep development versions out of the catalog.
