@@ -10,6 +10,12 @@ GitHub Pages serves the root of the main branch. Changes to the site go live aft
 
 Use a static web server rooted at this directory to preview the site. No build or package installation is required.
 
+## Operations manuals
+
+The [Whittier Lumber Company reader](https://bmr-modding.com/manuals/) covers the 0.1.17 alpha playtest on Railroader 0.6.3. Link directly to a page with a fragment such as `/manuals/#page=8`. The reader loads one page image at a time. Its PDF and contents links work without JavaScript.
+
+When changing editions, update the version, contents and original PDF together. Regenerate the page previews with `pdftoppm -jpeg -jpegopt quality=90,optimize=y,progressive=y -scale-to 1690 manuals/Whittier-Lumber-Company-Operations-Manual.pdf manuals/whittier-lumber/page`. Check every link and page number against the PDF.
+
 ## Hourly Nexus updates
 
 [Sync Nexus Mods](https://github.com/BMR-Modding/bmr-modding.github.io/actions/workflows/sync-nexus.yml) checks for new public Railroader releases at minute 17 of each hour. GitHub hosts the schedule. It can delay scheduled runs and [disable them after 60 days of repository inactivity](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule). Re-enable the workflow in Actions if needed. Use **Run workflow** on main to check immediately and request a fresh Pages build.
@@ -26,7 +32,7 @@ Run `python3 -B .github/scripts/test_sync_mods.py` for offline tests and `python
 - Add new releases to the appropriate section in `index.html`. Use `mod-` followed by the Nexus ID for each article. Keep a shared release in one article with `data-edition="both"`. Update the initial count and uploader options for the static page.
 - Use the release’s Nexus thumbnail URLs in `src` and `srcset`, and its full cover URL in `data-full`. Match the game and mod IDs and link the cover to the Images tab. Include descriptive alt text and check the full cover at mobile and desktop sizes.
 - Check the guide against the corresponding release before changing track names or instructions. The original BMR screenshots open at full resolution.
-- Check all three pages at phone and desktop widths. Test negative turns, decimal commas and wraparound at 360 degrees.
+- Check all pages at phone and desktop widths. Test negative turns, decimal commas and wraparound at 360 degrees.
 - Keep this public repository limited to the website and approved media. Keep private project files, saves, logs and mod distributions outside it.
 
 ## Credits

@@ -166,7 +166,7 @@ output { display: block; color: var(--ochre); font-size: clamp(1.45rem, 3vw, 2re
   .library, .stops { gap: 1rem }
   .library article > :not(.photo) { margin-inline: 1rem }
 }
-@media (max-width: 72rem) {
+@media (max-width: 81rem) {
   nav svg { display: none }
 }
 @media (max-width: 60rem) {
@@ -181,9 +181,12 @@ output { display: block; color: var(--ochre); font-size: clamp(1.45rem, 3vw, 2re
   .search { width: 46% }
   kbd { display: none }
 }
-@media (max-width: 54rem) {
+@media (max-width: 64rem) {
   .masthead { flex-direction: column; padding-block: 1rem .75rem; gap: .8rem }
   nav svg { display: block }
+}
+@media (max-width: 44rem) {
+  nav svg { display: none }
 }
 @media (max-width: 46rem) {
   .masthead { align-items: stretch }
@@ -216,7 +219,8 @@ output { display: block; color: var(--ochre); font-size: clamp(1.45rem, 3vw, 2re
   button { padding-inline: .8rem }
   .footer-inner { flex-direction: column; text-align: center }
 }
-@media (max-width: 28rem) {
+@media (max-width: 33rem) {
+  nav .discord { grid-column: 1 / -1 }
   nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem }
   nav a { justify-content: center; padding-inline: .25rem }
 }
@@ -277,6 +281,39 @@ body:has(#viewer[open]) { overflow: hidden }
 }
 @media (max-width: 23rem) {
   .uploader { font-size: .825rem }
+}
+
+.manual-note { margin-top: 1.5rem; padding: 1.4rem; border-left: 3px solid var(--gold); background: var(--tint) }
+.manual-note h2 { font-size: 1.4rem }
+.manual-note p { margin-block: .45rem .65rem }
+.manual { display: grid; grid-template-columns: minmax(19rem, 28rem) minmax(0, 1fr); align-items: start; gap: clamp(1.5rem, 4vw, 4rem); padding-top: 2rem }
+.manual-intro h1 { font-size: clamp(1.9rem, 3.3vw, 2.8rem); margin: .55rem 0 }
+.manual-intro .kicker { color: var(--ochre) }
+.manual-version, .reader-help { font-size: .92rem; color: var(--dim) }
+.manual-version { margin-bottom: 1rem; font-weight: 600 }
+.manual-links { display: flex; flex-wrap: wrap; gap: .75rem 1.15rem; align-items: center; margin: 1.25rem 0; font-size: .94rem; font-weight: 600 }
+.chapters { border-block: 1px solid var(--rule) }
+.chapters summary { padding-block: .8rem; color: var(--heading); cursor: pointer; font: bold 1.25rem var(--serif) }
+.chapters ol { list-style: none; padding: 0; margin: 0 0 .75rem }
+.chapters a { display: flex; align-items: baseline; gap: .95rem; padding: .56rem .75rem; text-decoration: none; border-radius: .4rem; line-height: 1.35; font-weight: 600; font-size: .95rem }
+.chapters span { font: .86rem var(--mono); color: var(--dim) }
+.chapters a:hover { background: var(--surface) }
+.chapters a[aria-current] { box-shadow: inset 3px 0 var(--gold); background: var(--badge); color: var(--heading) }
+.reader { min-width: 0; padding: 0 clamp(.6rem, 1.6vw, 1.4rem); background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; scroll-margin-top: .75rem }
+.page-bar { position: sticky; top: 0; z-index: 1; padding: .85rem 0; display: flex; gap: .6rem; align-items: center; justify-content: space-between; background: var(--surface); text-align: center }
+.page-bar button { flex: 0 0 2.85rem; padding: .4rem; font-size: 1.35rem }
+#page-number { color: var(--dim); font: .85rem var(--mono) }
+#page-title { font-size: clamp(1.08rem, 1.65vw, 1.4rem); margin-top: .1rem }
+.manual-page { display: block; box-shadow: 0 3px 12px #06150d22 }
+.manual-page img { aspect-ratio: 1195 / 1690 }
+.reader-help { text-align: center; margin-block: .8rem }
+@media screen and (prefers-color-scheme: dark) {
+  .manual-page img { filter: brightness(.84) }
+}
+@media (max-width: 52rem) {
+  .manual { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding-top: 1.25rem }
+  .chapters a { padding-block: .78rem }
+  .reader-help { font-size: .85rem }
 }
 
 @media print {
