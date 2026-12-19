@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prop rotation calculator | BMR Modding</title>
+  <meta name="description" content="Enter a Y angle and a turn to calculate the new rotation of a prop in the Railroader Map Editor.">
+  <meta name="theme-color" content="#0a2915">
+  <meta property="og:title" content="Prop rotation calculator | BMR Modding">
+  <meta property="og:description" content="Enter a Y angle and a turn to calculate the new rotation of a prop in the Railroader Map Editor.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BMR Modding">
+  <meta property="og:image" content="https://bmr-modding.github.io/assets/bear-mountain-railway.jpg">
+  <link rel="icon" type="image/png" href="../assets/bmr-round.png">
+  <link rel="stylesheet" href="../site.css">
+  <script src="rotation.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header>
+    <div class="wrap masthead">
+      <a class="brand" href="../"><img src="../assets/bmr-wide.png" width="572" height="191" alt="BMR Modding home"></a>
+      <nav aria-label="Main">
+        <a href="../">Mods</a>
+        <a href="../guide/">Switching guide</a>
+        <a href="../tools/" aria-current="page">Map tools</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    <div class="wrap inner">
+      <p class="kicker">Railroader · Map editor</p>
+      <h1>Prop rotation calculator</h1>
+      <p>Enter the prop’s current Y rotation and the angle to turn it. Use the new Y value in the editor.</p>
+      <noscript>Enable JavaScript to calculate rotation angles.</noscript>
+      <div class="calculator" hidden>
+        <div>
+          <div class="inputs">
+            <label>Current Y (°)<input id="base" maxlength="20" inputmode="decimal" type="text" value="315" autocomplete="off" spellcheck="false"></label>
+            <label>Turn (°)<input id="turn" maxlength="20" inputmode="decimal" type="text" value="90" autocomplete="off" spellcheck="false"></label>
+          </div>
+          <div class="presets" role="group" aria-label="Turn angle">
+            <button type="button" data-turn="-90">−90°</button>
+            <button type="button" data-turn="90">+90°</button>
+            <button type="button" data-turn="180">180°</button>
+          </div>
+          <p role="alert" hidden>Enter a valid angle in each field.</p>
+          <div class="answer">
+            <div><label for="result">New Y (°)</label><output id="result" for="base turn" aria-live="polite"></output></div>
+            <button type="button" id="copy">Copy value</button>
+          </div>
+          <p class="confirmation" role="status"></p>
+        </div>
+        <div class="dial">
+          <svg role="img" aria-label="Heading viewed from above" viewBox="0 0 192 192">
+            <circle cx="96" cy="96" r="68" fill="none" stroke="currentColor" stroke-opacity=".4"/>
+            <circle cx="96" cy="96" r="63" fill="none" stroke="currentColor" stroke-width="6" stroke-dasharray="1.25 15.2434" transform="rotate(-.57 96 96)"/>
+            <g font-size="12" fill="currentColor" text-anchor="middle"><text x="96" y="17">0°</text><text x="178" y="100">90°</text><text x="96" y="185">180°</text><text x="14" y="100">270°</text></g>
+            <g id="before" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M96 96V40" stroke-dasharray="5 4"/><path d="M90 47l6-8 6 8"/></g>
+            <path id="after" d="M92 96V56h-6l10-19 10 19h-6v40Z"/>
+            <circle cx="96" cy="96" r="5" fill="currentColor"/>
+          </svg>
+          <div class="legend"><span>Before</span><span>After</span></div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© BMR Modding</span>
+      <span>An independent fan project for <a href="https://railroadergame.com/">Railroader</a>.</span>
+    </div>
+  </footer>
+</body>
+</html>
