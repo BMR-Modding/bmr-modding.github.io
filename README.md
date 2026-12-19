@@ -12,7 +12,7 @@ Use a static web server rooted at this directory to preview the site. No build o
 
 ## Operations manuals
 
-The [Whittier Lumber Company reader](https://bmr-modding.com/manuals/) covers the 0.1.17 alpha playtest on Railroader 0.6.3. Link directly to a page with a fragment such as `/manuals/#page=8`. The reader loads one page image at a time. Its PDF and contents links work without JavaScript.
+The [Whittier Lumber Company reader](https://bmr-modding.com/manuals/) covers the 0.1.26 alpha playtest on Railroader 0.6.3. Link directly to a page with a fragment such as `/manuals/#page=8`. The reader loads one page image at a time. Its PDF and contents links work without JavaScript.
 
 When changing editions, update the version, contents and original PDF together. Regenerate the page previews with `pdftoppm -jpeg -jpegopt quality=90,optimize=y,progressive=y -scale-to 1690 manuals/Whittier-Lumber-Company-Operations-Manual.pdf manuals/whittier-lumber/page`. Check every link and page number against the PDF.
 
