@@ -6,7 +6,7 @@ const count = document.getElementById('count');
 const empty = document.querySelector('.empty');
 const filters = document.querySelector('.filters');
 const buttons = [...filters.querySelectorAll('button')];
-const groups = document.querySelectorAll('.catalogue section, .library, .listing');
+const groups = document.querySelectorAll('.catalogue section, .library');
 let edition = 'all';
 
 function normalize(text) {
@@ -64,7 +64,7 @@ document.getElementById('clear').addEventListener('click', () => {
   search.focus();
 });
 document.addEventListener('keydown', event => {
-  if (event.key !== '/' || event.ctrlKey || event.altKey || event.metaKey || event.target === search || event.target === uploader) return;
+  if (viewer.open || event.key !== '/' || event.ctrlKey || event.altKey || event.metaKey || event.target === search || event.target === uploader) return;
   event.preventDefault();
   search.focus();
   search.select();
@@ -73,3 +73,54 @@ window.addEventListener('pageshow', filterMods);
 filterMods();
 filters.hidden = false;
 search.parentElement.hidden = false;
+
+// Without dialog support, image links still open the corresponding Nexus gallery.
+const viewer = document.getElementById('viewer');
+const frame = viewer.querySelector('.viewer-frame');
+viewer.querySelector('button').addEventListener('click', () => viewer.close());
+viewer.addEventListener('click', event => {
+  if (event.target === viewer) viewer.close();
+});
+viewer.addEventListener('close', () => frame.replaceChildren());
+
+for (const { card } of mods) {
+  const photo = card.querySelector('.photo');
+  const cover = photo.querySelector('img');
+  function handleMissingCover() {
+    if (cover.hasAttribute('srcset')) {
+      cover.removeAttribute('srcset');
+    } else {
+      cover.hidden = true;
+      photo.classList.add('unavailable');
+    }
+  }
+  cover.addEventListener('error', handleMissingCover);
+  if (cover.complete && !cover.naturalWidth) handleMissingCover();
+
+  if (typeof viewer.showModal !== 'function') continue;
+  const title = card.querySelector('h2, h3, h4').textContent;
+  photo.setAttribute('aria-haspopup', 'dialog');
+  photo.setAttribute('aria-label', 'Enlarge image for ' + title);
+  photo.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    viewer.querySelector('h2').textContent = title;
+    viewer.querySelector('.gallery-link').href = photo.href;
+    const preview = cover.cloneNode();
+    preview.removeAttribute('loading');
+    preview.removeAttribute('srcset');
+    preview.src = cover.currentSrc || cover.src;
+    const full = document.createElement('img');
+    full.alt = cover.alt;
+    full.referrerPolicy = 'no-referrer';
+    full.addEventListener('load', () => {
+      if (frame.contains(preview)) frame.replaceChildren(full);
+    });
+    full.addEventListener('error', () => {
+      if (frame.contains(preview) && preview.hidden) frame.textContent = 'Image unavailable';
+    });
+    frame.replaceChildren(preview);
+    viewer.showModal();
+    full.src = photo.dataset.full;
+  });
+}
