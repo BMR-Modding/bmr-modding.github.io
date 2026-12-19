@@ -27,7 +27,7 @@ body {
 [hidden] { display: none !important }
 main { flex: 1 }
 .wrap { width: min(calc(100% - 5.5rem), 88rem); margin-inline: auto }
-p, h1, h2, dl, dd { margin: 0 }
+p, h1, h2, h3, h4, dl, dd { margin: 0 }
 h1, h2 { font: bold clamp(1.65rem, 2.2vw, 2rem)/1.15 var(--serif); color: var(--pine); letter-spacing: -.03em }
 a { color: var(--leaf); text-underline-offset: .2em }
 a:hover { color: var(--ochre) }
@@ -69,9 +69,9 @@ article, .calculator { min-width: 0; background: white; border-radius: 11px; bor
 .photo img { width: 100%; height: 100%; object-fit: cover }
 .photo img[src$="scott-tie-plant.webp"] { transform: scale(1.2) }
 .library article > :not(.photo) { margin-inline: 1.25rem }
-.library .kicker { padding: 1.1rem 0 .35rem; font: 600 .8rem/1.35 var(--mono); color: var(--leaf); letter-spacing: .05em }
-.library h2, .stops h2 { font: 650 1.35rem/1.2 "Segoe UI",Arial,sans-serif; letter-spacing: -.02em; color: #122e1d }
-.library h2 { margin-block: 0 .5rem }
+.library .kicker { padding: 1.1rem 0 .35rem }
+.library h3, .stops h2 { font: 650 1.35rem/1.2 "Segoe UI",Arial,sans-serif; letter-spacing: -.02em; color: #122e1d }
+.library h3 { margin-block: 0 .5rem }
 .library p:not(.kicker) { color: #425549 }
 .note { margin-top: auto; padding-block: 1rem; font-size: .9rem }
 .empty { text-align: center; padding-block: 4rem }
@@ -182,8 +182,79 @@ output { display: block; color: var(--ochre); font-size: clamp(1.45rem, 3vw, 2re
   button { padding-inline: .8rem }
   .footer-inner { flex-direction: column; text-align: center }
 }
+.symbols { position: absolute; pointer-events: none }
+.filters, .filters > div, .filters label, .actions { display: flex; align-items: center; gap: .65rem; flex-wrap: wrap }
+.filters, .actions { justify-content: space-between }
+.filters { font-size: .925rem }
+.filters > div { gap: .25rem; padding: .2rem; background: #e8ebe4; border-radius: .6rem }
+.filters button { min-height: 2.45rem; font-size: inherit; padding: .45rem 1rem }
+.filters button[aria-pressed=false] { background: transparent; color: var(--leaf) }
+.filters button[aria-pressed=false]:hover { background: #ffffffae }
+.filters label { color: var(--dim) }
+.filters select { background: white; color: var(--ink); font: inherit; border: 1px solid #c9cfc6; padding: .55rem; min-height: 2.85rem; border-radius: .5rem }
+.catalogue section > h2, .early > h3 { display: flex; align-items: center; gap: 1rem; margin: 2rem 0 1.15rem; font: bold 1.6rem/1.2 var(--serif); color: var(--pine) }
+.catalogue section > h2::after, .early > h3::after { content: ""; flex: 1; height: 1px; background: #d8cbaf }
+.edition-note { margin: -.5rem 0 1.25rem; color: var(--dim) }
+.early > h3 { font-size: 1.35rem }
+.library { margin-bottom: 1.25rem }
+.catalogue .download { gap: .45rem; white-space: nowrap }
+.actions { align-self: stretch; font-size: .925rem }
+.uploader { font-weight: 600; font-size: .9rem; text-decoration-color: #bfcbbd; overflow-wrap: anywhere }
+.uploader:hover { text-decoration-color: currentColor }
+.catalogue .kicker { font: 600 .785rem/1.35 var(--mono); color: var(--leaf); letter-spacing: .045em }
+.listing { border: 1px solid var(--rule); border-radius: 11px; background: white; overflow: clip }
+.listing article, .shared { display: grid; grid-template-columns: 2.85rem minmax(0,1fr) minmax(0,1.6fr) 10rem auto; gap: 1.25rem; align-items: center; padding: 1.1rem 1.25rem }
+.listing article { border: 0; border-radius: 0; box-shadow: none }
+.listing article + article { border-top: 1px solid var(--rule) }
+.listing article:is(:hover,:focus-within) { background: #f7faf6 }
+.category { width: 2.85rem; height: 2.85rem; padding: .58rem; background: var(--light); border-radius: 50%; stroke: var(--leaf); stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; fill: none }
+.listing :is(h3,h4), .shared h2 { margin: .22rem 0 0; font: 650 1.13rem/1.22 "Segoe UI",Arial,sans-serif; letter-spacing: -.015em; color: var(--pine); overflow-wrap: anywhere }
+.summary, .shared p:not(.kicker) { font-size: .95rem; line-height: 1.45; color: #425549 }
+.listing .download, .shared .download { background: transparent; color: var(--leaf); border-color: #c2d0c4; padding: .55rem .9rem; font-size: .875rem; min-height: 2.55rem }
+.listing .download:hover, .shared .download:hover { background: var(--leaf); color: white }
+.shared { margin-top: 1.25rem; grid-template-columns: 11rem minmax(0,1fr) 10rem auto; background: #fcf7eb; border-color: #e4d5b9 }
+.shared .photo { border-radius: 6px }
+.shared .kicker { color: var(--ochre) }
+.shared h2 { margin-bottom: .35rem; font-size: 1.25rem }
+@media (max-width: 75rem) {
+  .listing article, .shared { gap: .85rem; padding-inline: 1rem }
+  .listing article { grid-template-columns: 2.85rem minmax(0,1fr) minmax(0,1.25fr) 9rem auto }
+  .shared { grid-template-columns: 9rem minmax(0,1fr) 9rem auto }
+  .actions .download { padding-inline: .75rem; font-size: .875rem }
+}
+@media (max-width: 65rem) {
+  .listing article, .shared { grid-template-columns: auto minmax(0,1fr) 10rem; gap: .45rem 1rem }
+  .listing .category, .shared .photo { grid-area: 1 / 1 / 3 / 2 }
+  .shared .photo { width: 9rem }
+  .shared > div:nth-child(2) { grid-row: span 2 }
+  .listing .summary { grid-area: 2 / 2 }
+  .listing .uploader, .shared .uploader, .listing .download, .shared .download { grid-column: 3; justify-self: end }
+  .actions { flex-direction: column; align-items: stretch }
+}
+@media (max-width: 46rem) {
+  .catalogue section > h2 { font-size: 1.35rem; margin-top: 1.5rem }
+  .filters > div, .filters label { width: 100% }
+  .filters button { flex: 1; padding-inline: .25rem }
+  .filters select { flex: 1; min-width: 0 }
+  .actions { flex-direction: row; align-items: center }
+  .listing article, .shared { grid-template-columns: minmax(0,1fr) auto; gap: .7rem .55rem }
+  .listing article > div { grid-area: 1 / 1 / 2 / 3; padding-left: 3.4rem }
+  .listing .category { grid-area: 1 / 1; width: 2.65rem; height: 2.65rem }
+  .listing .summary, .shared > div:nth-child(2) { grid-area: 2 / 1 / 3 / 3 }
+  .shared .photo { display: none }
+  .shared > div:nth-child(2) { grid-row: 1 }
+  .listing .uploader, .shared .uploader { grid-column: 1; justify-self: start }
+  .listing .download, .shared .download { grid-column: 2; padding-inline: .65rem }
+  .listing .kicker { font-size: .73rem }
+}
+@media (max-width: 23rem) {
+  .listing article, .shared { padding-inline: .75rem }
+  .listing .download, .shared .download { border: none; padding-inline: .1rem }
+  .uploader { font-size: .825rem }
+}
+
 @media print {
-  header, footer, .skip, .search { display: none }
+  header, footer, .skip, .search, .filters { display: none }
   body { background: white; color: black }
   .stops { grid-template-columns: 1fr 1fr }
   .stops article { border: none; padding: 0 }

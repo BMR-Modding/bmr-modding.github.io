@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>BMR Modding | Railroader mods and map tools</title>
-  <meta name="description" content="Explore Bear Mountain Railway mods for Railroader, find the right freight tracks in Whittier and Sylva, and calculate prop rotations.">
+  <meta name="description" content="Browse Maintenance of Way and Pre-MoW mods for Railroader, find freight tracks in Whittier and Sylva, and calculate prop rotations.">
   <meta name="theme-color" content="#0a2915">
   <meta property="og:title" content="BMR Modding | Railroader mods and map tools">
-  <meta property="og:description" content="Explore Bear Mountain Railway mods for Railroader, find the right freight tracks in Whittier and Sylva, and calculate prop rotations.">
+  <meta property="og:description" content="Browse Maintenance of Way and Pre-MoW mods for Railroader, find freight tracks in Whittier and Sylva, and calculate prop rotations.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="BMR Modding">
   <link rel="canonical" href="https://bmr-modding.com/">
@@ -34,46 +34,306 @@
     </div>
   </header>
   <main id="content">
-    <div class="wrap browse">
-      <div class="collection">
-        <h1>Maintenance of Way</h1>
-        <span id="count" role="status" aria-live="polite">3 mods</span>
+    <svg class="symbols" width="0" height="0" aria-hidden="true">
+      <defs>
+        <g id="icon-yard"><path d="M3 4h5c6 0 4 8 10 8h3M3 12h18M3 20h5c6 0 4-8 10-8M17 9l4 3-4 3"/></g>
+        <g id="icon-track"><path d="M9 3 5 21M15 3l4 18M6 5h12M5 9h14M4 14h16M2 20h20"/></g>
+        <g id="icon-car"><rect x="3" y="5" width="18" height="11" rx="1"/><path d="M1 16h22M9 16V8h6v8M6 9v3m12-3v3"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></g>
+        <g id="icon-mill"><path d="M3 20V10l6-4v4l6-4v4h2l.5-7H20l1 17ZM7 14v2m5-2v2m5-2v2"/></g>
+        <g id="icon-logs"><circle cx="7" cy="16" r="4.5"/><circle cx="17" cy="16" r="4.5"/><circle cx="12" cy="7.5" r="4.5"/><path d="M7 15v1m10 0v1M12 7v1"/></g>
+        <g id="icon-lamp"><path d="M9 20h6m-3-8v8M9 12 7 5h10l-2 7zM7 5l5-3 5 3M3 8h1m16 0h1M4 14l1-1m15 1-1-1"/></g>
+        <g id="icon-bridge"><path d="M2 17h20M3 17l5-10h8l5 10M8 7v10l8-10v10L8 7M5 17v4m14-4v4"/></g>
+        <g id="icon-truck"><path d="M2 17V6h12v11M14 9h4l4 5v3h-2M8 17h8M2 17h2"/><circle cx="6" cy="17" r="2"/><circle cx="18" cy="17" r="2"/></g>
+        <g id="icon-fuel"><path d="M3 21h12M5 21V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v16M5 10h8M13 13h2a2 2 0 0 1 2 2v2a2 2 0 1 0 4 0V8l-4-4m4 6h-3V6"/></g>
+      </defs>
+    </svg>
+    <div class="wrap catalogue">
+      <div class="browse">
+        <div class="collection">
+          <h1>Railroader mods</h1>
+          <span id="count" role="status" aria-live="polite">33 mods</span>
+        </div>
+        <label class="search" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input type="search" aria-label="Search mods" placeholder="Search by mod, town or Nexus ID" id="search">
+          <kbd aria-hidden="true">/</kbd>
+        </label>
       </div>
-      <label class="search" hidden>
-        <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-        <input type="search" aria-label="Search mods" placeholder="Search by mod, town or freight" id="search">
-        <kbd aria-hidden="true">/</kbd>
-      </label>
-    </div>
-    <section class="wrap library" aria-label="Featured Maintenance of Way mods">
-      <article>
-        <div class="photo"><img src="assets/whittier-central.webp" width="960" height="528" alt="Boxcars at the loading dock of Stenzel Manufacturing in Whittier"></div>
-        <p class="kicker">Whittier · Industry</p>
-        <h2>Whittier Central</h2>
-        <p>Bring metal stock and lubricating oil to Stenzel Manufacturing. Collect machinery, repair parts and steel bridge beams.</p>
-        <p class="note">Requires <a href="https://www.nexusmods.com/railroader/mods/1708?tab=description">Load Dictionary</a> 3.2.0+ (MoW)</p>
-        <a class="download" href="https://www.nexusmods.com/railroader/mods/2073" aria-label="Whittier Central on Nexus Mods">View on Nexus Mods</a>
+      <div class="filters" hidden>
+        <div role="group" aria-label="Game edition">
+          <button type="button" data-filter="all" aria-pressed="true">All mods</button>
+          <button type="button" data-filter="mow" aria-pressed="false">MoW</button>
+          <button type="button" data-filter="pre" aria-pressed="false">Pre-MoW</button>
+        </div>
+        <label>Uploaded by
+          <select id="uploader">
+            <option value="">All uploaders</option>
+            <option>AShadowbox</option>
+            <option>BjornS87</option>
+            <option>Malidene</option>
+            <option>TechnicallySpeaking</option>
+          </select>
+        </label>
+      </div>
+      <section data-edition="mow" aria-labelledby="mow">
+        <h2 id="mow">Maintenance of Way</h2>
+        <div class="library">
+          <article id="mod-2073">
+            <div class="photo"><img src="assets/whittier-central.webp" width="960" height="528" alt="Boxcars at the loading dock of Stenzel Manufacturing in Whittier"></div>
+            <p class="kicker">Whittier · Industry</p>
+            <h3>Whittier Central</h3>
+            <p>Bring metal stock and lubricating oil to Stenzel Manufacturing. Collect machinery, repair parts and steel bridge beams.</p>
+            <p class="note"><a href="./guide/#whittier">Stenzel guide</a> · <a href="https://www.nexusmods.com/railroader/mods/1708">Load Dictionary</a></p>
+            <div class="actions"><a class="uploader" href="https://www.nexusmods.com/profile/BjornS87/mods?gameId=5982" aria-label="BjornS87 on Nexus Mods">BjornS87</a><a class="download" href="https://www.nexusmods.com/railroader/mods/2073" aria-label="View on Nexus Mods — Whittier Central (MoW)">View on Nexus Mods<svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l8-8M4 4h8v8"/></svg></a></div>
+          </article>
+          <article id="mod-1990">
+            <div class="photo"><img src="assets/scott-tie-plant.webp" width="960" height="540" alt="Locomotive No. 100 switching freight cars at Scott Tie Plant"></div>
+            <p class="kicker">Sylva · Trackwork</p>
+            <h3>Scott Tie Plant</h3>
+            <p>Unload log cars and creosote tank cars on separate tracks. Two longer tracks give crews more room to load ties.</p>
+            <p class="note"><a href="./guide/#sylva">Scott Tie Plant switching guide</a></p>
+            <div class="actions"><a class="uploader" href="https://www.nexusmods.com/profile/BjornS87/mods?gameId=5982" aria-label="BjornS87 on Nexus Mods">BjornS87</a><a class="download" href="https://www.nexusmods.com/railroader/mods/1990" aria-label="View on Nexus Mods — Scott Tie Plant (MoW)">View on Nexus Mods<svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l8-8M4 4h8v8"/></svg></a></div>
+          </article>
+          <article id="mod-1955">
+            <div class="photo"><img src="assets/east-whittier-yard.webp" width="960" height="581" alt="The engine shed and yard tracks along the river at East Whittier"></div>
+            <p class="kicker">Whittier · Yard</p>
+            <h3>East Whittier Yard</h3>
+            <p>Service engines in a two-track brick shed, unload ballast and sort cars across three interchange tracks.</p>
+            <p class="note">Work in progress · Railroader Base Map</p>
+            <div class="actions"><a class="uploader" href="https://www.nexusmods.com/profile/BjornS87/mods?gameId=5982" aria-label="BjornS87 on Nexus Mods">BjornS87</a><a class="download" href="https://www.nexusmods.com/railroader/mods/1955" aria-label="View on Nexus Mods — East Whittier Yard (MoW)">View on Nexus Mods<svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l8-8M4 4h8v8"/></svg></a></div>
+          </article>
+        </div>
+        <div class="listing">
+          <article id="mod-2534">
+            <svg class="category" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><use href="#icon-logs"/></svg>
+            <div><p class="kicker">Forestry</p><h3>Barker’s Creek Logging</h3></div>
+            <p class="summary">Load logs and pulpwood at Barker’s Creek. Use the runaround to spot empty cars on the storage tracks.</p>
+            <a class="uploader" href="https://www.nexusmods.com/profile/AShadowbox/mods?gameId=5982" aria-label="AShadowbox on Nexus Mods">AShadowbox</a>
+            <a class="download" href="https://www.nexusmods.com/railroader/mods/2534" aria-label="Nexus Mods — Barker’s Creek Logging (MoW)">Nexus Mods<svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l8-8M4 4h8v8"/></svg></a>
+          </article>
+          <article id="mod-2335">
+            <svg class="category" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><use href="#icon-mill"/></svg>
+            <div><p class="kicker">Ela · Industry</p><h3>Fiskers Cannery</h3></div>
+            <p class="summary">Switch a new cannery on the approach to Ela Bridge. Its custom buildings sit just beyond the siding switch.</p>
+            <a class="uploader" href="https://www.nexusmods.com/profile/Malidene/mods?gameId=5982" aria-label="Malidene on Nexus Mods">Malidene</a>
+            <a class="download" href="https://www.nexusmods.com/railroader/mods/2335" aria-label="Nexus Mods — Fiskers Cannery (MoW)">Nexus Mods<svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l8-8M4 4h8v8"/></svg></a>
+          </article>
+          <article id="mod-2332">
+            <svg class="category" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><use href="#icon-yard"/></svg>
+            <div><p class="kicker">Ela · Yard</p><h3>Ela Maintenance of Way Yard</h3></div>
+            <p class="summary">Stock the yard with track supplies, refuel and water locomotives, and repair rolling stock in Ela.</p>
+            <a class="uploader" href="https://www.nexusmods.com/profile/TechnicallySpeaking/mods?gameId=5982" aria-label="TechnicallySpeaking on Nexus Mods">TechnicallySpeaking</a>
+            <a class="download" href="https://www.nexusmods.com/railroader/mods/2332" aria-label="Nexus Mods — Ela Maintenance of Way Yard (MoW)">Nexus Mods<svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l8-8M4 4h8v8"/></svg></a>
+          </article>
+          <article id="mod-2537" data-tags="unlock unpurchasable cars relay">
+            <svg class="category" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><use href="#icon-car"/></svg>
+            <div><p class="kicker">Rolling stock</p><h3>Unlock All Cars</h3></div>
+            <p class="summary">Buy base-game cars such as covered hoppers, baggage cars and flatcars. Check the optional yard patches for hauling ties.</p>
+            <a class="uploader" href="https://www.nexusmods.com/profile/AShadowbox/mods?gameId=5982" aria-label="AShadowbox on Nexus Mods">AShadowbox</a>
+            <a class="download" href="https://www.nexusmods.com/railroader/mods/2537" aria-label="Nexus Mods — Unlock All Cars (MoW)">Nexus Mods<svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l8-8M4 4h8v8"/></svg></a>
+          </article>
+          <article id="mod-2339">
+            <svg class="category" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><use href="#icon-mill"/></svg>
+            <div><p class="kicker">Map Editor · Buildings</p><h3>Building Assets</h3></div>
+            <p class="summary">Build a factory district or engine terminal with brick workshops, sheds, canopies and freight facilities.</p>
+            <a class="uploader" href="https://www.nexusmods.com/profile/BjornS87/mods?gameId=5982" aria-label="BjornS87 on Nexus Mods">BjornS87</a>
+            <a class="download" href="https://www.nexusmods.com/railroader/mods/2339" aria-label="Nexus Mods — Building Assets (MoW)">Nexus Mods<svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l8-8M4 4h8v8"/></svg></a>
+          </article>
+          <article id="mod-2329">
+            <svg class="category" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><use href="#icon-lamp"/></svg>
+            <div><p class="kicker">Map Editor · Lighting</p><h3>Placeable Lights</h3></div>
+            <p class="summary">Light station approaches, roads and loading doors with 12 warm lights, including wall lanterns and lamp posts.</p>
+            <a class="uploader" href="https://www.nexusmods.com/profile/BjornS87/mods?gameId=5982" aria-label="BjornS87 on Nexus Mods">BjornS87</a>
+            <a class="download" href="https://www.nexusmods.com/railroader/mods/2329" aria-label="Nexus Mods — Placeable Lights (MoW)">Nexus Mods<svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l8-8M4 4h8v8"/></svg></a>
+          </article>
+          <article id="mod-2353" data-tags="MM Vehicles Pack">
+            <svg class="category" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><use href="#icon-truck"/></svg>
+            <div><p class="kicker">Map Editor · Vehicles</p><h3>Vehicle Assets Pack</h3></div>
+            <p class="summary">Park period vehicles from the 1940s and 1950s along streets and around industrial yards.</p>
+            <a class="uploader" href="https://www.nexusmods.com/profile/Malidene/mods?gameId=5982" aria-label="Malidene on Nexus Mods">Malidene</a>
+            <a class="download" href="https://www.nexusmods.com/railroader/mods/2353" aria-label="Nexus Mods — Vehicle Assets Pack (MoW)">Nexus Mods<svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l8-8M4 4h8v8"/></svg></a>
+          </article>
+          <article id="mod-2369">
+            <svg class="category" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><use href="#icon-bridge"/></svg>
+            <div><p class="kicker">Map Editor · Single track</p><h3>Steel Girder Bridges</h3></div>
+            <p class="summary">Carry a single track across a gap with plate girders or trusses. Add stone piers or steel viaduct towers.</p>
+            <a class="uploader" href="https://www.nexusmods.com/profile/BjornS87/mods?gameId=5982" aria-label="BjornS87 on Nexus Mods">BjornS87</a>
+            <a class="download" href="https://www.nexusmods.com/railroader/mods/2369" aria-label="Nexus Mods — Steel Girder Bridges (MoW)">Nexus Mods<svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l8-8M4 4h8v8"/></svg></a>
+          </article>
+          <article id="mod-2370">
+            <svg class="category" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><use href="#icon-bridge"/></svg>
+            <div><p class="kicker">Map Editor · Double track</p><h3>Double Track Bridges</h3></div>
+            <p class="summary">Build a crossing for two tracks set 4.70 m apart using paired girders, shared trusses and stone supports.</p>
+            <a class="uploader" href="https://www.nexusmods.com/profile/BjornS87/mods?gameId=5982" aria-label="BjornS87 on Nexus Mods">BjornS87</a>
+            <a class="download" href="https://www.nexusmods.com/railroader/mods/2370" aria-label="Nexus Mods — Double Track Bridges (MoW)">Nexus Mods<svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l8-8M4 4h8v8"/></svg></a>
+          </article>
+        </div>
+      </section>
+      <article id="mod-1708" data-edition="both" class="shared">
+        <div class="photo"><img src="assets/bear-mountain-railway.jpg" width="1500" height="882" alt="Two Bear Mountain Railway locomotives in the yard" loading="lazy"></div>
+        <div>
+          <p class="kicker">Shared dependency · MoW &amp; Pre-MoW</p>
+          <h2>Load Dictionary</h2>
+          <p>Custom freight for BMR industries, including Whittier Central. Choose the 3.x file for MoW or 2.0.0 for Pre-MoW.</p>
+        </div>
+        <a class="uploader" href="https://www.nexusmods.com/profile/AShadowbox/mods?gameId=5982" aria-label="AShadowbox on Nexus Mods">AShadowbox</a>
+        <a class="download" href="https://www.nexusmods.com/railroader/mods/1708" aria-label="Nexus Mods — Load Dictionary (MoW and Pre-MoW)">Nexus Mods<svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l8-8M4 4h8v8"/></svg></a>
       </article>
-      <article>
-        <div class="photo"><img src="assets/scott-tie-plant.webp" width="960" height="540" alt="Locomotive No. 100 switching freight cars at Scott Tie Plant"></div>
-        <p class="kicker">Sylva · Trackwork</p>
-        <h2>Scott Tie Plant</h2>
-        <p>Switch tank cars and log cars on separate tracks in Sylva. Two longer tracks give crews more room to load ties.</p>
-        <p class="note"><a href="./guide/#sylva">Scott Tie Plant switching guide</a></p>
-        <a class="download" href="https://www.nexusmods.com/railroader/mods/1990" aria-label="Scott Tie Plant on Nexus Mods">View on Nexus Mods</a>
-      </article>
-      <article>
-        <div class="photo"><img src="assets/bear-mountain-railway.jpg" width="1500" height="882" alt="Two Bear Mountain Railway locomotives in the yard"></div>
-        <p class="kicker">Freight · Dependency</p>
-        <h2>Load Dictionary</h2>
-        <p>Add the freight types used by Whittier Central. Choose the MoW file for Railroader’s built-in mod loader.</p>
-        <p class="note">Whittier Central needs version 3.2.0 or later</p>
-        <a class="download" href="https://www.nexusmods.com/railroader/mods/1708?tab=description" aria-label="BMR Load Dictionary on Nexus Mods">View on Nexus Mods</a>
-      </article>
-    </section>
-    <div class="wrap empty" hidden>
-      <p>No mods match this search.</p>
-      <button type="button" id="clear">Show all mods</button>
+      <section data-edition="pre" aria-labelledby="pre-mow">
+        <h2 id="pre-mow">Pre-MoW</h2>
+        <p class="edition-note">These releases are for older versions of Railroader. Check the loader and dependencies on Nexus Mods before installing.</p>
+        <div class="listing">
+          <article id="mod-1728">
+            <svg class="category" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><use href="#icon-mill"/></svg>
+            <div><p class="kicker">Whittier · Industry</p><h3>Whittier Central</h3></div>
+            <p class="summary">Expand Stenzel Manufacturing through four milestones and unlock repair parts purchases. Use FUSE or RailForge.</p>
+            <a class="uploader" href="https://www.nexusmods.com/profile/BjornS87/mods?gameId=5982" aria-label="BjornS87 on Nexus Mods">BjornS87</a>
+            <a class="download" href="https://www.nexusmods.com/railroader/mods/1728" aria-label="Nexus Mods — Whittier Central (Pre-MoW)">Nexus Mods<svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l8-8M4 4h8v8"/></svg></a>
+          </article>
+          <article id="mod-1673">
+            <svg class="category" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><use href="#icon-yard"/></svg>
+            <div><p class="kicker">Whittier · Yard</p><h3>East Whittier Engine Service and Yard Enhanced</h3></div>
+            <p class="summary">Give service crews more room to work and expand the adjacent yard. Choose either FUSE or RailForge.</p>
+            <a class="uploader" href="https://www.nexusmods.com/profile/BjornS87/mods?gameId=5982" aria-label="BjornS87 on Nexus Mods">BjornS87</a>
+            <a class="download" href="https://www.nexusmods.com/railroader/mods/1673" aria-label="Nexus Mods — East Whittier Engine Service and Yard Enhanced (Pre-MoW)">Nexus Mods<svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l8-8M4 4h8v8"/></svg></a>
+          </article>
+          <article id="mod-689">
+            <svg class="category" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><use href="#icon-logs"/></svg>
+            <div><p class="kicker">Whittier · Industry</p><h3>Bjorn’s Whittier Sawmill Revamp</h3></div>
+            <p class="summary">Switch an expanded sawmill with new freight traffic. Choose between higher output and a version closer to the base game.</p>
+            <a class="uploader" href="https://www.nexusmods.com/profile/BjornS87/mods?gameId=5982" aria-label="BjornS87 on Nexus Mods">BjornS87</a>
+            <a class="download" href="https://www.nexusmods.com/railroader/mods/689" aria-label="Nexus Mods — Bjorn’s Whittier Sawmill Revamp (Pre-MoW)">Nexus Mods<svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l8-8M4 4h8v8"/></svg></a>
+          </article>
+          <article id="mod-1787" data-tags="csv">
+            <svg class="category" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><use href="#icon-car"/></svg>
+            <div><p class="kicker">Operations</p><h3>Fleet Manager</h3></div>
+            <p class="summary">Find and renumber equipment, group cars and plan timetables in game or in a local browser dashboard.</p>
+            <a class="uploader" href="https://www.nexusmods.com/profile/BjornS87/mods?gameId=5982" aria-label="BjornS87 on Nexus Mods">BjornS87</a>
+            <a class="download" href="https://www.nexusmods.com/railroader/mods/1787" aria-label="Nexus Mods — Fleet Manager (Pre-MoW)">Nexus Mods<svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l8-8M4 4h8v8"/></svg></a>
+          </article>
+          <article id="mod-1756" data-tags="bunker-c bryson ela nantahala dillsboro alarka andrews whittier">
+            <svg class="category" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><use href="#icon-fuel"/></svg>
+            <div><p class="kicker">Engine service</p><h3>Bunker C Refuellers</h3></div>
+            <p class="summary">Deliver Bunker C by tank car and refuel oil-burning locomotives at six base-game service locations.</p>
+            <a class="uploader" href="https://www.nexusmods.com/profile/BjornS87/mods?gameId=5982" aria-label="BjornS87 on Nexus Mods">BjornS87</a>
+            <a class="download" href="https://www.nexusmods.com/railroader/mods/1756" aria-label="Nexus Mods — Bunker C Refuellers (Pre-MoW)">Nexus Mods<svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l8-8M4 4h8v8"/></svg></a>
+          </article>
+          <article id="mod-1693">
+            <svg class="category" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><use href="#icon-fuel"/></svg>
+            <div><p class="kicker">Freight · Fuel</p><h3>Universal Bunker-C Interchange Purchases</h3></div>
+            <p class="summary">Order Bunker C from the Load menu at compatible interchanges to supply oil-fired steam engines.</p>
+            <a class="uploader" href="https://www.nexusmods.com/profile/BjornS87/mods?gameId=5982" aria-label="BjornS87 on Nexus Mods">BjornS87</a>
+            <a class="download" href="https://www.nexusmods.com/railroader/mods/1693" aria-label="Nexus Mods — Universal Bunker-C Interchange Purchases (Pre-MoW)">Nexus Mods<svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l8-8M4 4h8v8"/></svg></a>
+          </article>
+          <article id="mod-1717" data-tags="appalachian railroad">
+            <svg class="category" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><use href="#icon-yard"/></svg>
+            <div><p class="kicker">Appalachian Railway</p><h3>Ocona-Lufty Interchange Connector</h3></div>
+            <p class="summary">Connect Ocona-Lufty freight routes and empty-car requests to compatible interchanges on your map.</p>
+            <a class="uploader" href="https://www.nexusmods.com/profile/BjornS87/mods?gameId=5982" aria-label="BjornS87 on Nexus Mods">BjornS87</a>
+            <a class="download" href="https://www.nexusmods.com/railroader/mods/1717" aria-label="Nexus Mods — Ocona-Lufty Interchange Connector (Pre-MoW)">Nexus Mods<svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l8-8M4 4h8v8"/></svg></a>
+          </article>
+          <article id="mod-1754">
+            <svg class="category" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><use href="#icon-track"/></svg>
+            <div><p class="kicker">Ela · Compatibility</p><h3>Kirkland ARR Compatibility Patch</h3></div>
+            <p class="summary">Run Kirkland Coal Mine and Appalachian Railway together with revised tracks and crossing scenery around Ela.</p>
+            <a class="uploader" href="https://www.nexusmods.com/profile/BjornS87/mods?gameId=5982" aria-label="BjornS87 on Nexus Mods">BjornS87</a>
+            <a class="download" href="https://www.nexusmods.com/railroader/mods/1754" aria-label="Nexus Mods — Kirkland ARR Compatibility Patch (Pre-MoW)">Nexus Mods<svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l8-8M4 4h8v8"/></svg></a>
+          </article>
+          <article id="mod-1706">
+            <svg class="category" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><use href="#icon-track"/></svg>
+            <div><p class="kicker">Track terrain fix</p><h3>Not Enough Ballast</h3></div>
+            <p class="summary">Restore missing ballast in busy yards and clear grass and terrain from the track bed.</p>
+            <a class="uploader" href="https://www.nexusmods.com/profile/BjornS87/mods?gameId=5982" aria-label="BjornS87 on Nexus Mods">BjornS87</a>
+            <a class="download" href="https://www.nexusmods.com/railroader/mods/1706" aria-label="Nexus Mods — Not Enough Ballast (Pre-MoW)">Nexus Mods<svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l8-8M4 4h8v8"/></svg></a>
+          </article>
+          <article id="mod-1641">
+            <svg class="category" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><use href="#icon-logs"/></svg>
+            <div><p class="kicker">Industry · Lumber</p><h3>Union Lumber Co. Improved</h3></div>
+            <p class="summary">Supply Union Lumber with logs before the mill can ship dimensional lumber.</p>
+            <a class="uploader" href="https://www.nexusmods.com/profile/AShadowbox/mods?gameId=5982" aria-label="AShadowbox on Nexus Mods">AShadowbox</a>
+            <a class="download" href="https://www.nexusmods.com/railroader/mods/1641" aria-label="Nexus Mods — Union Lumber Co. Improved (Pre-MoW)">Nexus Mods<svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l8-8M4 4h8v8"/></svg></a>
+          </article>
+          <article id="mod-1631">
+            <svg class="category" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><use href="#icon-mill"/></svg>
+            <div><p class="kicker">Ela · Industry</p><h3>Tuckasegee River Distillery</h3></div>
+            <p class="summary">Haul moonshine from a riverside distillery outside Ela. Invest in the plant to add bourbon production and engine service.</p>
+            <a class="uploader" href="https://www.nexusmods.com/profile/AShadowbox/mods?gameId=5982" aria-label="AShadowbox on Nexus Mods">AShadowbox</a>
+            <a class="download" href="https://www.nexusmods.com/railroader/mods/1631" aria-label="Nexus Mods — Tuckasegee River Distillery (Pre-MoW)">Nexus Mods<svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l8-8M4 4h8v8"/></svg></a>
+          </article>
+          <article id="mod-567" data-tags="hemmingway walker connelly barker's">
+            <svg class="category" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><use href="#icon-logs"/></svg>
+            <div><p class="kicker">Forestry</p><h3>Vanilla Forestry Extensions</h3></div>
+            <p class="summary">Stage a day’s worth of log and pulpwood cars on longer loading tracks at four forestry sites.</p>
+            <a class="uploader" href="https://www.nexusmods.com/profile/AShadowbox/mods?gameId=5982" aria-label="AShadowbox on Nexus Mods">AShadowbox</a>
+            <a class="download" href="https://www.nexusmods.com/railroader/mods/567" aria-label="Nexus Mods — Vanilla Forestry Extensions (Pre-MoW)">Nexus Mods<svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l8-8M4 4h8v8"/></svg></a>
+          </article>
+          <article id="mod-532">
+            <svg class="category" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><use href="#icon-mill"/></svg>
+            <div><p class="kicker">Sylva · Industry</p><h3>Sylva Industries Boosted</h3></div>
+            <p class="summary">Handle more freight at Sylva Paperboard and Parson’s Tannery with higher production and revised tracks.</p>
+            <a class="uploader" href="https://www.nexusmods.com/profile/AShadowbox/mods?gameId=5982" aria-label="AShadowbox on Nexus Mods">AShadowbox</a>
+            <a class="download" href="https://www.nexusmods.com/railroader/mods/532" aria-label="Nexus Mods — Sylva Industries Boosted (Pre-MoW)">Nexus Mods<svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l8-8M4 4h8v8"/></svg></a>
+          </article>
+        </div>
+        <section class="early" aria-labelledby="earlier">
+          <h3 id="earlier">Earlier releases by Bjorn</h3>
+          <div class="listing">
+            <article id="mod-950" data-tags="papermill">
+              <svg class="category" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><use href="#icon-track"/></svg>
+              <div><p class="kicker">Whittier · Compatibility</p><h4>Whittier Compatibility Patch</h4></div>
+              <p class="summary">Connect Rex’s Whittier Paper Mill with King’s Whittier Industries and Whittier Interchange.</p>
+              <a class="uploader" href="https://www.nexusmods.com/profile/BjornS87/mods?gameId=5982" aria-label="BjornS87 on Nexus Mods">BjornS87</a>
+              <a class="download" href="https://www.nexusmods.com/railroader/mods/950" aria-label="Nexus Mods — Whittier Compatibility Patch (Pre-MoW)">Nexus Mods<svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l8-8M4 4h8v8"/></svg></a>
+            </article>
+            <article id="mod-920">
+              <svg class="category" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><use href="#icon-yard"/></svg>
+              <div><p class="kicker">Whittier · Yard</p><h4>East Whittier Overhaul</h4></div>
+              <p class="summary">Route longer trains through a rebuilt East Whittier Yard with extra capacity and CTC integration.</p>
+              <a class="uploader" href="https://www.nexusmods.com/profile/BjornS87/mods?gameId=5982" aria-label="BjornS87 on Nexus Mods">BjornS87</a>
+              <a class="download" href="https://www.nexusmods.com/railroader/mods/920" aria-label="Nexus Mods — East Whittier Overhaul (Pre-MoW)">Nexus Mods<svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l8-8M4 4h8v8"/></svg></a>
+            </article>
+            <article id="mod-750">
+              <svg class="category" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><use href="#icon-fuel"/></svg>
+              <div><p class="kicker">Ela · Engine service</p><h4>Ela Engine Service</h4></div>
+              <p class="summary">Keep a local engine at Ela and take on coal and water between runs.</p>
+              <a class="uploader" href="https://www.nexusmods.com/profile/BjornS87/mods?gameId=5982" aria-label="BjornS87 on Nexus Mods">BjornS87</a>
+              <a class="download" href="https://www.nexusmods.com/railroader/mods/750" aria-label="Nexus Mods — Ela Engine Service (Pre-MoW)">Nexus Mods<svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l8-8M4 4h8v8"/></svg></a>
+            </article>
+            <article id="mod-693">
+              <svg class="category" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><use href="#icon-mill"/></svg>
+              <div><p class="kicker">Connelly Creek · Engine service</p><h4>Connelly Engine Service</h4></div>
+              <p class="summary">Service engines and cars at a shed beside the L3 and P3/P4 tracks at Connelly Creek.</p>
+              <a class="uploader" href="https://www.nexusmods.com/profile/BjornS87/mods?gameId=5982" aria-label="BjornS87 on Nexus Mods">BjornS87</a>
+              <a class="download" href="https://www.nexusmods.com/railroader/mods/693" aria-label="Nexus Mods — Connelly Engine Service (Pre-MoW)">Nexus Mods<svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l8-8M4 4h8v8"/></svg></a>
+            </article>
+            <article id="mod-573">
+              <svg class="category" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><use href="#icon-logs"/></svg>
+              <div><p class="kicker">Industry · Trackwork</p><h4>Appalachian Hardwood Add-on</h4></div>
+              <p class="summary">Add an R2 track beside R1 and move the G3-B coal unloading spot to a separate track.</p>
+              <a class="uploader" href="https://www.nexusmods.com/profile/BjornS87/mods?gameId=5982" aria-label="BjornS87 on Nexus Mods">BjornS87</a>
+              <a class="download" href="https://www.nexusmods.com/railroader/mods/573" aria-label="Nexus Mods — Appalachian Hardwood Add-on (Pre-MoW)">Nexus Mods<svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l8-8M4 4h8v8"/></svg></a>
+            </article>
+            <article id="mod-556">
+              <svg class="category" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><use href="#icon-fuel"/></svg>
+              <div><p class="kicker">Bryson · Engine service</p><h4>Bryson Fuel Add-on</h4></div>
+              <p class="summary">Separate coal and diesel deliveries with a second track at Bryson’s coaling tower.</p>
+              <a class="uploader" href="https://www.nexusmods.com/profile/BjornS87/mods?gameId=5982" aria-label="BjornS87 on Nexus Mods">BjornS87</a>
+              <a class="download" href="https://www.nexusmods.com/railroader/mods/556" aria-label="Nexus Mods — Bryson Fuel Add-on (Pre-MoW)">Nexus Mods<svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l8-8M4 4h8v8"/></svg></a>
+            </article>
+            <article id="mod-543">
+              <svg class="category" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><use href="#icon-yard"/></svg>
+              <div><p class="kicker">Bryson · Yard</p><h4>Bryson Interchange</h4></div>
+              <p class="summary">Sort cars over a gravity hump, stage trains on longer tracks and exchange freight next to Bryson Yard.</p>
+              <a class="uploader" href="https://www.nexusmods.com/profile/BjornS87/mods?gameId=5982" aria-label="BjornS87 on Nexus Mods">BjornS87</a>
+              <a class="download" href="https://www.nexusmods.com/railroader/mods/543" aria-label="Nexus Mods — Bryson Interchange (Pre-MoW)">Nexus Mods<svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l8-8M4 4h8v8"/></svg></a>
+            </article>
+          </div>
+        </section>
+      </section>
+      <div class="empty" hidden>
+        <p>No mods match these filters.</p>
+        <button type="button" id="clear">Show all mods</button>
+      </div>
     </div>
   </main>
   <footer>
