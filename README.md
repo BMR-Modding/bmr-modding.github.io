@@ -14,9 +14,9 @@ Use a static web server rooted at this directory to preview the site. No build o
 
 The [map patch guide](https://bmr-modding.com/manuals/map-patch/) is a standalone HTML guide for Railroader 0.6.3 Experimental. Its four editor screenshots use the visible regions of the [original v3 PDF](manuals/Railroader-Map-Patch-Guide-v3.pdf). Keep its section IDs stable when updating the guide. Both the Manuals section and Map tools link to it.
 
-The [Whittier Lumber Company reader](https://bmr-modding.com/manuals/) covers the 0.1.26 alpha playtest on Railroader 0.6.3. Link directly to a page with a fragment such as `/manuals/#page=8`. The reader loads one page image at a time. Its PDF and contents links work without JavaScript.
+The [Whittier Lumber Company operations manual](https://bmr-modding.com/manuals/) covers the 0.1.26 alpha playtest on Railroader 0.6.3. Each HTML section keeps its original PDF page as an anchor, so `/manuals/#page=8` opens the warehouse map without JavaScript. The [page view](manuals/reader.html) still shows the original pages one at a time. Both guides share `manuals/guide.css`.
 
-When changing editions, update the version, contents and original PDF together. Regenerate the page previews with `pdftoppm -jpeg -jpegopt quality=90,optimize=y,progressive=y -scale-to 1690 manuals/Whittier-Lumber-Company-Operations-Manual.pdf manuals/whittier-lumber/page`. Check every link and page number against the PDF.
+When changing editions, update the web text, table headings and mobile labels, annotated images, page view and PDF together. Regenerate the page previews with `pdftoppm -jpeg -jpegopt quality=90,optimize=y,progressive=y -scale-to 1690 manuals/Whittier-Lumber-Company-Operations-Manual.pdf manuals/whittier-lumber/page`. Check every link and page number against the PDF.
 
 ## Hourly Nexus updates
 

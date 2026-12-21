@@ -1,0 +1,53 @@
+.manual-guide {
+  display: grid;
+  grid-template-columns: 16rem minmax(0, 58rem);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+  justify-content: center;
+  padding-top: clamp(1.5rem, 4vw, 3rem);
+  overflow-wrap: anywhere;
+}
+.manual-guide .kicker { color: var(--ochre) }
+.guide-index { font-size: .96rem; font-weight: 600 }
+@media (min-height: 28rem) and (min-width: 60.01rem) {
+  .guide-index { position: sticky; top: 2rem }
+}
+.guide-index ol { margin: .75rem 0; padding: .65rem 0; border-block: 1px solid var(--rule); list-style: none }
+.guide-index a { display: block; padding-block: .55rem; text-decoration: none }
+.guide-index a:hover, .guide-index a:focus-visible { text-decoration: underline }
+.guide-index li a::before { content: counter(list-item, decimal-leading-zero); display: inline-block; width: 2rem; color: var(--dim); font: .86rem var(--mono) }
+.guide-body { line-height: 1.65 }
+.guide-body h1 { font-size: clamp(2.1rem, 4vw, 3.4rem); margin-block: .6rem .9rem }
+.guide-body .lead { color: var(--copy); font-size: 1.14rem }
+.guide-body p { max-width: 75ch }
+.guide-body section { border-top: 1px solid var(--accent-line); padding-top: 1.7rem; margin-top: 2rem; scroll-margin-top: 1rem }
+.guide-body h2 { display: flex; align-items: baseline; gap: .7rem; margin-bottom: 1rem }
+.guide-body h2 span { flex: none; font: bold 1.12rem var(--mono); color: var(--ochre) }
+.guide-body h3 { color: var(--heading); font: bold 1.3rem/1.3 var(--serif); margin-bottom: .5rem }
+.guide-body .kicker + h2 { margin-top: .6rem }
+.guide-body section p + p { margin-top: .85rem }
+.guide-body :is(ol, ul) { padding-left: 1.35rem; margin: .85rem 0 }
+.guide-body li + li { margin-top: .4rem }
+.guide-body li::marker { color: var(--ochre); font-weight: bold }
+.guide-body img { border-radius: .5rem; border: 1px solid var(--rule) }
+.guide-body figure { margin: 1.25rem 0 0; max-width: 42rem }
+.guide-body figcaption { margin-top: .55rem; color: var(--dim); font-size: .94rem }
+.guide-body > .manual-links:last-child { margin-top: 2rem; justify-content: space-between; max-width: none }
+
+@media (max-width: 60rem) {
+  .manual-guide { grid-template-columns: minmax(0, 43rem); gap: 0 }
+  .guide-body { display: contents }
+  .guide-body > section { min-width: 0 }
+  .guide-index { grid-row: 5; margin-top: 1.25rem }
+  .guide-index ol { columns: 2; column-gap: 1.25rem }
+  .guide-index li { break-inside: avoid }
+}
+@media (max-width: 35rem) {
+  .guide-index ol { columns: 1 }
+}
+@media print {
+  .manual-list, .guide-index, .manual-links { display: none }
+  .manual-guide, .manual-guide .guide-body { display: block; width: 100%; padding: 0 }
+  .guide-body :is(h2, h3) { break-after: avoid }
+  .guide-body :is(figure, img, pre) { break-inside: avoid }
+}

@@ -1,0 +1,41 @@
+.wlc .guide-index { scroll-margin-top: 1rem }
+.wlc .guide-index li a { display: grid; grid-template-columns: 2rem 1fr; align-items: baseline; padding-block: .48rem }
+.wlc .guide-index li a::before { width: auto }
+.wlc h3 { margin-top: 1.5rem; scroll-margin-top: 1rem }
+.wlc figure { max-width: none; margin-bottom: 1.25rem }
+.wlc figure > a { display: block; cursor: zoom-in }
+.wlc img { border: none }
+.wlc .contents-link { display: inline-block; font-size: .92rem; margin-top: 1rem }
+.wlc table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-block: 1.2rem;
+  font-size: .96rem;
+  line-height: 1.5;
+  text-align: left;
+  background: var(--surface);
+}
+.wlc :is(th,td) { padding: .78rem .9rem; vertical-align: top; border-bottom: 1px solid var(--rule) }
+.wlc thead { background: var(--pine); color: var(--pale) }
+.wlc tbody th { color: var(--heading); width: 25% }
+.wlc tbody tr:nth-child(even) { background: var(--badge) }
+.wlc .field-label { display: none }
+@media (min-width: 60.01rem) {
+  .wlc .guide-index { top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto }
+  .wlc .contents-link { display: none }
+}
+@media screen and (max-width: 43rem) {
+  .wlc table, .wlc tbody, .wlc tr, .wlc :is(th,td) { display: block }
+  .wlc table { background: transparent }
+  .wlc thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  .wlc tbody tr { border: 1px solid var(--rule); border-radius: .5rem; background: var(--surface); margin-block: .8rem; padding-bottom: .55rem }
+  .wlc tbody tr:nth-child(even) { background: var(--surface) }
+  .wlc tbody th { width: auto; background: var(--badge); border-radius: .5rem .5rem 0 0; padding: .55rem .8rem }
+  .wlc td { border: none; padding: .55rem .8rem .15rem }
+  .wlc .field-label { display: block; color: var(--ochre); font-size: .84rem; font-weight: 700 }
+}
+@media print {
+  .wlc tr { break-inside: avoid }
+  .wlc .contents-link { display: none }
+  .wlc thead { color: black }
+}
