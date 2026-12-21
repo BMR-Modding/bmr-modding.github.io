@@ -10,7 +10,9 @@ GitHub Pages serves the root of the main branch. Changes to the site go live aft
 
 Use a static web server rooted at this directory to preview the site. No build or package installation is required.
 
-## Operations manuals
+## Manuals and guides
+
+The [map patch guide](https://bmr-modding.com/manuals/map-patch/) is a standalone HTML guide for Railroader 0.6.3 Experimental. Its four editor screenshots use the visible regions of the [original v3 PDF](manuals/Railroader-Map-Patch-Guide-v3.pdf). Keep its section IDs stable when updating the guide. Both the Manuals section and Map tools link to it.
 
 The [Whittier Lumber Company reader](https://bmr-modding.com/manuals/) covers the 0.1.26 alpha playtest on Railroader 0.6.3. Link directly to a page with a fragment such as `/manuals/#page=8`. The reader loads one page image at a time. Its PDF and contents links work without JavaScript.
 

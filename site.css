@@ -283,6 +283,10 @@ body:has(#viewer[open]) { overflow: hidden }
   .uploader { font-size: .825rem }
 }
 
+.manual-list { display: flex; gap: clamp(1rem, 3vw, 2.25rem); border-bottom: 1px solid var(--rule) }
+.manual-list a { display: flex; align-items: center; padding: 1rem 0 .8rem; border-bottom: 3px solid transparent; font-size: .95rem; font-weight: 600; text-decoration: none }
+.manual-list a[aria-current] { border-color: var(--gold); color: var(--heading) }
+.manual-list a:hover { border-color: var(--ochre) }
 .manual-note { margin-top: 1.5rem; padding: 1.4rem; border-left: 3px solid var(--gold); background: var(--tint) }
 .manual-note h2 { font-size: 1.4rem }
 .manual-note p { margin-block: .45rem .65rem }
