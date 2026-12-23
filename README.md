@@ -10,6 +10,25 @@ GitHub Pages serves the root of the main branch. Changes to the site go live aft
 
 Use a static web server rooted at this directory to preview the site. No build or package installation is required.
 
+## Railroader News
+
+The [news page](railroader-news/) reads the [public archive](https://github.com/BMR-Modding/BMR-Railroader-News/blob/main/news.json) in the browser. It needs no API keys or write access. The page shows the newest edition first. Use `/railroader-news/#edition=YYYY-MM-DD` for a daily digest and `/railroader-news/#story=story-id` for an individual article. Keep published IDs stable when correcting a story.
+
+The reader expects `schema_version` 1 and an `editions` array. Give each edition a unique Oslo calendar date in `date` and an ordered `items` array. The first matching story leads the page.
+
+| Story field | Content |
+| --- | --- |
+| `id` | Unique lowercase slug with letters, digits and hyphens, up to 120 characters |
+| `category` | New Mods, Mod Updates, Official Game Updates, Modding & Development, or Compatibility Notices |
+| `title`, `summary`, `body` | Headline, short introduction and a nonempty array of plain text paragraphs |
+| `url` | Direct HTTPS source on Nexus Mods, Railroader, Steam, GitHub or BMR Modding |
+| `date`, `creator`, `version` | Original source date in YYYY-MM-DD format, credited creator and version string, when available |
+| `image` | Optional object with an approved HTTPS `url`, descriptive `alt` text and a `credit` line |
+
+Use only cleared images from the BMR site or the Nexus image hosts listed in `news.js`. Omit the image if permission is uncertain. The reader falls back to the Bear Mountain Railway yard photo. An empty archive and a failed request have different messages.
+
+For a private review, an external preview tool can inject a JSON script named `preview-data` with an `archive` object and an `images` map from source URLs to local data URLs. Escape less-than signs in that JSON as `\u003c`. Keep the preview file, cached artwork and unpublished reports outside the Pages repository. Check both colour schemes, combined filters, direct links and back navigation before publishing.
+
 ## Manuals and guides
 
 The [map patch guide](https://bmr-modding.com/manuals/map-patch/) is a standalone HTML guide for Railroader 0.6.3 Experimental. Its four editor screenshots use the visible regions of the [original v3 PDF](manuals/Railroader-Map-Patch-Guide-v3.pdf). Keep its section IDs stable when updating the guide. Both the Manuals section and Map tools link to it.

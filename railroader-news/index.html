@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Railroader News | BMR Modding</title>
+  <meta name="description" content="Read Railroader 0.6.x news, new mods, release notes and compatibility reports. Search past editions by creator, mod or version.">
+  <meta name="theme-color" content="#0a2915">
+  <meta property="og:title" content="Railroader News | BMR Modding">
+  <meta property="og:description" content="Game updates and community releases for Railroader 0.6.x.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BMR Modding">
+  <link rel="canonical" href="https://bmr-modding.com/railroader-news/">
+  <meta property="og:url" content="https://bmr-modding.com/railroader-news/">
+  <meta property="og:image" content="https://bmr-modding.com/assets/bear-mountain-railway.jpg">
+  <link rel="icon" type="image/png" href="../assets/bmr-round.png">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="news.css">
+  <script src="news.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header>
+    <div class="wrap masthead">
+      <a class="brand" href="../" aria-label="BMR Modding home">
+        <img src="../assets/bmr-oval.png" width="540" height="278" alt="BMR Modding">
+        <span><small>Railroader &nbsp; / &nbsp; Mods &amp; tools</small>Bear Mountain Railway</span>
+      </a>
+      <nav aria-label="Main">
+        <a href="../"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.3"/><rect x="14" y="3" width="7" height="7" rx="1.3"/><rect x="3" y="14" width="7" height="7" rx="1.3"/><rect x="14" y="14" width="7" height="7" rx="1.3"/></svg>Mods</a>
+        <a href="../railroader-news/" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20a2 2 0 0 0 2-2V4h14v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8h4m4 0h6m-6 4h6m-6 4h3"/></svg>News</a>
+        <a href="../guide/"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span><span class="long-label">Switching </span>guide</span></a>
+        <a href="../tools/"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m3 16 13-13 5 5-13 13-5-5Z M6.5 12.5l3 3m.5-6.5 2 2m1.5-5.5 3 3"/></svg>Map tools</a>
+        <a href="../manuals/"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM4 19a2 2 0 0 1 2-2h13M8 7h7M8 11h5"/></svg>Manuals</a>
+        <a class="discord" href="https://discord.gg/bmr-modding" target="_blank" rel="noopener noreferrer" aria-label="Join Discord — Official BMR Discord (opens in a new tab)">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-8l-6 4v-4a3 3 0 0 1-1-2V7a3 3 0 0 1 3-3Z"/><path d="M8 11h.1m3.9 0h.1m3.9 0h.1" stroke-width="2.5"/></svg>
+          <span><span class="long-label">Join </span>Discord</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="wrap newsroom">
+    <div id="front">
+      <div class="news-top">
+        <div class="news-title">
+          <h1>Railroader News</h1>
+          <span class="preview-label" hidden>Preview</span>
+        </div>
+        <div class="news-controls" hidden>
+          <label class="search">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+            <input id="query" type="search" placeholder="Search news" aria-label="Search news by mod, creator or version" maxlength="120" autocomplete="off">
+            <kbd aria-hidden="true">/</kbd>
+          </label>
+          <label class="picker edition">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4m-9 7h2m2 0h2m2 0h2M7 17h2m2 0h2"/></svg>
+            <select id="edition" aria-label="News archive by edition"><option value="">All editions</option></select>
+          </label>
+          <label class="picker mobile-category"><select id="category" aria-label="News category"></select></label>
+        </div>
+      </div>
+      <div class="news-bar" hidden>
+        <div class="topics" role="group" aria-label="News categories"></div>
+        <span id="result-count" role="status"></span>
+      </div>
+      <noscript>Enable JavaScript to read and search the <a href="https://github.com/BMR-Modding/BMR-Railroader-News/blob/main/news.json">public news archive</a>.</noscript>
+      <div class="notice" hidden>
+        <h2 tabindex="-1"></h2>
+        <p role="status"></p>
+        <button type="button" hidden></button>
+      </div>
+      <div id="lead"></div>
+      <section id="more" hidden>
+        <h2 class="rule-title">More news</h2>
+        <div class="stories"></div>
+        <button type="button" id="older">Show more stories</button>
+      </section>
+    </div>
+    <div id="reader" hidden></div>
+    <p class="credits">Independent coverage of Railroader 0.6.x <span aria-hidden="true">&#183;</span> AI-assisted reporting <span aria-hidden="true">&#183;</span> <a href="https://github.com/BMR-Modding/BMR-Railroader-News">Public archive</a></p>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© BMR Modding</span>
+      <a href="https://discord.gg/bmr-modding" target="_blank" rel="noopener noreferrer" aria-label="Official BMR Discord (opens in a new tab)">Official BMR Discord</a>
+      <span>An independent fan project for <a href="https://railroadergame.com/">Railroader</a>.</span>
+    </div>
+  </footer>
+</body>
+</html>
