@@ -15,6 +15,15 @@ const sources = new Map([
   ['github.com', 'GitHub'], ['bmr-modding.com', 'BMR Modding']
 ]);
 const imageHosts = ['images.nexusmods.com', 'staticdelivery.nexusmods.com', 'bmr-modding.com'];
+const steamImageHosts = new Set(['clan.akamai.steamstatic.com','clan.fastly.steamstatic.com','clan.cloudflare.steamstatic.com','cdn.akamai.steamstatic.com','cdn.cloudflare.steamstatic.com','cdn.fastly.steamstatic.com','steamcdn-a.akamaihd.net','shared.akamai.steamstatic.com','shared.fastly.steamstatic.com','shared.cloudflare.steamstatic.com']);
+function steamImage(photo) {
+  try {
+    if (!photo || typeof photo.alt !== 'string' || photo.credit !== 'Image via Steam · Railroader developers') return false;
+    const u = new URL(photo.url);
+    return steamImageHosts.has(safeHost(photo.url)) && !u.search && !u.hash &&
+      /^\/(?:images|steamcommunity\/public\/images\/clans|store_item_assets\/steam\/clans)\/[0-9]+\/[a-f0-9]{40}\.(?:jpg|jpeg|png|gif|webp)$/i.test(u.pathname);
+  } catch { return false; }
+}
 const dateFormat = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 const baseTitle = document.title;
 const find = selector => document.querySelector(selector);
@@ -88,12 +97,14 @@ function readArchive(data) {
       const domain = steamRedirect ? 'steampowered.com' : [...sources.keys()].find(name => host === name || host.endsWith('.' + name));
       if (!domain) throw Error('Unknown source');
       const photo = item.image;
-      if (photo && (!text(photo.alt) || !text(photo.credit) || !imageHosts.includes(safeHost(photo.url)))) {
+      const officialSteam = domain === "steampowered.com" || domain === "steamcommunity.com";
+      if (photo && (!text(photo.alt) || !text(photo.credit) || !(imageHosts.includes(safeHost(photo.url)) || (officialSteam && item.category === "Official Game Updates" && steamImage(photo))))) {
         throw Error('Invalid image');
       }
       const keywords = words([item.title, item.summary, item.creator, versionLabel(item.version), item.category,
         item.date, issue.date, item.url, ...item.body].join(' '));
-      result.push({ ...item, edition: issue.date, source: sources.get(domain), keywords });
+      const steam_images = officialSteam && item.category === "Official Game Updates" && Array.isArray(item.steam_images) ? item.steam_images.filter(steamImage).slice(0,12) : [];
+      result.push({ ...item, steam_images, edition: issue.date, source: sources.get(domain), keywords });
     }
   }
   return result.sort((a, b) => b.edition.localeCompare(a.edition));
@@ -272,6 +283,12 @@ function showStory(story) {
   const body = element('div', 'prose');
   body.append(element('p', 'summary', story.summary));
   for (const p of story.body) body.append(element('p', '', p));
+  for (const photo of story.steam_images || []) {
+    if (photo.url === story.image?.url) continue;
+    const figure = element('figure');
+    figure.append(photoFor({...story, image: photo}, true), element('figcaption', '', photo.credit));
+    body.append(figure);
+  }
   const links = element('div', 'story-links');
   links.append(sourceLink(story, 'download'), link('#edition=' + story.edition, 'Read the full edition →'));
   if (story.date) body.append(element('p', 'kicker', 'Source dated ' + format(story.date)));
