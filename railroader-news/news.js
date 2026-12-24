@@ -83,7 +83,9 @@ function readArchive(data) {
           (item.version != null && !text(item.version))) throw Error('Invalid story');
       ids.add(item.id);
       const host = safeHost(item.url);
-      const domain = [...sources.keys()].find(name => host === name || host.endsWith('.' + name));
+      const steamRedirect = host === 'steamstore-a.akamaihd.net' &&
+        /^\/news\/externalpost\/steam_community_announcements\/[0-9]+$/.test(new URL(item.url).pathname);
+      const domain = steamRedirect ? 'steampowered.com' : [...sources.keys()].find(name => host === name || host.endsWith('.' + name));
       if (!domain) throw Error('Unknown source');
       const photo = item.image;
       if (photo && (!text(photo.alt) || !text(photo.credit) || !imageHosts.includes(safeHost(photo.url)))) {
