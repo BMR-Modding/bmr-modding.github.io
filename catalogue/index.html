@@ -179,7 +179,7 @@ code{font:14px/1.4 var(--mono);overflow-wrap:anywhere;user-select:all}
   <div class="eyebrow sectionName">Browse by Dev 12 pack</div>
   <nav id="themes" aria-label="Dev 12 pack collections"></nav>
   <p class="footnote">Building Assets 0.1.92a and Scenery & Props 0.1.4a are development builds. Source pack and version appear on every card.</p>
-  <div class="stamp">19 December 2026<br>Experimental · Build 26740326</div>
+  <div class="stamp">Dev 12 preview<br>Experimental · Build 26740326</div>
  </aside>
  <main>
   <div class="bar">
@@ -229,7 +229,7 @@ code{font:14px/1.4 var(--mono);overflow-wrap:anywhere;user-select:all}
  <h3>Read the measurements</h3>
  <p>Cards show width (X) × depth (Z) × height (Y) of the model at scale 1. The measured envelope can include foundations, roof overhangs, detail models and approaches. Use the kit documentation for track clearance and module spacing. The artwork is scaled to fit each frame.</p>
  <h3>Compare with the game</h3>
- <p>Each card identifies its preview source. Older studio views may show earlier finishes. Map usage comes from the original Dev 12 snapshot. Editor colours, materials, lighting, attached track and moving parts can look different in Railroader. A variant can share its visible model with another Prop ID.</p>
+ <p>Each card identifies its preview source. Older studio views and dimensions may reflect earlier versions. Newly added props show a placeholder until a preview is available. Map usage comes from the original Dev 12 snapshot. Editor colours, materials, lighting, attached track and moving parts can look different in Railroader. A variant can share its visible model with another Prop ID.</p>
  <h3>Check the source</h3>
  <p>Choose a pack in the sidebar or search for an existing editor code. The catalogue keeps the original labels and Prop IDs.</p>
  <p>The map filter covers 14 reviewed layers, including external maps and alternative versions. Counts refer to direct Prop ID references in those files. Some layers overlap. An unlisted prop may be used in other maps.</p>
@@ -284,7 +284,7 @@ A.forEach((a,i)=>{
  a.i=i;byID.set(a.pid,a);
  a.key=norm([a.pid,a.label,a.editor||"",a.name,a.pack,a.tags.join(' '),a.theme,a.family,a.model,a.credit,a.fixture,...Object.keys(a.usage).map(k=>layer.get(k).name+' '+k)].join(' '));
  a.count=a.refs+a.external;
- a.large=Math.max(...a.dims);
+ a.large=Math.max(0,...a.dims);
 });
 function readLocal(k,empty){try{return JSON.parse(localStorage.getItem('bmr.dev12.catalogue.'+k)??localStorage.getItem('bmr.dev11.catalogue.'+k)??localStorage.getItem('bmr.dev10.catalogue.'+k)??localStorage.getItem('bmr.dev09.catalogue.'+k))??empty}catch{return empty}}
 function writeLocal(k,value){try{localStorage.setItem('bmr.dev12.catalogue.'+k,JSON.stringify(value));return true}catch{return false}}
@@ -322,7 +322,7 @@ function sync(){
 }
 function card(a){
  const on=saved.has(a.pid),ident=a.code||a.family;
- return '<article class="card"><button class="view" data-open="'+a.i+'" aria-label="View '+esc(a.label)+'"><img loading="lazy" decoding="async" width="1000" height="625" alt=""><span class="brief"><span class="code'+(a.code?'':' legacy')+'">'+esc(ident)+'</span><strong>'+esc(a.title)+'</strong><span class="src">'+esc(a.name)+' · '+esc(a.version)+'</span><span class="num" title="X width × Z depth × Y height">'+icon('ruler')+a.dims.map(fmt).join(' × ')+' '+unit()+'</span></span></button><button class="bookmark" data-save="'+a.i+'" title="'+(on?'Remove from my list':'Add to my list')+'" aria-label="Bookmark '+esc(a.label)+'" aria-pressed="'+on+'">'+icon('mark')+'</button></article>';
+ return '<article class="card"><button class="view" data-open="'+a.i+'" aria-label="View '+esc(a.label)+'"><img loading="lazy" decoding="async" width="1000" height="625" alt=""><span class="brief"><span class="code'+(a.code?'':' legacy')+'">'+esc(ident)+'</span><strong>'+esc(a.title)+'</strong><span class="src">'+esc(a.name)+' · '+esc(a.version)+'</span><span class="num" title="X width × Z depth × Y height">'+icon('ruler')+(a.dims.length ? a.dims.map(fmt).join(' × ')+' '+unit() : 'Dimensions pending')+'</span></span></button><button class="bookmark" data-save="'+a.i+'" title="'+(on?'Remove from my list':'Add to my list')+'" aria-label="Bookmark '+esc(a.label)+'" aria-pressed="'+on+'">'+icon('mark')+'</button></article>';
 }
 function pages(){
  const n=Math.ceil(rows.length/N);
@@ -428,9 +428,9 @@ function inspect(a){
  $('position').textContent=(index+1)+' of '+rows.length;
  $('prev').disabled=index===0;$('next').disabled=index===rows.length-1;
  saveLabel();
- const measure='<div class="measure">'+['Width · X','Depth · Z','Height · Y'].map((k,i)=>'<div><small>'+k+'</small><strong>'+fmt(a.dims[i])+' '+unit()+'</strong></div>').join('')+'</div>';
+ const measure=!a.dims.length?'':'<div class="measure">'+['Width · X','Depth · Z','Height · Y'].map((k,i)=>'<div><small>'+k+'</small><strong>'+fmt(a.dims[i])+' '+unit()+'</strong></div>').join('')+'</div>';
  const gameView=data.gameViews[a.pid]?'<details><summary>In-game preview</summary><img style="width:100%;height:auto;display:block" loading="lazy" src="'+esc(data.gameViews[a.pid])+'" alt="In-game view of '+esc(a.label)+'"></details>':'';
- const visual='<div class="visual"><img id="hero" width="1000" height="625" alt="'+esc(a.label)+'">'+measure+'<p>'+esc(a.preview)+' · Model bounds at scale 1</p>'+gameView+'</div>';
+ const visual='<div class="visual"><img id="hero" width="1000" height="625" alt="'+esc(a.label)+'">'+measure+'<p>'+esc(a.preview)+(a.dims.length?' · Model bounds at scale 1':'')+'</p>'+gameView+'</div>';
  const heading=(a.code?'<div class="bigcode">'+esc(a.code)+'</div>':'')+'<h2 id="objectName">'+esc(a.title)+'</h2><p class="family">'+esc(a.family)+'</p>';
  const pid='<div class="codeblock"><div class="kicker">Prop ID<a href="#prop='+encodeURIComponent(a.pid)+'">Link</a><button id="copy">'+icon('copy')+'Copy ID</button></div><code id="pid">'+esc(a.pid)+'</code></div>';
  const provider='<strong>'+esc(p.name)+'</strong> · '+esc(p.version)+'<small><code>'+esc(p.pack)+'</code> · '+esc(p.stage)+'</small>';
@@ -476,7 +476,7 @@ $('detail').addEventListener('close',()=>{
 function exportList(){
  const all=[['Prop ID','Editor or catalogue label','Source pack','Pack ID','Version','Status','Collection theme','Family','Width X (m)','Depth Z (m)','Height Y (m)','Model']];
  for(const id of saved){
-  const a=byID.get(id);all.push([id,a.editor||a.label,a.name,a.pack,a.version,a.stage,a.theme,a.family,...a.dims,a.model]);
+  const a=byID.get(id);all.push([id,a.editor||a.label,a.name,a.pack,a.version,a.stage,a.theme,a.family,...(a.dims.length?a.dims:['','','']),a.model]);
  }
  const csv=all.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
  const url=URL.createObjectURL(new Blob(['\ufeff'+csv+'\r\n'],{type:'text/csv;charset=utf-8'}));
