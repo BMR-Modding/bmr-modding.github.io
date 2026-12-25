@@ -6,9 +6,9 @@ The site follows the browser’s colour preference on all pages. Select a cover 
 
 ## Asset catalogue preview
 
-The [asset catalogue](https://bmr-modding.com/catalogue/) is a separate development preview for Railroader 0.6.3. The December 25 snapshot covers 863 props in ten packs. Building Assets 0.1.92a and Scenery & Props 0.1.4a are development builds. The public mod library lists released versions only.
+The [asset catalogue](https://bmr-modding.com/catalogue/) is a separate development preview for Railroader 0.6.3. The December 25 snapshot covers 853 props in nine packs. Building Assets 0.1.92a is a development build. Regional Structures is excluded. The public mod library lists released versions only.
 
-The catalogue loads WebP images as needed. Keep the preview labels and source versions on each prop when updating the snapshot. Verify that each image path resolves, that direct links such as `#prop=bmr%2Ftank-access-ladder-8m` open the correct card and that saved lists export as CSV.
+The Assets link opens the catalogue within the home page at #assets. The standalone /catalogue/ address remains available. Each card loads its main image and requests the side, rear or top view when selected. The catalogue stores a content hash for each additional WebP image. Keep the preview labels and source versions on each prop when updating the snapshot. Verify that each image path resolves, that direct links such as `#prop=bmr%2Ftank-access-ladder-8m` open the correct card and that saved lists export as CSV.
 
 ## Publishing
 
