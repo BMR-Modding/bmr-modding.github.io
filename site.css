@@ -161,7 +161,7 @@ output { display: block; color: var(--ochre); font-size: clamp(1.45rem, 3vw, 2re
 .legend span+span::before { border-top: 4px solid var(--ochre) }
 
 
-@media (max-width: 75rem) {
+@media (max-width: 85rem) {
   .wrap { width: calc(100% - 3.5rem) }
   .masthead { min-height: 6.15rem }
   .brand img { width: 7.9rem; height: auto }
@@ -225,7 +225,7 @@ output { display: block; color: var(--ochre); font-size: clamp(1.45rem, 3vw, 2re
   button { padding-inline: .8rem }
   .footer-inner { flex-direction: column; text-align: center }
 }
-@media (max-width: 41rem) {
+@media (max-width: 46rem) {
   nav .long-label { display: none }
   nav a > span::first-letter { text-transform: uppercase }
   nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .3rem }

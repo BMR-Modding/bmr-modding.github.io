@@ -4,6 +4,12 @@ Bear Mountain Railway publishes an independent Railroader resource site at [bmr-
 
 The site follows the browser’s colour preference on all pages. Select a cover to enlarge it and open the gallery on Nexus Mods. Images load directly from Nexus Mods, so the covers require an internet connection even during local preview.
 
+## Asset catalogue preview
+
+The [asset catalogue](https://bmr-modding.com/catalogue/) is a separate development preview for Railroader 0.6.3. The December 25 snapshot covers 863 props in ten packs. Building Assets 0.1.92a and Scenery & Props 0.1.4a are development builds. The public mod library lists released versions only.
+
+The catalogue loads WebP images as needed. Keep the preview labels and source versions on each prop when updating the snapshot. Verify that each image path resolves, that direct links such as `#prop=bmr%2Ftank-access-ladder-8m` open the correct card and that saved lists export as CSV.
+
 ## Publishing
 
 GitHub Pages serves the root of the main branch. Changes to the site go live after a successful Pages deployment. Keep the Pages domain setting and the CNAME file in sync when a custom domain is enabled.
