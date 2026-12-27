@@ -68,13 +68,13 @@
       </ol>
     </aside>
     <div class="guide-body">
-      <p class="kicker">Operations manual · WLC 0.1.32 beta · Revision 6 · Railroader 0.6.3</p>
+      <p class="kicker">Operations manual · WLC 0.1.32 beta · Revision 7 · Railroader 0.6.3</p>
       <h1>Whittier Lumber Company</h1>
       <p class="lead">Run one mill or all nine plants. Try the Sawmill at Tier 1 first, then add another contract when you can keep up with the logs, lumber and chips.</p>
       <div class="manual-links">
-        <a class="download" href="Whittier-Lumber-Company-Operations-Manual.pdf?v=0.1.32-r6" download>Download PDF (7.9 MB)</a>
+        <a class="download" href="Whittier-Lumber-Company-Operations-Manual.pdf?v=0.1.32-r7" download>Download PDF (7.9 MB)</a>
         <a href="reader.html">Page view</a>
-        <a href="Whittier-Lumber-Company-Operations-Manual.pdf?v=0.1.32-r6">Open PDF ↗</a>
+        <a href="Whittier-Lumber-Company-Operations-Manual.pdf?v=0.1.32-r7">Open PDF ↗</a>
         <a href="#page=15">Track map</a>
       </div>
       <p class="tip">On shift? Check <a href="#page=5">interchange counts</a>, <a href="#page=9">warehouse docks</a> or <a href="#page=11">daily log loads</a>.</p>
@@ -84,7 +84,7 @@
         <p>Each of WLC’s nine plants has its own contract. For just the Sawmill at Tier 1, plan on <strong>16 cars</strong> if each makes one loaded trip a day. See <a href="#page=11">page 11</a> for smaller fleets.</p>
         <p>For your first run, take an FL log car, an FM flatcar or XM boxcar for lumber and a GB gondola for chips.</p>
         <h3>Before your first shift</h3>
-        <p>Install WLC, East Whittier WLC Yard 0.0.13 and one copy of each <a href="#page=14">required BMR pack</a>. Open <strong>Preferences › Features › Experimental</strong>. Turn on <strong>Allow DLL Mods</strong> and restart Railroader. This enables the <strong>Captive cars</strong> list, the pond display and the yard tutorial.</p>
+        <p>Before installing WLC, follow the <a href="#page=14">yard and pack instructions on page 14</a>. In <strong>Preferences › Features › Experimental</strong>, turn on <strong>Allow DLL Mods</strong> and restart Railroader. This enables the <strong>Captive cars</strong> list, the pond display and the yard tutorial.</p>
         <p>In <strong>Company › Locations</strong>, check that the logging site is open and the Sawmill contract is active. The pond shows the logs on hand. It holds up to <strong>3,500 T</strong> (7,000,000 lb). Heavy Timber shares the unloading track but keeps its own log supply.</p>
         <h3>From the log pond to the interchange</h3>
         <ol>
@@ -441,8 +441,11 @@
       <section id="page=14">
         <h2><span aria-hidden="true">14</span>Installation and upgrades</h2>
         <p>Use the Bushnell-Whittier route in Railroader 0.6.3.</p>
+        <h3>Already using an East Whittier Yard mod?</h3>
+        <p>Back up your save and close Railroader. Before installing WLC, remove any other East Whittier Yard mod, including BMR’s standalone <strong>East Whittier Yard</strong>.</p>
+        <p class="tip">Install <strong>East Whittier WLC Yard 0.0.13</strong> from its separate ZIP. If you already have this version, keep it.</p>
         <h3>Required BMR packs</h3>
-        <p><strong>WLC 0.1.32</strong> requires <strong>East Whittier WLC Yard 0.0.13</strong> and one copy of each pack below. Keep any pack that already meets the minimum version.</p>
+        <p>Use one copy of each pack with <strong>WLC 0.1.32</strong>. Keep any pack that meets the minimum version.</p>
         <table aria-label="Required BMR packs and minimum versions">
           <thead><tr><th scope="col">No.</th><th scope="col">Pack</th><th scope="col">Minimum version</th></tr></thead>
           <tbody>
@@ -458,13 +461,13 @@
         </table>
         <h3>First installation</h3>
         <ol>
-          <li><strong>Extract WLC and its yard.</strong> Close Railroader. Place each mod folder in <strong>Documents/Railroader/Mods</strong> with <strong>Info.json</strong> directly inside it.</li>
-          <li><strong>Choose the WLC yard.</strong> Start Railroader. In <strong>Mods</strong>, enable WLC, its yard and the packs above. Disable the standalone East Whittier Yard and click <strong>Apply</strong>.</li>
-          <li><strong>Enable the WLC features.</strong> Open <strong>Preferences › Features › Experimental</strong>, turn on <strong>Allow DLL Mods</strong> and restart Railroader.</li>
-          <li><strong>Check the map.</strong> Start a new game. Find Sawmill and Heavy Timber in <strong>Company › Locations</strong>.</li>
+          <li><strong>Extract the mods.</strong> Put each folder in <strong>Documents/Railroader/Mods</strong> with <strong>Info.json</strong> directly inside it.</li>
+          <li><strong>Start Railroader.</strong> In <strong>Mods</strong>, enable WLC, its yard and the eight packs above. Click <strong>Apply</strong>.</li>
+          <li><strong>Turn on Allow DLL Mods</strong> in <strong>Preferences › Features › Experimental</strong> and restart Railroader.</li>
+          <li><strong>Start a new game.</strong> Find Sawmill and Heavy Timber in <strong>Company › Locations</strong>.</li>
         </ol>
         <h3>Upgrading a save</h3>
-        <p>Back up your save. If you have Yard 0.0.13, keep it and replace only the WLC folder. If upgrading from WLC 0.1.28, move cars clear of <a href="#page=13">Heavy Timber</a> and the <a href="#page=9">warehouse approach</a> before updating both mods. Check the waybills on a copy of your save.</p>
+        <p>With WLC Yard 0.0.13, replace only the WLC folder. If upgrading from 0.1.28, clear <a href="#page=13">Heavy Timber</a> and the <a href="#page=9">warehouse approach</a> before updating both mods. Check waybills on a copy of your save.</p>
         <p class="tip"><strong>Optional Scott integration.</strong> Pair Scott Tie Plant 0.2.9 with Scott × WLC Integration 0.1.8 and Scenery &amp; Props 0.1.5a or newer. Check that both HT 01A tracks offer Untreated Ties. See <a href="#page=11">page 11 for log demand</a> and <a href="#page=13">page 13 for waybills</a>.</p>
         <figure>
           <a href="whittier-lumber/yard-night-r4.jpg"><img loading="lazy" src="whittier-lumber/yard-night-r4.jpg" width="1516" height="276" alt="Floodlights illuminating the warehouse tracks at East Whittier."></a>
@@ -483,12 +486,12 @@
         </figure>
         <div class="manual-links">
           <a class="download" href="whittier-lumber/WLC-Track-Map-0.1.32.png" download>Download map (PNG, 1.5 MB)</a>
-          <a href="Whittier-Lumber-Company-Operations-Manual.pdf?v=0.1.32-r6#page=15">Open the map in the PDF ↗</a>
+          <a href="Whittier-Lumber-Company-Operations-Manual.pdf?v=0.1.32-r7#page=15">Open the map in the PDF ↗</a>
         </div>
         <p>In the PDF, select a letter to zoom in. Select the detail heading to return to the full map.</p>
         <a class="contents-link" href="#contents">Back to contents ↑</a>
       </section>
-      <p class="manual-links"><a href="#content">Back to the top ↑</a><a href="Whittier-Lumber-Company-Operations-Manual.pdf?v=0.1.32-r6">Open the original PDF ↗</a></p>
+      <p class="manual-links"><a href="#content">Back to the top ↑</a><a href="Whittier-Lumber-Company-Operations-Manual.pdf?v=0.1.32-r7">Open the original PDF ↗</a></p>
     </div>
   </main>
   <footer>
