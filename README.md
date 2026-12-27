@@ -1,6 +1,6 @@
 # BMR Modding
 
-Bear Mountain Railway publishes an independent Railroader resource site at [bmr-modding.com](https://bmr-modding.com/). Browse Maintenance of Way and Pre-MoW releases or filter by uploader. Press the slash key to search by mod, town, freight or Nexus ID. The earlier Bjorn releases have their own section under Pre-MoW. Each entry links to the original Nexus Mods page and uploader profile. The [switching guide](https://bmr-modding.com/guide/) covers Stenzel Manufacturing and Scott Tie Plant. The [prop rotation calculator](https://bmr-modding.com/tools/) runs entirely in the browser.
+Bear Mountain Railway publishes an independent Railroader resource site at [bmr-modding.com](https://bmr-modding.com/). Browse Maintenance of Way and Pre-MoW releases or filter by uploader. Press the slash key to search by mod, town, freight or Nexus ID. The earlier Bjorn releases have their own section under Pre-MoW. Each entry links to the original Nexus Mods page and uploader profile. The [switching guide](https://bmr-modding.com/guide/) maps ten Railroader layouts and freight routes from Ela to Sylva. The [prop rotation calculator](https://bmr-modding.com/tools/) runs entirely in the browser.
 
 The site follows the browser’s colour preference on all pages. Select a cover to enlarge it and open the gallery on Nexus Mods. Images load directly from Nexus Mods, so the covers require an internet connection even during local preview.
 
@@ -34,6 +34,14 @@ The reader expects `schema_version` 1 and an `editions` array. Give each edition
 Use only cleared images from the BMR site or the Nexus image hosts listed in `news.js`. Omit the image if permission is uncertain. The reader falls back to the Bear Mountain Railway yard photo. An empty archive and a failed request have different messages.
 
 For a private review, an external preview tool can inject a JSON script named `preview-data` with an `archive` object and an `images` map from source URLs to local data URLs. Escape less-than signs in that JSON as `\u003c`. Keep the preview file, cached artwork and unpublished reports outside the Pages repository. Check both colour schemes, combined filters, direct links and back navigation before publishing.
+
+## Switching guide
+
+The [switching guide](https://bmr-modding.com/guide/) opens on Whittier Lumber Company. The ten published sheets retain the original numbers 03–10 and 12–13. Each includes track notes, a full-size PNG and a printable A2 PDF. Sheet 09 uses the PNG from the WLC manual. The PDF and PNG links and notes work without JavaScript.
+
+Link to a sheet with `/guide/#map-04`, its overview with `/guide/#map-04-overview` or a detail with `/guide/#map-04-b`. Preserve the original `#whittier` and `#sylva` links to sheets 05 and 12. Keep Stenzel repair parts on O4 for Whittier Central 2.0.9 and O1 for Vanilla-ish 1.2.3.
+
+When replacing a sheet, match the PNG and PDF editions. In `guide/index.html` each `data-box` describes the displayed region and each `data-pin` describes a clickable overview label. Both use x, y, width and height in A2 points from the top left. Match the printed letter to the PDF zoom target. Check every panel and label on desktop and mobile, plus shared links, back navigation and both colour schemes. Only the selected image loads on first visit.
 
 ## Manuals and guides
 

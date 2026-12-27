@@ -5,18 +5,20 @@
   <meta name="color-scheme" content="light dark">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Switching guide | BMR Modding</title>
-  <meta name="description" content="Find loading and unloading spots for Stenzel Manufacturing and Scott Tie Plant in Railroader. Open the track plans for Whittier and Sylva.">
+  <meta name="description" content="Explore ten Railroader track maps from Ela to Sylva. Zoom in on switching tracks, check freight spots and open printable A2 maps.">
   <meta name="theme-color" content="#0a2915">
   <meta property="og:title" content="Switching guide | BMR Modding">
-  <meta property="og:description" content="Find loading and unloading spots for Stenzel Manufacturing and Scott Tie Plant in Railroader. Open the track plans for Whittier and Sylva.">
+  <meta property="og:description" content="Explore ten Railroader track maps from Ela to Sylva. Zoom in on switching tracks, check freight spots and open printable A2 maps.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="BMR Modding">
   <link rel="canonical" href="https://bmr-modding.com/guide/">
   <meta property="og:url" content="https://bmr-modding.com/guide/">
-  <meta property="og:image" content="https://bmr-modding.com/assets/bear-mountain-railway.jpg">
-  <meta property="og:image:alt" content="Bear Mountain Railway steam locomotives in the yard">
+  <meta property="og:image" content="https://bmr-modding.com/manuals/whittier-lumber/WLC-Track-Map-0.1.32.png">
+  <meta property="og:image:alt" content="Whittier Lumber Company track map with five switching details">
   <link rel="icon" type="image/png" href="../assets/bmr-round.png">
   <link rel="stylesheet" href="../site.css?v=20261225">
+  <link rel="stylesheet" href="maps.css?v=1">
+  <script defer src="maps.js?v=1"></script>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -40,48 +42,394 @@
       </nav>
     </div>
   </header>
-  <main id="content">
-    <div class="wrap inner">
-      <p class="kicker">Railroader · Maintenance of Way</p>
+  <main id="content" class="wrap switching">
+    <aside class="sheet-index" aria-label="Track maps">
+      <p class="kicker">Railroader 0.6.3</p>
       <h1>Switching guide</h1>
-      <div class="stops">
-        <article id="whittier">
-          <h2>Whittier Central</h2>
-          <p class="place">Stenzel Manufacturing</p>
-          <a class="plan" href="../assets/stenzel-overhead.jpg">
-            <img src="../assets/stenzel-preview.webp" width="1248" height="634" alt="Factory sidings at Stenzel Manufacturing seen from above">
-            Open full Whittier track plan <small>(6.9 MB)</small>
-          </a>
-          <dl aria-label="Stenzel Manufacturing freight tracks">
-            <dt>I1</dt><dd>Unload metal stock</dd>
-            <dt>I2</dt><dd>Unload lubricating oil</dd>
-            <dt>O1</dt><dd>Load machine parts, farming machinery, maintenance machinery and repair parts</dd>
-            <dt>O2</dt><dd>Load mixed steel scrap</dd>
-            <dt>O3</dt><dd>Load steel bridge beams</dd>
-          </dl>
-          <p class="tip">For company purchases, spot an XM boxcar at O1 for repair parts or a GB gondola at O3 for bridge beams.</p>
-        </article>
-        <article id="sylva">
-          <h2>Scott Tie Plant</h2>
-          <p class="place">Sylva</p>
-          <a class="plan" href="../assets/scott-track-plan.jpg">
-            <img src="../assets/scott-track-plan.jpg" width="1920" height="1080" alt="The unloading tracks and two riverside loading tracks at Scott Tie Plant">
-            Open full Scott Tie Plant track plan
-          </a>
-          <dl aria-label="Scott Tie Plant freight tracks">
-            <dt>C1</dt><dd>Unload creosote beside the storage tanks</dd>
-            <dt>L1</dt><dd>Unload logs on the longer spur</dd>
-            <dt>Ties</dt><dd>Load ties on the two tracks between the plant and the river</dd>
-          </dl>
-          <p class="tip">Buying ties for your railroad? Spot your cars on the loading track closest to the river.</p>
-        </article>
+      <select id="choose-sheet" aria-label="Select a track map" hidden></select>
+      <div id="locations">
+        <h2 class="kicker">Ela</h2>
+        <a href="#map-03"><span>03</span>Fiskers Cannery</a>
+        <a href="#map-04"><span>04</span>TS – Ela MOW Yard</a>
+        <h2 class="kicker">Whittier</h2>
+        <a href="#map-05"><span>05</span>Whittier Central</a>
+        <a href="#map-06"><span>06</span>Whittier Central · Vanilla-ish</a>
+        <h2 class="kicker">East Whittier</h2>
+        <a href="#map-07"><span>07</span>East Whittier Yard</a>
+        <a href="#map-08"><span>08</span>East Whittier WLC Yard</a>
+        <a href="#map-09"><span>09</span>Whittier Lumber Company</a>
+        <h2 class="kicker">Barker’s Creek</h2>
+        <a href="#map-10"><span>10</span>Barker’s Creek Logging</a>
+        <h2 class="kicker">Sylva</h2>
+        <a href="#map-12"><span>12</span>Scott Tie Plant</a>
+        <a href="#map-13"><span>13</span>Scott × WLC freight route</a>
       </div>
-      <aside class="manual-note">
-        <h2>Whittier Lumber Company</h2>
-        <p>Start with the Sawmill alone and add contracts at your own pace. The WLC 0.1.32 beta manual includes a track map and daily car counts by tier.</p>
-        <a href="../manuals/">Read the operations manual →</a>
-      </aside>
+    </aside>
+    <div class="map-book">
+      <p class="sr-only" role="status" id="map-status"></p>
+      <article id="map-03" class="sheet" aria-labelledby="title-03">
+        <div class="sheet-heading">
+          <div>
+            <p class="kicker">Sheet 03 &nbsp; / &nbsp; Ela</p>
+            <h2 id="title-03">Fiskers Cannery</h2>
+            <p class="byline">Malidene Modding · 0.3.8</p>
+          </div>
+          <div class="files">
+            <a class="original" href="maps/03-Fiskers-Cannery-0.3.8.png" target="_blank" rel="noopener" aria-label="Open full-size PNG of Fiskers Cannery in a new tab">Full PNG ↗</a>
+            <a class="download" href="maps/03-Fiskers-Cannery-0.3.8.pdf" target="_blank" rel="noopener" aria-label="Open printable A2 PDF of Fiskers Cannery in a new tab">A2 PDF ↗</a>
+          </div>
+        </div>
+        <p class="summary">Follow the access lead to the cannery turnout. The two sidings handle different loads.</p>
+        <div class="viewer" hidden>
+          <div class="view-links" role="group" aria-label="Map views">
+            <a href="#map-03" data-box="0 0 1683.78 1190.55">Full sheet</a>
+            <a href="#map-03-overview" data-box="35 107 1614 531.0">Overview</a>
+            <a href="#map-03-a" data-box="35.0 697.0 803.89 426.0" data-pin="508.8 515.4 120.89 22.7" title="Yard entrance" aria-label="A · Yard entrance">A</a>
+            <a href="#map-03-b" data-box="844.89 697.0 803.89 426.0" data-pin="971.75 174.15 125.19 22.7" title="Cannery tracks" aria-label="B · Cannery tracks">B</a>
+          </div>
+        </div>
+        <section class="notes">
+          <h3>Switching notes</h3>
+          <dl>
+            <dt>FC1</dt><dd>Load canned fish for dispatch.</dd>
+            <dt>FC2</dt><dd>Unload empty cans from Crowe Metalworks CM2.</dd>
+          </dl>
+        </section>
+      </article>
+      <article id="map-04" class="sheet" aria-labelledby="title-04">
+        <div class="sheet-heading">
+          <div>
+            <p class="kicker">Sheet 04 &nbsp; / &nbsp; Ela</p>
+            <h2 id="title-04">TS – Ela MOW Yard</h2>
+            <p class="byline">Technically Speaking · 0.2.6 / 0.2.7</p>
+          </div>
+          <div class="files">
+            <a class="original" href="maps/04-TS-Ela-MOW-Yard-0.2.6-0.2.7.png" target="_blank" rel="noopener" aria-label="Open full-size PNG of TS – Ela MOW Yard in a new tab">Full PNG ↗</a>
+            <a class="download" href="maps/04-TS-Ela-MOW-Yard-0.2.6-0.2.7.pdf" target="_blank" rel="noopener" aria-label="Open printable A2 PDF of TS – Ela MOW Yard in a new tab">A2 PDF ↗</a>
+          </div>
+        </div>
+        <p class="summary">Use the west end for repairs and the east ladder to reach the material storage tracks.</p>
+        <div class="viewer" hidden>
+          <div class="view-links" role="group" aria-label="Map views">
+            <a href="#map-04" data-box="0 0 1683.78 1190.55">Full sheet</a>
+            <a href="#map-04-overview" data-box="35 107 1614 403.0">Overview</a>
+            <a href="#map-04-a" data-box="35.0 569.0 803.89 274.0" data-pin="383.74 152.26 114.41 22.7" title="Repair tracks" aria-label="A · Repair tracks">A</a>
+            <a href="#map-04-b" data-box="844.89 569.0 803.89 274.0" data-pin="609.1 148.29 112.75 22.7" title="Fuel &amp; water" aria-label="B · Fuel &amp; water">B</a>
+            <a href="#map-04-c" data-box="35.0 849.0 803.89 274.0" data-pin="425.55 450.01 127.02 22.7" title="Track materials" aria-label="C · Track materials">C</a>
+            <a href="#map-04-d" data-box="844.89 849.0 803.89 274.0" data-pin="741.67 461.92 136.29 22.7" title="Bridge materials" aria-label="D · Bridge materials">D</a>
+          </div>
+        </div>
+        <section class="notes">
+          <h3>Switching notes</h3>
+          <dl>
+            <dt>Repair tracks 1–4</dt><dd>All four tracks handle overhauls. Deliver parts to the separate spur.</dd>
+            <dt>Fuel &amp; water</dt><dd>Unload coal and diesel on the shared track. Find both water columns by the fueling stands.</dd>
+            <dt>Track materials</dt><dd>Use either track for ballast, ties or rail.</dd>
+            <dt>Bridge materials</dt><dd>Use one pair of tracks for concrete and explosives and the other for timber and steel beams.</dd>
+          </dl>
+        </section>
+      </article>
+      <article id="map-05" class="sheet" aria-labelledby="title-05">
+        <div class="sheet-heading" id="whittier">
+          <div>
+            <p class="kicker">Sheet 05 &nbsp; / &nbsp; Whittier</p>
+            <h2 id="title-05">Whittier Central</h2>
+            <p class="byline">BMR Modding · 2.0.9</p>
+          </div>
+          <div class="files">
+            <a class="original" href="maps/05-Whittier-Central-2.0.9.png" target="_blank" rel="noopener" aria-label="Open full-size PNG of Whittier Central in a new tab">Full PNG ↗</a>
+            <a class="download" href="maps/05-Whittier-Central-2.0.9.pdf" target="_blank" rel="noopener" aria-label="Open printable A2 PDF of Whittier Central in a new tab">A2 PDF ↗</a>
+          </div>
+        </div>
+        <p class="summary">Spot repair parts at O4 in the full Stenzel yard. Check the waybill where I1 and I2 overlap.</p>
+        <div class="viewer" hidden>
+          <div class="view-links" role="group" aria-label="Map views">
+            <a href="#map-05" data-box="0 0 1683.78 1190.55">Full sheet</a>
+            <a href="#map-05-overview" data-box="35 107 1614 540.0">Overview</a>
+            <a href="#map-05-a" data-box="35.0 706.0 803.89 417.0" data-pin="706.53 533.19 110.34 22.7" title="Stenzel yard" aria-label="A · Stenzel yard">A</a>
+            <a href="#map-05-b" data-box="844.89 706.0 803.89 417.0" data-pin="1127.69 565.23 166.14 22.7" title="Receiving &amp; dispatch" aria-label="B · Receiving &amp; dispatch">B</a>
+          </div>
+        </div>
+        <section class="notes">
+          <h3>Switching notes</h3>
+          <dl>
+            <dt>I1 / I2</dt><dd>Unload metal stock at I1 and lubricating oil at I2.</dd>
+            <dt>O1</dt><dd>Load boxcar parts, farming machinery and maintenance machinery.</dd>
+            <dt>O2</dt><dd>Load mixed steel scrap.</dd>
+            <dt>O3</dt><dd>Load steel bridge beams in a GB gondola.</dd>
+            <dt>O4</dt><dd>Spot an XM boxcar here for repair parts.</dd>
+          </dl>
+          <div class="related">
+            <a href="#map-06">Vanilla-ish layout</a>
+            <a href="../assets/stenzel-overhead.jpg">Stenzel aerial photo (6.9 MB)</a>
+          </div>
+        </section>
+      </article>
+      <article id="map-06" class="sheet" aria-labelledby="title-06">
+        <div class="sheet-heading">
+          <div>
+            <p class="kicker">Sheet 06 &nbsp; / &nbsp; Whittier</p>
+            <h2 id="title-06">Whittier Central · Vanilla-ish</h2>
+            <p class="byline">BMR Modding · 1.2.3</p>
+          </div>
+          <div class="files">
+            <a class="original" href="maps/06-Whittier-Central-Vanilla-ish-1.2.3.png" target="_blank" rel="noopener" aria-label="Open full-size PNG of Whittier Central · Vanilla-ish in a new tab">Full PNG ↗</a>
+            <a class="download" href="maps/06-Whittier-Central-Vanilla-ish-1.2.3.pdf" target="_blank" rel="noopener" aria-label="Open printable A2 PDF of Whittier Central · Vanilla-ish in a new tab">A2 PDF ↗</a>
+          </div>
+        </div>
+        <p class="summary">In the compact Stenzel yard, repair parts share O1 with machinery and boxcar parts.</p>
+        <div class="viewer" hidden>
+          <div class="view-links" role="group" aria-label="Map views">
+            <a href="#map-06" data-box="0 0 1683.78 1190.55">Full sheet</a>
+            <a href="#map-06-overview" data-box="35 107 1614 540.0">Overview</a>
+            <a href="#map-06-a" data-box="35.0 706.0 803.89 417.0" data-pin="706.53 533.19 110.34 22.7" title="Stenzel yard" aria-label="A · Stenzel yard">A</a>
+            <a href="#map-06-b" data-box="844.89 706.0 803.89 417.0" data-pin="1127.69 565.23 166.14 22.7" title="Receiving &amp; dispatch" aria-label="B · Receiving &amp; dispatch">B</a>
+          </div>
+        </div>
+        <section class="notes">
+          <h3>Switching notes</h3>
+          <dl>
+            <dt>I1</dt><dd>Unload metal stock.</dd>
+            <dt>I2</dt><dd>Unload lubricating oil.</dd>
+            <dt>O1</dt><dd>Load boxcar parts, farming machinery, maintenance machinery and repair parts. Use an XM boxcar for repair parts.</dd>
+            <dt>O2</dt><dd>Load mixed steel scrap.</dd>
+            <dt>O3</dt><dd>Load steel bridge beams in a GB gondola.</dd>
+          </dl>
+          <div class="related">
+            <a href="#map-05">Standard layout</a>
+            <a href="../assets/stenzel-overhead.jpg">Stenzel aerial photo (6.9 MB)</a>
+          </div>
+        </section>
+      </article>
+      <article id="map-07" class="sheet" aria-labelledby="title-07">
+        <div class="sheet-heading">
+          <div>
+            <p class="kicker">Sheet 07 &nbsp; / &nbsp; East Whittier</p>
+            <h2 id="title-07">East Whittier Yard</h2>
+            <p class="byline">BMR Modding · 0.2.16</p>
+          </div>
+          <div class="files">
+            <a class="original" href="maps/07-East-Whittier-Yard-0.2.16.png" target="_blank" rel="noopener" aria-label="Open full-size PNG of East Whittier Yard in a new tab">Full PNG ↗</a>
+            <a class="download" href="maps/07-East-Whittier-Yard-0.2.16.pdf" target="_blank" rel="noopener" aria-label="Open printable A2 PDF of East Whittier Yard in a new tab">A2 PDF ↗</a>
+          </div>
+        </div>
+        <p class="summary">Use the standalone layout for the three-track interchange and the ballast yard.</p>
+        <div class="viewer" hidden>
+          <div class="view-links" role="group" aria-label="Map views">
+            <a href="#map-07" data-box="0 0 1683.78 1190.55">Full sheet</a>
+            <a href="#map-07-overview" data-box="35 107 1614 487.0">Overview</a>
+            <a href="#map-07-a" data-box="35.0 653.0 533.93 470.0" data-pin="363.31 211.28 123.2 22.7" title="Engine service" aria-label="A · Engine service">A</a>
+            <a href="#map-07-b" data-box="574.93 653.0 533.93 470.0" data-pin="579.58 480.64 107.63 22.7" title="Interchange" aria-label="B · Interchange">B</a>
+            <a href="#map-07-c" data-box="1114.85 653.0 533.93 470.0" data-pin="872.77 509.5 162.77 22.7" title="Maintenance of Way" aria-label="C · Maintenance of Way">C</a>
+          </div>
+        </div>
+        <section class="notes">
+          <h3>Switching notes</h3>
+          <dl>
+            <dt>Engine service</dt><dd>Find the repair parts spot beside the repair tracks.</dd>
+            <dt>Interchange</dt><dd>Use detail B to identify tracks 1–3 and caboose service.</dd>
+            <dt>Ballast</dt><dd>Use separate spots for loading and unloading.</dd>
+            <dt>MoW storage</dt><dd>Use detail C to locate the five storage spots.</dd>
+          </dl>
+          <div class="related">
+            <a href="#map-08">Compare the WLC yard</a>
+          </div>
+        </section>
+      </article>
+      <article id="map-08" class="sheet" aria-labelledby="title-08">
+        <div class="sheet-heading">
+          <div>
+            <p class="kicker">Sheet 08 &nbsp; / &nbsp; East Whittier</p>
+            <h2 id="title-08">East Whittier WLC Yard</h2>
+            <p class="byline">BMR Modding · 0.0.13</p>
+          </div>
+          <div class="files">
+            <a class="original" href="maps/08-East-Whittier-WLC-Yard-0.0.13.png" target="_blank" rel="noopener" aria-label="Open full-size PNG of East Whittier WLC Yard in a new tab">Full PNG ↗</a>
+            <a class="download" href="maps/08-East-Whittier-WLC-Yard-0.0.13.pdf" target="_blank" rel="noopener" aria-label="Open printable A2 PDF of East Whittier WLC Yard in a new tab">A2 PDF ↗</a>
+          </div>
+        </div>
+        <p class="summary">Use this four-track interchange with Whittier Lumber Company. <a href="#map-09">Sheet 09</a> covers the mills.</p>
+        <div class="viewer" hidden>
+          <div class="view-links" role="group" aria-label="Map views">
+            <a href="#map-08" data-box="0 0 1683.78 1190.55">Full sheet</a>
+            <a href="#map-08-overview" data-box="35 107 1614 506.0">Overview</a>
+            <a href="#map-08-a" data-box="35.0 672.0 504.27 451.0" data-pin="450.82 460.65 108.55 22.7" title="Interchange" aria-label="A · Interchange">A</a>
+            <a href="#map-08-b" data-box="545.27 672.0 593.24 451.0" data-pin="636.4 195.65 122.29 22.7" title="Engine service" aria-label="B · Engine service">B</a>
+            <a href="#map-08-c" data-box="1144.51 672.0 504.27 451.0" data-pin="1273.93 190.65 98.18 22.7" title="MoW yard" aria-label="C · MoW yard">C</a>
+          </div>
+        </div>
+        <section class="notes">
+          <h3>Switching notes</h3>
+          <dl>
+            <dt>Interchange</dt><dd>Match tracks 1–4 to the numbered spots in detail A.</dd>
+            <dt>Engine service</dt><dd>Deliver repair parts separately from cars for outside repairs.</dd>
+            <dt>East ladder</dt><dd>Use detail C to distinguish the MoW tracks from interchange track 4.</dd>
+          </dl>
+          <div class="related">
+            <a href="#map-07">Compare the standalone yard</a>
+            <a href="#map-09">Lumber complex</a>
+          </div>
+        </section>
+      </article>
+      <article id="map-09" class="sheet" aria-labelledby="title-09">
+        <div class="sheet-heading">
+          <div>
+            <p class="kicker">Sheet 09 &nbsp; / &nbsp; East Whittier</p>
+            <h2 id="title-09">Whittier Lumber Company</h2>
+            <p class="byline">BMR Modding · 0.1.32</p>
+          </div>
+          <div class="files">
+            <a class="original" href="../manuals/whittier-lumber/WLC-Track-Map-0.1.32.png" target="_blank" rel="noopener" aria-label="Open full-size PNG of Whittier Lumber Company in a new tab">Full PNG ↗</a>
+            <a class="download" href="maps/09-Whittier-Lumber-Company-0.1.32.pdf" target="_blank" rel="noopener" aria-label="Open printable A2 PDF of Whittier Lumber Company in a new tab">A2 PDF ↗</a>
+          </div>
+        </div>
+        <p class="summary">Pond 01 serves both mills. For loads bound for Scott Tie Plant, see <a href="#map-13">sheet 13</a>.</p>
+        <div class="viewer" hidden>
+          <div class="view-links" role="group" aria-label="Map views">
+            <a href="#map-09" data-box="0 0 1683.78 1190.55">Full sheet</a>
+            <a href="#map-09-overview" data-box="35 107 1614 398.0">Overview</a>
+            <a href="#map-09-a" data-box="34.0 564.0 642.0 271.0" data-pin="328.4 154.94 177.38 21.0" title="Sawmill &amp; Heavy Timber" aria-label="A · Sawmill &amp; Heavy Timber">A</a>
+            <a href="#map-09-b" data-box="680.0 564.0 468.0 271.0" data-pin="604.61 144.14 222.55 21.0" title="Storage Yard &amp; Plywood" aria-label="B · Storage Yard &amp; Plywood">B</a>
+            <a href="#map-09-c" data-box="1152.0 564.0 497.78 271.0" data-pin="849.18 359.67 145.25 20.5" title="East Whittier service" aria-label="C · East Whittier service">C</a>
+            <a href="#map-09-d" data-box="34.0 839.0 962.0 285.0" data-pin="911.72 144.14 187.22 21.0" title="Processing &amp; panel plants" aria-label="D · Processing &amp; panel plants">D</a>
+            <a href="#map-09-e" data-box="1000.0 839.0 649.78 285.0" data-pin="1156.92 165.02 220.98 21.0" title="Warehouse &amp; Sawdust Terminal" aria-label="E · Warehouse &amp; Sawdust Terminal">E</a>
+          </div>
+        </div>
+        <section class="notes">
+          <h3>Switching notes</h3>
+          <dl>
+            <dt>Pond 01</dt><dd>Unload logs here for both mills.</dd>
+            <dt>SM 01–04</dt><dd>Load lumber at SM 01–03 and chips at SM 04.</dd>
+            <dt>SY 01 / 02</dt><dd>Unload chips at SY 01 and load them at SY 02.</dd>
+            <dt>WH 00</dt><dd>Unload lumber here. Dock 01 is closest to the chip tracks.</dd>
+            <dt>SD 01 / 02</dt><dd>Unload chips at SD 01 and load them at SD 02.</dd>
+          </dl>
+          <div class="related">
+            <a href="../manuals/">WLC operations manual</a>
+            <a href="#map-08">WLC yard</a>
+            <a href="#map-13">Scott integration</a>
+          </div>
+        </section>
+      </article>
+      <article id="map-10" class="sheet" aria-labelledby="title-10">
+        <div class="sheet-heading">
+          <div>
+            <p class="kicker">Sheet 10 &nbsp; / &nbsp; Barker’s Creek</p>
+            <h2 id="title-10">Barker’s Creek Logging</h2>
+            <p class="byline">BMR Modding · 2.0.1</p>
+          </div>
+          <div class="files">
+            <a class="original" href="maps/10-Barkers-Creek-Logging-2.0.1.png" target="_blank" rel="noopener" aria-label="Open full-size PNG of Barker’s Creek Logging in a new tab">Full PNG ↗</a>
+            <a class="download" href="maps/10-Barkers-Creek-Logging-2.0.1.pdf" target="_blank" rel="noopener" aria-label="Open printable A2 PDF of Barker’s Creek Logging in a new tab">A2 PDF ↗</a>
+          </div>
+        </div>
+        <p class="summary">Take the branch between Wilmot and Dillsboro. The loading tracks lie beyond the turntable.</p>
+        <div class="viewer" hidden>
+          <div class="view-links" role="group" aria-label="Map views">
+            <a href="#map-10" data-box="0 0 1683.78 1190.55">Full sheet</a>
+            <a href="#map-10-overview" data-box="35 107 1614 486.0">Overview</a>
+            <a href="#map-10-a" data-box="35.0 652.0 496.62 471.0" data-pin="367.47 153.45 146.96 22.7" title="Main line junction" aria-label="A · Main line junction">A</a>
+            <a href="#map-10-b" data-box="537.62 652.0 496.62 471.0" data-pin="712.7 167.85 130.09 22.7" title="Engine facilities" aria-label="B · Engine facilities">B</a>
+            <a href="#map-10-c" data-box="1040.24 652.0 608.54 471.0" data-pin="1116.67 182.25 124.03 22.7" title="Loading tracks" aria-label="C · Loading tracks">C</a>
+          </div>
+        </div>
+        <section class="notes">
+          <h3>Switching notes</h3>
+          <dl>
+            <dt>Engine facilities</dt><dd>Use detail B to find the water column and 30 m turntable.</dd>
+            <dt>Loading tracks</dt><dd>Load logs and pulpwood on separate tracks near the office.</dd>
+          </dl>
+        </section>
+      </article>
+      <article id="map-12" class="sheet" aria-labelledby="title-12">
+        <div class="sheet-heading" id="sylva">
+          <div>
+            <p class="kicker">Sheet 12 &nbsp; / &nbsp; Sylva</p>
+            <h2 id="title-12">Scott Tie Plant</h2>
+            <p class="byline">BMR Modding · 0.2.9</p>
+          </div>
+          <div class="files">
+            <a class="original" href="maps/12-Scott-Tie-Plant-0.2.9.png" target="_blank" rel="noopener" aria-label="Open full-size PNG of Scott Tie Plant in a new tab">Full PNG ↗</a>
+            <a class="download" href="maps/12-Scott-Tie-Plant-0.2.9.pdf" target="_blank" rel="noopener" aria-label="Open printable A2 PDF of Scott Tie Plant in a new tab">A2 PDF ↗</a>
+          </div>
+        </div>
+        <p class="summary">Use this layout when Scott Tie Plant runs without the WLC integration.</p>
+        <div class="viewer" hidden>
+          <div class="view-links" role="group" aria-label="Map views">
+            <a href="#map-12" data-box="0 0 1683.78 1190.55">Full sheet</a>
+            <a href="#map-12-overview" data-box="35 107 1614 546.0">Overview</a>
+            <a href="#map-12-a" data-box="35.0 712.0 533.93 411.0" data-pin="353.24 154.65 111.26 22.7" title="Finished ties" aria-label="A · Finished ties">A</a>
+            <a href="#map-12-b" data-box="574.93 712.0 533.93 411.0" data-pin="350.43 489.45 116.87 22.7" title="Log receiving" aria-label="B · Log receiving">B</a>
+            <a href="#map-12-c" data-box="1114.85 712.0 533.93 411.0" data-pin="1383.97 289.65 134.71 22.7" title="Main line access" aria-label="C · Main line access">C</a>
+          </div>
+        </div>
+        <section class="notes">
+          <h3>Switching notes</h3>
+          <dl>
+            <dt>C1</dt><dd>Unload creosote beside the storage tanks.</dd>
+            <dt>L1</dt><dd>Unload logs on the longer spur near the saw canopy.</dd>
+            <dt>TO1</dt><dd>Both tracks load ties. Use the track closest to the river for company purchases.</dd>
+          </dl>
+          <div class="related">
+            <a href="#map-13">Scott integration</a>
+            <a href="../assets/scott-track-plan.jpg">Scott aerial photo</a>
+          </div>
+        </section>
+      </article>
+      <article id="map-13" class="sheet" aria-labelledby="title-13">
+        <div class="sheet-heading">
+          <div>
+            <p class="kicker">Sheet 13 &nbsp; / &nbsp; East Whittier to Sylva</p>
+            <h2 id="title-13">Scott × WLC freight route</h2>
+            <p class="byline">BMR Modding · 0.1.8</p>
+          </div>
+          <div class="files">
+            <a class="original" href="maps/13-Scott-WLC-freight-route-0.1.8.png" target="_blank" rel="noopener" aria-label="Open full-size PNG of Scott × WLC freight route in a new tab">Full PNG ↗</a>
+            <a class="download" href="maps/13-Scott-WLC-freight-route-0.1.8.pdf" target="_blank" rel="noopener" aria-label="Open printable A2 PDF of Scott × WLC freight route in a new tab">A2 PDF ↗</a>
+          </div>
+        </div>
+        <p class="summary">With the integration active, Scott treats the ties and bridge timbers from Whittier Lumber Company.</p>
+        <div class="viewer" hidden>
+          <div class="view-links" role="group" aria-label="Map views">
+            <a href="#map-13" data-box="0 0 1683.78 1190.55">Full sheet</a>
+            <a href="#map-13-overview" data-box="35 107 1614 466.0">Overview</a>
+            <a href="#map-13-a" data-box="35.0 632.0 533.93 491.0" data-pin="140.24 146.65 120.27 22.7" title="Heavy Timber" aria-label="A · Heavy Timber">A</a>
+            <a href="#map-13-b" data-box="574.93 632.0 533.93 491.0" data-pin="326.01 151.25 133.65 22.7" title="WLC processing" aria-label="B · WLC processing">B</a>
+            <a href="#map-13-c" data-box="1114.85 632.0 533.93 491.0" data-pin="1389.99 155.85 122.66 22.7" title="Scott Tie Plant" aria-label="C · Scott Tie Plant">C</a>
+          </div>
+        </div>
+        <section class="notes">
+          <h3>Switching notes</h3>
+          <dl>
+            <dt>Pond 01</dt><dd>Unload logs at WLC.</dd>
+            <dt>HT 01A</dt><dd>Both tracks load untreated ties and bridge timbers for Scott.</dd>
+            <dt>Scott L1</dt><dd>Unload untreated ties and bridge timbers from WLC.</dd>
+            <dt>Scott C1</dt><dd>Check the waybill for the correct creosote unloading limits.</dd>
+            <dt>Scott TO1</dt><dd>Load finished ties and bridge timbers.</dd>
+          </dl>
+          <div class="related">
+            <a href="#map-09">Whittier Lumber Company</a>
+            <a href="#map-12">Standalone Scott Tie Plant</a>
+          </div>
+        </section>
+      </article>
     </div>
+    <template id="map-frame">
+      <div class="zoom-tools" role="group" aria-label="Zoom">
+        <button type="button" data-zoom="-1" aria-label="Zoom out" title="Zoom out">−</button>
+        <button type="button" data-zoom="0" aria-label="Fit map to window" title="Fit map to window">100%</button>
+        <button type="button" data-zoom="1" aria-label="Zoom in" title="Zoom in">+</button>
+      </div>
+      <div class="map-window" role="region" aria-label="Track map">
+        <div class="map-frame">
+          <img width="4608" height="3259" alt="" draggable="false">
+        </div>
+      </div>
+      <div class="map-caption">
+        <p></p>
+        <button type="button" class="copy-link">Copy link</button>
+      </div>
+    </template>
   </main>
   <footer>
     <div class="wrap footer-inner">
