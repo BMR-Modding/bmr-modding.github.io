@@ -39,7 +39,7 @@ For a private review, an external preview tool can inject a JSON script named `p
 
 The [switching guide](https://bmr-modding.com/guide/) opens on Whittier Lumber Company. The ten published sheets retain the original numbers 03–10 and 12–13. Each includes track notes, a full-size PNG and a printable A2 PDF. Sheet 09 uses the PNG from the WLC manual. The PDF and PNG links and notes work without JavaScript.
 
-Link to a sheet with `/guide/#map-04`, its overview with `/guide/#map-04-overview` or a detail with `/guide/#map-04-b`. Preserve the original `#whittier` and `#sylva` links to sheets 05 and 12. Keep Stenzel repair parts on O4 for Whittier Central 2.0.9 and O1 for Vanilla-ish 1.2.3.
+Link to a sheet with `/guide/#map-04`, its overview with `/guide/#map-04-overview` or a detail with `/guide/#map-04-b`. Preserve the original `#whittier` and `#sylva` links to sheets 05 and 12. Whittier Central 2.0.11 has a new repair parts siding at O4. The former O4 track now serves O1b. The game calls both O1a and O1b “Stenzel Mfg O1”. Vanilla-ish 1.2.3 still uses O1 for repair parts.
 
 When replacing a sheet, match the PNG and PDF editions. In `guide/index.html` each `data-box` describes the displayed region and each `data-pin` describes a clickable overview label. Both use x, y, width and height in A2 points from the top left. Match the printed letter to the PDF zoom target. Check every panel and label on desktop and mobile, plus shared links, back navigation and both colour schemes. Only the selected image loads on first visit.
 
