@@ -25,7 +25,7 @@ function showPage() {
   next.disabled = current === links.length;
   page.href = selected.href;
   image.alt = 'Open page ' + current + ' of the Whittier Lumber Company manual in the PDF';
-  image.src = 'whittier-lumber/page-' + String(current).padStart(2, '0') + '.jpg?v=0.1.32-r5';
+  image.src = 'whittier-lumber/page-' + String(current).padStart(2, '0') + '.jpg?v=0.1.32-r6';
 }
 
 function goTo(number) {
