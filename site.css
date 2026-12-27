@@ -316,7 +316,7 @@ body:has(#viewer[open]) { overflow: hidden }
 #page-number { color: var(--dim); font: .85rem var(--mono) }
 #page-title { font-size: clamp(1.08rem, 1.65vw, 1.4rem); margin-top: .1rem }
 .manual-page { display: block; box-shadow: 0 3px 12px #06150d22 }
-.manual-page img { aspect-ratio: 1195 / 1690 }
+.manual-page img { aspect-ratio: auto 1195 / 1690 }
 .reader-help { text-align: center; margin-block: .8rem }
 @media screen and (prefers-color-scheme: dark) {
   .manual-page img { filter: brightness(.84) }
