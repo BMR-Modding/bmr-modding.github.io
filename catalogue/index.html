@@ -93,7 +93,7 @@ h1,h2{font:700 30px/1.13 var(--ser);letter-spacing:-.03em;color:var(--pine)}
 .pagination{gap:6px;justify-content:center;margin:30px 0;flex-wrap:wrap}
 .pagination button,.stepper button,.dialogbar button{height:36px;min-width:36px}
 .pagination button{border:1px solid var(--line);background:white;font-size:14px}
-.pagination button:hover{background:var(--light)}
+.pagination button:hover:not([aria-current]){background:var(--light)}
 .pagination [aria-current=page]{background:var(--pine);color:#fff;border-color:var(--pine)}
 .pagination span{margin:0 4px}
 #extra a{color:var(--leaf);font-weight:600;text-underline-offset:3px}
@@ -189,7 +189,8 @@ code{font:14px/1.4 var(--mono);overflow-wrap:anywhere;user-select:all}
  .search,.unit,.card,dialog,.dialogbar,.pagination button{background:var(--surface)}
  .codeblock,.tags button,.angle-picker,kbd{background:var(--light)}
  #controls:where(.shown){background-color:var(--surface)}
- #total,select.on,#themes button:hover,.pagination button:hover,#copy:hover,.tags button:hover,.angle-picker button:hover{background-color:var(--light);color:var(--ink)}
+ #total,select.on,#themes button:hover:not([aria-pressed=true]),.pagination button:hover:not([aria-current]),
+ #copy:hover,.tags button:hover,.angle-picker button:hover:not([aria-pressed=true]){background-color:var(--light);color:var(--ink)}
  .unit button[aria-pressed=true],.strong,.pagination [aria-current=page]{background:#286645;color:white}
  .strong:hover{background:#337952}
  .search,select,.unit,kbd,.pagination button,#tog{border-color:var(--field-border)}

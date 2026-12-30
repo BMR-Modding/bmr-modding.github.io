@@ -99,3 +99,47 @@ test('The home link includes the visible brand in its accessible name', async t 
   const page = await open(t, '/');
   assert.equal(await page.getByRole('link', {name: /Bear Mountain Railway/}).and(page.locator('a.brand')).count(), 1);
 });
+
+test('A failed map has a PDF and can be retried without losing the selected panel', async t => {
+  const page = await open(t, '/guide/#map-04-b');
+  const viewer = page.locator('#map-04 .viewer');
+  const png = await page.locator('#map-04 .original').evaluate(link => link.href);
+  const pdf = await page.locator('#map-04 .download').evaluate(link => link.href);
+  await page.route(png, r => r.abort(), {times: 1});
+  await page.reload();
+  await viewer.locator('.map-error').waitFor();
+  assert.equal(await viewer.locator('.map-error a').evaluate(link => link.href), pdf);
+  assert.equal(await viewer.locator('.view-links').isVisible(), false);
+  await viewer.getByRole('button', {name: 'Retry map'}).click();
+  await viewer.locator('.map-window').waitFor();
+  assert.equal(await viewer.locator('.view-links [aria-current]').getAttribute('href'), '#map-04-b');
+});
+
+test('Printing a zoomed map restores the full sheet width', async t => {
+  const page = await open(t, '/guide/#map-04-b');
+  const viewer = page.locator('#map-04 .viewer');
+  const width = () => viewer.locator('.map-frame').evaluate(frame => frame.offsetWidth / frame.parentElement.clientWidth);
+  await viewer.getByRole('button', {name: 'Zoom in'}).click({clickCount: 2});
+  assert.ok(await width() > 1.9);
+  await page.emulateMedia({media: 'print'});
+  assert.ok(Math.abs(await width() - 1) < 0.01);
+});
+
+for (const colorScheme of ['light', 'dark']) {
+  test('Catalogue selections stay highlighted on hover in ' + colorScheme + ' mode', async t => {
+    const page = await open(t, '/catalogue/');
+    await page.setViewportSize({width: 1440, height: 960});
+    await page.emulateMedia({colorScheme});
+    await page.addStyleTag({content: 'button { transition: none !important }'});
+    const changed = [];
+    for (const selector of ['#pager [aria-current=page]', '#themes [aria-pressed=true]', '.angle-picker [aria-pressed=true]']) {
+      if (selector.startsWith('.angle-picker')) await page.locator('button[data-open]').first().click();
+      const selected = page.locator(selector);
+      const background = () => selected.evaluate(el => getComputedStyle(el).backgroundColor);
+      const before = await background();
+      await selected.hover();
+      if (await background() !== before) changed.push(selector);
+    }
+    assert.deepEqual(changed, []);
+  });
+}
