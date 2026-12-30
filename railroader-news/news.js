@@ -45,6 +45,25 @@ let currentDate = '';
 
 // Only a local review copy contains an embedded archive and its image cache.
 const preview = find('#preview-data') && JSON.parse(find('#preview-data').textContent);
+const previewImageUrls = new Map();
+
+function cachedPreviewImage(url) {
+  if (previewImageUrls.has(url)) return previewImageUrls.get(url);
+  const value = preview?.images?.[url];
+  if (typeof value !== 'string') return undefined;
+  const match = /^data:(image\/(?:png|jpeg|gif|webp|avif));base64,([A-Za-z0-9+/]+={0,2})$/.exec(value);
+  if (!match) return undefined;
+  try {
+    const bytes = Uint8Array.from(atob(match[2]), char => char.charCodeAt(0));
+    // Create a browser-owned raster image URL instead of assigning DOM text to src.
+    // Cache one URL per image for the lifetime of the local preview document.
+    const imageUrl = URL.createObjectURL(new Blob([bytes], {type: match[1]}));
+    previewImageUrls.set(url, imageUrl);
+    return imageUrl;
+  } catch {
+    return undefined;
+  }
+}
 const format = date => dateFormat.format(new Date(date + 'T00:00:00Z'));
 const words = text => text.normalize('NFKD').toLowerCase().replace(/\p{M}/gu, '')
   .replace(/['’]/g, '').replace(/(?<!\d)\.|\.(?!\d)/g, ' ')
@@ -154,10 +173,10 @@ function photoFor(story, lazy = false) {
       img.closest('figure').hidden = true;
     } else {
       img.alt = 'Bear Mountain Railway locomotives in the yard';
-      img.src = preview?.images[fallback] || '../assets/bear-mountain-railway.jpg';
+      img.src = cachedPreviewImage(fallback) || '../assets/bear-mountain-railway.jpg';
     }
   }, {once: true});
-  img.src = preview?.images[url] || photo?.url || '../assets/bear-mountain-railway.jpg';
+  img.src = cachedPreviewImage(url) || photo?.url || '../assets/bear-mountain-railway.jpg';
   return img;
 }
 
