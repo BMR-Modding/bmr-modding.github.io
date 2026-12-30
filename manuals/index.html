@@ -5,10 +5,10 @@
   <meta name="color-scheme" content="light dark">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Whittier Lumber Company Operations Manual | BMR Modding</title>
-  <meta name="description" content="Start with one mill at Whittier Lumber Company in Railroader 0.6.3. The WLC 0.1.33 beta manual covers plant contracts, daily car counts, waybills and track maps.">
+  <meta name="description" content="Start with one mill at Whittier Lumber Company in Railroader 0.6.3. The WLC 0.1.34 beta manual covers plant contracts, daily car counts, waybills and track maps.">
   <meta name="theme-color" content="#0a2915">
   <meta property="og:title" content="Whittier Lumber Company Operations Manual | BMR Modding">
-  <meta property="og:description" content="Start with one mill at Whittier Lumber Company in Railroader 0.6.3. The WLC 0.1.33 beta manual covers plant contracts, daily car counts, waybills and track maps.">
+  <meta property="og:description" content="Start with one mill at Whittier Lumber Company in Railroader 0.6.3. The WLC 0.1.34 beta manual covers plant contracts, daily car counts, waybills and track maps.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="BMR Modding">
   <link rel="canonical" href="https://bmr-modding.com/manuals/">
@@ -54,55 +54,55 @@
         <li><a href="#page=2">WLC at a Glance</a></li>
         <li><a href="#page=3">Routes and car types</a></li>
         <li><a href="#page=4">Automatic waybills</a></li>
-        <li><a href="#page=5">Interchange and docks</a></li>
-        <li><a href="#page=6">Production industries</a></li>
+        <li><a href="#page=5">Interchanges and docks</a></li>
+        <li><a href="#page=6">Plant tracks and loads</a></li>
         <li><a href="#page=7">Service and troubleshooting</a></li>
         <li><a href="#page=8">Wood chip gondolas</a></li>
         <li><a href="#page=9">Warehouse map</a></li>
         <li><a href="#page=10">Storage Yard map</a></li>
         <li><a href="#page=11">Daily loads and fleet size</a></li>
-        <li><a href="#page=12">Car assignments</a></li>
+        <li><a href="#page=12">Tier 1 car assignments</a></li>
         <li><a href="#page=13">Heavy Timber tracks</a></li>
         <li><a href="#page=14">Installation and upgrades</a></li>
         <li><a href="#page=15">WLC track map</a></li>
       </ol>
     </aside>
     <div class="guide-body">
-      <p class="kicker">Operations manual · WLC 0.1.33 beta · Revision 9 · Railroader 0.6.3</p>
+      <p class="kicker">Operations manual · WLC 0.1.34 beta · Yard 0.0.16 · Revision 11 · Railroader 0.6.3</p>
       <h1>Whittier Lumber Company</h1>
       <p class="lead">Run one mill or all nine plants. Try the Sawmill at Tier 1 first, then add another contract when you can keep up with the logs, lumber and chips.</p>
       <div class="manual-links">
-        <a class="download" href="Whittier-Lumber-Company-Operations-Manual.pdf?v=0.1.33-r9" download>Download PDF (7.8 MB)</a>
+        <a class="download" href="Whittier-Lumber-Company-Operations-Manual.pdf?v=0.1.34-r11" download>Download PDF (7.0 MB)</a>
         <a href="reader.html">Page view</a>
-        <a href="Whittier-Lumber-Company-Operations-Manual.pdf?v=0.1.33-r9">Open PDF ↗</a>
+        <a href="Whittier-Lumber-Company-Operations-Manual.pdf?v=0.1.34-r11">Open PDF ↗</a>
         <a href="#page=15">Track map</a>
       </div>
-      <p class="tip">On shift? Check <a href="#page=5">interchange counts</a>, <a href="#page=9">warehouse docks</a> or <a href="#page=11">daily log loads</a>.</p>
+      <p class="tip"><a href="#page=14">Installing or upgrading?</a> Back up your save first. If you own the line to Sylva, check <a href="#page=5">both interchanges</a> for cars.</p>
 
       <section id="page=1">
         <h2><span aria-hidden="true">01</span>First shift at Whittier</h2>
-        <p>Each of WLC’s nine plants has its own contract. For just the Sawmill at Tier 1, plan on <strong>16 cars</strong> if each makes one loaded trip a day. See <a href="#page=11">page 11</a> for smaller fleets.</p>
-        <p>For your first run, take an FL log car, an FM flatcar or XM boxcar for lumber and a GB gondola for chips.</p>
+        <p>Start with the <strong>Sawmill at Tier 1</strong>. You can run it on its own. Bring in logs, haul lumber to the warehouse and take the chips to the power plant.</p>
+        <p>At one loaded trip per day, you’ll need <strong>16 cars</strong> of your own. If you can run a second trip, <a href="#page=11">nine cars</a> will cover the same work.</p>
         <h3>Before your first shift</h3>
-        <p><strong>Existing saves may fail to load.</strong> Back up your save and read the <a href="#page=14">install guide on page 14</a> before changing mods. In <strong>Preferences › Features › Experimental</strong>, turn on <strong>Allow DLL Mods</strong> and restart Railroader. This enables the <strong>Captive cars</strong> list, the pond display and the yard tutorial.</p>
-        <p>In <strong>Company › Locations</strong>, check that the logging site is open and the Sawmill contract is active. The pond shows the logs on hand. It holds up to <strong>3,500 T</strong> (7,000,000 lb). Heavy Timber shares the unloading track but keeps its own log supply.</p>
+        <p>Back up your save and read the <a href="#page=14">installation guide on page 14</a> before changing mods. Some older saves may fail to load. For the <strong>Captive cars</strong> list, pond display and yard tutorial, turn on <strong>Allow DLL Mods</strong> in <strong>Preferences › Features › Experimental</strong> and restart Railroader.</p>
+        <p>In <strong>Company › Locations</strong>, check that your logging site is open and the Sawmill contract is active. The pond shows how many logs the Sawmill has on hand, up to <strong>3,500 T</strong> (7,000,000 lb).</p>
         <h3>From the log pond to the interchange</h3>
         <ol>
-          <li><strong>Bring in the logs.</strong> Load your FL at a logging site. Check the full name on the waybill. Spot the car at <strong>Pond 01 · Sawmill Logs</strong>. The other Pond 01 job feeds Heavy Timber.</li>
-          <li><strong>Move the lumber.</strong> Spot an empty FM flatcar or XM boxcar at <strong>SM 01-03 · Lumber</strong>. Take the load to <strong>WH 00 · Lumber In</strong> on the river side of the warehouse. Return the empty car to the mill.</li>
-          <li><strong>Pull the chips.</strong> For this run, load your GB at <strong>SM 04 · Wood Chips</strong> and take it to <strong>PWR 01 · Fuel Chips</strong>. A full chip bin can stop the mill. See <a href="#page=3">page 3</a> for other destinations.</li>
-          <li><strong>Work the export car.</strong> The interchange sends an empty car for <strong>WH 01-10 · Lumber Export</strong>. Spot it at an open dock on the far side of the warehouse. Take the load to the interchange on its waybill.</li>
+          <li><strong>Bring in the logs.</strong> Load an FL log car at the logging site. Spot it at <strong>Pond 01 · Sawmill Logs</strong>. Check the full name on the waybill. Heavy Timber uses the same track but keeps its own logs.</li>
+          <li><strong>Move the lumber.</strong> Spot an empty FM flatcar or XM boxcar at <strong>SM 01-03 · Lumber</strong>. Take the load to <strong>WH 00 · Lumber In</strong> on the river side of the warehouse. Return the empty to the mill.</li>
+          <li><strong>Pull the chips.</strong> Load a GB gondola at <strong>SM 04 · Wood Chips</strong> and take it to <strong>PWR 01 · Fuel Chips</strong>. If the power plant is full, use <a href="#page=3">another chip receiver</a> before the chip bin fills up and stops the mill.</li>
+          <li><strong>Load the export car.</strong> Pick up the empty for <strong>WH 01-10 · Lumber Export</strong> at the interchange. Spot it at an open dock across the warehouse from WH 00. Take the load to the interchange on its waybill.</li>
         </ol>
-        <p class="tip"><strong>Which car goes back?</strong> Your local car shuttles between the mill and Dock 00. A separate export car picks up lumber from warehouse stock and leaves by way of the interchange.</p>
+        <p class="tip"><strong>Two cars handle the same lumber.</strong> Your car runs between the mill and WH 00. The export car loads from warehouse stock. Once you own the line to Sylva, <a href="#page=5">check both interchanges</a>.</p>
         <a class="contents-link" href="#contents">Back to contents ↑</a>
       </section>
 
       <section id="page=2">
         <h2><span aria-hidden="true">02</span>WLC at a Glance</h2>
-        <p>Choose the plants you want to run. Start with the mill that supplies them and add one contract at a time.</p>
-        <h3>When should I add another plant?</h3>
-        <p>Try the <strong>Sawmill</strong> first. Once you can keep the pond stocked and clear both lumber and chips, you can add the <strong>Lumber Processing Plant</strong>. It takes lumber and the supplies listed below.</p>
-        <p>Prefer bridge timbers? Start with <a href="#page=13">Heavy Timber</a> and build up a supply of untreated timber before adding the <strong>Timber Treatment Plant</strong>.</p>
+        <p>Each of WLC’s nine plants has its own contract. Start with a mill and add one plant at a time as your supply grows.</p>
+        <h3>Two ways to start</h3>
+        <p><strong>Lumber.</strong> Run the Sawmill until you can keep logs in the pond and move the lumber and chips as fast as the mill makes them. Then send some of the lumber to the Lumber Processing Plant.</p>
+        <p><strong>Bridge timbers.</strong> Run Heavy Timber first. Stockpile untreated timber at SY 04 before you open the Timber Treatment Plant.</p>
         <table aria-label="Industry inputs and products">
           <thead><tr><th scope="col">Industry</th><th scope="col">Takes</th><th scope="col">Produces</th></tr></thead>
           <tbody>
@@ -117,28 +117,32 @@
             <tr><th scope="row">Particleboard Works</th><td><span class="field-label" aria-hidden="true">Takes</span>Wood chips and binder</td><td><span class="field-label" aria-hidden="true">Produces</span>Particleboard</td></tr>
           </tbody>
         </table>
-        <h3>Where does the freight go next?</h3>
-        <p><strong>Local deliveries.</strong> Use your own cars to move loads between plants. The <a href="#page=3">route table</a> lists the cars and tracks for each load.</p>
-        <p><strong>Exports.</strong> Take local lumber to the warehouse on the river side. Export cars pick up lumber and finished goods on the opposite side. See the <a href="#page=9">dock map</a>.</p>
-        <p><strong>Extra chips.</strong> The power plant burns them, the Sawdust Terminal ships them out and the <a href="#page=10">Storage Yard</a> holds them for later.</p>
-        <p class="tip"><strong>Playing with Scott?</strong> Heavy Timber also cuts untreated ties. Scott treats the ties and bridge timbers. See <a href="#page=13">page 13</a> for both deliveries.</p>
+        <h3>Where to take each load</h3>
+        <p><strong>Local deliveries.</strong> Use your own cars between plants. Find the car class and tracks in the <a href="#page=3">route table</a>.</p>
+        <p><strong>Exports.</strong> Unload lumber at WH 00 by the river. Spot export cars across the warehouse at <a href="#page=9">WH 01-10</a>.</p>
+        <p><strong>Extra chips.</strong> Use the power plant for fuel, the Sawdust Terminal for export or the <a href="#page=10">Storage Yard</a> for later.</p>
+        <p class="tip"><strong>Scott × WLC Integration</strong> moves treatment to Scott. Heavy Timber also cuts untreated ties. Take <a href="#page=13">ties and bridge timbers to Scott L1</a>.</p>
+        <figure>
+          <a href="whittier-lumber/yard-night-r11.jpg"><img loading="lazy" src="whittier-lumber/yard-night-r11.jpg" width="2021" height="248" alt="Floodlights along the tracks at East Whittier at night."></a>
+          <figcaption>East Whittier at night under the yard’s 11 floodlight towers. See <a href="#page=5">page 5</a> for interchange traffic. <a href="whittier-lumber/yard-night-r11.jpg">View full size</a></figcaption>
+        </figure>
         <a class="contents-link" href="#contents">Back to contents ↑</a>
       </section>
 
       <section id="page=3">
         <h2><span aria-hidden="true">03</span>Captive routes and car types</h2>
-        <p>Captive freight moves in cars you own. Match the car to the cargo and to both ends of the trip. <code>GB*</code> allows any class that starts with GB. A plain <code>GB</code> means that exact class.</p>
+        <p>You supply the cars for captive runs. Check the class at both ends of the trip. GB* means any class starting with GB. A plain GB means that exact class.</p>
         <table aria-label="Captive routes and car classes">
           <thead><tr><th scope="col">Load and car class</th><th scope="col">Spot the empty here</th><th scope="col">Take the load here</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Logs<br>FL</th><td><span class="field-label" aria-hidden="true">Spot the empty here</span>An active log loader at Connelly Creek or Walker. Barker’s Creek Logging is optional.</td><td><span class="field-label" aria-hidden="true">Take the load here</span><strong>Pond 01 · Sawmill Logs</strong> or <strong>Pond 01 · Heavy Timber Logs</strong>. For Plywood Works, use <strong>PLY 01/02A · Logs</strong>.</td></tr>
+            <tr><th scope="row">Logs<br>FL</th><td><span class="field-label" aria-hidden="true">Spot the empty here</span>Connelly Creek, Walker or the optional Barker’s Creek Logging site.</td><td><span class="field-label" aria-hidden="true">Take the load here</span><strong>Pond 01 · Sawmill Logs</strong> or <strong>Pond 01 · Heavy Timber Logs</strong>. For Plywood Works, use <strong>PLY 01/02A · Logs</strong>.</td></tr>
             <tr><th scope="row">Dimensional Lumber<br>FM* or XM*</th><td><span class="field-label" aria-hidden="true">Spot the empty here</span><strong>SM 01-03 · Lumber</strong> or SY 04.</td><td><span class="field-label" aria-hidden="true">Take the load here</span><strong>PT 01A · Mill Lumber</strong>, <strong>WP 01 · Lumber</strong>,<br><strong>WH 00 · Lumber In</strong> or SY 04.</td></tr>
-            <tr><th scope="row">Wood Chips<br>GB*, HMR or GSS</th><td><span class="field-label" aria-hidden="true">Spot the empty here</span>SM 04, HT 01B, PT 02, WP 02, PLY 03, PAN 02C or SY 02.</td><td><span class="field-label" aria-hidden="true">Take the load here</span>MDF (PAN 03A), Particleboard (PAN 04), Power Plant (PWR 01), Sawdust Terminal (SD 01) or Storage Yard (SY 01).</td></tr>
-            <tr><th scope="row">Pulpwood<br>FP or GB for OSB</th><td><span class="field-label" aria-hidden="true">Spot the empty here</span>A logging site that offers pulpwood, or <strong>SY 03 · Load Pulpwood</strong>.</td><td><span class="field-label" aria-hidden="true">Take the load here</span><strong>PAN 01 · OSB Pulpwood</strong> or <strong>SY 03 · Unload Pulpwood</strong>. The yard accepts FP and GB*.</td></tr>
+            <tr><th scope="row">Wood Chips<br>GB*, HMR or GSS</th><td><span class="field-label" aria-hidden="true">Spot the empty here</span>SM 04, HT 01B, PT 02, WP 02, PLY 03, PAN 02C or SY 02.</td><td><span class="field-label" aria-hidden="true">Take the load here</span>PAN 03A (MDF), PAN 04 (Particleboard), PWR 01 (power plant), SD 01 (export) or SY 01 (storage).</td></tr>
+            <tr><th scope="row">Pulpwood<br>FP or GB</th><td><span class="field-label" aria-hidden="true">Spot the empty here</span>A logging site that supplies pulpwood.</td><td><span class="field-label" aria-hidden="true">Take the load here</span>Go straight to <strong>PAN 01 · OSB Pulpwood</strong>. If the plant is full, hold the car until there’s room.</td></tr>
             <tr><th scope="row">Untreated Heavy Timber<br>GB* or FM*</th><td><span class="field-label" aria-hidden="true">Spot the empty here</span><strong>HT 01A · Untreated Timber</strong> or SY 04.</td><td><span class="field-label" aria-hidden="true">Take the load here</span><strong>PT 03 · Untreated Timber</strong> at the treatment plant, or SY 04. For Scott, see <a href="#page=13">page 13</a>.</td></tr>
           </tbody>
         </table>
-        <p class="tip"><strong>Returning to an older save?</strong> Check the empty bill on your pulpwood cars. The Sawmill’s former SM 05 spur is gone. Pick a logging site that supplies pulpwood or draw from stock at SY 03.</p>
+        <p class="tip"><strong>Old pulpwood waybills.</strong> WLC no longer uses SY 03 or SM 05. On each pulpwood car, set <strong>When Empty</strong> to a logging site and <strong>When Loaded</strong> to PAN 01.</p>
         <h3>Cars for a first run</h3>
         <table aria-label="Base game cars for local freight">
           <thead><tr><th scope="col">Job</th><th scope="col">Base game examples</th></tr></thead>
@@ -150,45 +154,46 @@
             <tr><th scope="row">Untreated timber</th><td><span class="field-label" aria-hidden="true">Base game examples</span>40 ft wooden gondola (GB) or Class F30 flatcar (FM)</td></tr>
           </tbody>
         </table>
-        <p>The optional GATC 2.0.0 pack adds GSS cars for local chip runs and exports at SD 02. Use its FL cars for logs and its GB gondolas for pulpwood. Check the car’s load list before assigning it to a cut.</p>
+        <p>The optional GATC 2.0.0 pack adds GSS cars for local chip runs and exports at SD 02. Use its FL cars for logs and its GB gondolas for pulpwood. Check each car’s load list before you put it to work.</p>
         <p><a href="https://docs.railroadergame.com/modding/car-types/#car-type-filters">Railroader car type filters</a></p>
         <a class="contents-link" href="#contents">Back to contents ↑</a>
       </section>
 
       <section id="page=4">
         <h2><span aria-hidden="true">04</span>Automatic waybills and Storage Yard</h2>
-        <p>Set two destinations for each car. The waybill changes as the car loads and unloads. You still switch the car at each end.</p>
+        <p>Give each car a destination for the empty trip and one for the loaded trip. Railroader changes the waybill. You still switch the car at each end.</p>
         <h3>Set up the Sawmill run</h3>
         <ol>
           <li><strong>Open the car inspector.</strong> Choose an empty FM flatcar or XM boxcar you own. Go to <strong>Operations › Automatic Waybills</strong>.</li>
           <li><strong>Set When Empty.</strong> Choose <strong>Dimensional Lumber</strong> and <strong>SM 01-03 · Lumber</strong>. That sends the empty back to the Sawmill.</li>
-          <li><strong>Set When Loaded.</strong> Choose <strong>WH 00 · Lumber In</strong>. On an empty car, look under <strong>Other loads</strong> if you can’t see the cargo.</li>
-          <li><strong>Check the bill with Tab.</strong> In Railroader 0.6.3, choosing a destination updates the bill. There’s no need to press <strong>Cycle Waybill</strong>.</li>
-          <li><strong>Make one round trip.</strong> Stop inside the loading span and let game time run. Check for WH 00 before you pull the car. After unloading, look for SM 01-03 again.</li>
+          <li><strong>Set When Loaded.</strong> Choose <strong>WH 00 · Lumber In</strong> under <strong>Export Terminal Dimensional Lumber</strong>. On an empty car, look under <strong>Other loads</strong> if you can’t find lumber.</li>
+          <li><strong>Press Tab to check the bill.</strong> Railroader 0.6.3 updates it when you choose a destination. You can skip <strong>Cycle Waybill</strong>.</li>
+          <li><strong>Make one round trip.</strong> Stop inside the highlighted part of the track and let game time run. Look for WH 00 on the bill before you pull the load. After unloading, check for SM 01-03.</li>
         </ol>
-        <p class="tip">Use <strong>Copy Auto Waybills to Coupled</strong> when every coupled car can work the same job. If part of the cut is still loading, check each bill before you pull.</p>
+        <p class="tip">Railroaders call a group of cars switched together a <strong>cut</strong>. Use <strong>Copy Auto Waybills to Coupled</strong> only if every car in the cut can work the same job. Check each bill before you pull.</p>
+        <p><strong>Five loads with three flats.</strong> At Tier 1 the Sawmill makes five 50,000 lb loads a day. Take three to WH 00. Bring two empties back for a second trip. See <a href="#page=11">page 11</a>.</p>
         <h3>When a plant can’t take another load</h3>
-        <p>If a plant is full, unload the extra material at the Storage Yard so the mill can keep running. When the plant has room, send an empty car to the loading track for that cargo. Set <strong>When Loaded</strong> to the plant. The <a href="#page=10">map on page 10</a> shows where to load and unload.</p>
-        <table aria-label="Approximate Storage Yard capacities">
-          <thead><tr><th scope="col">Cargo</th><th scope="col">Into storage</th><th scope="col">Out of storage</th><th scope="col">Yard capacity</th></tr></thead>
+        <p>Unload surplus chips, lumber or untreated timber at the Storage Yard to keep the mill running. When the plant has room, send an empty to the pickup track below. Set <strong>When Loaded</strong> to the plant. Allow one extra loaded trip for each load you put through storage. See the <a href="#page=10">yard map</a>.</p>
+        <table aria-label="Storage Yard capacity and waybills">
+          <thead><tr><th scope="col">Cargo</th><th scope="col">Into storage</th><th scope="col">Out of storage</th><th scope="col">Yard capacity¹</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Wood Chips</th><td><span class="field-label" aria-hidden="true">Into storage</span>SY 01</td><td><span class="field-label" aria-hidden="true">Out of storage</span>SY 02</td><td><span class="field-label" aria-hidden="true">Yard capacity</span>2,500,000 lb</td></tr>
-            <tr><th scope="row">Pulpwood</th><td><span class="field-label" aria-hidden="true">Into storage</span>SY 03</td><td><span class="field-label" aria-hidden="true">Out of storage</span>SY 03</td><td><span class="field-label" aria-hidden="true">Yard capacity</span>≈2,492,000 lb</td></tr>
-            <tr><th scope="row">Dimensional Lumber</th><td><span class="field-label" aria-hidden="true">Into storage</span>SY 04</td><td><span class="field-label" aria-hidden="true">Out of storage</span>SY 04</td><td><span class="field-label" aria-hidden="true">Yard capacity</span>4,000,000 lb</td></tr>
-            <tr><th scope="row">Untreated Heavy Timber</th><td><span class="field-label" aria-hidden="true">Into storage</span>SY 04</td><td><span class="field-label" aria-hidden="true">Out of storage</span>SY 04</td><td><span class="field-label" aria-hidden="true">Yard capacity</span>1,500,000 lb</td></tr>
+            <tr><th scope="row">Wood Chips</th><td><span class="field-label" aria-hidden="true">Into storage</span>SY 01</td><td><span class="field-label" aria-hidden="true">Out of storage</span>SY 02</td><td><span class="field-label" aria-hidden="true">Yard capacity¹</span>2,500,000 lb</td></tr>
+            <tr><th scope="row">Dimensional Lumber</th><td><span class="field-label" aria-hidden="true">Into storage</span>SY 04</td><td><span class="field-label" aria-hidden="true">Out of storage</span>SY 04</td><td><span class="field-label" aria-hidden="true">Yard capacity¹</span>4,000,000 lb</td></tr>
+            <tr><th scope="row">Untreated Heavy Timber</th><td><span class="field-label" aria-hidden="true">Into storage</span>SY 04</td><td><span class="field-label" aria-hidden="true">Out of storage</span>SY 04</td><td><span class="field-label" aria-hidden="true">Yard capacity¹</span>1,500,000 lb</td></tr>
           </tbody>
         </table>
-        <p>Storage limits are approximate. The FM and XM lumber jobs draw from the same stock.</p>
-        <p>For a chip shuttle from yard stock to the power plant, follow <a href="#page=8">the gondola example on page 8</a>.</p>
+        <p>¹ Approximate storage limits. The FM and XM lumber jobs draw from the same stock.</p>
+        <p>Send pulpwood straight to OSB Works. See <a href="#page=8">page 8</a> for a chip run from storage to the power plant.</p>
         <p><a href="https://docs.railroadergame.com/release-notes/0-6-3/">Railroader 0.6.3 release notes</a></p>
         <a class="contents-link" href="#contents">Back to contents ↑</a>
       </section>
 
       <section id="page=5">
-        <h2><span aria-hidden="true">05</span>East Whittier and the warehouse</h2>
-        <p>Most cars arrive empty at East Whittier. Check the switch list, load the empties for export and follow each outbound waybill. Leave room for the next delivery.</p>
-        <h3>East Whittier Interchange · Estimated cars per day</h3>
-        <table aria-label="Estimated daily interchange traffic for WLC alone">
+        <h2><span aria-hidden="true">05</span>Interchanges and warehouse tracks</h2>
+        <p>With Yard 0.0.16, East Whittier stays open when you buy <strong>East to Dillsboro &amp; Sylva</strong> in Company mode. Both interchanges can receive cars.</p>
+        <p class="tip"><strong>Read each waybill before you switch.</strong> Railroader redirects cars already bound for East Whittier to Sylva when you buy the line. If you already own it, East Whittier returns when you load your save. Service stays off if you switched it off yourself.</p>
+        <h3>Daily WLC traffic across all active interchanges</h3>
+        <table aria-label="Estimated daily WLC traffic across active interchanges">
           <thead><tr><th scope="col">WLC alone</th><th scope="col">Cars in</th><th scope="col">Cars out</th><th scope="col">Total car moves</th></tr></thead>
           <tbody>
             <tr><th scope="row">Tier 1</th><td><span class="field-label" aria-hidden="true">Cars in</span>11</td><td><span class="field-label" aria-hidden="true">Cars out</span>11</td><td><span class="field-label" aria-hidden="true">Total car moves</span>22</td></tr>
@@ -196,37 +201,34 @@
             <tr><th scope="row">Tier 5</th><td><span class="field-label" aria-hidden="true">Cars in</span>63</td><td><span class="field-label" aria-hidden="true">Cars out</span>63</td><td><span class="field-label" aria-hidden="true">Total car moves</span>126</td></tr>
           </tbody>
         </table>
-        <p><strong>At Tier 3,</strong> about 3 or 4 of the 31 cars arrive with supplies and return empty. The other 27 or 28 arrive empty and leave with export loads.</p>
-        <p>These counts cover WLC alone and include loads and empties. The <a href="#page=11">local trips on page 11</a> are separate.</p>
-        <p>These averages assume all nine plants run at the same tier and the panel plants and power plant get chips before export. Actual counts vary with your contracts, car sizes and pickup times. Coal, parts and waste cars can still arrive when you run just one plant.</p>
-        <h3>Warehouse spotting</h3>
-        <p>Five parallel yard tracks by the warehouse now allow <strong>15 mph</strong>. Watch for <strong>10 mph</strong> signs on sidings. If Auto Engineer slows to 5 mph at the interchange crossovers, check that <a href="#page=14">WLC Yard 0.0.14</a> is active.</p>
+        <p>At Tier 3, expect about <strong>31 arrivals in total</strong>. Three or four cars bring supplies and return empty. The other 27 or 28 arrive empty and leave with export loads. Count <a href="#page=11">local trips</a> separately.</p>
+        <p>Estimates assume all nine plants run at the same tier and you supply the panel plants and power plant with chips before exporting any. Car sizes and pickup times affect the count. Even one active plant can mean coal, parts and waste cars on your switch list.</p>
+        <h3>Switching at East Whittier</h3>
+        <p>Check the switch list for both yards. Leave room for the next delivery. Watch for main line traffic when pulling a long cut. Clear the switch at the Whittier end before backing toward WLC.</p>
         <table aria-label="Warehouse spotting">
           <thead><tr><th scope="col">Track</th><th scope="col">Job</th></tr></thead>
           <tbody>
-            <tr><th scope="row">WH 00 · Lumber In</th><td><span class="field-label" aria-hidden="true">Job</span>Unload local lumber from an FM* flat or XM* boxcar along the river wall. Send the empty to SM 01-03 or SY 04.</td></tr>
-            <tr><th scope="row">WH 01-10</th><td><span class="field-label" aria-hidden="true">Job</span>Spot imports and export empties on the angled tracks across the building. Match the full waybill name. Dock 10 extends beyond the platforms.</td></tr>
+            <tr><th scope="row">WH 00 · Lumber In</th><td><span class="field-label" aria-hidden="true">Job</span>Unload FM* flats and XM* boxcars along the river wall. Return empties to SM 01-03 or SY 04.</td></tr>
+            <tr><th scope="row">WH 01-10</th><td><span class="field-label" aria-hidden="true">Job</span>Spot imports and export empties on the angled tracks opposite WH 00. Dock 10 extends past the platforms.</td></tr>
           </tbody>
         </table>
-        <p><strong>Mill Packing</strong> goes to the Lumber Processing Plant. <strong>Workshop Packing</strong> goes to the Wood Products Workshop. Both cars carry the same material.</p>
-        <h3>Freight at Docks 01-10</h3>
         <table aria-label="Freight at Docks 01-10">
-          <thead><tr><th scope="col">Car and direction</th><th scope="col">Waybill names</th></tr></thead>
+          <thead><tr><th scope="col">Docks 01-10</th><th scope="col">Waybill names</th></tr></thead>
           <tbody>
-            <tr><th scope="row">XM* imports</th><td><span class="field-label" aria-hidden="true">Waybill names</span>Shop Fasteners, Steel Bands and Mill Packing for Processing. Broom Fibre, Broom Binding and Workshop Packing for the Workshop.</td></tr>
+            <tr><th scope="row">XM* imports</th><td><span class="field-label" aria-hidden="true">Waybill names</span>Shop Fasteners, Steel Bands and <strong>Mill Packing</strong> for Processing. Broom Fibre, Broom Binding and <strong>Workshop Packing</strong> for the Workshop.</td></tr>
             <tr><th scope="row">FM* or XM* exports</th><td><span class="field-label" aria-hidden="true">Waybill names</span><strong>Lumber Export</strong> draws on the lumber you delivered to WH 00.</td></tr>
             <tr><th scope="row">XM* exports</th><td><span class="field-label" aria-hidden="true">Waybill names</span>Finished Boards, Framing, Pallets, Crates, Box Stock, MDF, OSB, Plywood, Particleboard and Brooms.</td></tr>
-            <tr><th scope="row">GB gondolas</th><td><span class="field-label" aria-hidden="true">Waybill names</span><strong>Bridge Timbers</strong> loads a car for export. Choose <strong>MoW Timbers</strong> to buy treated timbers for your own track work.</td></tr>
+            <tr><th scope="row">GB gondolas</th><td><span class="field-label" aria-hidden="true">Waybill names</span>Use <strong>Bridge Timbers</strong> for export. Choose <strong>MoW Timbers</strong> to buy treated timbers for your own track work.</td></tr>
           </tbody>
         </table>
-        <p>See the <a href="#page=9">warehouse map on page 9</a> for Dock 08. With <a href="#page=13">Scott integration</a>, pick up bridge timbers at Scott TO1.</p>
-        <p><a href="https://docs.railroadergame.com/modding/map-modding/ops-freight/#ordering-cars">Railroader freight orders</a></p>
+        <p>The five parallel yard tracks by the warehouse allow <strong>15 mph</strong>. Slow to <strong>10 mph</strong> on the Heavy Timber approach and both HT 01A tracks.</p>
+        <p><a href="#page=9">Dock 08 map</a> &nbsp; • &nbsp; <a href="#page=13">Timber pickup at Scott TO1</a> &nbsp; • &nbsp; <a href="https://docs.railroadergame.com/modding/map-modding/ops-freight/#ordering-cars">Railroader freight orders</a></p>
         <a class="contents-link" href="#contents">Back to contents ↑</a>
       </section>
 
       <section id="page=6">
-        <h2><span aria-hidden="true">06</span>Production industries</h2>
-        <p>Match the full code on the waybill to the track. At the panel plants, the last letter tells you where to stop.</p>
+        <h2><span aria-hidden="true">06</span>Where to spot cars at each plant</h2>
+        <p>Read the whole track code on the waybill. At OSB Works, PAN 02A takes adhesive, PAN 02B takes wax and PAN 02C loads chips.</p>
         <table aria-label="Production plant tracks and loads">
           <thead><tr><th scope="col">Plant</th><th scope="col">Bring in</th><th scope="col">Pick up</th></tr></thead>
           <tbody>
@@ -238,13 +240,13 @@
             <tr><th scope="row">Particleboard Works</th><td><span class="field-label" aria-hidden="true">Bring in</span>Chips at <strong>PAN 04</strong> and binder at <strong>PAN 03B</strong> (TM*).</td><td><span class="field-label" aria-hidden="true">Pick up</span>Particleboard at the warehouse.</td></tr>
             <tr><th scope="row">Lumber Processing Plant</th><td><span class="field-label" aria-hidden="true">Bring in</span>Lumber at <strong>PT 01A</strong>. Fasteners, steel bands and Mill Packing go to the warehouse.</td><td><span class="field-label" aria-hidden="true">Pick up</span>Chips at <strong>PT 02</strong>. Finished boards, framing components, pallets, crates and box stock at the warehouse.</td></tr>
             <tr><th scope="row">Wood Products Workshop</th><td><span class="field-label" aria-hidden="true">Bring in</span>Lumber at <strong>WP 01</strong>. Broom fiber, binding and Workshop Packing go to the warehouse.</td><td><span class="field-label" aria-hidden="true">Pick up</span>Chips at <strong>WP 02</strong> and brooms at the warehouse.</td></tr>
-            <tr><th scope="row">Timber Treatment Plant</th><td><span class="field-label" aria-hidden="true">Bring in</span>Untreated heavy timber at <strong>PT 03</strong> and creosote at <strong>PT 01B</strong> (TM).</td><td><span class="field-label" aria-hidden="true">Pick up</span>Treated bridge timbers at the warehouse. Use a GB for export or Maintenance of Way.</td></tr>
+            <tr><th scope="row">Timber Treatment Plant</th><td><span class="field-label" aria-hidden="true">Bring in</span>Untreated heavy timber at <strong>PT 03</strong> and creosote at <strong>PT 01B</strong> (TM).</td><td><span class="field-label" aria-hidden="true">Pick up</span>Treated bridge timbers at the warehouse. Use a GB for export or maintenance of way (MoW).</td></tr>
           </tbody>
         </table>
-        <h3>Unloading logs and chips at Tier 5</h3>
-        <p><strong>Plywood Works</strong> unloads logs at up to <strong>72 million lb a day</strong> at PLY 01/02A. Both tracks feed the same stockpile. It holds 2.4 million lb. The mill uses 1.2 million lb a day at full output.</p>
-        <p><strong>MDF Works</strong> (PAN 03A) and <strong>Particleboard Works</strong> (PAN 04) can each unload up to <strong>6 million lb</strong> of chips a day. If a bin fills up, unloading stops until there’s room. See <a href="#page=12">Tier 1 chip use</a>.</p>
-        <p class="tip"><strong>When a mill stops with plenty of logs on hand, check its chip stock.</strong> The next batch needs room for every product. Pull a car of chips if the bin is full. If the plants have enough chips, take the load to SY 01 or SD 01.</p>
+        <h3>How fast the plants unload at Tier 5</h3>
+        <p><strong>Plywood Works</strong> uses 1.2 million lb of logs a day. Both PLY 01/02A tracks feed one stockpile. The unloading rate is 72 million lb per game day, but the pile holds only 2.4 million lb. Once it fills up, the mill has to use some logs before you can unload more.</p>
+        <p><strong>MDF Works</strong> (PAN 03A) and <strong>Particleboard Works</strong> (PAN 04) can each unload up to <strong>6 million lb of chips a day</strong>. A full bin stops unloading. See <a href="#page=12">Tier 1 chip use</a>.</p>
+        <p class="tip"><strong>If a mill stops with logs still in the pond, check the chip bin.</strong> The mill needs room for every product in the next batch. Pull a load of chips. If the plants have enough, take it to SY 01 for storage or SD 01 for export.</p>
         <p>Find the plants on the <a href="#page=15">WLC track map</a>. Use <strong>WH 01-10</strong> for <a href="#page=5">warehouse pickups</a>. With the <a href="#page=13">Scott integration</a>, Scott treats the timbers and loads them at Scott TO1.</p>
         <a class="contents-link" href="#contents">Back to contents ↑</a>
       </section>
@@ -255,9 +257,9 @@
         <table aria-label="Service tracks">
           <thead><tr><th scope="col">Facility</th><th scope="col">Switching instructions</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Sawdust Terminal</th><td><span class="field-label" aria-hidden="true">Switching instructions</span>Unload GB gondolas at <strong>SD 01 · Chips In</strong> and return them empty. GBs cannot load at <strong>SD 02 · Chips Out</strong>. The terminal orders HMR or GSS cars for export. At full output, each track handles up to 6 million lb per day.</td></tr>
-            <tr><th scope="row">Steam-Turbine Power Plant</th><td><span class="field-label" aria-hidden="true">Switching instructions</span>Bring local chips to <strong>PWR 01 · Fuel Chips</strong>. Spot HM or HT coal hoppers from the interchange at <strong>PWR 02 · Coal</strong>. The plant can burn 600,000 lb of chips and 45,000 lb of coal per day. It keeps the fuels in separate stocks.</td></tr>
-            <tr><th scope="row">WLC Service Yard</th><td><span class="field-label" aria-hidden="true">Switching instructions</span>Bring locomotives and cars here for routine repairs. The yard has two shed tracks and two car maintenance tracks.</td></tr>
+            <tr><th scope="row">Sawdust Terminal</th><td><span class="field-label" aria-hidden="true">Switching instructions</span>Unload your GB gondolas at <strong>SD 01 · Chips In</strong> and return them empty. The terminal orders HMR or GSS export cars. Only those classes can load at <strong>SD 02 · Chips Out</strong>. At full output, each track handles up to 6 million lb per day.</td></tr>
+            <tr><th scope="row">Steam-Turbine Power Plant</th><td><span class="field-label" aria-hidden="true">Switching instructions</span>Bring local chips to <strong>PWR 01 · Fuel Chips</strong>. Spot HM or HT coal hoppers from the interchange at <strong>PWR 02 · Coal</strong>. The plant can burn 600,000 lb of chips and 45,000 lb of coal per day. Each fuel has its own stockpile.</td></tr>
+            <tr><th scope="row">WLC Service Yard</th><td><span class="field-label" aria-hidden="true">Switching instructions</span>Repair engines and cars on the two shed tracks or the two car maintenance tracks. East Whittier’s coaling tower holds 300,000 lb of locomotive coal.</td></tr>
             <tr><th scope="row">Plant Maintenance</th><td><span class="field-label" aria-hidden="true">Switching instructions</span>Deliver parts from the interchange to <strong>PM 01</strong> for plant upkeep. The plant uses 20,000 lb of Machine Parts (XM*) and 10,000 lb of Repair Parts (XM) per day. These deliveries do not supply the Service Yard.</td></tr>
             <tr><th scope="row">Waste Handling Center</th><td><span class="field-label" aria-hidden="true">Switching instructions</span>The plant orders GB* gondolas or XM* boxcars for <strong>WST 01 · General Waste</strong>. Start with three short gondolas. Leave the rest in the yard until the track clears.</td></tr>
           </tbody>
@@ -266,23 +268,22 @@
         <table aria-label="Troubleshooting">
           <thead><tr><th scope="col">What you see</th><th scope="col">What to check</th></tr></thead>
           <tbody>
-            <tr><th scope="row">No destination in the menu</th><td><span class="field-label" aria-hidden="true">What to check</span>Check ownership, the car code, the load and the contract. Can the car reach both ends of the run? For a loaded bill on an empty car, look under <strong>Other loads</strong>.</td></tr>
-            <tr><th scope="row">Load unchanged</th><td><span class="field-label" aria-hidden="true">What to check</span>Read the full bill. Stop inside the marked span for that job and let time run. A loader needs stock. A receiver needs room.</td></tr>
-            <tr><th scope="row">Plant has raw materials but won’t run</th><td><span class="field-label" aria-hidden="true">What to check</span>Open <strong>Company › Loads</strong>. Check each supply. OSB needs both adhesive and wax, even with a full track of pulpwood. Check every output for a full bin.</td></tr>
-            <tr><th scope="row">No car at interchange</th><td><span class="field-label" aria-hidden="true">What to check</span>Check the service time, contract, track access and free space at the interchange. A captive job needs one of your own cars.</td></tr>
+            <tr><th scope="row">Destination missing</th><td><span class="field-label" aria-hidden="true">What to check</span>Check ownership, car class, cargo, contract and track access at both ends. For a loaded bill on an empty car, look under <strong>Other loads</strong>.</td></tr>
+            <tr><th scope="row">Car won’t load or unload</th><td><span class="field-label" aria-hidden="true">What to check</span>Match the full bill to the highlighted track and let game time run. The loader needs stock and the receiver needs room.</td></tr>
+            <tr><th scope="row">Plant has raw materials but won’t run</th><td><span class="field-label" aria-hidden="true">What to check</span>Check <strong>Company › Loads</strong> for missing supplies and full bins. Even with a full track of pulpwood, OSB needs adhesive and wax.</td></tr>
+            <tr><th scope="row">Expected car hasn’t arrived</th><td><span class="field-label" aria-hidden="true">What to check</span>Check the contract, service time and room on the tracks. After buying the Sylva line, look for the car at <a href="#page=5">both yards</a> and check which ones have service. You supply your own captive cars.</td></tr>
           </tbody>
         </table>
         <h3>Freight payments</h3>
-        <p>For local freight, the game tracks eligible loads from a registered loader to an industry unloader. Storage Yard holds goods for a later delivery. Export cars earn their payment at the interchange.</p>
-        <p><strong><a href="https://discord.gg/bmr-modding">Reporting a problem?</a></strong> Include the car model and class, the exact bill, the track, the contract tier and a screenshot of the stock levels before and after the move.</p>
-        <p class="tip"><strong>Dependency error?</strong> Check <strong>Mods</strong> against <a href="#page=14">page 14</a>. Install missing packs and update older ones. Building Assets 0.1.97a conflicts with BMR Whittier Central 2.0.3 and earlier. Update or disable Whittier Central if affected.</p>
-        <p>If a new game works with the same mods but the old save fails, restore its original mods or start fresh with WLC. For help, <a href="https://discord.gg/bmr-modding">send the exact error, mod versions and results of both tests</a>.</p>
+        <p>Railroader tracks eligible local loads from a registered loader to the receiving industry. A stop at the Storage Yard leaves the final delivery for later. You earn the export payment at the interchange.</p>
+        <p>When <a href="https://discord.gg/bmr-modding">reporting a problem on Discord</a>, include the car model and class, waybill, track, contract tier and screenshots of stock levels before and after the move.</p>
+        <p class="tip"><strong>Missing or conflicting mods.</strong> Compare <strong>Mods</strong> with <a href="#page=14">page 14</a>. Install missing packs and update older ones. Building Assets 0.1.97a conflicts with BMR Whittier Central 2.0.3 and earlier. Update or disable Whittier Central. If only the old save fails, restore its original mods or start a new game. Send the exact error, versions and results for both saves when asking for help.</p>
         <a class="contents-link" href="#contents">Back to contents ↑</a>
       </section>
 
       <section id="page=8">
         <h2><span aria-hidden="true">08</span>Gondola waybills for wood chips</h2>
-        <p>Run an empty 40 ft wooden gondola (GB) from the power plant to Storage Yard and bring back a load of wood chips. Check that the yard has chips on hand before you send the car.</p>
+        <p>Check that the Storage Yard has chips on hand. Send an empty 40 ft wooden gondola (GB) from the power plant to SY 02 and bring the load back to PWR 01.</p>
         <h3>Car Inspector › Operations › Automatic Waybills</h3>
         <table aria-label="Automatic waybills for the Storage Yard chip shuttle">
           <thead><tr><th scope="col">Control</th><th scope="col">Choose</th><th scope="col">Where to spot the car</th></tr></thead>
@@ -293,11 +294,11 @@
         </table>
         <h3>At the power plant</h3>
         <figure>
-          <a href="whittier-lumber/power-plant-r4.jpg"><img loading="lazy" src="whittier-lumber/power-plant-r4.jpg" width="1516" height="947" alt="PWR 01 for chips under the left canopy and PWR 02 for coal under the right canopy, on opposite sides of the boiler house."></a>
-          <figcaption>In this view the chip pit is on the left of the boiler house and the coal pit is on the right. Check the track in Locations before you shove the gondola under a canopy. <a href="whittier-lumber/power-plant-r4.jpg">View full size</a></figcaption>
+          <a href="whittier-lumber/power-plant-r11.jpg"><img loading="lazy" src="whittier-lumber/power-plant-r11.jpg" width="2021" height="1263" alt="PWR 01 for chips under the left canopy and PWR 02 for coal under the right canopy."></a>
+          <figcaption>The chip pit is on the left in this view. Check the highlighted track in <strong>Company › Locations</strong> before you shove the gondola under the canopy. <a href="whittier-lumber/power-plant-r11.jpg">View full size</a></figcaption>
         </figure>
-        <p>When the gondola is empty, press <strong>Tab</strong>. The yard shuttle should show <strong>SY 02 · Load Chips</strong>. For a gondola assigned to the Sawmill, set <strong>When Empty</strong> to <strong>SM 04 · Wood Chips</strong> so it returns to the mill after every delivery.</p>
-        <p class="tip"><strong><a href="#page=10">SY 01</a> takes chips into storage.</strong> If you choose it under When Loaded, you’ll put the load back into the yard. For this run the loaded bill should always read PWR 01.</p>
+        <p>Once the car is empty, press <strong>Tab</strong>. The bill should read <strong>SY 02 · Load Chips</strong>. To run the same car from the Sawmill instead, change <strong>When Empty</strong> to <strong>SM 04 · Wood Chips</strong>. Leave <strong>When Loaded</strong> set to PWR 01.</p>
+        <p class="tip"><strong>SY 01 takes chips into storage.</strong> If the loaded bill reads SY 01, the car will take the chips right back to the yard. Change it to PWR 01 before you pull the car.</p>
         <a class="contents-link" href="#contents">Back to contents ↑</a>
       </section>
 
@@ -305,48 +306,49 @@
         <h2><span aria-hidden="true">09</span>Warehouse dock map</h2>
         <p>WH 00 runs along the river side of the warehouse. On the opposite side, count from Dock 01 beside the Sawdust Terminal up to Dock 10 at the upper left.</p>
         <figure>
-          <a href="whittier-lumber/warehouse-r4.jpg"><img loading="lazy" src="whittier-lumber/warehouse-r4.jpg" width="1516" height="947" alt="WH 00 along the river, Docks 01 to 10 from lower right to upper left and the two Sawdust Terminal tracks, SD 01 and SD 02, below Dock 01."></a>
-          <figcaption><a href="whittier-lumber/warehouse-r4.jpg">View full size</a></figcaption>
+          <a href="whittier-lumber/warehouse-r11.jpg"><img loading="lazy" src="whittier-lumber/warehouse-r11.jpg" width="2021" height="1263" alt="WH 00 along the river, with Docks 01 to 10 running from lower right to upper left on the opposite side."></a>
+          <figcaption><a href="whittier-lumber/warehouse-r11.jpg">View full size</a></figcaption>
         </figure>
-        <table aria-label="Warehouse docks and Sawdust Terminal tracks">
-          <thead><tr><th scope="col">Track</th><th scope="col">Which cars belong here?</th></tr></thead>
+        <table aria-label="Warehouse tracks">
+          <thead><tr><th scope="col">Track</th><th scope="col">Cars to spot</th></tr></thead>
           <tbody>
-            <tr><th scope="row">WH 00</th><td><span class="field-label" aria-hidden="true">Which cars belong here?</span>Loaded FM* flats and XM* boxcars from the Sawmill or Storage Yard. Follow the marked span along the river wall.</td></tr>
-            <tr><th scope="row">WH 01-10</th><td><span class="field-label" aria-hidden="true">Which cars belong here?</span>Loaded imports, empty export cars and GB gondolas for MoW timber pickup. Check the job name on <a href="#page=5">page 5</a> before spotting the car.</td></tr>
-            <tr><th scope="row">Sawdust Terminal</th><td><span class="field-label" aria-hidden="true">Which cars belong here?</span>The chip tracks beside the warehouse have their own bills. Unload at SD 01 and load export cars at SD 02.</td></tr>
+            <tr><th scope="row">WH 00</th><td><span class="field-label" aria-hidden="true">Cars to spot</span>Loaded FM* flats and XM* boxcars from the Sawmill or Storage Yard. Follow the marked span along the river wall.</td></tr>
+            <tr><th scope="row">WH 01-10</th><td><span class="field-label" aria-hidden="true">Cars to spot</span>Loaded imports, empty export cars and GB gondolas for MoW timber pickup. Check the job name on <a href="#page=5">page 5</a> before spotting the car.</td></tr>
+            <tr><th scope="row">Sawdust Terminal</th><td><span class="field-label" aria-hidden="true">Cars to spot</span>Unload local chip cars at SD 01. Spot empty HMR or GSS export cars at SD 02.</td></tr>
           </tbody>
         </table>
         <h3>Spotting a mixed cut at Dock 08</h3>
-        <p>A cut is a group of cars you switch together. At Dock 08, different loads use different lengths of track. Start at the bumper and check the highlighted span for each waybill in <strong>Company › Locations</strong>.</p>
-        <p class="tip">Allow about <strong>47 m from the bumper</strong> for a mixed cut at Dock 08. Keep the turnout clear. If the last car won’t fit, hold it for the next move.</p>
+        <p>At Dock 08, the usable length depends on the load. Check the highlighted section for each waybill in <strong>Company › Locations</strong>. Use the shortest section for a cut of cars with different loads.</p>
+        <p class="tip">At Dock 08, plan on about <strong>47 m from the bumper</strong> for a mixed cut. Keep the turnout clear. If the last car won’t fit, hold it for the next move.</p>
         <a class="contents-link" href="#contents">Back to contents ↑</a>
       </section>
 
       <section id="page=10">
         <h2><span aria-hidden="true">10</span>Storage Yard track map</h2>
-        <p>Unload chips over the grates on SY 01. Load empties under the covered chutes on SY 02. The other two tracks handle traffic in both directions.</p>
+        <p>Unload chips over the grates on SY 01. Load empties under the covered chutes on SY 02. Use SY 04 for both deliveries and pickups of lumber and untreated timber.</p>
         <figure>
-          <a href="whittier-lumber/storage-yard-r4.jpg"><img loading="lazy" src="whittier-lumber/storage-yard-r4.jpg" width="1516" height="1091" alt="From left to right, SY 01 chip grates, SY 02 covered chip chutes, SY 03 pulpwood and SY 04 beside the lumber shed."></a>
-          <figcaption><a href="whittier-lumber/storage-yard-r4.jpg">View full size</a></figcaption>
+          <a href="whittier-lumber/storage-yard-r11.jpg"><img loading="lazy" src="whittier-lumber/storage-yard-r11.jpg" width="2021" height="1251" alt="SY 04 for lumber and timber on the left. SY 01 and SY 02 for unloading and loading chips on the right."></a>
+          <figcaption><a href="whittier-lumber/storage-yard-r11.jpg">View full size</a></figcaption>
         </figure>
         <table aria-label="Storage Yard waybill entries">
           <thead><tr><th scope="col">Track</th><th scope="col">When delivering a load</th><th scope="col">When picking up stock</th></tr></thead>
           <tbody>
-            <tr><th scope="row">SY 01</th><td><span class="field-label" aria-hidden="true">When delivering a load</span>Unload Chips</td><td><span class="field-label" aria-hidden="true">When picking up stock</span>Use SY 02</td></tr>
-            <tr><th scope="row">SY 02</th><td><span class="field-label" aria-hidden="true">When delivering a load</span>Use SY 01</td><td><span class="field-label" aria-hidden="true">When picking up stock</span>Load Chips</td></tr>
-            <tr><th scope="row">SY 03</th><td><span class="field-label" aria-hidden="true">When delivering a load</span>Unload Pulpwood</td><td><span class="field-label" aria-hidden="true">When picking up stock</span>Load Pulpwood</td></tr>
+            <tr><th scope="row">SY 01 / SY 02</th><td><span class="field-label" aria-hidden="true">When delivering a load</span>SY 01 · Unload Chips</td><td><span class="field-label" aria-hidden="true">When picking up stock</span>SY 02 · Load Chips</td></tr>
             <tr><th scope="row">SY 04</th><td><span class="field-label" aria-hidden="true">When delivering a load</span>Unload Lumber/Timber</td><td><span class="field-label" aria-hidden="true">When picking up stock</span>Load Lumber/Timber</td></tr>
             <tr><th scope="row">SY 04 (XM*)</th><td><span class="field-label" aria-hidden="true">When delivering a load</span>Unload Lumber (XM)</td><td><span class="field-label" aria-hidden="true">When picking up stock</span>Load Lumber (XM)</td></tr>
           </tbody>
         </table>
         <p class="tip">For an XM* boxcar, use the lumber-only entries at SY 04. For untreated heavy timber, use a GB* gondola or FM* flat and select the Lumber/Timber entry.</p>
+        <h3>Moving lumber out of storage</h3>
+        <p>For a flatcar, set <strong>When Empty</strong> to <strong>SY 04 · Load Lumber/Timber</strong> and select Dimensional Lumber. Set <strong>When Loaded</strong> to <strong>WH 00 · Lumber In</strong>. Check for WH 00 on the bill before you pull the car. The <a href="#page=9">warehouse map</a> shows the unloading track.</p>
+        <p>WLC 0.1.34 removes the SY 03 pulpwood track and its stockpile. Send pulpwood cars straight from the logging site to <a href="#page=3">PAN 01 at OSB Works</a>.</p>
         <a class="contents-link" href="#contents">Back to contents ↑</a>
       </section>
 
       <section id="page=11">
-        <h2><span aria-hidden="true">11</span>How many cars to allocate</h2>
-        <h3>Sawmill only at Tier 1</h3>
-        <p>At steady production, bring in <strong>439,693 lb of logs</strong> a day. Haul out <strong>250,000 lb of lumber</strong> and about <strong>166,458 lb of chips</strong>. These fleet estimates use the cars below and exclude interchange cars.</p>
+        <h2><span aria-hidden="true">11</span>How many cars you need</h2>
+        <h3>Tier 1 with just the Sawmill</h3>
+        <p>Bring in <strong>439,693 lb of logs</strong> a day. Haul out <strong>250,000 lb of lumber</strong> and about <strong>166,458 lb of chips</strong>. The table counts your own cars at the payloads shown below. Allow time to switch, unload and return the empties.</p>
         <table aria-label="Company cars for the Sawmill alone at Tier 1">
           <thead><tr><th scope="col">Loaded trips per car per day</th><th scope="col">Logs (FL)</th><th scope="col">Lumber (FM)</th><th scope="col">Chips (GB)</th><th scope="col">Total cars</th></tr></thead>
           <tbody>
@@ -356,20 +358,20 @@
           </tbody>
         </table>
         <h3>Daily loads for all nine WLC plants</h3>
-        <p>This example assumes all nine plants run at the same tier. Tier 1 uses 12.5% of full output, Tier 3 uses 50% and Tier 5 uses 100%. We round up once per cargo. See <a href="#page=5">page 5</a> for interchange counts.</p>
-        <table aria-label="Daily loaded trips for WLC alone">
+        <p>These are <strong>loaded trips</strong> with all nine plants at the same tier. Tier 1 runs at 12.5% of full output, Tier 3 at 50% and Tier 5 at 100%. We round up once per cargo. Count <a href="#page=5">interchange cars</a> separately.</p>
+        <table aria-label="Daily loaded trips for all nine plants">
           <thead><tr><th scope="col">Cargo and example car</th><th scope="col">Payload</th><th scope="col">Tier 1</th><th scope="col">Tier 3</th><th scope="col">Tier 5</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Logs for all three mills<br>FL 40 ft skeleton flat</th><td><span class="field-label" aria-hidden="true">Payload</span>49,500 lb</td><td><span class="field-label" aria-hidden="true">Tier 1</span>14</td><td><span class="field-label" aria-hidden="true">Tier 3</span><strong>53</strong></td><td><span class="field-label" aria-hidden="true">Tier 5</span>106</td></tr>
-            <tr><th scope="row">Dimensional Lumber<br>FM Class F30 flatcar</th><td><span class="field-label" aria-hidden="true">Payload</span>50,000 lb</td><td><span class="field-label" aria-hidden="true">Tier 1</span>5</td><td><span class="field-label" aria-hidden="true">Tier 3</span><strong>20</strong></td><td><span class="field-label" aria-hidden="true">Tier 5</span>40</td></tr>
-            <tr><th scope="row">Pulpwood for OSB<br>FP 40 ft rack</th><td><span class="field-label" aria-hidden="true">Payload</span>59,100 lb</td><td><span class="field-label" aria-hidden="true">Tier 1</span>1</td><td><span class="field-label" aria-hidden="true">Tier 3</span><strong>3</strong></td><td><span class="field-label" aria-hidden="true">Tier 5</span>6</td></tr>
-            <tr><th scope="row">Wood Chips<br>GB 40 ft wooden gondola</th><td><span class="field-label" aria-hidden="true">Payload</span>100,000 lb</td><td><span class="field-label" aria-hidden="true">Tier 1</span>3</td><td><span class="field-label" aria-hidden="true">Tier 3</span><strong>11</strong></td><td><span class="field-label" aria-hidden="true">Tier 5</span>22</td></tr>
-            <tr><th scope="row">Untreated Heavy Timber<br>GB 40 ft wooden gondola</th><td><span class="field-label" aria-hidden="true">Payload</span>96,100 lb</td><td><span class="field-label" aria-hidden="true">Tier 1</span>1</td><td><span class="field-label" aria-hidden="true">Tier 3</span><strong>2</strong></td><td><span class="field-label" aria-hidden="true">Tier 5</span>4</td></tr>
-            <tr><th scope="row" colspan="2">Total loaded trips per day</th><td><span class="field-label" aria-hidden="true">Tier 1</span><strong>24</strong></td><td><span class="field-label" aria-hidden="true">Tier 3</span><strong>89</strong></td><td><span class="field-label" aria-hidden="true">Tier 5</span><strong>178</strong></td></tr>
+            <tr><th scope="row">Logs · FL 40 ft skeleton flat</th><td><span class="field-label" aria-hidden="true">Payload</span>49,500 lb</td><td><span class="field-label" aria-hidden="true">Tier 1</span>14</td><td><span class="field-label" aria-hidden="true">Tier 3</span><strong>53</strong></td><td><span class="field-label" aria-hidden="true">Tier 5</span>106</td></tr>
+            <tr><th scope="row">Dimensional Lumber · FM Class F30 flatcar</th><td><span class="field-label" aria-hidden="true">Payload</span>50,000 lb</td><td><span class="field-label" aria-hidden="true">Tier 1</span>5</td><td><span class="field-label" aria-hidden="true">Tier 3</span><strong>20</strong></td><td><span class="field-label" aria-hidden="true">Tier 5</span>40</td></tr>
+            <tr><th scope="row">Pulpwood for OSB · FP 40 ft rack</th><td><span class="field-label" aria-hidden="true">Payload</span>59,100 lb</td><td><span class="field-label" aria-hidden="true">Tier 1</span>1</td><td><span class="field-label" aria-hidden="true">Tier 3</span><strong>3</strong></td><td><span class="field-label" aria-hidden="true">Tier 5</span>6</td></tr>
+            <tr><th scope="row">Wood Chips · GB 40 ft wooden gondola</th><td><span class="field-label" aria-hidden="true">Payload</span>100,000 lb</td><td><span class="field-label" aria-hidden="true">Tier 1</span>3</td><td><span class="field-label" aria-hidden="true">Tier 3</span><strong>11</strong></td><td><span class="field-label" aria-hidden="true">Tier 5</span>22</td></tr>
+            <tr><th scope="row">Untreated timber · GB 40 ft wooden gondola</th><td><span class="field-label" aria-hidden="true">Payload</span>96,100 lb</td><td><span class="field-label" aria-hidden="true">Tier 1</span>1</td><td><span class="field-label" aria-hidden="true">Tier 3</span><strong>2</strong></td><td><span class="field-label" aria-hidden="true">Tier 5</span>4</td></tr>
+            <tr><th scope="row">Total loaded trips per day</th><td><span class="field-label" aria-hidden="true">Payload</span></td><td><span class="field-label" aria-hidden="true">Tier 1</span><strong>24</strong></td><td><span class="field-label" aria-hidden="true">Tier 3</span><strong>89</strong></td><td><span class="field-label" aria-hidden="true">Tier 5</span><strong>178</strong></td></tr>
           </tbody>
         </table>
-        <p>At one loaded trip per car, all nine plants need <strong>24 cars</strong> at Tier 1. See <a href="#page=12">page 12</a> for fixed assignments.</p>
-        <h3>How many log loads per day?</h3>
+        <p>At one loaded trip per car, start with <strong>24 cars</strong> at Tier 1 if the mills share cars. For cars that always serve the same mill, see <a href="#page=12">page 12</a>.</p>
+        <h3>Daily log loads with 49,500 lb per flat</h3>
         <table aria-label="Daily log loads by tier">
           <thead><tr><th scope="col">Mills supplied</th><th scope="col">Tier 1</th><th scope="col">Tier 3</th><th scope="col">Tier 5</th></tr></thead>
           <tbody>
@@ -378,53 +380,61 @@
             <tr><th scope="row">All three mills with Scott × WLC Integration</th><td><span class="field-label" aria-hidden="true">Tier 1</span>17</td><td><span class="field-label" aria-hidden="true">Tier 3</span><strong>67</strong></td><td><span class="field-label" aria-hidden="true">Tier 5</span>133</td></tr>
           </tbody>
         </table>
-        <p>These estimates share flats across mills. With Scott, deliver the extra logs to <strong>Pond 01 · Heavy Timber Logs</strong>. Take untreated ties from HT 01A to <a href="#page=13">Scott L1</a>.</p>
-        <h3>Can the logging sites keep up?</h3>
-        <p>Walker and Connelly Creek can supply <strong>91 loads a day</strong> before other customers take their share. That covers Tier 3 even with Scott. The optional <strong>Barker’s Creek Logging</strong> mod adds about 35 loads. At Tier 5, that covers WLC alone but leaves you about seven loads short with Scott.</p>
-        <p class="tip"><strong>Tier 3 example.</strong> WLC needs 2,608,772 lb of logs per day. Divide by 49,500 lb per flat and round up to <strong>53 loads</strong>. At two trips a day, <strong>27 flats</strong> can do the work. Routing a load through Storage Yard adds a trip.</p>
+        <p>Send Scott’s extra logs to <strong>Pond 01 · Heavy Timber Logs</strong>. Haul ties from HT 01A to <a href="#page=13">Scott L1</a>.</p>
+        <h3>Log supply at Tier 5</h3>
+        <p>Walker and Connelly Creek can supply <strong>91 loads a day</strong> between them. WLC needs 106, a shortage of 15 even before other customers take their share. The optional <strong>Barker’s Creek Logging</strong> mod adds about 35 loads. That gives you about 126, still seven short of the 133 you need with Scott.</p>
+        <p class="tip"><strong>Tier 3 example.</strong> WLC needs 2,608,772 lb of logs per day. Divide by 49,500 lb per flat and round up to <strong>53 loads</strong>. With <strong>27 flats</strong>, send 26 back for a second load.</p>
         <a class="contents-link" href="#contents">Back to contents ↑</a>
       </section>
 
       <section id="page=12">
-        <h2><span aria-hidden="true">12</span>Where to assign your cars</h2>
-        <h3>Tier 1 log cars by mill</h3>
+        <h2><span aria-hidden="true">12</span>Assigning cars at Tier 1</h2>
+        <h3>Log cars by mill</h3>
         <table aria-label="Tier 1 log deliveries with fixed cuts">
-          <thead><tr><th scope="col">Receiver</th><th scope="col">WLC logs/day</th><th scope="col">WLC fixed cars</th><th scope="col">With Scott, logs/day</th><th scope="col">With Scott, fixed cars</th></tr></thead>
+          <thead><tr><th scope="col">Receiver</th><th scope="col">WLC logs/day</th><th scope="col">WLC fixed cars</th><th scope="col">With Scott, logs/day</th><th scope="col">Fixed cars with Scott</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Sawmill, Pond 01</th><td><span class="field-label" aria-hidden="true">WLC logs/day</span>439,693 lb</td><td><span class="field-label" aria-hidden="true">WLC fixed cars</span>9 FL</td><td><span class="field-label" aria-hidden="true">With Scott, logs/day</span>439,693 lb</td><td><span class="field-label" aria-hidden="true">With Scott, fixed cars</span>9 FL</td></tr>
-            <tr><th scope="row">Heavy Timber, Pond 01</th><td><span class="field-label" aria-hidden="true">WLC logs/day</span>62,500 lb</td><td><span class="field-label" aria-hidden="true">WLC fixed cars</span>2 FL</td><td><span class="field-label" aria-hidden="true">With Scott, logs/day</span>231,250 lb</td><td><span class="field-label" aria-hidden="true">With Scott, fixed cars</span>5 FL</td></tr>
-            <tr><th scope="row">Plywood, PLY 01/02A</th><td><span class="field-label" aria-hidden="true">WLC logs/day</span>150,000 lb</td><td><span class="field-label" aria-hidden="true">WLC fixed cars</span>4 FL</td><td><span class="field-label" aria-hidden="true">With Scott, logs/day</span>150,000 lb</td><td><span class="field-label" aria-hidden="true">With Scott, fixed cars</span>4 FL</td></tr>
-            <tr><th scope="row">Total in fixed cuts</th><td><span class="field-label" aria-hidden="true">WLC logs/day</span><strong>652,193 lb</strong></td><td><span class="field-label" aria-hidden="true">WLC fixed cars</span><strong>15 FL</strong></td><td><span class="field-label" aria-hidden="true">With Scott, logs/day</span><strong>820,943 lb</strong></td><td><span class="field-label" aria-hidden="true">With Scott, fixed cars</span><strong>18 FL</strong></td></tr>
+            <tr><th scope="row">Sawmill, Pond 01</th><td><span class="field-label" aria-hidden="true">WLC logs/day</span>439,693 lb</td><td><span class="field-label" aria-hidden="true">WLC fixed cars</span>9 FL</td><td><span class="field-label" aria-hidden="true">With Scott, logs/day</span>439,693 lb</td><td><span class="field-label" aria-hidden="true">Fixed cars with Scott</span>9 FL</td></tr>
+            <tr><th scope="row">Heavy Timber, Pond 01</th><td><span class="field-label" aria-hidden="true">WLC logs/day</span>62,500 lb</td><td><span class="field-label" aria-hidden="true">WLC fixed cars</span>2 FL</td><td><span class="field-label" aria-hidden="true">With Scott, logs/day</span>231,250 lb</td><td><span class="field-label" aria-hidden="true">Fixed cars with Scott</span>5 FL</td></tr>
+            <tr><th scope="row">Plywood, PLY 01/02A</th><td><span class="field-label" aria-hidden="true">WLC logs/day</span>150,000 lb</td><td><span class="field-label" aria-hidden="true">WLC fixed cars</span>4 FL</td><td><span class="field-label" aria-hidden="true">With Scott, logs/day</span>150,000 lb</td><td><span class="field-label" aria-hidden="true">Fixed cars with Scott</span>4 FL</td></tr>
+            <tr><th scope="row">Total in fixed cuts</th><td><span class="field-label" aria-hidden="true">WLC logs/day</span><strong>652,193 lb</strong></td><td><span class="field-label" aria-hidden="true">WLC fixed cars</span><strong>15 FL</strong></td><td><span class="field-label" aria-hidden="true">With Scott, logs/day</span><strong>820,943 lb</strong></td><td><span class="field-label" aria-hidden="true">Fixed cars with Scott</span><strong>18 FL</strong></td></tr>
           </tbody>
         </table>
-        <p>Count only the mills you run. A fixed cut goes to the same mill each day. Build up stock before sharing cars.</p>
-        <p class="tip"><strong>Sharing log cars?</strong> Plan on <strong>14 FLs</strong> for WLC or <strong>17 FLs</strong> with Scott. The extra logs go to <strong>Pond 01 · Heavy Timber Logs</strong>. Scott receives untreated ties.</p>
-        <h3>Other company cars with all nine WLC plants running</h3>
+        <p>A fixed cut serves the same mill every day. Count only the mills you run.</p>
+        <p class="tip"><strong>Sharing log cars saves one flat.</strong> Once the mills have logs in reserve, send each load where it’s needed most. Plan on <strong>14 FLs</strong> for WLC or <strong>17 FLs</strong> with Scott at one trip per car.</p>
+        <h3>Other cars for all nine WLC plants</h3>
         <table aria-label="Other company cars with all nine WLC plants running at Tier 1">
           <thead><tr><th scope="col">Cars</th><th scope="col">Daily work</th></tr></thead>
           <tbody>
-            <tr><th scope="row">5 FM for lumber</th><td><span class="field-label" aria-hidden="true">Daily work</span>Send three loads to PT 01A. The Workshop at WP 01 uses about 12,500 lb a day, so one full flat lasts about four days. Take the remaining loads to WH 00.</td></tr>
-            <tr><th scope="row">1 FP for pulpwood</th><td><span class="field-label" aria-hidden="true">Daily work</span>Load at a logging site or at SY 03. One full rack covers the 37,500 lb that OSB needs each day at PAN 01.</td></tr>
-            <tr><th scope="row">1 GB for timber</th><td><span class="field-label" aria-hidden="true">Daily work</span>Move untreated timber from HT 01A to PT 03. Use SY 04 if Treatment is full. Allow a separate GB for maintenance-of-way (MoW) pickups.</td></tr>
-            <tr><th scope="row">3 GBs for chips</th><td><span class="field-label" aria-hidden="true">Daily work</span>Share three cars among the six mills. Send empties to the fullest bins. Spot one car at a time at the short Heavy Timber and Plywood chip loaders.</td></tr>
+            <tr><th scope="row">5 FM for lumber</th><td><span class="field-label" aria-hidden="true">Daily work</span>Send three loads a day to PT 01A. WP 01 uses 12,500 lb a day, or one full flat every four days. Take the rest to WH 00.</td></tr>
+            <tr><th scope="row">1 FP for pulpwood</th><td><span class="field-label" aria-hidden="true">Daily work</span>Run directly from a logging site to PAN 01. One full rack covers the 37,500 lb that OSB Works needs each day.</td></tr>
+            <tr><th scope="row">1 GB for timber</th><td><span class="field-label" aria-hidden="true">Daily work</span>Take timber from HT 01A to PT 03 or store it at SY 04. Use a separate GB for MoW pickups.</td></tr>
+            <tr><th scope="row">3 GBs for chips</th><td><span class="field-label" aria-hidden="true">Daily work</span>Send empties to the fullest bins first. Spot only one car at a time at the short Heavy Timber and Plywood chip loaders.</td></tr>
           </tbody>
         </table>
-        <h3 id="chip-assignments">If you assign one chip car to each mill</h3>
-        <p>Give each car a <strong>When Empty</strong> destination. Use SM 04, HT 01B, PLY 03, PT 02, WP 02 and PAN 02C. Set <strong>When&nbsp;Loaded</strong> to a plant that needs chips.</p>
-        <p>Six dedicated chip cars bring the fleet to <strong>27 cars</strong>. SM 04 makes about 166,458 lb a day, so its 100,000 lb car needs a second trip some days. If you switch only once a day, add a second car there for <strong>28 cars</strong>. Allow another car for a dedicated <a href="#page=8">SY 02 shuttle</a>.</p>
+        <h3>Fleet totals for WLC without Scott</h3>
+        <table aria-label="Fleet totals with shared or fixed assignments">
+          <thead><tr><th scope="col">Chip cars</th><th scope="col">14 shared FLs</th><th scope="col">15 fixed FLs</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">3 GBs shared among the six mills</th><td><span class="field-label" aria-hidden="true">14 shared FLs</span><strong>24 cars</strong></td><td><span class="field-label" aria-hidden="true">15 fixed FLs</span><strong>25 cars</strong></td></tr>
+            <tr><th scope="row">6 GBs, one per mill with a second trip at SM 04</th><td><span class="field-label" aria-hidden="true">14 shared FLs</span><strong>27 cars</strong></td><td><span class="field-label" aria-hidden="true">15 fixed FLs</span><strong>28 cars</strong></td></tr>
+            <tr><th scope="row">7 GBs, two at SM 04 and one at each other mill</th><td><span class="field-label" aria-hidden="true">14 shared FLs</span><strong>28 cars</strong></td><td><span class="field-label" aria-hidden="true">15 fixed FLs</span><strong>29 cars</strong></td></tr>
+          </tbody>
+        </table>
+        <p>For fixed chip runs, set <strong>When Empty</strong> to SM 04, HT 01B, PLY 03, PT 02, WP 02 or PAN 02C. SM 04 produces about 166,458 lb a day. One 100,000 lb GB needs a second trip on some days. Add a car if you run a separate <a href="#page=8">SY 02 shuttle</a>.</p>
         <h3>Where the chips go</h3>
-        <p>At Tier 1, the six mills make about 264,000 lb of chips a day. MDF and Particleboard can use 116,250 lb between them. That leaves about 148,000 lb for the power plant, storage or export. The power plant can burn up to 600,000 lb a day.</p>
-        <p>The fleet count excludes <a href="#page=5">interchange cars</a>. Check the switch list for supplies, coal, waste cars and export empties, including the ones for SD 02.</p>
+        <p>The mills produce about 264,000 lb a day. MDF and Particleboard use 116,250 lb, leaving about 148,000 lb for the power plant, storage or export.</p>
+        <p>See <a href="#page=5">page 5</a> for interchange traffic. Add any MoW cars to your fleet separately.</p>
         <a class="contents-link" href="#contents">Back to contents ↑</a>
       </section>
 
       <section id="page=13">
         <h2><span aria-hidden="true">13</span>Heavy Timber loading tracks</h2>
-        <p>Both tracks under the crane load untreated timber from the same stock. Choose HT 01A and use either track. The crane itself is scenery.</p>
+        <p>The speed limit is 10 mph on the approach and both HT 01A tracks.</p>
         <figure>
-          <a href="whittier-lumber/timber-crane-r4.jpg"><img loading="lazy" src="whittier-lumber/timber-crane-r4.jpg" width="1516" height="837" alt="Both tracks beneath the overhead crane are marked HT 01A, between the river and the timber dock."></a>
-          <figcaption>The riverside track is on the left and the timber dock is on the right. Check the highlighted span in Company › Locations before you spot the car. <a href="whittier-lumber/timber-crane-r4.jpg">View full size</a></figcaption>
+          <a href="whittier-lumber/timber-crane-r11.jpg"><img loading="lazy" src="whittier-lumber/timber-crane-r11.jpg" width="2021" height="1032" alt="Two HT 01A tracks under the crane on the left and SM 01-03 lumber tracks on the right."></a>
+          <figcaption>Use either track under the riverside crane on the left. The right crane serves the Sawmill. <a href="whittier-lumber/timber-crane-r11.jpg">View full size</a></figcaption>
         </figure>
+        <p>With stock on hand, HT 01A can load <strong>4.5 million lb</strong> per game day and SM 01-03 can load <strong>6.25 million lb</strong>. That gives you time for <a href="#page=4">a second trip</a> with the same cars. Daily production stays the same.</p>
         <table aria-label="Heavy Timber waybills">
           <thead><tr><th scope="col">Waybill</th><th scope="col">Spot the car</th></tr></thead>
           <tbody>
@@ -436,18 +446,18 @@
         <h3>WLC alone</h3>
         <p>Set <strong>When Empty</strong> to HT 01A and <strong>When Loaded</strong> to PT 03 for treatment. Use SY 04 if the plant is full. At Tier 5, 500,000 lb of logs yield 300,000 lb of timber and 200,000 lb of chips a day.</p>
         <h3>With Scott × WLC Integration</h3>
-        <p>Scott takes over treatment. Load at either HT 01A track. At <strong>Scott L1</strong>, choose <strong>Untreated Ties</strong> for ties (GB or FM) or <strong>Untreated Bridge Timbers</strong> for timber (GB* or FM*). Pick up treated bridge timbers at <strong>Scott TO1</strong>.</p>
+        <p>Scott replaces the treatment plant. Load at either HT 01A track. At <strong>Scott L1</strong>, choose <strong>Untreated Ties</strong> (GB or FM) or <strong>Untreated Bridge Timbers</strong> (GB* or FM*). Deliver bridge timber creosote to <strong>Scott C1</strong>. Pick up treated timbers at <strong>Scott TO1</strong>.</p>
         <p>At Tier 5, 1,850,000 lb of logs yield 1,350,000 lb of ties, 300,000 lb of timber and 530,000 lb of chips per day. Keep room in all three output bins or the mill can stop.</p>
         <a class="contents-link" href="#contents">Back to contents ↑</a>
       </section>
 
       <section id="page=14">
         <h2><span aria-hidden="true">14</span>Installation and upgrades</h2>
-        <p class="tip"><strong>We recommend a new game.</strong> WLC changes the tracks and scenery around the Whittier sawmill. An existing save may fail to load. Before changing anything, back up your save and keep a copy of your current mods.</p>
-        <p><strong>Upgrading?</strong> With your old mods, move cars clear of the interchange crossovers on a copy of your save. From WLC 0.1.28, also clear <a href="#page=13">Heavy Timber</a> and the <a href="#page=9">warehouse approach</a>. Save the copy.</p>
-        <p><strong>Close Railroader.</strong> Move other East Whittier Yard mods out of the Mods folder, including BMR’s standalone yard. Do the same for mods that change the sawmill area, such as Chilly’s East Whittier Sawmill.</p>
-        <p>Use the separate <strong>East Whittier WLC Yard 0.0.14</strong> ZIP for the revised switches. WLC requires 0.0.13 or newer.</p>
-        <h3>Eight required BMR packs for WLC 0.1.33</h3>
+        <p class="tip"><strong>Yard upgrade from 0.0.15 to 0.0.16.</strong> Back up your save and close Railroader. Replace only the Yard folder in Documents/Railroader/Mods. You can leave cars in place. Restart, open a copy of your save and select <strong>Use&nbsp;0.0.16</strong> if prompted. If you own the Sylva line, check <a href="#page=5">both interchanges</a>.</p>
+        <h3>Installing WLC or updating an older layout</h3>
+        <p><strong>Back up your save and mods.</strong> WLC changes the sawmill area. Some older saves may fail to load. If you’re replacing tracks, open a copy with the old mods. Haul any SY 03 pulpwood to PAN 01 and clear the old bills. Move cars and engines off WLC and all four interchange tracks. Save the copy.</p>
+        <p><strong>Close Railroader.</strong> Move other East Whittier Yard mods, including BMR’s standalone yard, out of Mods. Do the same for mods that change the sawmill area, such as Chilly’s East Whittier Sawmill.</p>
+        <h3>Required packs for WLC 0.1.34</h3>
         <table aria-label="Required BMR packs and minimum versions">
           <thead><tr><th scope="col">No.</th><th scope="col">Pack</th><th scope="col">Minimum version</th></tr></thead>
           <tbody>
@@ -461,20 +471,17 @@
             <tr><th scope="row">8</th><td><span class="field-label" aria-hidden="true">Pack</span>Timber Industry</td><td><span class="field-label" aria-hidden="true">Minimum version</span>0.1.6a</td></tr>
           </tbody>
         </table>
-        <h3>Install and test in Railroader 0.6.3</h3>
+        <p>Use the separate <strong>East Whittier WLC Yard 0.0.16</strong> ZIP for <a href="#page=5">both interchanges</a>. WLC accepts Yard 0.0.13 or later. The WLC build with parked vehicles also needs <strong>MM Vehicles Pack 1.0.1</strong> or later. The original 0.1.34 ZIP needs only the eight BMR packs and Yard.</p>
+        <h3>Install and check in Railroader 0.6.3</h3>
         <ol>
-          <li><strong>Open Documents/Railroader/Mods.</strong> Move the old <strong>whittier-lumber-company</strong> folder out. Extract <strong>bmr-whittier-lumber-company</strong> and any missing packs here. Each folder should contain <strong>Info.json</strong>.</li>
-          <li><strong>Start Railroader.</strong> In <strong>Mods</strong>, enable WLC. Check its yard and all eight packs, then click <strong>Apply</strong>.</li>
+          <li><strong>Open Documents/Railroader/Mods.</strong> Move out old WLC and WLC Yard folders. Extract both ZIPs and the required packs here. Each mod folder should contain <strong>Info.json</strong> directly inside it.</li>
+          <li><strong>Start Railroader.</strong> In <strong>Mods</strong>, enable WLC. Check the yard and required packs, then click <strong>Apply</strong>.</li>
           <li><strong>Turn on Allow DLL Mods</strong> in <strong>Preferences › Features › Experimental</strong> and restart Railroader.</li>
-          <li><strong>Start a new Bushnell-Whittier game.</strong> Find Sawmill and Heavy Timber in <strong>Company › Locations</strong>.</li>
+          <li><strong>Check the installation.</strong> In a copy of your save or a new game, open <strong>Company › Locations</strong>. Look for <strong>Sawmill</strong> and <strong>Heavy&nbsp;Timber</strong>.</li>
         </ol>
-        <p><strong>Testing a copy of a 0.1.32 save?</strong> If prompted for WLC, choose <strong>Use 0.1.33</strong>. Check cars and waybills. If a required mod is missing, cancel without saving. See <a href="#page=7">page 7</a> for dependency errors.</p>
-        <p class="tip"><strong>Optional Scott setup.</strong> Use Scott Tie Plant 0.2.9, Scott × WLC Integration 0.1.8 and Scenery &amp; Props 0.1.5a or newer. Check both HT 01A tracks for Untreated Ties. See <a href="#page=11">log demand</a> and <a href="#page=13">waybills</a>.</p>
-        <figure>
-          <a href="whittier-lumber/yard-night-r9.jpg"><img loading="lazy" src="whittier-lumber/yard-night-r9.jpg" width="1516" height="276" alt="Floodlights illuminating the warehouse tracks at East Whittier."></a>
-          <figcaption>East Whittier after dark. The yard now has 11 floodlight towers. <a href="whittier-lumber/yard-night-r9.jpg">View full size</a></figcaption>
-        </figure>
-        <p><a href="https://docs.railroadergame.com/modding/installing-mods/">Railroader installation guide</a></p>
+        <p>If prompted, choose <strong>Use&nbsp;0.1.34</strong> for WLC and <strong>Use&nbsp;0.0.16</strong> for Yard. If a required mod is missing, cancel and see <a href="#page=7">page 7</a>. Check cars and waybills before saving.</p>
+        <p class="tip"><strong>Optional Scott × WLC Integration 0.1.8</strong> needs Scott Tie Plant 0.2.9+ and Scenery &amp; Props 0.1.5a+. Use up Scott’s logs first. The patch clears any left at Scott. Reroute log cars to <a href="#page=13">Heavy Timber</a>.</p>
+        <p>With Inform’s Whittier Scenery Overhaul 1.2.0, Yard adjusts the telegraph office and its terrain mask. MM Vehicles Pack 1.0.1 supplies the five vehicles. &nbsp; <a href="https://docs.railroadergame.com/modding/installing-mods/">Railroader installation guide</a></p>
         <a class="contents-link" href="#contents">Back to contents ↑</a>
       </section>
 
@@ -482,19 +489,19 @@
         <h2><span aria-hidden="true">15</span>WLC track map</h2>
         <p>Follow the main line from Whittier and Bryson on the left toward Wilmot and Sylva on the right. Match letters A to E on the overview to the five detail maps below it.</p>
         <figure>
-          <a href="whittier-lumber/WLC-Track-Map-0.1.33.png"><img loading="lazy" src="whittier-lumber/WLC-Track-Map-0.1.33.png" width="4608" height="3259" alt="WLC track map showing the four interchange tracks below the mills, the log pond on the left and the warehouse and chip terminal on the right. Five close-ups identify the loading and service tracks."></a>
-          <figcaption>Standard WLC layout. Black dots mark track ends. <a href="whittier-lumber/WLC-Track-Map-0.1.33.png">View full size</a></figcaption>
+          <a href="whittier-lumber/WLC-Track-Map-0.1.34.png"><img loading="lazy" src="whittier-lumber/WLC-Track-Map-0.1.34.png" width="4608" height="3259" alt="WLC track map showing the four interchange tracks below the mills, the log pond on the left and the warehouse and chip terminal on the right. Five close-ups identify the loading and service tracks."></a>
+          <figcaption>Standard WLC layout. Black dots mark track ends. <a href="whittier-lumber/WLC-Track-Map-0.1.34.png">View full size</a></figcaption>
         </figure>
         <div class="manual-links">
-          <a class="download" href="whittier-lumber/WLC-Track-Map-0.1.33.png" download>Download map (PNG, 1.5 MB)</a>
-          <a href="../guide/maps/09-Whittier-Lumber-Company-0.1.33.pdf" download>Download A2 map (PDF, 674 KB)</a>
+          <a class="download" href="whittier-lumber/WLC-Track-Map-0.1.34.png" download>Download map (PNG, 1.5 MB)</a>
+          <a href="../guide/maps/09-Whittier-Lumber-Company-0.1.34.pdf" download>Download A2 map (PDF, 769 KB)</a>
           <a href="../guide/#map-09">Interactive track map</a>
-          <a href="Whittier-Lumber-Company-Operations-Manual.pdf?v=0.1.33-r9#page=15">Page 15 in the PDF ↗</a>
+          <a href="Whittier-Lumber-Company-Operations-Manual.pdf?v=0.1.34-r11#page=15">Page 15 in the PDF ↗</a>
         </div>
         <p>In the PDF, select a letter to zoom in. Select the detail heading to return to the full map.</p>
         <a class="contents-link" href="#contents">Back to contents ↑</a>
       </section>
-      <p class="manual-links"><a href="#content">Back to the top ↑</a><a href="Whittier-Lumber-Company-Operations-Manual.pdf?v=0.1.33-r9">Open the original PDF ↗</a></p>
+      <p class="manual-links"><a href="#content">Back to the top ↑</a><a href="Whittier-Lumber-Company-Operations-Manual.pdf?v=0.1.34-r11">Open the original PDF ↗</a></p>
     </div>
   </main>
   <footer>
