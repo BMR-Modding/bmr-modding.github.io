@@ -1,0 +1,31 @@
+.reports { max-width: 70rem; padding-top: clamp(1.6rem,4vw,3rem) }
+.reports h1 { font-size: clamp(2.35rem,4.5vw,3.4rem); margin: .4rem 0 .65rem }
+.reports .kicker, legend span, .reports small { color: var(--ochre) }
+.intro { color: var(--copy); max-width: 63ch; font-size: 1.12rem }
+.layout { display: grid; grid-template-columns: minmax(0,1fr) minmax(16rem,21rem); align-items: start; gap: clamp(1.5rem,4vw,4rem); margin-top: 2rem }
+.layout > :is(form,section) { background: var(--surface); padding: clamp(1rem,3vw,2rem); border: 1px solid var(--rule); border-radius: .75rem; min-width: 0 }
+fieldset { padding: 0; border: 0; min-width: 0; margin: 0 0 1.6rem }
+legend, .layout h2 { color: var(--heading); font: bold 1.65rem/1.15 var(--serif); padding: 0 }
+legend span { font: bold 1rem var(--mono); margin-right: .4rem }
+.pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.2rem }
+.reports label, dt { display: block; font-weight: 600; margin-top: 1.15rem; color: var(--heading) }
+.reports small { margin-left: .3rem; font-size: .8rem; font-weight: 500 }
+.reports :is(input,textarea,select) { width: 100%; padding: .68rem .8rem; margin-top: .32rem; border-radius: .4rem; border: 1px solid var(--field-border); background: var(--paper); color: var(--ink); font: 400 1rem/1.4 "Segoe UI",Arial,sans-serif }
+.reports :is(input,textarea,select):not([hidden]) { display: block }
+.reports textarea { resize: vertical }
+.reports ::placeholder { color: var(--dim); opacity: 1 }
+.layout aside { border-top: 3px solid var(--gold); padding-top: 1.15rem; color: var(--copy) }
+.layout h3 { margin: 1.35rem 0 0; font: bold 1.2rem var(--serif); color: var(--heading) }
+.layout p { margin-top: .55rem }
+#contact-hint { color: var(--dim); font-size: .92rem }
+dd { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: .25rem }
+#edit { background: transparent; color: var(--leaf); border-color: var(--field-border) }
+#review dl { display: block; border-block: 1px solid var(--rule); padding-bottom: 1rem }
+#review :is(dt,dd) { padding: 0; border: 0 }
+#review dt { font-family: inherit; color: var(--ochre) }
+#challenge { margin: 1rem 0 }
+#status { color: var(--danger); font-weight: 600 }
+#receipt h2, #receipt p { margin-bottom: 1rem }
+@media (max-width: 53rem) { .layout { grid-template-columns: minmax(0,1fr) } }
+@media (max-width: 38rem) { .pair { grid-template-columns: minmax(0,1fr); gap: 0 } }
+@media (max-width: 46rem) { nav .discord { grid-column: 1 / -1 } }
