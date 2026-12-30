@@ -57,8 +57,10 @@ def get_releases():
         batch = fetch_batch(offsets)
         for member, offset in list(offsets.items()):
             page = batch[f"u{member}"]
-            nodes = page["nodes"]
-            if not nodes or offset + len(nodes) > page["totalCount"]:
+            nodes, total = page["nodes"], page["totalCount"]
+            if not isinstance(nodes, list) or type(total) is not int:
+                raise ValueError("Invalid Nexus page")
+            if offset + len(nodes) > total or (not nodes and total != 0):
                 raise ValueError("Unexpected Nexus page size")
             for mod in nodes:
                 if mod["uploader"]["memberId"] != member or mod["gameId"] != GAME:
@@ -68,7 +70,7 @@ def get_releases():
                     raise ValueError("Invalid or repeated Nexus ID")
                 releases[mid] = mod
             offsets[member] += len(nodes)
-            if offsets[member] == page["totalCount"]:
+            if offsets[member] == total:
                 del offsets[member]
     return releases
 
@@ -90,7 +92,11 @@ def edition(title, summary):
 
 
 def clean(value):
-    text = re.sub(r"<[^>]*>|\[/?[a-z]+(?:=[^\]]*)?\]", " ", value or "", flags=re.I)
+    # Bracketed labels such as [MoW] are part of the release name.
+    text = re.sub(
+        r"<[^>]*>|\[/?(?:b|i|u|s|color|size|font|url|img|list|\*|quote|code|spoiler|center|left|right)"
+        r"(?:=[^\]]*)?\]", " ", value or "", flags=re.I,
+    )
     return " ".join(html.unescape(text).split())
 
 

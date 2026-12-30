@@ -2,11 +2,13 @@
 
 Bear Mountain Railway publishes an independent Railroader resource site at [bmr-modding.com](https://bmr-modding.com/). Browse Maintenance of Way and Pre-MoW releases or filter by uploader. Press the slash key to search by mod, town, freight or Nexus ID. The earlier Bjorn releases have their own section under Pre-MoW. Each entry links to the original Nexus Mods page and uploader profile. The [switching guide](https://bmr-modding.com/guide/) maps ten Railroader layouts and freight routes from Ela to Sylva. The [prop rotation calculator](https://bmr-modding.com/tools/) runs entirely in the browser.
 
-The site follows the browser’s colour preference on all pages. Select a cover to enlarge it and open the gallery on Nexus Mods. Images load directly from Nexus Mods, so the covers require an internet connection even during local preview.
+The mod library and both catalogue views follow the browser’s colour preference. Select a cover to enlarge it and open the gallery on Nexus Mods. Images load directly from Nexus Mods, so the covers require an internet connection even during local preview.
+
+Select **Report a bug** from an enlarged cover to include the edition and Nexus ID in the editable mod name. The review screen, GitHub issue and private Discord alert use the same name. Players can also type a mod or pack name without selecting a listing.
 
 ## Asset catalogue preview
 
-The [asset catalogue](https://bmr-modding.com/catalogue/) is a separate development preview for Railroader 0.6.3. The December 25 snapshot covers 853 props in nine packs. Building Assets 0.1.92a is a development build. Regional Structures is excluded. The public mod library lists released versions only.
+The [asset catalogue](https://bmr-modding.com/catalogue/) is a separate development preview for Railroader 0.6.3. The December 29 snapshot covers 871 props in nine packs. Building Assets 0.1.98b is a development build. Regional Structures is excluded. The public mod library lists released versions only.
 
 The Assets link opens the catalogue within the home page at #assets. The standalone /catalogue/ address remains available. Each card loads its main image and requests the side, rear or top view when selected. The catalogue stores a content hash for each additional WebP image. Keep the preview labels and source versions on each prop when updating the snapshot. Verify that each image path resolves, that direct links such as `#prop=bmr%2Ftank-access-ladder-8m` open the correct card and that saved lists export as CSV.
 
@@ -15,6 +17,8 @@ The Assets link opens the catalogue within the home page at #assets. The standal
 GitHub Pages serves the root of the main branch. Changes to the site go live after a successful Pages deployment. Keep the Pages domain setting and the CNAME file in sync when a custom domain is enabled.
 
 Use a static web server rooted at this directory to preview the site. No build or package installation is required.
+
+For offline regression checks, run `python3 -B .github/scripts/test_sync_mods.py` and `node --test .github/scripts/test_news.cjs`. The optional browser suite runs with `node --test .github/scripts/test_site.cjs` when Playwright and Chromium are available. Set `BMR_TEST_BROWSER` to use another Chromium executable. The suite serves local files and simulates the news archive, verification and report service. It creates no issues or notifications.
 
 ## Railroader News
 

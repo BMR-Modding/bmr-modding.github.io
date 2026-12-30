@@ -71,6 +71,16 @@
   box-shadow: 0 2px 5px #12281b09;
   border-radius: .6rem;
 }
+.viewer:not(.unavailable) .map-error, .viewer.unavailable > :not(.map-error) { display: none }
+.map-error {
+  display: flex;
+  grid-column: 1 / -1;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: 1rem;
+}
 .view-links { flex-wrap: wrap; padding: .5rem; gap: .22rem; font-weight: 600 }
 .view-links a {
   display: inline-grid;
@@ -176,7 +186,7 @@ button.copy-link:enabled:hover { color: var(--ochre); background: transparent }
   .sheet-index, .view-links, .files, .map-caption, .zoom-tools, .related { display: none }
   .map-window:not([data-level="0"]) { max-height: none }
   .map-frame img { height: 100% !important }
-  .map-frame { aspect-ratio: 4608 / 3259 !important }
+  .map-frame { width: 100% !important; aspect-ratio: 4608 / 3259 !important }
   .map-frame img { width: 100% !important; left: 0 !important; top: 0 !important }
   .viewer, .notes { break-inside: avoid }
 }

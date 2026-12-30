@@ -53,6 +53,55 @@ class ImportTests(unittest.TestCase):
         ]:
             self.assertEqual(sync.edition(title, summary), expected)
 
+    def test_render_preserves_labels_but_removes_formatting(self):
+        for title, expected_title, edition in [
+            ("[BMR] Yard [MoW]", "[BMR] Yard [MoW]", "mow"),
+            ("Yard (MoW)", "Yard (MoW)", "mow"),
+            ("[b]Yard[/b] [Pre-MoW]", "Yard [Pre-MoW]", "pre"),
+            ("Yard [MoW] [Pre-MoW]", "Yard [MoW] [Pre-MoW]", "unknown"),
+            ("[Beta] Yard", "[Beta] Yard", "unknown"),
+        ]:
+            with self.subTest(title=title):
+                mod = fixture(900007, title, summary="[COLOR=red][i]Use <b>forks</b>[/i][/COLOR]")
+                mode, card = sync.render(mod)
+                self.assertEqual(mode, edition)
+                self.assertIn(f"<h3>{expected_title}</h3>", card)
+                self.assertIn("<p>Use forks</p>", card)
+
+    def test_render_recognizes_bracketed_edition_in_summary(self):
+        mode, card = sync.render(fixture(900008, "Yard", summary="[b][MoW][/b] only"))
+        self.assertEqual(mode, "mow")
+        self.assertIn("<p>[MoW] only</p>", card)
+
+    @patch.object(sync, "PROFILES", {4845135: "AShadowbox", 95556538: "BjornS87"})
+    @patch.object(sync, "fetch_batch")
+    def test_empty_profile_allows_other_profiles_to_finish(self, fetch):
+        fetch.side_effect = [
+            {"u4845135": {"totalCount": 0, "nodes": []},
+             "u95556538": {"totalCount": 2, "nodes": [fixture(1, "One")]}},
+            {"u95556538": {"totalCount": 2, "nodes": [fixture(2, "Two")]}},
+        ]
+        self.assertEqual(list(sync.get_releases()), [1, 2])
+
+    @patch.object(sync, "PROFILES", {95556538: "BjornS87"})
+    @patch.object(sync, "fetch_batch")
+    def test_rejects_malformed_or_incomplete_pages(self, fetch):
+        for total, nodes in [
+            (0, None), (0, {}), (False, []), (1, []), (0, [fixture(1, "One")]),
+            (True, [fixture(1, "One")]),
+        ]:
+            with self.subTest(total=total, nodes=nodes):
+                fetch.side_effect = [{"u95556538": {"totalCount": total, "nodes": nodes}}]
+                with self.assertRaises(ValueError):
+                    sync.get_releases()
+
+        fetch.side_effect = [
+            {"u95556538": {"totalCount": 2, "nodes": [fixture(1, "One")]}},
+            {"u95556538": {"totalCount": 2, "nodes": []}},
+        ]
+        with self.assertRaises(ValueError):
+            sync.get_releases()
+
     @patch.object(sync, "PROFILES", {95556538: "BjornS87"})
     @patch.object(sync, "fetch_batch")
     def test_pagination_and_scope(self, fetch):

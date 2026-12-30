@@ -1,0 +1,101 @@
+'use strict';
+
+// Run with node --test .github/scripts/test_site.cjs and Playwright Chromium.
+// All requests are served from the checkout or intercepted before leaving the browser.
+const { test, before, after } = require('node:test');
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const { chromium } = require('playwright');
+
+const root = path.resolve(__dirname, '../..');
+const site = 'https://bmr.test';
+const archive = { schema_version: 1, editions: [{ date: '2026-12-30', items: [{
+  id: 'sample', title: 'Test article', category: 'New Mods', summary: 'Test summary',
+  url: 'https://www.nexusmods.com/railroader/mods/2073', body: ['Article text.']
+}] }] };
+let browser;
+before(async () => { browser = await chromium.launch({executablePath: process.env.BMR_TEST_BROWSER}); });
+after(async () => { await browser?.close(); });
+
+async function open(t, route, reports = []) {
+  const page = await browser.newPage({viewport: {width: 390, height: 844}});
+  t.after(() => page.close());
+  page.setDefaultTimeout(5000);
+  await page.route('**/*', request => {
+    const url = new URL(request.request().url());
+    if (url.hostname === 'raw.githubusercontent.com') {
+      return request.fulfill({headers: {'Access-Control-Allow-Origin': site}, json: archive});
+    }
+    if (url.hostname === 'challenges.cloudflare.com') {
+      return request.fulfill({contentType: 'application/javascript',
+        body: 'window.turnstile = {render(el, options) { options.callback("test"); }, remove() {}};'});
+    }
+    if (url.hostname.endsWith('.workers.dev')) {
+      const headers = {'Access-Control-Allow-Origin': site, 'Access-Control-Allow-Headers': 'Content-Type',
+        'Access-Control-Allow-Methods': 'POST'};
+      if (request.request().method() !== 'POST') return request.fulfill({headers, status: 204});
+      reports.push(request.request().postDataJSON());
+      return request.fulfill({headers, status: 201, json: {number: 42}});
+    }
+    if (url.origin !== site) return request.abort();
+    const file = url.pathname.endsWith('/') ? url.pathname + 'index.html' : url.pathname;
+    return request.fulfill({path: path.join(root, file)}).catch(() => request.abort());
+  });
+  await page.goto(site + route);
+  return page;
+}
+
+for (const [route, visible] of [
+  ['/#assets', '#asset-view'],
+  ['/guide/#map-04-b', '#map-04 .view-links [aria-current]'],
+  ['/railroader-news/#story=sample', '#reader article'],
+  ['/railroader-news/#edition=2026-12-30', '#lead a']
+]) {
+  test('Skip to content preserves ' + route, async t => {
+    const page = await open(t, route);
+    await page.locator(visible).first().waitFor();
+    await page.focus('.skip');
+    await page.keyboard.press('Enter');
+    assert.equal(page.url(), site + route);
+    assert.equal(await page.evaluate(() => document.activeElement.id),
+      route === '/#assets' ? 'asset-view' : 'content');
+    await page.keyboard.press('Tab');
+    assert.ok(await page.evaluate(() => {
+      const active = document.activeElement;
+      if (active.id === 'asset-view') return !!active.contentDocument.querySelector(':focus');
+      return active.closest('main') && active.matches('a, button, input, select');
+    }));
+  });
+}
+
+for (const [id, edition, edit] of [['2073', 'MoW'], ['1728', 'Pre-MoW'], ['1728', 'Pre-MoW', true]]) {
+  test(edit ? 'Editing a prefill removes the old release' : 'A report retains the selected release ' + id, async t => {
+    const reports = [];
+    const page = await open(t, '/report/?mod=' + id, reports);
+    const playerMod = page.locator('input[name=mod]');
+    await page.waitForFunction(() => document.querySelector('input[name=mod]').value);
+    const label = 'Whittier Central (' + edition + ' · Nexus ' + id + ')';
+    assert.equal(await playerMod.inputValue(), label);
+    const options = await page.locator('#mods option').evaluateAll(nodes => nodes.map(n => n.value));
+    assert.equal(options.filter(o => o.startsWith('Whittier Central (')).length, 2);
+    assert.ok(options.every(o => o.length <= 90));
+    await page.fill('[name=summary]', 'Test summary');
+    await page.fill('[name=actual]', 'Fictional test report');
+    await page.click('form button[type=submit]');
+    assert.ok((await page.innerText('#review')).includes(label));
+    if (edit) {
+      await page.click('#edit');
+      await playerMod.fill('My custom pack');
+      await page.click('form button[type=submit]');
+    }
+    await page.click('#send');
+    await page.waitForSelector('#receipt');
+    assert.equal(reports.length, 1);
+    assert.equal(reports[0].mod, edit ? 'My custom pack' : label);
+  });
+}
+
+test('The home link includes the visible brand in its accessible name', async t => {
+  const page = await open(t, '/');
+  assert.equal(await page.getByRole('link', {name: /Bear Mountain Railway/}).and(page.locator('a.brand')).count(), 1);
+});

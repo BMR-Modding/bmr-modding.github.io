@@ -126,16 +126,22 @@ async function loadMods() {
   if (!response.ok) return;
   const page = document.createElement('template');
   page.innerHTML = await response.text();
-  const titles = new Set([...mod.list.options].map(option => option.value));
+  const defaults = new Map([...mod.list.options].map(option => [option.value, option]));
+  const editions = {mow: 'MoW', pre: 'Pre-MoW', both: 'MoW & Pre-MoW'};
   const selected = new URLSearchParams(location.search).get('mod');
   for (const card of page.content.querySelectorAll('.catalogue article[id^="mod-"]')) {
     const title = card.querySelector('h2,h3,h4')?.textContent.trim();
-    if (!title) continue;
-    if (!titles.has(title)) {
-      mod.list.append(new Option(title, title));
-      titles.add(title);
-    }
-    if (!mod.value && card.id === 'mod-' + selected) mod.value = title;
+    const id = card.id.slice(4);
+    if (!title || !/^\d+$/.test(id)) continue;
+    const edition = editions[card.closest('[data-edition]')?.dataset.edition] || 'Edition unconfirmed';
+    // One editable value keeps the review, GitHub issue and Discord notice in sync.
+    const suffix = ' (' + edition + ' · Nexus ' + id + ')';
+    const room = mod.maxLength - suffix.length;
+    const name = title.length <= room ? title : title.slice(0, room - 1).replace(/[\uD800-\uDBFF]$/, '') + '…';
+    const label = name + suffix;
+    defaults.get(title)?.remove();
+    mod.list.append(new Option(label, label));
+    if (!mod.value && id === selected) mod.value = label;
   }
 }
 

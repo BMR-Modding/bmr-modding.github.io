@@ -44,6 +44,7 @@ function zoom(viewer, step) {
   out.disabled = fit.disabled = !index;
   plus.disabled = index === levels.length - 1;
   fit.textContent = scale * 100 + "%";
+  fit.setAttribute("aria-label", fit.textContent + " · Fit map to window");
   if (step) {
     statusLine.textContent = "Zoom " + fit.textContent;
     if (pane.getBoundingClientRect().bottom > window.innerHeight) {
@@ -52,19 +53,42 @@ function zoom(viewer, step) {
   }
 }
 
+function loadMap(sheet, viewer) {
+  const img = viewer.querySelector("img");
+  const retry = viewer.querySelector(".map-error button");
+  viewer.querySelector(".map-error a").href = sheet.querySelector(".files .download").href;
+  img.addEventListener("error", () => {
+    if (!img.isConnected) return;
+    const moveFocus = viewer.contains(document.activeElement);
+    viewer.classList.add("unavailable");
+    retry.removeAttribute("aria-disabled");
+    statusLine.textContent = "Map unavailable. Retry or open the A2 PDF.";
+    if (moveFocus) retry.focus();
+  });
+  img.addEventListener("load", () => {
+    if (!img.isConnected || !viewer.classList.contains("unavailable")) return;
+    const moveFocus = document.activeElement === retry;
+    viewer.classList.remove("unavailable");
+    retry.removeAttribute("aria-disabled");
+    zoom(viewer, 0);
+    statusLine.textContent = img.alt;
+    if (moveFocus) viewer.querySelector(".view-links [aria-current]").focus();
+  });
+  retry.addEventListener("click", () => {
+    if (retry.hasAttribute("aria-disabled")) return;
+    retry.setAttribute("aria-disabled", "true");
+    statusLine.textContent = "Loading map…";
+    img.src = sheet.querySelector(".original").href;
+  });
+  img.src = sheet.querySelector(".original").href;
+}
+
 function showView(sheet, view) {
   const viewer = sheet.querySelector(".viewer");
   const links = [...viewer.querySelectorAll(".view-links a")];
   if (viewer.hidden) {
     viewer.append(frameTemplate.content.cloneNode(true));
-    const img = viewer.querySelector("img");
-    img.addEventListener("error", () => {
-      if (!img.isConnected) return;
-      viewer.querySelector(".map-window").hidden = true;
-      viewer.querySelector(".zoom-tools").hidden = true;
-      viewer.querySelector(".map-caption p").textContent = "Map unavailable. Open the A2 PDF.";
-      statusLine.textContent = "Map unavailable. Open the A2 PDF to view this sheet.";
-    }, { once: true });
+    loadMap(sheet, viewer);
     const pane = viewer.querySelector(".map-window");
     // Touch users scroll the enlarged map natively. Offer grab-to-pan for a mouse.
     let drag;
@@ -83,7 +107,6 @@ function showView(sheet, view) {
     for (const type of ["pointerup", "pointercancel", "pointerleave"]) {
       pane.addEventListener(type, () => { drag = null; });
     }
-    img.src = sheet.querySelector(".original").href;
     viewer.hidden = false;
   }
 
@@ -106,7 +129,7 @@ function showView(sheet, view) {
   img.style.top = -y / height * 100 + "%";
   img.alt = title + " track map · " + label;
   frame.querySelectorAll("a").forEach(a => a.remove());
-  zoom(viewer, 0);
+  if (!viewer.classList.contains("unavailable")) zoom(viewer, 0);
 
   function hotspot(target, rect) {
     const a = document.createElement("a");
@@ -139,7 +162,7 @@ function showView(sheet, view) {
     caption = view === full ? "Select a letter or a detail panel to zoom in." : "Select a letter to view the tracks up close.";
   }
   viewer.querySelector(".map-caption p").textContent = caption;
-  statusLine.textContent = img.alt;
+  if (!viewer.classList.contains("unavailable")) statusLine.textContent = img.alt;
   document.title = title + " | Switching guide | BMR Modding";
 }
 
@@ -154,7 +177,8 @@ function render(hash) {
       // Release the previous 4608 × 3259 image on small devices.
       const viewer = candidate.querySelector(".viewer");
       viewer.hidden = true;
-      viewer.querySelectorAll(".zoom-tools, .map-window, .map-caption").forEach(el => el.remove());
+      viewer.classList.remove("unavailable");
+      viewer.querySelectorAll(".map-error, .zoom-tools, .map-window, .map-caption").forEach(el => el.remove());
     }
     candidate.hidden = candidate !== sheet;
   }
