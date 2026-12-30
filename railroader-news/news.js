@@ -75,6 +75,15 @@ function safeHost(value) {
   return url.hostname;
 }
 
+// Shorten standard archive labels only. Keep file names, versions and the author's notes intact.
+function nexusParagraph(text) {
+  return text
+    .replace(/^Nexus file versions for the latest release day: /, 'Nexus files for this release · ')
+    .replace(/^Nexus changelog summary: /, 'From the Nexus changelog · ')
+    .replace(/ The creator identifies this mod as intended for the Railroader MoW update\. The designation does not establish testing on a specific game patch\.$/,
+      ' The author targets MoW. The label alone doesn’t confirm testing on a specific patch.');
+}
+
 function readArchive(data) {
   if (data.schema_version !== 1 || !Array.isArray(data.editions)) throw Error('Unexpected archive');
   const ids = new Set();
@@ -101,10 +110,11 @@ function readArchive(data) {
       if (photo && (!text(photo.alt) || !text(photo.credit) || !(imageHosts.includes(safeHost(photo.url)) || (officialSteam && item.category === "Official Game Updates" && steamImage(photo))))) {
         throw Error('Invalid image');
       }
+      const body = domain === 'nexusmods.com' ? item.body.map(nexusParagraph) : item.body;
       const keywords = words([item.title, item.summary, item.creator, versionLabel(item.version), item.category,
-        item.date, issue.date, item.url, ...item.body].join(' '));
+        item.date, issue.date, item.url, ...body].join(' '));
       const steam_images = officialSteam && item.category === "Official Game Updates" && Array.isArray(item.steam_images) ? item.steam_images.filter(steamImage).slice(0,12) : [];
-      result.push({ ...item, steam_images, edition: issue.date, source: sources.get(domain), keywords });
+      result.push({ ...item, body, steam_images, edition: issue.date, source: sources.get(domain), keywords });
     }
   }
   return result.sort((a, b) => b.edition.localeCompare(a.edition));
@@ -315,7 +325,7 @@ function route() {
   if (params.has('story') || (date && !stories.some(row => row.edition === date))) {
     controls.hidden = bar.hidden = find('#more').hidden = true;
     find('#lead').replaceChildren();
-    showNotice('This link is unavailable', 'The story or edition could not be found in the archive.', 'All news', clearFilters);
+    showNotice('Story or edition not found', 'Check the link or search the archive.', 'All news', clearFilters);
     lastStory = null;
     return;
   }
@@ -347,11 +357,11 @@ async function load() {
     }
     stories = readArchive(data);
   } catch {
-    showNotice('News is temporarily unavailable', 'The archive could not be loaded.', 'Try again', load);
+    showNotice('We couldn’t load the news archive', 'Check your connection and try again.', 'Try again', load);
     return;
   }
   if (!stories.length) {
-    showNotice('No editions yet', 'The first edition will appear here when it is published.');
+    showNotice('No editions yet', '');
     return;
   }
   for (const date of new Set(stories.map(item => item.edition))) edition.add(new Option(format(date), date));

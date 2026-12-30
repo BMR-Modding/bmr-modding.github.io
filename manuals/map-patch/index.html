@@ -35,7 +35,7 @@
         <a href="../../tools/"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m3 16 13-13 5 5-13 13-5-5Z M6.5 12.5l3 3m.5-6.5 2 2m1.5-5.5 3 3"/></svg>Map tools</a>
         <a href="../../#assets">Assets</a>
         <a href="../" aria-current="location"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM4 19a2 2 0 0 1 2-2h13M8 7h7M8 11h5"/></svg>Manuals</a>
-        <a class="discord" href="https://discord.gg/bmr-modding" target="_blank" rel="noopener noreferrer" aria-label="Join Discord — Official BMR Discord (opens in a new tab)">
+        <a class="discord" href="https://discord.gg/bmr-modding" target="_blank" rel="noopener noreferrer" aria-label="Join Discord (official BMR server, opens in a new tab)">
           <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-8l-6 4v-4a3 3 0 0 1-1-2V7a3 3 0 0 1 3-3Z"/><path d="M8 11h.1m3.9 0h.1m3.9 0h.1" stroke-width="2.5"/></svg>
           <span><span class="long-label">Join </span>Discord</span>
         </a>
@@ -63,30 +63,30 @@
     <div class="guide-body">
       <p class="kicker">Railroader 0.6.3 Experimental &nbsp; / &nbsp; Guide v3</p>
       <h1>Create a map patch in Railroader</h1>
-      <p class="lead">Want to add a siding to <strong>Railroader Base Map</strong>? Save the new track in a patch. Players select the usual map and see your siding whenever they enable the mod.</p>
+      <p class="lead">Add a siding to <strong>Railroader Base Map</strong> and save the new track as a patch. Players see the siding on the base map when they enable your mod.</p>
       <div class="manual-links">
         <a class="download" href="../Railroader-Map-Patch-Guide-v3.pdf" download>Download PDF (3.8 MB)</a>
         <a href="https://docs.railroadergame.com/modding/map-modding/#patching-an-existing-map">Railroader map patch docs ↗</a>
       </div>
-      <p class="tip">Already have a map mod? Keep its IDs and <a href="#target">start at step 3</a>. Make sure <code>Data/Map.json</code> contains only your changes to the base map.</p>
+      <p class="tip">If you already have a map mod, keep its IDs and <a href="#target">start at step 3</a>. Make sure <code>Data/Map.json</code> contains only your changes to the base map.</p>
 
       <section id="create-mod">
         <h2><span>01</span>Create the mod</h2>
         <div class="illustrated">
           <div>
-            <p>From the main menu, open <strong>Editor</strong> and select <strong>+ Create Mod</strong>. Enter an <strong>Identifier</strong> in the form <code>domain/pack-name</code>. The example uses <code>bmr/this-is-my-test-mod</code>. Choose your own ID and keep it handy for the next step.</p>
+            <p>From the main menu, open <strong>Editor</strong> and select <strong>+ Create Mod</strong>. Enter an <strong>Identifier</strong> in the form <code>domain/pack-name</code>. The example uses <code>bmr/this-is-my-test-mod</code>. You’ll use your own ID again in step 2.</p>
             <p>Fill in <strong>Display Name</strong> and <strong>Author</strong>, then click <strong>Create</strong>.</p>
           </div>
           <img src="create-mod.png" width="703" height="436" alt="Create Mod dialog with the example identifier bmr/this-is-my-test-mod">
         </div>
-        <p><strong>Missing the Editor button?</strong> Create the folder <code>Documents\Railroader\ModDev</code> and restart the game. See the <a href="https://docs.railroadergame.com/modding/editor/">Definition Editor guide</a>.</p>
+        <p>If the <strong>Editor</strong> button is missing, create the folder <code>Documents\Railroader\ModDev</code> and restart the game. See the <a href="https://docs.railroadergame.com/modding/editor/">Definition Editor guide</a>.</p>
       </section>
 
       <section id="definition">
         <h2><span>02</span>Add a Map definition</h2>
         <div class="illustrated">
           <div>
-            <p>Select your mod. Under <strong>Contents</strong>, click <strong>+ New</strong>. Set <strong>Type</strong> to <strong>Map</strong>. For this example, enter the same full identifier in <strong>Id</strong> that you used for the mod.</p>
+            <p>Select your mod. Under <strong>Contents</strong>, click <strong>+ New</strong>. Set <strong>Type</strong> to <strong>Map</strong>. In <strong>Id</strong>, enter the full mod identifier from step 1.</p>
             <p>Click <strong>Create &amp; Edit</strong>. When <strong>Map Definition Saved</strong> appears, click <strong>Okay</strong>.</p>
           </div>
           <img src="map-definition.png" width="703" height="279" alt="New Definition dialog with Map selected and the full identifier entered">
@@ -132,14 +132,14 @@
           <li>Start a fresh <strong>Sandbox</strong> on <strong>Railroader Base Map</strong>. Check that the siding appears and the turnout connects to the existing track.</li>
           <li>Zip the tested mod folder to share it.</li>
         </ol>
-        <p class="tip"><strong>No separate map in New Game?</strong> That’s expected for a patch. If the track is missing on the base map, check <a href="https://docs.railroadergame.com/modding/installing-mods/#dependencies-and-conflicts">dependencies</a> and the Message Log for errors.</p>
+        <p class="tip">A patch changes the base map without adding an entry to <strong>New Game</strong>. If your siding is missing, check <a href="https://docs.railroadergame.com/modding/installing-mods/#dependencies-and-conflicts">dependencies</a> and the Message Log for errors.</p>
       </section>
 
       <section id="compatibility">
         <p class="kicker">Compatibility</p>
         <h2>Combine two patches</h2>
-        <p>Suppose a yard mod and a siding mod both change the same turnout. Keep each mod usable on its own. Put the turnout fix in a third pack, such as <code>example/yard-siding-compat</code>.</p>
-        <p>Install both mods and create the third pack in <code>ModDev</code>. Set its map’s <strong>Role</strong> to <strong>Patch</strong>. The two lists below use different IDs.</p>
+        <p>If a yard mod and a siding mod change the same turnout, you can keep both usable on their own by putting the fix in a third pack, such as <code>example/yard-siding-compat</code>.</p>
+        <p>Install both mods and create the third pack in <code>ModDev</code>. Set its map’s <strong>Role</strong> to <strong>Patch</strong>. Use pack IDs for dependencies and Map IDs for layers.</p>
         <div class="patch-examples">
           <div>
             <h3>Pack IDs in Info.json</h3>
@@ -178,7 +178,7 @@
     ]
   }
 }</code></pre>
-        <p>For a native 0.6.3 conversion, move the fix into the <a href="#compatibility">third patch above</a> and recreate the turnout in the Map Editor. Players can then choose whether to enable that pack. The <a href="https://github.com/Tetz95/SignalsEverywhere-Modding-Guide/blob/master/01-getting-started.md#the-mod-definition">legacy mod definition</a> is here for reference.</p>
+        <p>For a native 0.6.3 conversion, move the fix into the <a href="#compatibility">third patch above</a> and recreate the turnout in the Map Editor. Players can then choose whether to enable that pack. See the <a href="https://github.com/Tetz95/SignalsEverywhere-Modding-Guide/blob/master/01-getting-started.md#the-mod-definition">legacy mod definition</a> for the original format.</p>
       </section>
 
       <section id="relay">
