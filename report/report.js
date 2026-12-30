@@ -34,6 +34,11 @@ async function prepareFile(file) {
     if (blob.size>5*MiB) throw Error('The masked log exceeds 5 MiB. Choose a shorter excerpt.');
     return {name:file.name,blob,ext,size:blob.size};
   }
+  const header = String.fromCharCode(...new Uint8Array(await file.slice(0,12).arrayBuffer()));
+  const actual = header.startsWith('\x89PNG\r\n\x1a\n') ? 'png' :
+    header.startsWith('\xff\xd8\xff') ? 'jpg' :
+    header.startsWith('RIFF') && header.endsWith('WEBP') ? 'webp' : '';
+  if (ext!==actual) throw Error(file.name+' does not match its file extension. Export it as PNG, JPEG or WebP.');
   const url = URL.createObjectURL(file);
   const img = new Image();
   img.src = url;
