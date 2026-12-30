@@ -17,8 +17,8 @@
   <meta property="og:image:alt" content="Bear Mountain Railway steam locomotives in the yard">
   <link rel="icon" type="image/png" href="../assets/bmr-round.png">
   <link rel="stylesheet" href="../site.css?v=20261225">
-  <link rel="stylesheet" href="report.css">
-  <script src="report.js" defer></script>
+  <link rel="stylesheet" href="report.css?v=files1">
+  <script src="report.js?v=files1" defer></script>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -104,11 +104,29 @@
           <p id="contact-hint">Leave this blank if you don’t want us to contact you.</p>
           <input hidden tabindex="-1" name="website" autocomplete="off">
         </fieldset>
+        <fieldset class="uploads">
+          <legend><span>03</span> Attachments <small>Optional</small></legend>
+          <p id="file-help">Add up to 5 screenshots or game logs. Each file can be up to 5 MiB, with a total of 10 MiB.</p>
+          <label for="files">Choose screenshots or logs</label>
+          <input type="file" multiple id="files" accept=".png,.jpg,.jpeg,.webp,.log,.txt" aria-describedby="file-help formats file-error">
+          <p id="formats">PNG, JPG, WebP or UTF-8 text (.log and .txt)</p>
+          <p id="file-error" role="alert"></p>
+          <ul id="selected" class="files"></ul>
+          <p id="usage" role="status"></p>
+          <details class="log-help">
+            <summary>Where are my Railroader logs?</summary>
+            <p>On Windows, paste this folder path into File Explorer.</p>
+            <code>%USERPROFILE%\AppData\LocalLow\Giraffe Lab LLC\Railroader</code>
+            <p>Choose <strong>Player.log</strong> for your latest session or <strong>Player-prev.log</strong> for the previous one.</p>
+          </details>
+          <p>Check screenshots and logs for private details. We mask common home folder names in logs on your device. Review the text before sending.</p>
+        </fieldset>
         <button type="submit">Review report →</button>
       </form>
       <section id="review" tabindex="-1" aria-labelledby="review-title" hidden>
         <h2 id="review-title">Review your report</h2>
         <dl></dl>
+        <ul id="review-files" class="files"></ul>
         <p>Remove any private details you don’t want the BMR team to see.</p>
         <div id="challenge"></div>
         <div class="actions">
@@ -128,7 +146,8 @@
         <p>For switching problems, include the full waybill and where you spotted the car. If a save fails to load, mention which mods changed.</p>
         <h3>Who can read it?</h3>
         <p>Cloudflare checks for spam and forwards your report to BMR’s private GitHub tracker. Our private Discord channel gets the mod name and a link to the issue.</p>
-        <p>Leave out passwords, account details and full logs. The form sends no files.</p>
+        <p>Only people with access to the private repository can download your attachments. The ZIP expires after 30 days. Cloudflare clears the temporary files after transfer or within 24 hours.</p>
+        <p>Leave out passwords, account details and anything unrelated to the problem.</p>
         <h3>Need help playing?</h3>
         <p>Ask on <a href="https://discord.gg/bmr-modding">BMR Discord</a>. For website security issues, use <a href="https://github.com/BMR-Modding/bmr-modding.github.io/security/advisories/new">private security reporting</a>.</p>
       </aside>

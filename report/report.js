@@ -11,6 +11,109 @@ let widget;
 let config;
 let token;
 let draft;
+const picker = document.querySelector('#files');
+const selected = document.querySelector('#selected');
+const reviewing = document.querySelector('#review-files');
+const fileError = document.querySelector('#file-error');
+const attachments = [];
+const MiB = 1024 * 1024;
+const totalBytes = files => files.reduce((sum,file)=>sum+file.size,0);
+const size = bytes => bytes < MiB ? Math.ceil(bytes/1024)+' KiB' : (bytes/MiB).toFixed(2)+' MiB';
+
+async function prepareFile(file) {
+  const ext = file.name.match(/\.(png|jpe?g|webp|txt|log)$/i)?.[1].toLowerCase().replace('jpeg','jpg');
+  if (!ext || !file.size) throw Error('Choose a nonempty PNG, JPG, WebP, LOG or TXT file.');
+  if (file.size > 5*MiB) throw Error('One of these files exceeds 5 MiB. Choose a smaller file.');
+  if (ext==='log' || ext==='txt') {
+    let text;
+    try { text = new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer()); }
+    catch { throw Error('Save your log as UTF-8 plain text and try again.'); }
+    if (!text.trim() || /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(text)) throw Error('Choose a plain text log.');
+    text = text.replace(/((?:[a-z]:[\\/]users|\/users|\/home)[\\/])[^\\/\r\n]+(?=[\\/]|$)/gim,'$1[user]');
+    const blob = new Blob([text],{type:'text/plain'});
+    if (blob.size>5*MiB) throw Error('The masked log exceeds 5 MiB. Choose a shorter excerpt.');
+    return {name:file.name,blob,ext,size:blob.size};
+  }
+  const url = URL.createObjectURL(file);
+  const img = new Image();
+  img.src = url;
+  try { await img.decode(); }
+  catch { URL.revokeObjectURL(url); throw Error('This image could not be opened. Choose another screenshot.'); }
+  return {name:file.name,blob:file,ext,size:file.size,url};
+}
+
+function uploadName(file,index) {
+  if (file.url) return 'screenshot-'+(index+1)+'.'+file.ext;
+  if (['Player.log','Player-prev.log'].includes(file.name) &&
+      !attachments.slice(0,index).some(f=>f.name===file.name)) return file.name;
+  return 'log-'+(index+1)+'.'+file.ext;
+}
+
+function renderFiles(list) {
+  list.replaceChildren();
+  attachments.forEach((file,index)=>{
+    const item = document.createElement('li');
+    const title = document.createElement('strong');
+    title.textContent = (list===selected ? file.name : uploadName(file,index))+' · '+size(file.size);
+    item.append(title);
+    if (list===selected) {
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.textContent = 'Remove';
+      remove.setAttribute('aria-label','Remove '+file.name);
+      remove.onclick = ()=>{
+        if (picker.disabled) return;
+        if (file.url) URL.revokeObjectURL(file.url);
+        attachments.splice(index,1);
+        fileError.textContent = '';
+        renderFiles(selected);
+        picker.focus();
+      };
+      item.append(remove);
+    }
+    if (file.url) {
+      const img = new Image();
+      img.alt = 'Screenshot '+(index+1);
+      img.src = file.url;
+      item.append(img);
+    } else {
+      const details = document.createElement('details');
+      const summary = document.createElement('summary');
+      summary.textContent = 'Preview log';
+      const pre = document.createElement('pre');
+      details.ontoggle = async ()=>{
+        if (details.open && !pre.textContent) pre.textContent = await file.blob.text();
+      };
+      details.append(summary,pre);
+      item.append(details);
+    }
+    list.append(item);
+  });
+  document.querySelector('#usage').textContent = attachments.length ?
+    attachments.length+' of 5 files · '+size(totalBytes(attachments))+' of 10 MiB' : '';
+}
+
+picker.onchange = async ()=>{
+  const chosen = [...picker.files];
+  picker.value = '';
+  fileError.textContent = '';
+  const next = [];
+  const submit = form.querySelector('button[type=submit]');
+  submit.disabled = picker.disabled = true;
+  try {
+    if (attachments.length+chosen.length>5) throw Error('Select up to five files in total.');
+    if (totalBytes(attachments)+totalBytes(chosen)>10*MiB) throw Error('Together the files exceed 10 MiB.');
+    for (const file of chosen) next.push(await prepareFile(file));
+    if (totalBytes(attachments)+totalBytes(next)>10*MiB) throw Error('Together the files exceed 10 MiB.');
+    attachments.push(...next);
+  } catch (err) {
+    for (const file of next) if (file.url) URL.revokeObjectURL(file.url);
+    fileError.textContent = 'No new files added. '+err.message;
+  } finally {
+    submit.disabled = picker.disabled = false;
+    renderFiles(selected);
+  }
+};
 
 async function loadMods() {
   // Read the same catalogue as the home page, including new Nexus imports.
@@ -82,10 +185,12 @@ async function startChallenge() {
 form.addEventListener('input', e => e.target.setCustomValidity(''));
 form.addEventListener('submit', e => {
   e.preventDefault();
+  if (picker.disabled) return;
   const list = review.querySelector('dl');
   list.replaceChildren();
   draft = {};
   for (const field of form.querySelectorAll('input,select,textarea')) {
+    if (field===picker) continue;
     const value = field.value.trim();
     if (field.required && value.length < field.minLength) {
       field.setCustomValidity('Enter at least ' + field.minLength + ' characters.');
@@ -102,11 +207,13 @@ form.addEventListener('submit', e => {
     list.append(term, description);
   }
   statusLine.textContent = '';
+  renderFiles(reviewing);
   show(review);
   startChallenge();
 });
 
 edit.onclick = () => {
+  reviewing.replaceChildren();
   draft = null;
   clearChallenge();
   show(form);
@@ -114,28 +221,38 @@ edit.onclick = () => {
 
 send.onclick = async () => {
   if (send.disabled || !token || !draft) return;
-  const body = JSON.stringify({...draft, token});
+  const json = JSON.stringify({...draft, token});
+  const body = attachments.length ? new FormData() : json;
+  if (attachments.length) {
+    body.set('report',json);
+    attachments.forEach((file,index)=>body.append('file',file.blob,uploadName(file,index)));
+  }
   send.disabled = edit.disabled = true;
   clearChallenge();
   statusLine.textContent = 'Sending…';
   try {
     const res = await fetch(config.endpoint, {
-      method:'POST', headers:{'Content-Type':'application/json'}, body,
+      method:'POST', headers:attachments.length ? {} : {'Content-Type':'application/json'}, body,
       credentials:'omit', referrerPolicy:'no-referrer', redirect:'error',
-      signal:AbortSignal.timeout(30000)
+      signal:AbortSignal.timeout(attachments.length ? 120000 : 30000)
     });
     if (res.status === 201) {
       const {number} = await res.json();
       if (!Number.isSafeInteger(number) || number < 1) throw Error();
       document.querySelector('#number').textContent = '#' + number;
       form.reset();
+      for (const file of attachments) if (file.url) URL.revokeObjectURL(file.url);
+      attachments.length = 0;
+      selected.replaceChildren();
+      reviewing.replaceChildren();
       draft = null;
       review.querySelector('dl').replaceChildren();
       show(receipt);
       return;
     }
     statusLine.textContent = ({
-      400:'Check the fields and remove any unusual characters or long log entries.',
+      400:'Check your fields and file types. Use original screenshots and plain text logs.',
+      413:'Choose up to five files, at most 5 MiB each and 10 MiB in total.',
       403:'The spam check expired. Please complete it again.',
       429:'Too many attempts. Wait a minute before trying again.'
     })[res.status] || 'We couldn’t confirm delivery. Your report is still here. Try again later.';
