@@ -53,6 +53,7 @@
         <p>Try reloading the page later. For help, visit <a href="https://discord.gg/bmr-modding">BMR Discord</a>. Keep private details out of public channels.</p>
       </section>
       <form id="report" method="post" autocomplete="off" hidden>
+        <input type="hidden" hidden name="discordNotice" value="v2">
         <fieldset>
           <legend><span>01</span> Your setup</legend>
           <label>Mod or asset pack <small>Required</small>
@@ -127,7 +128,7 @@
         <h2 id="review-title">Review your report</h2>
         <dl></dl>
         <ul id="review-files" class="files"></ul>
-        <p>Remove any private details you don’t want the BMR team to see.</p>
+        <p>Our private Discord alert includes the mod name, short summary, versions, game mode and attachment count. Keep personal details out of these fields.</p>
         <div id="challenge"></div>
         <div class="actions">
           <button type="button" id="edit">← Edit</button>
@@ -145,7 +146,8 @@
         <h2>Before you send</h2>
         <p>For switching problems, include the full waybill and where you spotted the car. If a save fails to load, mention which mods changed.</p>
         <h3>Who can read it?</h3>
-        <p>Cloudflare checks for spam and forwards your report to BMR’s private GitHub tracker. Our private Discord channel gets the mod name and a link to the issue.</p>
+        <p>Cloudflare checks for spam and sends your report to BMR’s private GitHub tracker. Our private Discord channel gets the mod name, short summary, versions, game mode, attachment count and a link to the issue.</p>
+        <p>The full description, your Discord username and the files stay in the private tracker.</p>
         <p>Only people with access to the private repository can download your attachments. The ZIP expires after 30 days. Cloudflare clears the temporary files after transfer or within 24 hours.</p>
         <p>Leave out passwords, account details and anything unrelated to the problem.</p>
         <h3>Need help playing?</h3>
