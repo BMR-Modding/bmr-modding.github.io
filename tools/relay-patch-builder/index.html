@@ -26,6 +26,13 @@ h1,h2,h3,p{margin:0}h1{font-weight:650;font-size:21px;letter-spacing:-.5px;line-
 header button{color:#fff;background:transparent;border:1px solid #5d7c71;padding:9px 15px}
 header button:hover{background:#2d574c}header #helpbtn{border-color:transparent}
 header .gold{color:#223b30;background:var(--gold);border-color:var(--gold)}header .gold:hover{background:#ffe3ae}
+#browserPrivacy{display:flex;align-items:center;gap:9px;flex:none;padding:9px 24px;background:var(--light);border-bottom:1px solid #cfdfd4;color:var(--deep);font-size:13px}
+#browserPrivacy svg{color:var(--accent);width:18px;height:18px}
+#browserPrivacy strong{margin-right:4px}
+@media(max-width:1100px){
+  #browserPrivacy{align-items:flex-start;padding:8px 14px}
+  #browserPrivacy strong{display:block}
+}
 .bar{gap:11px;padding:10px 24px;background:#fbfaf6;border-bottom:1px solid var(--edge);min-height:53px;flex:none}
 .bar select{font-weight:600;font-size:13px;padding:5px 9px}.bar label,#status{color:var(--quiet);font-size:13px}
 #project{white-space:nowrap;max-width:44%;overflow:hidden;text-overflow:ellipsis}
@@ -480,6 +487,10 @@ main:not(.setup) .modebox:has(#trackselect:not([hidden])){min-height:490px}
     <button class="gold" id="export"><svg><use href="#download"/></svg>Eksporter utkast</button>
   </div>
 </header>
+<div id="browserPrivacy" role="note" hidden>
+  <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="11" rx="2"/><path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3M12 14v3"/></svg>
+  <p><strong>Filene dine blir på maskinen din.</strong> <span>Ingen installasjon, ingen konto, ingen opplasting. Du redigerer kart og lager patcher lokalt i nettleseren.</span></p>
+</div>
 <div class="bar"><span class="pill" id="badge">EKSEMPEL</span><b id="project">East Whittier</b><span id="status"></span>
 <div class="grow"></div><label for="example">Prøv et eksempel</label><select id="example"><option value="truck">WLC · Lastebil</option><option value="mill">WLC · Sporveksel</option><option value="scene">Veier og masker</option><option value="" hidden>Egne filer</option></select></div>
 <main>
@@ -702,6 +713,8 @@ main:not(.setup) .modebox:has(#trackselect:not([hidden])){min-height:490px}
   'use strict';
   const selector=document.getElementById('language'),key='bmr.relay-builder.language';
   const dictionary={
+    'Filene dine blir på maskinen din.':'Your files stay on your computer.',
+    'Ingen installasjon, ingen konto, ingen opplasting. Du redigerer kart og lager patcher lokalt i nettleseren.':'No installation, no account, no uploads. All map editing and patch generation happen locally in your browser.',
     'Veier':'Roads','Masker':'Masks','Veier og masker':'Roads and masks',
     'Flervalg':'Multi-select','Fjern valg':'Clear','Ctrl + klikk for å velge flere':'Ctrl + click to select more',
     'Velg grunnkart og terreng':'Choose base map and terrain',
@@ -6664,6 +6677,7 @@ func bmrTurntableInUse(data, changed) {
   const write=(id,value)=>{if($(id).textContent!==value)$(id).textContent=value;};
   function setup(s,keep){
     const ready=!!(s.host&&s.peer);
+    $('browserPrivacy').hidden=Basegame.desktop||ready&&!s.demo;
     document.querySelector('main').classList.toggle('setup',!ready);
     document.querySelector('main').classList.toggle('example',!!s.demo);
     if(!keep){
