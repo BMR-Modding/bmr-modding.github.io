@@ -329,6 +329,17 @@ body.starting main{visibility:hidden}
 #layerList div{padding:5px 7px;background:#eef3ed}
 #layerList div+div{border-top:1px solid var(--edge)}
 #layerList small{display:block;color:var(--quiet);font-size:11.5px}
+#folderSetup{border:1px solid var(--edge);border-radius:10px;margin-top:15px;background:var(--light);padding:13px 16px;color:var(--deep)}
+#folderSetup .connections{display:grid;grid-template-columns:1fr 1fr;gap:12px 32px}
+#folderSetup .line{justify-content:space-between;gap:6px;flex-wrap:wrap}
+#folderSetup button{color:var(--accent);padding:5px 9px}
+#folderSetup p{margin-top:3px;font-size:12.5px;color:var(--quiet);overflow-wrap:anywhere}
+#folderSetup p.issue{color:#913c13}
+#folderSetup>.line{margin-top:11px;padding-top:8px;border-top:1px solid #cfdfd4;font-size:13px}
+#folderSetup label{display:flex;align-items:center;gap:6px;cursor:pointer}
+#rememberFolders{margin:0;accent-color:var(--accent)}
+#forgetFolders{border:0;background:transparent;text-decoration:underline;padding:2px 0;font-weight:500}
+@media(max-width:710px){#folderSetup .connections{grid-template-columns:1fr}}
 #catalogBar{margin-top:13px;gap:8px;color:var(--accent);font-size:12px}
 #catalogStatus{overflow-wrap:anywhere}
 #catalogBar.issue{color:#93511a}
@@ -476,6 +487,27 @@ main:not(.setup) .modebox:has(#trackselect:not([hidden])){min-height:490px}
     <div class="part" id="sourcesBox">
       <div class="line"><h2 id="sourceTitle"></h2><div class="grow"></div><button id="swapMods"></button></div>
       <p id="sourceHint" class="muted"></p>
+      <div id="folderSetup" hidden>
+        <div class="connections">
+          <div>
+            <div class="line"><b id="modsFolderLabel"></b>
+              <button id="connectMods" aria-describedby="modsFolderStatus"><svg aria-hidden="true"><use href="#folder"/></svg><span></span></button>
+            </div>
+            <p id="modsFolderStatus" role="status"></p>
+          </div>
+          <div>
+            <div class="line"><b id="gameFolderLabel"></b>
+              <button id="connectGame" aria-describedby="gameFolderStatus"><svg aria-hidden="true"><use href="#folder"/></svg><span></span></button>
+            </div>
+            <p id="gameFolderStatus" role="status"></p>
+          </div>
+        </div>
+        <div class="line">
+          <label><input type="checkbox" id="rememberFolders"> <span id="rememberLabel"></span></label>
+          <button id="forgetFolders" hidden></button>
+        </div>
+        <p id="folderPrivacy" role="status"></p>
+      </div>
       <div class="line" id="catalogBar" hidden>
         <span id="catalogStatus" role="status"></span><div class="grow"></div>
         <button id="refreshMods"><svg aria-hidden="true"><use href="#refresh"/></svg><span></span></button>
@@ -664,7 +696,7 @@ main:not(.setup) .modebox:has(#trackselect:not([hidden])){min-height:490px}
   };
   addEventListener('error',e=>record('ERROR','app.error',{type:e.error?.name,line:e.lineno,column:e.colno}));
   addEventListener('unhandledrejection',e=>record('ERROR','app.rejection',{type:e.reason?.name}));
-  info('app.start',{version:'0.1.5',platform:windows?'windows':'browser'});
+  info('app.start',{version:'0.1.6',platform:windows?'windows':'browser'});
 })();
 (() => {
   'use strict';
@@ -957,7 +989,7 @@ main:not(.setup) .modebox:has(#trackselect:not([hidden])){min-height:490px}
     return output;
   }
 
-  globalThis.PackIO = { read, zip };
+  globalThis.PackIO = { read, zip, directory, path };
 })();
 // Compare two resolved graphs. Never combine authored patch layers or run pack scripts here.
 (() => {
@@ -3111,8 +3143,10 @@ func bmrTurntableInUse(data, changed) {
     tile.busy = true;
     layer.running++;
     try {
-      if (tile.file.size > 24 * 1024 * 1024) throw Error('Oversized terrain tile');
-      const data = await tile.file.arrayBuffer();
+      const file = tile.file.getFile ? await tile.file.getFile() : tile.file;
+      if (layer !== active || !layer.visible.has(tile)) return;
+      if (file.size > 24 * 1024 * 1024) throw Error('Oversized terrain tile');
+      const data = await file.arrayBuffer();
       if (layer !== active || !layer.visible.has(tile)) return;
       layer.cache.set(tile, shade(data, layer));
       if (layer.cache.size > maxCached) layer.cache.delete(layer.cache.keys().next().value);
@@ -3193,6 +3227,42 @@ func bmrTurntableInUse(data, changed) {
     }
     return files;
   }
+  // Follow only the known game path. The caller can remember just the pack
+  // handle instead of retaining access to the whole installation.
+  async function terrainDirectory(handle){
+    const folders=['Railroader_Data','StreamingAssets','AssetPacksCore',root];
+    const level=folders.findIndex(name=>name.toLowerCase()===handle.name.toLowerCase());
+    try{
+      for(const name of folders.slice(level+1))handle=await handle.getDirectoryHandle(name);
+      return handle;
+    }catch(error){
+      if(!['NotFoundError','TypeMismatchError'].includes(error.name))throw error;
+      throw Error(tr('Velg installasjonsmappen for Railroader eller mappen nc-bryson-terrain.',
+        'Select the Railroader installation folder or nc-bryson-terrain.'));
+    }
+  }
+  async function loadDirectory(handle){
+    const pack=await terrainDirectory(handle);
+    const data=await pack.getDirectoryHandle('Data'),terrain=await pack.getDirectoryHandle('Terrain');
+    async function json(folder,name,prefix=''){
+      const file=await (await folder.getFileHandle(name)).getFile();
+      return {name,webkitRelativePath:root+'/'+prefix+name,size:file.size,
+        text:()=>file.text(),arrayBuffer:()=>file.arrayBuffer()};
+    }
+    const files=await Promise.all([json(pack,'Info.json'),json(pack,'Definitions.json'),
+      json(data,'Map.json','Data/'),json(terrain,'Terrain.json','Terrain/')]);
+    const maxFiles=files.length+50000; // Match Terrain.load's tile limit.
+    for await(const [name,entry] of terrain.entries()){
+      if(entry.kind!=='file'||name==='Terrain.json'||!paths.test('Terrain/'+name))continue;
+      if(files.length>=maxFiles)throw Error(tr('For mange terrengfliser.','Too many terrain tiles.'));
+      files.push({name,webkitRelativePath:root+'/Terrain/'+name,getFile:()=>entry.getFile()});
+    }
+    return load(files);
+  }
+  function clear(){
+    if(ownsTerrain)Terrain.clear();
+    current=null;enabled=true;issue='';ownsTerrain=false;
+  }
   async function load(files,index={}){
     const selected=[],terrain=[];
     for(const file of files){
@@ -3251,7 +3321,7 @@ func bmrTurntableInUse(data, changed) {
     $('baseHint').textContent=tr('Velg mappen ','Select the folder ')+'Railroader_Data/StreamingAssets/AssetPacksCore/nc-bryson-terrain';
   }
   globalThis.Basegame={
-    desktop,discover,handles,load,render,status,
+    desktop,discover,handles,load,terrainDirectory,loadDirectory,clear,render,status,
     get pack(){return enabled?current:null;},
     get build(){return current?.build;},
     enable(value){enabled=!!value;},
@@ -3259,6 +3329,342 @@ func bmrTurntableInUse(data, changed) {
     customTerrain(){ownsTerrain=false;},
     get ownsTerrain(){return ownsTerrain;}
   };
+})();
+// Read only selected Railroader mod roots. Keep handles out of display entries,
+// project snapshots, diagnostics and Relay output.
+(() => {
+  'use strict';
+  const MiB=1024*1024,decoder=new TextDecoder('utf-8',{fatal:true});
+  let nextKey=0;
+  function check(ok){if(!ok)throw Error('Invalid map provider');}
+  function label(value,fallback){
+    const name=typeof value==='string'?value.replace(/\s+/g,' ').trim():'';
+    return name&&name.length<=256&&!/[\x00-\x1f]/.test(name)?name:fallback;
+  }
+  function validId(value){return typeof value==='string'&&value.trim()&&value.length<=256;}
+  function relative(value){
+    check(typeof value==='string'&&value.length<=512);
+    const name=PackIO.path(value);
+    check(!/[<>?"*|]|[. ](?:\/|$)/.test(name));
+    return name;
+  }
+  async function optional(fn){
+    try{return await fn();}
+    catch(error){if(error.name!=='NotFoundError')throw error;return null;}
+  }
+  // Directory lookups never enumerate a pack's assets. Script presence requires
+  // only the handle. Its contents are fetched on explicit selection.
+  async function disk(root,name){
+    const parts=name.split('/'),leaf=parts.pop();
+    const handle=await optional(async()=>{
+      let dir=root;
+      for(const part of parts)dir=await dir.getDirectoryHandle(part);
+      return dir.getFileHandle(leaf);
+    });
+    if(!handle)return null;
+    let snapshot;
+    const file=()=>snapshot??=handle.getFile();
+    return {async size(){return (await file()).size;},
+      async bytes(){return (await file()).arrayBuffer();}};
+  }
+  async function provider(handle){
+    if(handle.kind==='directory')return {prefixes:[''],get:name=>disk(handle,name)};
+    const file=await handle.getFile();
+    check(file.size<=512*MiB);
+    const index=new Map(),prefixes=[];
+    const entries=await PackIO.directory(file);
+    check(entries.length<=8192);
+    for(const member of entries){
+      if(!/(\.json|Data\.rl)$/i.test(member.name))continue;
+      const name=relative(member.name),key=name.toLowerCase();
+      if(/(^|\/)(__macosx|\.git)\//.test(key))continue;
+      check(!index.has(key));
+      index.set(key,{size:()=>member.size,bytes:member.bytes});
+      if(/(^|\/)info\.json$/.test(key))prefixes.push(name.slice(0,-9));
+    }
+    return {prefixes,get:name=>index.get(name.toLowerCase())};
+  }
+  async function text(member,max,budget){
+    const bytes=await member.size();
+    check(bytes<=max*MiB&&bytes<=budget.left);
+    budget.left-=bytes;
+    return decoder.decode(await member.bytes());
+  }
+  async function manifest(get,prefix,budget){
+    const defs=await get(prefix+'Definitions.json');
+    if(!defs)return null;
+    const info=JSON.parse(await text(await get(prefix+'Info.json'),1,budget));
+    check(validId(info?.identifier));
+    info.version??='';
+    check(typeof info.version==='string'&&info.version.length<=64);
+    const definitions=JSON.parse(await text(defs,16,budget));
+    check(definitions?.objects&&typeof definitions.objects==='object');
+    return {info,items:Object.values(definitions.objects)};
+  }
+  async function mapFile(get,prefix,item){
+    check(validId(item.identifier)&&item.definition?.kind==='Map');
+    const ref=item.definition.mapData;
+    const name=relative(ref===undefined?'Map.json':ref).replace(/^Data\//i,'');
+    check(/\.json$/i.test(name));
+    const nested=prefix+'Data/'+name,flat=prefix+name;
+    const a=await get(nested),b=await get(flat);
+    check(!!a!==!!b);
+    const file=a||b;
+    check(await file.size()<=32*MiB);
+    return {file,path:a?nested:flat};
+  }
+  async function read(choice,primary){
+    const {handle,prefix,path,ordinal,entry}=choice;
+    const {get}=await provider(handle),budget={left:53*MiB};
+    const {info,items}=await manifest(get,prefix,budget);
+    const item=items[ordinal];
+    check(info.identifier===entry.packId&&info.version===entry.version&&item?.identifier===entry.id);
+    const data=await mapFile(get,prefix,item);
+    check(data.path===path);
+    const map=JSON.parse(await text(data.file,32,budget));
+    check(map&&typeof map==='object'&&!Array.isArray(map));
+    const nested=await get(prefix+'Scripts/Data.rl'),flat=await get(prefix+'Data.rl');
+    const result={info,defs:{objects:[item]},map,mapId:entry.id,source:entry.source,hasScript:!!(nested||flat)};
+    if(primary){
+      check(!(nested&&flat));
+      result.script=result.hasScript?await text(nested||flat,4,budget):null;
+    }
+    result.size=53*MiB-budget.left;
+    return result;
+  }
+
+  async function scan(home){
+    const entries=[],choices=new Map(),budget={left:128*MiB};
+    let remaining=16384,skipped=0,found=false;
+    const full=()=>remaining<=0||entries.length>=4096||budget.left<=0;
+    async function index(handle,get,prefix,source,location){
+      const pack=await manifest(get,prefix,budget);
+      if(!pack)return;
+      const {info,items}=pack,packId=info.identifier,packName=label(info.name,packId);
+      const required=info.dependencies?.required;
+      const gameRules=Array.isArray(required)?required.flatMap(rule=>{
+        const match=typeof rule==='string'&&rule.trim().match(/^rr\/game\s+(.+)$/);
+        return match?[match[1]]:[];
+      }):[];
+      for(const [ordinal,item] of items.entries()){
+        if(item?.definition?.kind!=='Map')continue;
+        if(full()){skipped++;break;}
+        remaining--;
+        try{
+          const {path}=await mapFile(get,prefix,item);
+          const entry=Object.freeze({key:String(nextKey++),id:item.identifier,packId,packName,
+            name:label(item.metadata?.name,packName),version:info.version,gameRules,source,
+            file:handle.name,providerPath:prefix?location+'/'+prefix.slice(0,-1):location});
+          entries.push(entry);
+          choices.set(entry,{handle,prefix,path,ordinal,entry});
+        }catch{skipped++;}
+      }
+    }
+    async function walk(dir,source,parent='',depth=0){
+      for await(const child of dir.values?dir.values():dir.entries()){
+        const handle=Array.isArray(child)?child[1]:child;
+        if(full()){skipped++;break;}
+        remaining--;
+        const name=handle.name;
+        if(/^(\.git|__MACOSX)$/i.test(name))continue;
+        const location=parent+name;
+        try{
+          if(handle.kind==='directory'){
+            if(!await optional(()=>handle.getFileHandle('Info.json'))){
+              if(depth<2)await walk(handle,source,location+'/',depth+1);
+              continue;
+            }
+          }else if(!/\.zip$/i.test(name))continue;
+          const {prefixes,get}=await provider(handle);
+          for(const prefix of prefixes){
+            if(full()){skipped++;break;}
+            remaining--;
+            try{await index(handle,get,prefix,source,location);}
+            catch{skipped++;}
+          }
+        }catch{skipped++;}
+      }
+    }
+    for(const source of ['ModDev','Mods']){
+      const root=await optional(()=>home.getDirectoryHandle(source));
+      if(root){found=true;await walk(root,source);}
+    }
+    if(!found)throw new DOMException('Missing ModDev or Mods','NotFoundError');
+    return {entries,skipped,async read(entry,primary=false){
+      check(choices.has(entry));
+      return read(choices.get(entry),primary);
+    }};
+  }
+  globalThis.BrowserCatalog={scan};
+})();
+// Persist only the three directories the editor reads, and only on request.
+// Never save a parent directory, mod metadata, map contents or a project here.
+(() => {
+  'use strict';
+  const available=!Basegame.desktop&&globalThis.isSecureContext&&typeof globalThis.showDirectoryPicker==='function';
+  const key='bmr.relay-builder.folders',read={mode:'read'};
+  const names={mods:['ModDev','Mods'],game:['terrain']};
+  const handles={},permissions={},issues={};
+  let remember=false,storageIssue=false;
+  if(available)try{remember=localStorage.getItem(key)==='1';}catch{}
+  function store(action){
+    return new Promise((resolve,reject)=>{
+      const open=indexedDB.open(key,1);
+      open.onupgradeneeded=()=>open.result.createObjectStore('folders');
+      open.onerror=open.onblocked=()=>reject(Error('Storage unavailable'));
+      open.onsuccess=()=>{
+        const db=open.result;
+        try{
+          const tx=db.transaction('folders',action==='get'?'readonly':'readwrite');
+          const folders=tx.objectStore('folders');
+          const op=action==='get'?folders.get('directories'):action==='save'?folders.put(handles,'directories'):folders.clear();
+          tx.oncomplete=()=>resolve(op.result);
+          tx.onabort=()=>reject(tx.error);
+        }catch(error){reject(error);}
+        finally{db.close();}
+      };
+    });
+  }
+  async function persist(value){
+    const previous=remember;
+    remember=value;storageIssue=false;
+    if(!value&&!previous)return;
+    try{
+      if(value){
+        localStorage.setItem(key,'1');
+        await store('save');
+      }else{
+        await store('clear');
+        localStorage.removeItem(key);
+      }
+    }catch{
+      storageIssue=true;
+      if(value){
+        remember=false;
+        try{localStorage.removeItem(key);}catch{}
+        if(previous)try{await store('clear');}catch{remember=true;}
+      }else remember=true;
+    }
+  }
+  function group(role){
+    return names[role].map(name=>handles[name]).filter(Boolean);
+  }
+  async function scan(folders){
+    const catalog=await BrowserCatalog.scan({getDirectoryHandle:name=>folders[name]});
+    InstalledMods.useBrowser(catalog);
+  }
+  async function load(role,source){
+    if(role==='mods')await scan(source);
+    else await Basegame.loadDirectory(source.terrain);
+    permissions[role]='granted';
+    delete issues[role];
+  }
+  async function reconnect(role,prompt){
+    try{
+      for(const handle of group(role)){
+        let state=await handle.queryPermission(read);
+        if(state==='prompt'&&prompt){
+          // A second prompt may need a new user gesture.
+          state=await handle.requestPermission(read);
+          prompt=false;
+        }
+        if(state!=='granted'){
+          permissions[role]=state;
+          return;
+        }
+      }
+      await load(role,handles);
+    }catch{
+      permissions[role]='denied';
+      issues[role]='stale';
+    }
+  }
+  async function restore(){
+    try{
+      const saved=await store('get');
+      for(const name of [...names.mods,...names.game]){
+        const dir=saved?.[name];
+        if(dir?.kind==='directory'&&dir.name===(name==='terrain'?'nc-bryson-terrain':name))handles[name]=dir;
+      }
+      if(!Object.keys(handles).length){await persist(false);return;}
+      await Promise.all(Object.keys(names).filter(role=>group(role).length).map(role=>reconnect(role,false)));
+    }catch{storageIssue=true;}
+  }
+  async function choose(role){
+    if(permissions[role]==='prompt'){
+      await reconnect(role,true);
+      return permissions[role]==='granted';
+    }
+    const next={};
+    try{
+      const options={...read,id:'bmr-railroader-'+role};
+      if(role==='mods')options.startIn='documents';
+      const root=await showDirectoryPicker(options);
+      if(role==='mods'){
+        for(const name of names.mods){
+          try{next[name]=await root.getDirectoryHandle(name);}
+          catch(error){if(error.name!=='NotFoundError')throw error;}
+        }
+      }else next.terrain=await Basegame.terrainDirectory(root);
+      // Do not replace a working connection if the user cancels or picks a wrong folder.
+      await load(role,next);
+    }catch(error){
+      if(error.name!=='AbortError')issues[role]=error.name==='NotAllowedError'?'denied':'wrong';
+      return false;
+    }
+    for(const name of names[role])delete handles[name];
+    Object.assign(handles,next);
+    if(remember)await persist(true);
+    return true;
+  }
+  async function refresh(){
+    try{await load('mods',handles);}
+    catch{
+      issues.mods='stale';
+      permissions.mods='denied';
+      InstalledMods.useBrowser(null);
+      return false;
+    }
+    return true;
+  }
+  async function forget(){
+    if(remember)await persist(false);
+    if(permissions.game==='granted')Basegame.clear();
+    for(const name of Object.keys(handles))delete handles[name];
+    for(const role of Object.keys(names)){delete issues[role];delete permissions[role];}
+    InstalledMods.useBrowser(null);
+  }
+  function render(s){
+    const $=id=>document.getElementById(id);
+    const panel=$('folderSetup');
+    panel.hidden=!available||!!s.demo||!!(s.host&&s.peer);
+    if(panel.hidden)return;
+    for(const role of Object.keys(names)){
+      const mods=role==='mods',state=permissions[role],issue=issues[role];
+      const button=$(mods?'connectMods':'connectGame'),status=$(role+'FolderStatus');
+      const title=mods?L('Modmappe','Mods folder'):L('Spillmappe','Game folder');
+      const path=mods?L('Dokumenter','Documents')+' / Railroader':'… / steamapps / common / Railroader';
+      button.querySelector('span').textContent=state==='prompt'?L('Gi tilgang','Allow access'):
+        state==='granted'?L('Bytt mappe','Change folder'):L('Velg mappe','Choose folder');
+      button.setAttribute('aria-label',title+' · '+button.querySelector('span').textContent);
+      $(role+'FolderLabel').textContent=title;
+      status.classList.toggle('issue',!!issue||state==='denied');
+      status.textContent=issue==='wrong'?L('Velg riktig mappe. ','Check the folder. ')+path:
+        issue==='stale'?L('Fant ikke mappen. Velg den på nytt.','Folder unavailable. Select it again.'):
+        state==='denied'||issue==='denied'?L('Ingen lesetilgang. Velg mappen på nytt.','Read access denied. Select the folder again.'):
+        state==='prompt'?L('Bekreft lesetilgang.','Confirm read access.'):
+        state==='granted'?'✓ '+(mods?group(role).map(dir=>dir.name).join(' + '):L('Grunnkart og terreng','Base map and terrain')):path;
+    }
+    $('rememberFolders').checked=remember;
+    $('rememberLabel').textContent=L('Husk mappene i denne nettleseren','Remember folders in this browser');
+    $('forgetFolders').textContent=L('Glem mapper','Forget folders');
+    $('forgetFolders').hidden=!remember&&!Object.keys(handles).length;
+    $('folderPrivacy').textContent=storageIssue?L('Kunne ikke oppdatere lagrede mapper. Sjekk nettleserens nettsteddata og tillatelser.','Could not update saved folders. Check site data and permissions in your browser.'):
+      remember?L('Bare mappereferanser lagres lokalt. Du kan trekke tilbake lesetilgang i nettleseren.','Only folder references are saved locally. Revoke read access in your browser settings.'):
+      L('Kun lesetilgang. Filene blir på enheten.','Read access only. Your files stay on this device.');
+    $('folderPrivacy').classList.toggle('issue',storageIssue);
+  }
+  globalThis.BrowserFolders={available,choose,restore,refresh,persist,forget,render,get remembered(){return remember;}};
 })();
 // Share one metadata snapshot between the two selectors and the layer resolver.
 // Only an explicit selection can request a pack's existing Relay source as text.
@@ -3298,7 +3704,18 @@ func bmrTurntableInUse(data, changed) {
     const working=entries.filter(e=>e.source==='ModDev');
     return {entries,host:{entries:working,groups:groups(working)},peer:{entries,groups:groups(entries)}};
   }
-  let snapshot=null,pending=null;
+  let snapshot=null,pending=null,browser=null;
+  const active=()=>Basegame.desktop||!!browser;
+  function setSnapshot(data){
+    if(!Array.isArray(data?.entries))throw Error('Invalid mod catalog');
+    const entries=data.entries.filter(clean);
+    snapshot={...catalog(entries),skipped:(data.skipped||0)+data.entries.length-entries.length};
+  }
+  function useBrowser(data){
+    if(Basegame.desktop)return;
+    if(data)setSnapshot(data);else snapshot=null;
+    browser=data;
+  }
   const request=async endpoint=>{
     const response=await fetch('/layers/'+endpoint,{cache:'no-store',credentials:'omit'});
     if(!response.ok)throw Error('Map resource unavailable');
@@ -3307,28 +3724,30 @@ func bmrTurntableInUse(data, changed) {
   function refresh(){
     if(!Basegame.desktop)return Promise.resolve();
     if(pending)return pending;
-    pending=request('index.json').then(r=>r.json()).then(data=>{
-      if(!Array.isArray(data?.entries))throw Error('Invalid mod catalog');
-      const entries=data.entries.filter(clean);
-      snapshot={...catalog(entries),skipped:(data.skipped||0)+data.entries.length-entries.length};
-    }).catch(()=>{snapshot={...catalog([]),failed:true};}).finally(()=>{pending=null;});
+    pending=request('index.json').then(r=>r.json()).then(setSnapshot)
+      .catch(()=>{snapshot={...catalog([]),failed:true};}).finally(()=>{pending=null;});
     return pending;
   }
   async function list(role='peer'){
-    if(!Basegame.desktop)return [];
+    if(!active())return [];
     if(!snapshot||pending)await refresh();
     if(snapshot.failed)throw Error('Map catalog unavailable');
     return snapshot[role].entries;
   }
   async function load(entry,primary){
-    if(!Basegame.desktop||!clean(entry)||!snapshot?.entries.includes(entry))throw Error('Unknown map');
-    const res=await request((primary?'selected/':'')+entry.key+'.json');
-    const data=await res.arrayBuffer();
-    const pack=JSON.parse(new TextDecoder().decode(data));
+    if(!active()||!clean(entry)||!snapshot?.entries.includes(entry))throw Error('Unknown map');
+    let pack;
+    if(browser)pack=await browser.read(entry,primary);
+    else{
+      const res=await request((primary?'selected/':'')+entry.key+'.json');
+      const data=await res.arrayBuffer();
+      pack=JSON.parse(new TextDecoder().decode(data));
+      pack.size=data.byteLength;
+    }
     if(pack?.info?.identifier!==entry.packId||pack.info.version!==entry.version||
        MapLayers.mapId(pack)!==entry.id||pack.source!==entry.source||
        !pack.map||typeof pack.map!=='object'||Array.isArray(pack.map))throw Error('Map changed');
-    return {...pack,size:data.byteLength};
+    return pack;
   }
   async function select(key,role){
     try{
@@ -3342,9 +3761,16 @@ func bmrTurntableInUse(data, changed) {
     }
   }
   function render(s,busy){
-    if(!Basegame.desktop)return;
     const $=id=>document.getElementById(id);
     const ready=s.host&&s.peer,bar=$('catalogBar'),status=$('catalogStatus'),button=$('refreshMods');
+    if(!active()){
+      bar.hidden=true;
+      for(const id of ['host','peer']){
+        const el=$(id+'Installed');
+        if(el){el.hidden=true;el.replaceChildren();$(id).classList.remove('fromList');}
+      }
+      return;
+    }
     bar.hidden=!!s.demo||!!ready&&!$('packs').classList.contains('change');
     button.querySelector('span').textContent=tr('Oppdater','Refresh');
     button.title=tr('Søk på nytt i ModDev og Mods','Scan ModDev and Mods again');
@@ -3397,7 +3823,7 @@ func bmrTurntableInUse(data, changed) {
       el.title=choice?el.selectedOptions[0].title:prompt;
     }
   }
-  globalThis.InstalledMods={groups,refresh,list,select,render,read:entry=>load(entry,false),
+  globalThis.InstalledMods={groups,refresh,list,select,render,useBrowser,get active(){return active();},read:entry=>load(entry,false),
     get snapshot(){return snapshot;},get scanning(){return !!pending;}};
 })();
 (() => {
@@ -3670,7 +4096,7 @@ func bmrTurntableInUse(data, changed) {
   function discover(s,manual=null){
     if(s.demo||!s.host||!s.peer)
       return Promise.resolve({layers:manual?[manual]:[],issues:[]});
-    return resolve([s.peer,s.host],s.base,Basegame.desktop?InstalledMods:null,manual);
+    return resolve([s.peer,s.host],s.base,Basegame.desktop||globalThis.InstalledMods?.active?InstalledMods:null,manual);
   }
   function stack(s,mode=s.mode){
     if(mode==='track'&&s.fileMap)return empty();
@@ -6251,7 +6677,8 @@ func bmrTurntableInUse(data, changed) {
     write('new',s.demo?L('Bruk egne modder','Use my own mods'):L('Nytt prosjekt','New project'));
     write('sourceTitle',!ready?L('Velg to kartmodder','Choose two map mods'):s.demo?L('Modder i eksemplet','Example mods'):L('Kartmodder','Map mods'));
     write('sourceHint',!ready?L('Åpne en ZIP eller mappe for hver mod. Filene leses lokalt og blir ikke endret.','Open a ZIP or folder for each mod. Your files stay on this device and are never changed.'):s.demo?L('Du arbeider i et eksempel. Velg «Bruk egne modder» når du er klar.','You’re editing an example. Choose “Use my own mods” when you’re ready.'):'');
-    if(!ready&&Basegame.desktop)write('sourceHint',L('Velg arbeidskopien fra ModDev og nabomodden fra ModDev eller Mods. Programmet henter tilgjengelige kartlag automatisk.','Choose your working copy from ModDev and the other mod from ModDev or Mods. The editor loads available map layers automatically.'));
+    if(!ready&&InstalledMods.active)write('sourceHint',L('Velg din mod fra ModDev og nabomodden fra ModDev eller Mods. Kartlag hentes automatisk.','Choose your mod from ModDev and the other from ModDev or Mods. Map layers load automatically.'));
+    else if(!ready&&BrowserFolders.available)write('sourceHint',L('Velg begge Railroader-mappene før du velger modder. Du kan også åpne hver mod manuelt.','Choose both Railroader folders before selecting your mods, or open each mod manually.'));
     $('swapMods').hidden=!ready||!!s.demo;
     $('swapMods').setAttribute('aria-expanded',String($('packs').classList.contains('change')));
     write('swapMods',$('packs').classList.contains('change')?L('Lukk','Close'):L('Bytt','Change'));
@@ -6632,12 +7059,12 @@ func bmrTurntableInUse(data, changed) {
   $('helpbtn').onclick=()=>{
     const body=node('div');
     const topics=[
-      L('Velg «Bruk egne modder» hvis du er i et eksempel. Under «Din mod» velger du arbeidskopien som skal få patchen. I Windows hentes den fra ModDev. «Nabomod» viser både ModDev og Mods. «Oppdater» søker etter modder på nytt. Du kan også åpne en ZIP-fil eller mappe. Kartet åpnes når du har valgt begge moddene.','In an example, choose “Use my own mods”. Under “Your mod”, select the working copy that will receive the patch. On Windows this list shows maps from ModDev. “Other mod” lists maps from both ModDev and Mods. Refresh scans the folders again. You can also open a ZIP or folder. The map opens when you select the second mod.'),
+      L('Velg «Bruk egne modder» hvis du er i et eksempel. Under «Din mod» velger du arbeidskopien som skal få patchen. Listen viser bare ModDev. «Nabomod» viser både ModDev og Mods. «Oppdater» søker etter modder på nytt. Du kan også åpne en ZIP-fil eller mappe. Kartet åpnes når du har valgt begge moddene.','In an example, choose “Use my own mods”. Under “Your mod”, select the working copy that will receive the patch. This list only shows maps from ModDev. “Other mod” lists maps from both ModDev and Mods. Refresh scans the folders again. You can also open a ZIP or folder. The map opens when you select the second mod.'),
       L('Den stiplede grenen følger med sporvekselen. Vil du bytte gren, bruk «Velg gren i kartet». Dra den gule vekselen til et annet spor og slipp når sporet lyser grønt. Det gamle sporet får en vanlig skjøt der vekselen sto. Hold Alt for å flytte uten å koble om.','The dashed branch moves with the turnout. To change it, use “Pick branch on map”. Drag the yellow turnout onto another track and release when the track turns green. A plain joint connects the old track where the turnout stood. Hold Alt to move without reconnecting.'),
-      L('Windows-appen finner grunnkartet og terrenget via Steam. Bruk «Terreng» for å vise eller skjule terrenget. I nettleseren velger du «Velg grunnkart og terreng» før du åpner moddene. Åpne hele mappen Railroader_Data/StreamingAssets/AssetPacksCore/nc-bryson-terrain.','The Windows app finds the base map and terrain through Steam. Use Terrain to show or hide it. In the browser, use “Choose base map and terrain” before opening the mods. Select the entire Railroader_Data/StreamingAssets/AssetPacksCore/nc-bryson-terrain folder.'),
+      L('I Edge eller Chrome velger du først Dokumenter / Railroader og deretter spillmappen i Steam. Kryss av for «Husk mappene» for å finne dem igjen neste gang. Nettleseren kan be om lesetilgang på nytt. Hvis du åpner filene manuelt, velg nc-bryson-terrain under Railroader_Data/StreamingAssets/AssetPacksCore. Windows-appen finner mappene selv.','In Edge or Chrome, select Documents / Railroader and the Steam game folder. Choose Remember folders to scan them on your next visit. The browser may ask for read access again. For manual setup, choose nc-bryson-terrain under Railroader_Data/StreamingAssets/AssetPacksCore. The Windows app finds these folders automatically.'),
       L('Dra en sporlinje for å flytte begge endepunktene. Dra et punkt for å flytte de tilkoblede sporendene.','Drag a line to move both ends. Drag a point to move the connected track ends.'),
       L('Dra i et tomt område for å panorere. Hold Skift for å panorere over spor. Zoom med musehjulet. Når kartet har fokus, flytter piltastene utvalget 0,1 m og Skift + pil flytter det 1 m. Esc avbryter mens du drar. Ctrl+Z angrer siste endring.','Drag empty space to pan, or hold Shift to pan over track. Scroll to zoom. When the map has focus, press an arrow key to move the selection 0.1 m or Shift + arrow to move it 1 m. Esc cancels a drag. Ctrl+Z undoes the last edit.'),
-      L('Grå punkter er låst. Windows-programmet finner kartlag som WLC Yard i ModDev og Mods. Trykk på laget for detaljer. Under Kartgrunnlag og import kan du velge et annet lag eller åpne et komplett kart.','Grey points are locked. The Windows app finds layers such as WLC Yard in ModDev and Mods. Click the layer for details. Use Map sources and import to choose a layer manually or open a complete map.'),
+      L('Grå punkter er låst. Programmet finner kartlag som WLC Yard i ModDev og Mods. Trykk på laget for detaljer. Under Kartgrunnlag og import kan du velge et annet lag eller åpne et komplett kart.','Grey points are locked. The editor finds layers such as WLC Yard in ModDev and Mods. Click the layer for details. Use Map sources and import to choose a layer manually or open a complete map.'),
       L('Under «Objekter» kan du dra den grønne markøren eller angi koordinatene. Bruk «Bakgrunnsspor» for å vise spor fra et ekstra kartlag. Eksporter spor for seg og objekter sammen med veier og masker.','In Objects, drag the green marker or enter coordinates. Use Background track to show track from another layer. Export objects, roads and masks together. Export track separately.'),
       L('Velg ett unikt kjennetegn fra hver mod. Se over Data.rl og Info.json før du eksporterer. Har modden allerede en Data.rl, fletter du inn funksjonene fra Relay-helpers.txt i den.','Pick one unique marker from each mod. Review Data.rl and Info.json before exporting. If your mod already has a Data.rl file, merge the functions from Relay-helpers.txt into it.'),
       L('Kartet viser rette linjer mellom kjente punkter. Kontroller kurver, høyder, sporveksler, industrispenn og klaring i en egen testprofil. Lagre prosjektet før du lukker vinduet.','The map draws straight lines between known points. Verify curves, elevations, turnouts, industry spans and clearance in an isolated game profile. Save the project before you close the window.')
@@ -6697,8 +7124,40 @@ func bmrTurntableInUse(data, changed) {
   $('swapMods').onclick=()=>{
     $('packs').classList.toggle('change');Guidance.setup(s,true);InstalledMods.render(s,busy);
   };
+  async function folders(action){
+    if(!projectReady()||action!=='refresh'&&(s.demo||s.host&&s.peer))return;
+    projectBusy(true);
+    const note=action==='refresh'?$('catalogStatus'):$('folderPrivacy');
+    note.textContent=L('Leser mapper …','Reading folders…');
+    try{
+      if(action==='refresh'){
+        if(!await BrowserFolders.refresh())showNotice(L('Velg modmappen på nytt i et nytt prosjekt.','Select the mods folder again in a new project.'));
+        else ProjectLog.catalog();
+        return;
+      }
+      if(action==='remember'){await BrowserFolders.persist($('rememberFolders').checked);return;}
+      if(action==='restore')await BrowserFolders.restore();
+      else if(action==='forget')await BrowserFolders.forget();
+      else if(!await BrowserFolders.choose(action))return;
+      if(action==='mods'||action==='forget'){
+        for(const role of ['host','peer'])if(s[role]?.installed)s[role]=null;
+      }
+      s.base=Basegame.pack;s.rail=null;
+      ProjectLog.start(s);render();
+    }catch(error){
+      Diagnostics.failure('folders.failed',error);
+      showNotice(L('Kunne ikke lese mappene. Prøv igjen eller åpne filene manuelt.','Could not read folders. Try again or open files manually.'));
+    }finally{
+      projectBusy(false);BrowserFolders.render(s);
+    }
+  }
+  $('connectMods').onclick=()=>folders('mods');
+  $('connectGame').onclick=()=>folders('game');
+  $('rememberFolders').onchange=()=>folders('remember');
+  $('forgetFolders').onclick=()=>folders('forget');
   async function refreshMods(){
-    if(busy||!Basegame.desktop||InstalledMods.scanning)return;
+    if(busy||InstalledMods.scanning)return;
+    if(!Basegame.desktop)return folders('refresh');
     const scan=InstalledMods.refresh();
     InstalledMods.render(s,busy);
     await scan;ProjectLog.catalog();
@@ -6760,7 +7219,7 @@ func bmrTurntableInUse(data, changed) {
   for(const id of ['host','peer']){
     const card=$(id);
     card.innerHTML='<div class="line"><b></b><div class="grow"></div><button>'+icon('file')+'ZIP</button><button>'+icon('folder')+'<span></span></button></div><p class="purpose"></p><strong></strong><small></small>';
-    if(Basegame.desktop){
+    if(Basegame.desktop||BrowserFolders.available){
       const select=node('select',null,'installed');
       select.id=id+'Installed';
       select.onchange=()=>{if(select.value)read(id,null,select.value);};
@@ -6821,7 +7280,7 @@ func bmrTurntableInUse(data, changed) {
     const state=s;busy=true;
     const source=key!==null?'installed':files?.length===1&&/\.zip$/i.test(files[0].name)?'zip':'files';
     Diagnostics.info('import.start',{role:id,source});$('status').textContent=L('Leser …','Reading …');
-    if(Basegame.desktop){
+    if(InstalledMods.active){
       $('refreshMods').disabled=true;
       for(const role of ['host','peer'])$(role+'Installed').disabled=true;
       if(!s.host||!s.peer)$('loadNote').textContent=$('status').textContent;
@@ -6909,6 +7368,7 @@ func bmrTurntableInUse(data, changed) {
     $('project').textContent=s.demo==='scene'?L('Veier og masker','Roads and masks'):s.demo?(s.demo==='truck'?'Whittier · Sawmill':'East Whittier · Sugarmill'):s.host?.info.name||s.host?.info.identifier||L('Nytt prosjekt','New project');
     packCard('host');packCard('peer');
     $('loadNote').classList.remove('issue');Guidance.setup(s,keep);Basegame.render(s);InstalledMods.render(s,busy);
+    BrowserFolders.render(s);
     const prop=s.mode==='prop';
     if(s.rail){s.rail.picking=false;s.rail.rejection=null;}
     $('counts').textContent=s.host&&s.peer?s.items.length+L(' flyttbare elementer',' movable items'):L('Velg to forskjellige modder.','Choose two different mods.');
@@ -7116,5 +7576,7 @@ func bmrTurntableInUse(data, changed) {
       s.mode='track';start('');
     }).catch(error=>{Diagnostics.failure('startup.failed',error);showNotice(error.message);console.error(error);})
       .finally(()=>document.body.classList.remove('starting'));
+  }else if(BrowserFolders.remembered&&location.hash!=='#truck'){
+    s.mode='track';start('');folders('restore');
   }else start(location.hash==='#truck'?'truck':'mill');
 })();</script></body></html>
