@@ -1,0 +1,9 @@
+# Local Relay Patch Builder projects, logs and draft exports
+*.bmrproj
+Diagnostics.log
+RelayPatchBuilder-*.log
+Relay-*-draft.zip
+
+# Publish only the standalone editor in this directory.
+/tools/relay-patch-builder/*
+!/tools/relay-patch-builder/index.html
