@@ -21,6 +21,12 @@
   <script src="assets-view.js" defer></script>
   <script src="navigation.js?v=1" defer></script>
   <style>#asset-view{width:100%;border:0;display:block;height:calc(100dvh - 7rem);min-height:520px}body:has(#asset-view:not([hidden]))>footer{display:none}</style>
+  <style>
+    #new-year-2027 { margin-top: 1.5rem; padding: clamp(1rem, 2.5vw, 2rem); border: 1px solid var(--accent-line); border-left: 4px solid var(--gold); border-radius: 11px; background: var(--tint); }
+    #new-year-2027 h2 { margin: .4rem 0 .85rem; }
+    #new-year-2027 p:not(.kicker) { max-width: 76ch; color: var(--copy); margin-top: .65rem; }
+    #new-year-2027 strong { color: var(--heading); }
+  </style>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -46,6 +52,17 @@
   </header>
   <iframe id="asset-view" title="Asset Catalogue" hidden></iframe>
   <main id="content">
+    <aside class="wrap" id="new-year-2027" aria-labelledby="new-year-title">
+      <p class="kicker">A message from the team · <time datetime="2026-12-31">31 December 2026</time></p>
+      <h2 id="new-year-title">🎆 Happy New Year from BMR Modding! 🐻🚂</h2>
+      <p>As 2026 comes to a close, we want to thank everyone who has been part of our journey this year.</p>
+      <p>To our fellow modders, testers and everyone who has downloaded our mods, shared feedback, reported bugs or simply enjoyed what we've created: thank you for being part of this community!</p>
+      <p>We've spent countless hours building, testing and occasionally wondering why something that worked five minutes ago suddenly doesn't. 😅</p>
+      <p>We're looking forward to sharing more of our projects with you in 2027.</p>
+      <p>May the new year bring good health, happiness, green signals and plenty of time for the things you enjoy.</p>
+      <p><strong>Happy New Year, and see you down the line!</strong></p>
+      <p>With best wishes,<br><strong>The BMR Modding Team</strong></p>
+    </aside>
     <div class="wrap catalogue">
       <div class="browse">
         <div class="collection">
