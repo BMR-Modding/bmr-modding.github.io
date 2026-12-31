@@ -70,24 +70,20 @@ img { display: block; width: 100%; height: auto }
 header { background: var(--pine); color: #fff9ec; border-bottom: 3px solid var(--gold) }
 .masthead, .footer-inner, .browse, .collection, nav, .brand, nav a, .search { display: flex; align-items: center }
 .masthead, .footer-inner, .browse { justify-content: space-between }
-.masthead { min-height: 7rem; padding-block: .9rem; gap: 1.25rem }
-.brand { gap: 1.5rem; font: 700 clamp(1.75rem, 2.55vw, 2.625rem)/1.1 var(--serif); letter-spacing: -.028em; text-decoration: none }
+.masthead { min-height: 6.15rem; padding-block: .9rem; gap: 1.25rem }
+.brand { gap: .85rem; font: 700 1.55rem/1.1 var(--serif); letter-spacing: -.028em; text-decoration: none }
 .brand, .brand:hover { color: var(--pale) }
-.brand img { width: 9rem; height: 4.5rem; object-fit: contain }
-.brand span { padding-left: 1.5rem; border-left: 1px solid #d1a65166 }
+.brand img { width: 7.9rem; object-fit: contain }
+.brand span { padding-left: .85rem; border-left: 1px solid #d1a65166 }
 .brand small { display: block; color: #e0b965; font: 700 .75rem/1.3 "Segoe UI",Arial,sans-serif; text-transform: uppercase; letter-spacing: .17em; margin-bottom: .25rem }
-nav { gap: .55rem; font-size: .95rem }
-nav a { gap: .5rem; min-height: 2.8rem; padding: .55rem .9rem; white-space: nowrap; border-radius: .45rem; color: inherit; text-decoration: none; font-weight: 600 }
+nav { gap: .24rem; font-size: .95rem }
+nav a { gap: .5rem; min-height: 2.8rem; padding: .55rem .63rem; white-space: nowrap; border-radius: .45rem; color: inherit; text-decoration: none; font-weight: 600 }
 nav a:hover { background: #ffffff17; color: var(--pale) }
 nav a[aria-current] { box-shadow: inset 0 0 0 1px #e5bc69a8; color: var(--pale) }
+nav .bug-link { color: var(--pale); border: 1px solid #d1a65188 }
+nav .bug-link[aria-current] { background: var(--pale); color: var(--pine) }
 nav .discord { background: var(--gold); color: var(--pine); font-weight: 700 }
 nav .discord:hover, nav .discord:focus-visible { background: var(--pale); color: var(--pine) }
-@media (min-width: 75.01rem) {
-  .brand { gap: 1rem; font-size: clamp(1.75rem, 2.28vw, 2.3rem) }
-  .brand span { padding-left: 1rem }
-  nav { gap: .32rem }
-  nav a { padding-inline: .72rem }
-}
 .footer-inner { flex-wrap: wrap; gap: .35rem 2rem; margin-top: 2.75rem; padding-block: 1.3rem; border-top: 1px solid var(--rule); font-size: .875rem; color: var(--dim) }
 
 .browse { padding-block: 2.25rem 1.4rem; gap: 1.25rem }
@@ -163,16 +159,13 @@ output { display: block; color: var(--ochre); font-size: clamp(1.45rem, 3vw, 2re
 
 @media (max-width: 85rem) {
   .wrap { width: calc(100% - 3.5rem) }
-  .masthead { min-height: 6.15rem }
-  .brand img { width: 7.9rem; height: auto }
-  .brand { gap: 1rem }
+  .masthead { flex-direction: column; padding-block: .6rem; gap: .4rem }
+  .brand { gap: 1rem; font-size: clamp(1.75rem, 2.28vw, 2.3rem) }
   .brand span { padding-left: 1rem }
-  nav { gap: .25rem }
-  nav a { padding-inline: .75rem }
   .library, .stops { gap: 1rem }
   .library article > :not(.photo) { margin-inline: 1rem }
 }
-@media (max-width: 88rem) {
+@media (max-width: 65rem), (min-width: 85.01rem) and (max-width: 93.49rem) {
   nav svg { display: none }
 }
 @media (max-width: 60rem) {
@@ -181,26 +174,20 @@ output { display: block; color: var(--ochre); font-size: clamp(1.45rem, 3vw, 2re
   .brand img { width: 6.4rem }
   .brand { font-size: 1.48rem }
   .brand small { font-size: .7rem; letter-spacing: .12em }
-  nav a { padding-inline: .6rem }
   .library { grid-template-columns: repeat(2, minmax(0,1fr)) }
   .browse { padding-block: 1.5rem 1.1rem }
   .search { width: 46% }
   kbd { display: none }
 }
-@media (max-width: 75rem) {
-  .masthead { flex-direction: column; padding-block: 1rem .75rem; gap: .8rem }
-  nav svg { display: block }
-}
-@media (max-width: 48rem) {
-  nav svg { display: none }
+@media (min-width: 46.01rem) and (max-width: 65rem) {
+  nav a { padding-inline: .45rem; font-size: .9rem }
 }
 @media (max-width: 46rem) {
-  .masthead { align-items: stretch }
+  .masthead { align-items: stretch; gap: .5rem }
   .browse { flex-direction: column; align-items: stretch; gap: 1rem }
   .brand { justify-content: center; gap: .75rem }
   .brand img { width: 5.5rem }
   .brand span { padding-left: .75rem }
-  nav { justify-content: center; gap: .75rem }
   .browse, .inner { padding-top: 1.25rem }
   .search { width: 100% }
   .stops, .calculator { grid-template-columns: minmax(0, 1fr) }
@@ -214,9 +201,7 @@ output { display: block; color: var(--ochre); font-size: clamp(1.45rem, 3vw, 2re
   .brand span { padding-left: .6rem }
   .brand small { font-size: .65rem; letter-spacing: .08em }
   .brand img { width: clamp(4.3rem, 21vw, 5.5rem) }
-  nav { justify-content: space-between; gap: 0; font-size: .9rem }
-  nav a { padding-inline: .6rem }
-  nav svg { display: none }
+  nav { font-size: .9rem }
   .library { grid-template-columns: minmax(0,1fr) }
   .collection { gap: .5rem; flex-wrap: wrap }
   .collection h1 { font-size: clamp(1.28rem, 5.7vw, 1.55rem) }
@@ -229,7 +214,8 @@ output { display: block; color: var(--ochre); font-size: clamp(1.45rem, 3vw, 2re
   nav .long-label { display: none }
   nav a > span::first-letter { text-transform: uppercase }
   nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .3rem }
-  nav a { justify-content: center; padding-inline: .25rem }
+  nav a { justify-content: center; padding-inline: .12rem }
+  nav .bug-link { grid-column: span 2 }
 }
 .filters, .filters > div, .filters label, .actions { display: flex; align-items: center; gap: .65rem; flex-wrap: wrap }
 .filters, .actions { justify-content: space-between }

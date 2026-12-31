@@ -16,9 +16,9 @@
   <meta property="og:image" content="https://bmr-modding.com/assets/bear-mountain-railway.jpg">
   <meta property="og:image:alt" content="Bear Mountain Railway steam locomotives in the yard">
   <link rel="icon" type="image/png" href="./assets/bmr-round.png">
-  <link rel="stylesheet" href="./site.css?v=20261225">
-  <script src="assets-view.js?v=portal-1" defer></script>
-  <link rel="stylesheet" href="./portal.css">
+  <link rel="stylesheet" href="./site.css?v=compact-1">
+  <script src="./assets-view.js?v=portal-2" defer></script>
+  <link rel="stylesheet" href="./portal.css?v=compact-1">
   <script src="navigation.js?v=1" defer></script>
   <style>#asset-view{width:100%;border:0;display:block;height:calc(100dvh - 7rem);min-height:520px}body:has(#asset-view:not([hidden]))>footer{display:none}</style>
 </head>
@@ -35,8 +35,9 @@
         <a href="./railroader-news/"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20a2 2 0 0 0 2-2V4h14v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8h4m4 0h6m-6 4h6m-6 4h3"/></svg>News</a>
         <a href="./guide/"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span><span class="long-label">Switching </span>guide</span></a>
         <a href="./tools/"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m3 16 13-13 5 5-13 13-5-5Z M6.5 12.5l3 3m.5-6.5 2 2m1.5-5.5 3 3"/></svg>Map tools</a>
-        <a href="./#assets">Assets</a>
+        <a href="/catalogue/" data-assets-link><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/></svg>Assets</a>
         <a href="./manuals/"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM4 19a2 2 0 0 1 2-2h13M8 7h7M8 11h5"/></svg>Manuals</a>
+        <a class="bug-link" href="/report/">Report a bug</a>
         <a class="discord" href="https://discord.gg/bmr-modding" target="_blank" rel="noopener noreferrer" aria-label="Join Discord (official BMR server, opens in a new tab)">
           <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-8l-6 4v-4a3 3 0 0 1-1-2V7a3 3 0 0 1 3-3Z"/><path d="M8 11h.1m3.9 0h.1m3.9 0h.1" stroke-width="2.5"/></svg>
           <span><span class="long-label">Join </span>Discord</span>
@@ -48,85 +49,103 @@
   <main id="content">
     <aside class="wrap team-message" id="new-year-2027" aria-labelledby="new-year-title">
       <div class="announcement-copy">
-      <p class="kicker">A message from the team · <time datetime="2026-12-31">31 December 2026</time></p>
-      <h2 id="new-year-title">🎆 Happy New Year from BMR Modding! 🐻🚂</h2>
-      <a class="portal-jump" href="#portal-title">Explore BMR resources &#8595;</a>
-      <p>As 2026 comes to a close, we want to thank everyone who has been part of our journey this year.</p>
-      <p>To our fellow modders, testers and everyone who has downloaded our mods, shared feedback, reported bugs or simply enjoyed what we've created: thank you for being part of this community!</p>
-      <p>We've spent countless hours building, testing and occasionally wondering why something that worked five minutes ago suddenly doesn't. 😅</p>
-      <p>We're looking forward to sharing more of our projects with you in 2027.</p>
-      <p>May the new year bring good health, happiness, green signals and plenty of time for the things you enjoy.</p>
-      <p><strong>Happy New Year, and see you down the line!</strong></p>
-      <p>With best wishes,<br><strong>The BMR Modding Team</strong></p>
+        <p class="kicker">A message from the team · <time datetime="2026-12-31">31 December 2026</time></p>
+        <h2 id="new-year-title">🎆 Happy New Year from BMR Modding! 🐻🚂</h2>
+        <p>As 2026 comes to a close, we want to thank everyone who has been part of our journey this year.</p>
+        <details>
+          <summary><span>Read the full greeting</span><span>Show less</span></summary>
+          <p>To our fellow modders, testers and everyone who has downloaded our mods, shared feedback, reported bugs or simply enjoyed what we've created: thank you for being part of this community!</p>
+          <p>We've spent countless hours building, testing and occasionally wondering why something that worked five minutes ago suddenly doesn't. 😅</p>
+          <p>We're looking forward to sharing more of our projects with you in 2027.</p>
+          <p>May the new year bring good health, happiness, green signals and plenty of time for the things you enjoy.</p>
+          <p><strong>Happy New Year, and see you down the line!</strong></p>
+          <p>With best wishes,<br><strong>The BMR Modding Team</strong></p>
+        </details>
       </div>
       <img class="announcement-photo" src="./assets/bear-mountain-railway.jpg" alt="Steam locomotives in the Bear Mountain Railway yard" width="960" height="540" decoding="async">
     </aside>
     <section class="wrap portal" aria-labelledby="portal-title">
       <h1 id="portal-title">Explore BMR Modding</h1>
-      <p class="portal-intro">Mods, resources and tools for Railroader, built by the BMR community.</p>
+      <p class="portal-intro">Find Railroader mods, plan a switching move or build a map patch.</p>
       <div class="portal-grid" id="portal-links">
         <a class="portal-card" href="./mods/">
-          <img class="portal-image" src="./assets/portal/mods.svg" width="720" height="360" alt="" loading="lazy" decoding="async">
+          <span class="portal-art">
+            <img class="portal-image scene-mods" src="./assets/portal/railway-atlas.webp" width="1254" height="1254" alt="" decoding="async">
+          </span>
           <div class="portal-card-copy">
             <h2>Mods &amp; Downloads</h2>
-            <p>Find BMR releases on Nexus Mods. Filter by game edition, author or name.</p>
+            <p>Search by name, town or Nexus ID. Filter by game edition or uploader.</p>
             <span class="portal-cta">Browse mods <span aria-hidden="true">&#8594;</span></span>
           </div>
         </a>
-        <a class="portal-card" href="./#assets">
-          <img class="portal-image" src="./assets/portal/assets.svg" width="720" height="360" alt="" loading="lazy" decoding="async">
+        <a class="portal-card" href="/catalogue/" data-assets-link>
+          <span class="portal-art">
+            <img class="portal-image scene-assets" src="./assets/portal/railway-atlas.webp" width="1254" height="1254" alt="" decoding="async">
+          </span>
           <div class="portal-card-copy">
             <h2>Asset Catalogue</h2>
-            <p>Explore placeable buildings, machinery and scenery for the Map Editor.</p>
+            <p>Preview buildings, machinery and scenery. Save a parts list for the Map Editor.</p>
             <span class="portal-cta">Browse assets <span aria-hidden="true">&#8594;</span></span>
           </div>
         </a>
         <a class="portal-card" href="./railroader-news/">
-          <img class="portal-image" src="./assets/portal/news.svg" width="720" height="360" alt="" loading="lazy" decoding="async">
+          <span class="portal-art">
+            <img class="portal-image scene-news" src="./assets/portal/railway-atlas.webp" width="1254" height="1254" alt="" decoding="async">
+          </span>
           <div class="portal-card-copy">
             <h2>Railroader News</h2>
-            <p>Read the latest daily edition, game updates and community mod releases.</p>
+            <p>Catch up on game updates and new mods, or search past editions.</p>
             <span class="portal-cta">Read the news <span aria-hidden="true">&#8594;</span></span>
           </div>
         </a>
         <a class="portal-card" href="./guide/">
-          <img class="portal-image" src="./assets/portal/switching.svg" width="720" height="360" alt="" loading="lazy" decoding="async">
+          <span class="portal-art">
+            <img class="portal-image scene-switching" src="./assets/portal/railway-atlas.webp" width="1254" height="1254" alt="" decoding="async">
+          </span>
           <div class="portal-card-copy">
             <h2>Switching Guides</h2>
-            <p>Find switching maps, track names and freight instructions for BMR industries.</p>
+            <p>Check track names and find where to spot each car.</p>
             <span class="portal-cta">Open the guide <span aria-hidden="true">&#8594;</span></span>
           </div>
         </a>
         <a class="portal-card" href="./tools/">
-          <img class="portal-image" src="./assets/portal/tools.svg" width="720" height="360" alt="" loading="lazy" decoding="async">
+          <span class="portal-art">
+            <img class="portal-image scene-tools" src="./assets/portal/railway-atlas.webp" width="1254" height="1254" alt="" decoding="async">
+          </span>
           <div class="portal-card-copy">
             <h2>Map Tools</h2>
-            <p>Calculate prop rotations and find resources for building your railroad.</p>
+            <p>Calculate the angle for a prop and copy it into the Map Editor.</p>
             <span class="portal-cta">Open map tools <span aria-hidden="true">&#8594;</span></span>
           </div>
         </a>
         <a class="portal-card" href="./manuals/">
-          <img class="portal-image" src="./assets/portal/manuals.svg" width="720" height="360" alt="" loading="lazy" decoding="async">
+          <span class="portal-art">
+            <img class="portal-image scene-manuals" src="./assets/portal/railway-atlas.webp" width="1254" height="1254" alt="" decoding="async">
+          </span>
           <div class="portal-card-copy">
             <h2>Manuals &amp; Documentation</h2>
-            <p>Read the Whittier Lumber Company manual and Map Editor patch guide.</p>
+            <p>Run Whittier Lumber Company or learn how to create a map patch.</p>
             <span class="portal-cta">Read the manuals <span aria-hidden="true">&#8594;</span></span>
           </div>
         </a>
         <a class="portal-card" href="./report/">
-          <img class="portal-image" src="./assets/portal/support.svg" width="720" height="360" alt="" loading="lazy" decoding="async">
+          <span class="portal-art">
+            <img class="portal-image scene-support" src="./assets/portal/railway-atlas.webp" width="1254" height="1254" alt="" decoding="async">
+          </span>
           <div class="portal-card-copy">
             <h2>Report a Bug</h2>
-            <p>Send a private bug report to the BMR team. No GitHub account needed.</p>
-            <span class="portal-cta">Report an issue <span aria-hidden="true">&#8594;</span></span>
+            <p>Send BMR a private report with screenshots or logs. No GitHub account needed.</p>
+            <span class="portal-cta">Start a report <span aria-hidden="true">&#8594;</span></span>
           </div>
         </a>
         <a class="portal-card" href="https://discord.gg/bmr-modding" target="_blank" rel="noopener noreferrer">
-          <img class="portal-image" src="./assets/portal/community.svg" width="720" height="360" alt="" loading="lazy" decoding="async">
+          <span class="portal-art">
+            <img class="portal-image scene-community" src="./assets/portal/railway-atlas.webp" width="1254" height="1254" alt="" decoding="async">
+          </span>
           <div class="portal-card-copy">
             <h2>Discord &amp; Community</h2>
-            <p>Meet other railroaders, share ideas and follow BMR development.</p>
-            <span class="portal-cta">Join Discord <span aria-hidden="true">&#8594;</span></span>
+            <p>Talk with other players, ask for help and see what BMR is working on.</p>
+            <span class="portal-cta">Join Discord <span aria-hidden="true">&#8599;</span></span>
           </div>
         </a>
       </div>

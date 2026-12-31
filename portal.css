@@ -1,33 +1,56 @@
 /* The landing page shares the main site's light/dark palette. */
 .team-message {
-  display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  align-items: stretch; gap: clamp(1rem, 3vw, 2.5rem);
-  margin-top: 1.5rem; padding: clamp(1rem, 2.5vw, 2rem);
+  display: grid; grid-template-columns: minmax(0, 1fr) 34%; gap: 1.3rem;
+  margin-top: 1rem; overflow: hidden;
   border: 1px solid var(--accent-line); border-left: 4px solid var(--gold);
   border-radius: 11px; background: var(--tint);
 }
-.team-message h2 { margin: .45rem 0 .85rem; }
+.announcement-copy { padding: 1.2rem 0 1.2rem 1.45rem; align-self: center; }
+.team-message h2 { font-size: clamp(1.35rem, 2vw, 1.75rem); text-wrap: balance; margin: .45rem 0; }
 .team-message p:not(.kicker) { max-width: 76ch; color: var(--copy); margin-top: .65rem; }
 .team-message strong { color: var(--heading); }
-.announcement-photo { width: 100%; height: 100%; min-height: 14rem; object-fit: cover; border-radius: 8px; }
-.portal { padding-top: 2rem; }
-.portal-intro { margin: .55rem 0 1.4rem; color: var(--dim); }
-.portal-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.team-message summary {
+  width: fit-content; margin-top: .6rem; padding-block: .15rem;
+  cursor: pointer; color: var(--leaf); font-weight: 650; text-decoration: underline; text-underline-offset: .2em;
+}
+.team-message summary:hover { color: var(--ochre); }
+.team-message details:not([open]) summary span:last-child,
+.team-message details[open] summary span:first-child { display: none; }
+.announcement-photo { height: 0; min-height: 100%; object-fit: cover; object-position: 28% 55%; }
+.portal { padding-top: 1.25rem; }
+.portal-intro { margin: .4rem 0 1rem; color: var(--dim); }
+.portal-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
 .portal-card {
   display: flex; flex-direction: column; overflow: hidden; min-width: 0;
   border: 1px solid var(--rule); border-radius: 11px; background: var(--surface);
   color: var(--ink); text-decoration: none; box-shadow: 0 2px 4px #1734180b;
 }
 .portal-card:hover, .portal-card:focus-visible { color: var(--ink); border-color: var(--field-border); box-shadow: 0 5px 18px #17341820; }
-.portal-image { width: 100%; aspect-ratio: 16/8; object-fit: cover; background: var(--pine); }
-.portal-document { object-position: top; }
-.portal-jump { display: none; }
-.portal-logo { object-fit: contain; padding: 1rem; background: var(--pine); }
-.portal-card-copy { display: flex; flex-direction: column; flex: 1; padding: 1.15rem; gap: .55rem; }
-.portal-card h2 { font: 650 1.35rem/1.2 "Segoe UI", Arial, sans-serif; letter-spacing: -.02em; }
+/* Each cell in the two-column, four-row print has a narrow ink edge. */
+.portal-art { display: block; position: relative; overflow: hidden; aspect-ratio: 2; background: var(--pine); }
+.portal-image { position: absolute; width: 204%; height: 408%; left: -1%; top: -2%; }
+.scene-assets, .scene-switching, .scene-manuals, .scene-community { left: -103%; }
+.scene-news, .scene-switching { top: -104%; }
+.scene-tools, .scene-manuals { top: -206%; }
+.scene-support, .scene-community { top: -308%; }
+.portal-card-copy { display: flex; flex-direction: column; flex: 1; padding: 1rem; gap: .55rem; }
+.portal-card h2 { font: 650 1.22rem/1.2 "Segoe UI", Arial, sans-serif; letter-spacing: -.02em; }
 .portal-card p { color: var(--copy); }
 .portal-cta { display: flex; align-items: center; justify-content: space-between; gap: .4rem; margin-top: auto; padding-top: .7rem; color: var(--leaf); font-weight: 700; }
-.portal-card:hover .portal-cta { color: var(--ochre); }
-@media (max-width: 65rem) { .portal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 48rem) { .team-message { grid-template-columns: 1fr; } .announcement-photo { height: auto; min-height: 0; max-height: 14rem; } }
-@media (max-width: 36rem) { .team-message h2 { font-size: clamp(1.35rem, 5.8vw, 1.65rem); } .portal-jump { display: inline-block; font-weight: 600; } .portal-grid { grid-template-columns: 1fr; gap: 1rem; } .portal { padding-top: 1.6rem; } }
+.portal-card:hover .portal-cta, .portal-card:focus-visible .portal-cta { color: var(--ochre); }
+@media (max-width: 77.99rem) {
+  .portal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 65rem) {
+  .team-message { grid-template-columns: minmax(0, 1fr) 29%; }
+}
+@media (max-width: 46rem) {
+  .team-message { display: block; }
+  .announcement-copy, .portal-card-copy { padding: .9rem; }
+  .team-message .kicker { font-size: .68rem; letter-spacing: .06em; }
+  .announcement-photo { display: none; }
+  .team-message:has(details[open]) .announcement-photo { display: block; height: auto; min-height: 0; max-height: 12rem; }
+}
+@media (max-width: 36rem) {
+  .portal-grid { grid-template-columns: minmax(0, 1fr); }
+}

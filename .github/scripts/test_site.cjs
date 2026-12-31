@@ -151,17 +151,50 @@ for (const colorScheme of ['light', 'dark']) {
   });
 }
 
-test('Portal shows the greeting and eight public destinations', async t => {
+test('Portal shows the eight public destinations in a responsive grid', async t => {
   const page = await open(t, '/');
-  await page.locator('#new-year-2027').waitFor();
+  assert.equal(await page.getByRole('heading', {level: 1}).count(), 1);
   assert.equal(await page.locator('.catalogue article').count(), 0);
   const cards = page.locator('#portal-links a.portal-card');
-  assert.deepEqual(await cards.evaluateAll(links => links.map(a => a.getAttribute('href'))),
-    ['./mods/', './#assets', './railroader-news/', './guide/', './tools/', './manuals/', './report/', 'https://discord.gg/bmr-modding']);
-  for (const width of [390, 1440]) {
-    await page.setViewportSize({width, height: 900});
-    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
-    assert.ok(await page.locator('#portal-links').isVisible());
+  const targets = ['/mods/', '/#assets', '/railroader-news/', '/guide/', '/tools/',
+    '/manuals/', '/report/', 'https://discord.gg/bmr-modding'];
+  assert.deepEqual(await cards.evaluateAll(links => links.map(a => a.href)), targets.map(url => new URL(url, site).href));
+  for (const [width, columns] of [[320, 1], [390, 1], [768, 2], [1440, 4]]) {
+    await page.setViewportSize({width, height: 844});
+    const layout = await cards.evaluateAll(links => ({
+      columns: new Set(links.map(link => link.offsetLeft)).size,
+      overflow: document.documentElement.scrollWidth > window.innerWidth,
+      firstCardVisible: links[0].getBoundingClientRect().top < window.innerHeight
+    }));
+    assert.deepEqual(layout, {columns, overflow: false, firstCardVisible: true}, width + 'px');
+  }
+});
+
+test('Readers can open the full team greeting and collapse it again', async t => {
+  const page = await open(t, '/');
+  const greeting = page.locator('.team-message details');
+  const summary = greeting.locator('summary');
+  const signature = greeting.getByText('The BMR Modding Team', {exact: true});
+  assert.ok(await summary.isVisible());
+  assert.equal(await signature.isVisible(), false);
+  await summary.click();
+  assert.ok(await signature.isVisible());
+  assert.ok(await greeting.getByText(/worked five minutes ago/).isVisible());
+  await summary.click();
+  assert.equal(await signature.isVisible(), false);
+});
+
+test('Mobile navigation puts Report a bug beside Discord', async t => {
+  const page = await open(t, '/');
+  const nav = page.locator('header nav');
+  const report = nav.getByRole('link', {name: /^Report a bug/i});
+  const discord = nav.locator('.discord');
+  assert.equal(await report.evaluate(a => a.href), site + '/report/');
+  for (const width of [320, 390, 580, 768]) {
+    await page.setViewportSize({width, height: 844});
+    const a = await report.boundingBox();
+    const b = await discord.boundingBox();
+    assert.ok(a && b && a.y < b.y + b.height && b.y < a.y + a.height, width + 'px');
   }
 });
 
@@ -184,13 +217,54 @@ test('Old mod anchors open the matching mod on its new page', async t => {
 
 test('Asset navigation preserves the embedded catalogue and returns home', async t => {
   const page = await open(t, '/');
-  await page.locator('#portal-links a[href="./#assets"]').click();
+  await page.locator('#portal-links a[data-assets-link]').click();
   await page.locator('#asset-view').waitFor();
   assert.equal(page.url(), site + '/#assets');
   assert.equal(await page.locator('#portal-links').isVisible(), false);
   await page.locator('.brand').click();
   await page.locator('#portal-links').waitFor();
   assert.equal(await page.locator('#asset-view').isVisible(), false);
+});
+
+test('Keyboard entry from Assets puts the next Tab inside the catalogue, and Back restores the portal', async t => {
+  const page = await open(t, '/');
+  const card = page.locator('#portal-links a[data-assets-link]');
+  await card.press('Enter');
+  const frame = page.frameLocator('#asset-view');
+  await frame.locator('button[data-open]').first().waitFor();
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'asset-view');
+  await page.keyboard.press('Tab');
+  assert.ok(await frame.locator('body :focus').isVisible());
+  await page.goBack();
+  await card.waitFor();
+  assert.equal(page.url(), site + '/');
+  assert.ok(await card.evaluate(node => node === document.activeElement));
+});
+
+test('Assets links still open the standalone catalogue when its navigation script fails', async t => {
+  const page = await open(t, '/');
+  const links = page.locator('a[data-assets-link]');
+  const hrefs = () => links.evaluateAll(nodes => nodes.map(a => a.href));
+  assert.deepEqual(await hrefs(), [site + '/#assets', site + '/#assets']);
+  await page.route('**/assets-view.js*', r => r.abort());
+  await page.reload();
+  assert.deepEqual(await hrefs(), [site + '/catalogue/', site + '/catalogue/']);
+  await page.locator('nav a[data-assets-link]').click();
+  await page.locator('button[data-open]').first().waitFor();
+});
+
+test('A slow embedded catalogue offers the same prop on its standalone page', async t => {
+  const page = await open(t, '/');
+  await page.route('**/catalogue/?embed=1', request => request.abort());
+  await page.clock.install();
+  await page.goto(site + '/#assets/prop=bmr%2Fwl-brick-office-9m');
+  await page.locator('#asset-view').waitFor();
+  await page.clock.fastForward(8100);
+  const fallback = page.getByRole('link', {name: /Catalogue slow to load/});
+  assert.equal(await fallback.evaluate(a => a.href), site + '/catalogue/#prop=bmr%2Fwl-brick-office-9m');
+  await fallback.click();
+  await page.locator('#detail[open]').waitFor();
+  assert.equal(await page.locator('#objectName').innerText(), 'Brick Office');
 });
 
 test('Mods navigation from the report page points to the separate catalogue', async t => {
@@ -215,13 +289,20 @@ test('An embedded asset deep link still selects the specified prop', async t => 
 
 test('Each portal card has a dedicated, loadable illustration', async t => {
   const page = await open(t, '/');
-  const cards = page.locator('#portal-links .portal-card img');
-  assert.deepEqual(await cards.evaluateAll(nodes => nodes.map(img => img.getAttribute('src'))),
-    ['mods','assets','news','switching','tools','manuals','support','community'].map(name => './assets/portal/' + name + '.svg'));
+  const cards = page.locator('#portal-links .portal-card');
+  const illustrations = new Set();
   for (let i = 0; i < await cards.count(); i++) {
-    const img = cards.nth(i);
+    const img = cards.nth(i).locator('img');
     await img.scrollIntoViewIfNeeded();
     await img.waitFor();
-    assert.ok(await img.evaluate(node => node.decode().then(() => node.naturalWidth > 0)));
+    // A single atlas may supply multiple illustrations through distinct crop positions.
+    illustrations.add(await img.evaluate(async node => {
+      await node.decode();
+      const rect = node.getBoundingClientRect();
+      const parent = node.parentElement.getBoundingClientRect();
+      return [node.currentSrc, getComputedStyle(node).objectPosition,
+        Math.round(rect.left - parent.left), Math.round(rect.top - parent.top)].join(' ');
+    }));
   }
+  assert.equal(illustrations.size, 8);
 });

@@ -69,8 +69,8 @@ Run `python3 -B .github/scripts/test_sync_mods.py` for offline tests and `python
 
 ## Updating the site
 
-- Edit the dated team message in the homepage’s `.team-message` block; the cards below it link to the permanent sections.
-
+- Edit the dated greeting in `.team-message`. Keep the first paragraph visible and put the rest inside `details`.
+- The eight cards share [one WebP image](assets/portal/railway-atlas.webp). Its two columns and four rows follow the links in reading order. If you rearrange the artwork, update the `.scene-*` positions in `portal.css`.
 - Verify Nexus links, edition names and dependency minimums against the public release pages. Keep development versions out of the catalog.
 - Add new releases to the appropriate section in `mods/index.html`. Use `mod-` followed by the Nexus ID for each article. Keep a shared release in one article with `data-edition="both"`. Update the initial count and uploader options for the static page.
 - Use the release’s Nexus thumbnail URLs in `src` and `srcset`, and its full cover URL in `data-full`. Match the game and mod IDs and link the cover to the Images tab. Include descriptive alt text and check the full cover at mobile and desktop sizes.
@@ -80,4 +80,4 @@ Run `python3 -B .github/scripts/test_sync_mods.py` for offline tests and `python
 
 ## Credits
 
-BMR Modding created the branding and guide screenshots. Mod covers belong to their respective creators and are served by Nexus Mods. Railroader is developed by Giraffe Lab. The mod pages on Nexus Mods provide releases, contributor credits and installation requirements.
+BMR Modding created the branding and guide screenshots. The homepage illustrations were generated with OpenAI ImageGen. Mod covers belong to their respective creators and are served by Nexus Mods. Railroader is developed by Giraffe Lab. The mod pages on Nexus Mods provide releases, contributor credits and installation requirements.
