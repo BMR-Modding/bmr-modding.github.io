@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360">
+  <title>Open railway operations manual</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#214c35"/><stop offset="1" stop-color="#0a2618"/></linearGradient>
+    <radialGradient id="halo"><stop stop-color="#e3bc76" stop-opacity=".22"/><stop offset="1" stop-color="#d2ad6c" stop-opacity="0"/></radialGradient>
+    <pattern id="grain" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7 7 0" stroke="#f2ddaa" stroke-opacity=".035" stroke-width="1"/></pattern>
+    <pattern id="graph" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#d8c38c" stroke-opacity=".12" stroke-width="1"/></pattern>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h720v360H0z"/>
+  <ellipse cx="360" cy="166" rx="355" ry="230" fill="url(#halo)"/>
+  <path fill="#0c2e20" opacity=".48" d="M0 182 103 124 167 154 270 73 367 153 427 94 566 167 635 135 720 182V360H0Z"/>
+  <path fill="none" stroke="#c9ad70" stroke-opacity=".18" stroke-width="1.5" d="m0 185 103-61 64 30 103-81 97 80 60-59 139 73 69-32 85 47M0 213l99-58 68 31 103-82 97 80 60-59 139 73 69-32 85 46"/>
+  <rect x="0" y="0" width="720" height="360" fill="url(#grain)"/>
+  <rect x="15" y="15" width="690" height="330" rx="6" fill="none" stroke="#cba463" stroke-opacity=".6" stroke-width="2"/>
+  <path stroke="#efd6a0" stroke-width="3" fill="none" d="M30 53V30h23m614 0h23v23M30 307v23h23m614 0h23v-23"/>
+  <g stroke="#e9c786" stroke-width="3" stroke-linejoin="round">
+ <path d="M113 88q118-20 247 35 129-55 247-35l-14 205q-120-14-233 25-113-39-233-25Z" fill="#0a2619" transform="translate(0 8)"/>
+ <path d="M105 82q119-13 255 38 136-51 255-38l-14 197q-124-9-241 30-117-39-241-30Z" fill="#b0884c"/>
+ <path d="M120 68q115-12 240 44v187q-117-44-226-33Z" fill="#f0d9a4"/>
+ <path d="M600 68q-115-12-240 44v187q117-44 226-33Z" fill="#dbc18a"/>
+ <path d="M360 112v187" stroke="#917141" stroke-width="4"/>
+ <g stroke="#31523a" stroke-width="4" fill="none" stroke-linecap="round"><path d="M151 110q87 4 178 36m-178-19q87 4 178 36M154 187q86 4 174 36m-174-24q86 4 174 36m-174-23q86 4 174 36m-174-23q63 3 131 23"/>
+ <path d="M393 136q84-32 169-30m-169 45q84-32 169-30m-169 46q84-32 169-30m-169 102q84-32 169-30m-169 45q68-26 134-29"/></g>
+ <path d="m154 144 174 38v-22l-174-39Z" fill="#527759" opacity=".55"/>
+ <path d="M390 185q90-36 177-32v47q-90 0-177 34Z" fill="#afc2a6" stroke="#567454"/>
+ <path d="M403 216l80-30h68m-108 19 36 15m-23-20 23-25h74" stroke="#28533a" stroke-width="4" fill="none"/>
+ <path d="M525 83v78l14-12 14 5v-76" fill="#a75d40" stroke="#894a35"/>
+</g>
+</svg>

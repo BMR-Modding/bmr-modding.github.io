@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360">
+  <title>Railway map drafting tools</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#214c35"/><stop offset="1" stop-color="#0a2618"/></linearGradient>
+    <radialGradient id="halo"><stop stop-color="#e3bc76" stop-opacity=".22"/><stop offset="1" stop-color="#d2ad6c" stop-opacity="0"/></radialGradient>
+    <pattern id="grain" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7 7 0" stroke="#f2ddaa" stroke-opacity=".035" stroke-width="1"/></pattern>
+    <pattern id="graph" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#d8c38c" stroke-opacity=".12" stroke-width="1"/></pattern>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h720v360H0z"/>
+  <ellipse cx="360" cy="166" rx="355" ry="230" fill="url(#halo)"/>
+  <path fill="#0c2e20" opacity=".48" d="M0 182 103 124 167 154 270 73 367 153 427 94 566 167 635 135 720 182V360H0Z"/>
+  <path fill="none" stroke="#c9ad70" stroke-opacity=".18" stroke-width="1.5" d="m0 185 103-61 64 30 103-81 97 80 60-59 139 73 69-32 85 47M0 213l99-58 68 31 103-82 97 80 60-59 139 73 69-32 85 46"/>
+  <rect x="0" y="0" width="720" height="360" fill="url(#grain)"/>
+  <rect x="15" y="15" width="690" height="330" rx="6" fill="none" stroke="#cba463" stroke-opacity=".6" stroke-width="2"/>
+  <path stroke="#efd6a0" stroke-width="3" fill="none" d="M30 53V30h23m614 0h23v23M30 307v23h23m614 0h23v-23"/>
+  <rect x="74" y="39" width="572" height="282" rx="10" fill="#15392a" stroke="#c7a467" stroke-width="2"/><rect x="85" y="50" width="550" height="260" fill="url(#graph)"/>
+<g stroke="#dfba78" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M118 265a196 196 0 0 1 392 0" stroke-width="4"/><path d="M149 265a165 165 0 0 1 330 0" stroke-width="2"/><path d="M118 265h392" stroke-width="4"/>
+ <path d="M510.0 265.0 485.0 265.0" stroke-width="3"/><path d="M507.0 231.0 494.2 233.2" stroke-width="1.8"/><path d="M498.2 198.0 486.0 202.4" stroke-width="1.8"/><path d="M483.7 167.0 462.1 179.5" stroke-width="3"/><path d="M464.1 139.0 454.2 147.4" stroke-width="1.8"/><path d="M440.0 114.9 431.6 124.8" stroke-width="1.8"/><path d="M412.0 95.3 399.5 116.9" stroke-width="3"/><path d="M381.0 80.8 376.6 93.0" stroke-width="1.8"/><path d="M348.0 72.0 345.8 84.8" stroke-width="1.8"/><path d="M314.0 69.0 314.0 94.0" stroke-width="3"/><path d="M280.0 72.0 282.2 84.8" stroke-width="1.8"/><path d="M247.0 80.8 251.4 93.0" stroke-width="1.8"/><path d="M216.0 95.3 228.5 116.9" stroke-width="3"/><path d="M188.0 114.9 196.4 124.8" stroke-width="1.8"/><path d="M163.9 139.0 173.8 147.4" stroke-width="1.8"/><path d="M144.3 167.0 165.9 179.5" stroke-width="3"/><path d="M129.8 198.0 142.0 202.4" stroke-width="1.8"/><path d="M121.0 231.0 133.8 233.2" stroke-width="1.8"/><path d="M118.0 265.0 143.0 265.0" stroke-width="3"/>
+ <path d="M314 265v-164m0 164 124-115" stroke="#a8c4af" stroke-width="3" stroke-dasharray="6 8"/>
+</g>
+<g stroke="#f1d7a2" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+ <path d="m315 112-88 151 22 18 91-146m-25-23 96 147-20 20-97-145" fill="#b98c50"/><circle cx="315" cy="112" r="23" fill="#d5ac68"/><circle cx="315" cy="112" r="7" fill="#173c29"/><path d="M315 89V57" stroke-width="11"/><path d="m227 263-13 29m197-33 11 31" stroke="#b6cfb0" stroke-width="3"/>
+ <path d="m477 94 117 99-22 26-117-99Z" fill="#dbb570"/><path d="m486 103-10 12m23-1-9 11m24 2-10 11m24 2-9 11m23 1-9 12m24 1-10 12m24 1-10 12" stroke="#264b34" stroke-width="2.5"/>
+</g><circle cx="314" cy="265" r="6" fill="#e8c78a"/>
+</svg>
