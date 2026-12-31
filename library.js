@@ -109,7 +109,7 @@ for (const { card } of mods) {
     viewer.querySelector('h2').textContent = title;
     viewer.querySelector('.gallery-link').href = photo.href;
     const report = viewer.querySelector('.report-link');
-    if (report) report.href = './report/?mod=' + card.id.slice(4);
+    if (report) report.href = '../report/?mod=' + card.id.slice(4);
     const preview = cover.cloneNode();
     preview.removeAttribute('loading');
     preview.removeAttribute('srcset');

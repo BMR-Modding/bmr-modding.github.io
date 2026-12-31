@@ -121,8 +121,8 @@ picker.onchange = async ()=>{
 };
 
 async function loadMods() {
-  // Read the same catalogue as the home page, including new Nexus imports.
-  const response = await fetch('../');
+  // Read the dedicated mod catalogue, including new Nexus imports.
+  const response = await fetch('../mods/');
   if (!response.ok) return;
   const page = document.createElement('template');
   page.innerHTML = await response.text();

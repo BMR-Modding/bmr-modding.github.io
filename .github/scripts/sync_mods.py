@@ -8,7 +8,7 @@ import time
 import urllib.request
 from pathlib import Path
 
-INDEX = Path(__file__).resolve().parents[2] / "index.html"
+INDEX = Path(__file__).resolve().parents[2] / "mods" / "index.html"
 PROFILES = {
     95556538: "BjornS87",
     4845135: "AShadowbox",
