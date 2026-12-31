@@ -5,10 +5,10 @@
   <meta name="color-scheme" content="light dark">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Whittier Lumber Company Operations Manual | BMR Modding</title>
-  <meta name="description" content="Start with one mill at Whittier Lumber Company in Railroader 0.6.3. The WLC 0.1.34 beta manual covers plant contracts, daily car counts, waybills and track maps.">
+  <meta name="description" content="Start with one mill at Whittier Lumber Company in Railroader 0.6.3. The WLC 0.1.35 beta manual covers plant contracts, daily car counts, waybills and track maps.">
   <meta name="theme-color" content="#0a2915">
   <meta property="og:title" content="Whittier Lumber Company Operations Manual | BMR Modding">
-  <meta property="og:description" content="Start with one mill at Whittier Lumber Company in Railroader 0.6.3. The WLC 0.1.34 beta manual covers plant contracts, daily car counts, waybills and track maps.">
+  <meta property="og:description" content="Start with one mill at Whittier Lumber Company in Railroader 0.6.3. The WLC 0.1.35 beta manual covers plant contracts, daily car counts, waybills and track maps.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="BMR Modding">
   <link rel="canonical" href="https://bmr-modding.com/manuals/">
@@ -69,13 +69,13 @@
       </ol>
     </aside>
     <div class="guide-body">
-      <p class="kicker">Operations manual · WLC 0.1.34 beta · Yard 0.0.16 · Revision 11 · Railroader 0.6.3</p>
+      <p class="kicker">Operations manual · WLC 0.1.35 beta · Yard 0.0.17 · Revision 12 · Railroader 0.6.3</p>
       <h1>Whittier Lumber Company</h1>
       <p class="lead">Run one mill or all nine plants. Try the Sawmill at Tier 1 first, then add another contract when you can keep up with the logs, lumber and chips.</p>
       <div class="manual-links">
-        <a class="download" href="Whittier-Lumber-Company-Operations-Manual.pdf?v=0.1.34-r11" download>Download PDF (7.0 MB)</a>
+        <a class="download" href="Whittier-Lumber-Company-Operations-Manual.pdf?v=0.1.35-r12" download>Download PDF (7.0 MB)</a>
         <a href="reader.html">Page view</a>
-        <a href="Whittier-Lumber-Company-Operations-Manual.pdf?v=0.1.34-r11">Open PDF ↗</a>
+        <a href="Whittier-Lumber-Company-Operations-Manual.pdf?v=0.1.35-r12">Open PDF ↗</a>
         <a href="#page=15">Track map</a>
       </div>
       <p class="tip"><a href="#page=14">Installing or upgrading?</a> Back up your save first. If you own the line to Sylva, check <a href="#page=5">both interchanges</a> for cars.</p>
@@ -174,13 +174,14 @@
         <p class="tip">Railroaders call a group of cars switched together a <strong>cut</strong>. Use <strong>Copy Auto Waybills to Coupled</strong> only if every car in the cut can work the same job. Check each bill before you pull.</p>
         <p><strong>Five loads with three flats.</strong> At Tier 1 the Sawmill makes five 50,000 lb loads a day. Take three to WH 00. Bring two empties back for a second trip. See <a href="#page=11">page 11</a>.</p>
         <h3>When a plant can’t take another load</h3>
-        <p>Unload surplus chips, lumber or untreated timber at the Storage Yard to keep the mill running. When the plant has room, send an empty to the pickup track below. Set <strong>When Loaded</strong> to the plant. Allow one extra loaded trip for each load you put through storage. See the <a href="#page=10">yard map</a>.</p>
+        <p>Unload surplus chips, lumber, untreated timber or ties at the Storage Yard to keep the mill running. When the plant has room, send an empty to the pickup track below. Set <strong>When Loaded</strong> to the plant. Allow one extra loaded trip for each load you put through storage. See the <a href="#page=10">yard map</a>.</p>
         <table aria-label="Storage Yard capacity and waybills">
           <thead><tr><th scope="col">Cargo</th><th scope="col">Into storage</th><th scope="col">Out of storage</th><th scope="col">Yard capacity¹</th></tr></thead>
           <tbody>
             <tr><th scope="row">Wood Chips</th><td><span class="field-label" aria-hidden="true">Into storage</span>SY 01</td><td><span class="field-label" aria-hidden="true">Out of storage</span>SY 02</td><td><span class="field-label" aria-hidden="true">Yard capacity¹</span>2,500,000 lb</td></tr>
             <tr><th scope="row">Dimensional Lumber</th><td><span class="field-label" aria-hidden="true">Into storage</span>SY 04</td><td><span class="field-label" aria-hidden="true">Out of storage</span>SY 04</td><td><span class="field-label" aria-hidden="true">Yard capacity¹</span>4,000,000 lb</td></tr>
-            <tr><th scope="row">Untreated Heavy Timber</th><td><span class="field-label" aria-hidden="true">Into storage</span>SY 04</td><td><span class="field-label" aria-hidden="true">Out of storage</span>SY 04</td><td><span class="field-label" aria-hidden="true">Yard capacity¹</span>1,500,000 lb</td></tr>
+            <tr><th scope="row">Untreated Heavy Timber</th><td><span class="field-label" aria-hidden="true">Into storage</span>SY 04</td><td><span class="field-label" aria-hidden="true">Out of storage</span>SY 04</td><td><span class="field-label" aria-hidden="true">Yard capacity¹</span>3,000,000 lb</td></tr>
+            <tr><th scope="row">Untreated Ties (Scott)</th><td><span class="field-label" aria-hidden="true">Into storage</span>SY 04</td><td><span class="field-label" aria-hidden="true">Out of storage</span>SY 04</td><td><span class="field-label" aria-hidden="true">Yard capacity¹</span>3,000,000 lb</td></tr>
           </tbody>
         </table>
         <p>¹ Approximate storage limits. The FM and XM lumber jobs draw from the same stock.</p>
@@ -191,7 +192,7 @@
 
       <section id="page=5">
         <h2><span aria-hidden="true">05</span>Interchanges and warehouse tracks</h2>
-        <p>With Yard 0.0.16, <a href="../guide/#map-08">East Whittier</a> stays open when you buy <strong>East to Dillsboro &amp; Sylva</strong> in Company mode. Both interchanges can receive cars.</p>
+        <p>With Yard 0.0.17, <a href="../guide/#map-08">East Whittier</a> stays open when you buy <strong>East to Dillsboro &amp; Sylva</strong> in Company mode. Both interchanges can receive cars.</p>
         <p class="tip"><strong>Read each waybill before you switch.</strong> Railroader redirects cars already bound for East Whittier to Sylva when you buy the line. If you already own it, East Whittier returns when you load your save. Service stays off if you switched it off yourself.</p>
         <h3>Daily WLC traffic across all active interchanges</h3>
         <table aria-label="Estimated daily WLC traffic across active interchanges">
@@ -326,9 +327,9 @@
 
       <section id="page=10">
         <h2><span aria-hidden="true">10</span>Storage Yard track map</h2>
-        <p>Unload chips over the grates on SY 01. Load empties under the covered chutes on SY 02. Use SY 04 for both deliveries and pickups of lumber and untreated timber.</p>
+        <p>Unload chips over the grates on SY 01. Load empties under the covered chutes on SY 02. Use SY 04 for lumber, untreated timber and untreated ties.</p>
         <figure>
-          <a href="whittier-lumber/storage-yard-r11.jpg"><img loading="lazy" src="whittier-lumber/storage-yard-r11.jpg" width="2021" height="1251" alt="SY 04 for lumber and timber on the left. SY 01 and SY 02 for unloading and loading chips on the right."></a>
+          <a href="whittier-lumber/storage-yard-r11.jpg"><img loading="lazy" src="whittier-lumber/storage-yard-r11.jpg" width="2021" height="1251" alt="SY 04 for lumber, timber and ties on the left. SY 01 and SY 02 for unloading and loading chips on the right."></a>
           <figcaption><a href="whittier-lumber/storage-yard-r11.jpg">View full size</a></figcaption>
         </figure>
         <table aria-label="Storage Yard waybill entries">
@@ -339,10 +340,10 @@
             <tr><th scope="row">SY 04 (XM*)</th><td><span class="field-label" aria-hidden="true">When delivering a load</span>Unload Lumber (XM)</td><td><span class="field-label" aria-hidden="true">When picking up stock</span>Load Lumber (XM)</td></tr>
           </tbody>
         </table>
-        <p class="tip">For an XM* boxcar, use the lumber-only entries at SY 04. For untreated heavy timber, use a GB* gondola or FM* flat and select the Lumber/Timber entry.</p>
+        <p class="tip">For an XM* boxcar, use the lumber-only entries at SY 04. For untreated heavy timber or ties, use a GB* gondola or FM* flat and select the Lumber/Timber entry.</p>
         <h3>Moving lumber out of storage</h3>
         <p>For a flatcar, set <strong>When Empty</strong> to <strong>SY 04 · Load Lumber/Timber</strong> and select Dimensional Lumber. Set <strong>When Loaded</strong> to <strong>WH 00 · Lumber In</strong>. Check for WH 00 on the bill before you pull the car. The <a href="#page=9">warehouse map</a> shows the unloading track.</p>
-        <p>WLC 0.1.34 removes the SY 03 pulpwood track and its stockpile. Send pulpwood cars straight from the logging site to <a href="#page=3">PAN 01 at OSB Works</a>.</p>
+        <p>The old SY 03 pulpwood track is gone. Send pulpwood cars straight from the logging site to <a href="#page=3">PAN 01 at OSB Works</a>.</p>
         <a class="contents-link" href="#contents">Back to contents ↑</a>
       </section>
 
@@ -447,19 +448,19 @@
         <h3>WLC alone</h3>
         <p>Set <strong>When Empty</strong> to HT 01A and <strong>When Loaded</strong> to PT 03 for treatment. Use SY 04 if the plant is full. At Tier 5, 500,000 lb of logs yield 300,000 lb of timber and 200,000 lb of chips a day.</p>
         <h3>With Scott × WLC Integration</h3>
-        <p>Scott replaces the treatment plant. Load at either HT 01A track. At <a href="../guide/#map-13"><strong>Scott L1</strong></a>, choose <strong>Untreated Ties</strong> (GB or FM) or <strong>Untreated Bridge Timbers</strong> (GB* or FM*). Deliver bridge timber creosote to <strong>Scott C1</strong>. Pick up treated timbers at <strong>Scott TO1</strong>.</p>
+        <p>Scott replaces the treatment plant. Load at either HT 01A track. If Scott is full, store untreated ties or timber at <a href="#page=10">SY 04</a>. At <a href="../guide/#map-13"><strong>Scott L1</strong></a>, choose <strong>Untreated Ties</strong> (GB or FM) or <strong>Untreated Bridge Timbers</strong> (GB* or FM*). Deliver bridge timber creosote to <strong>Scott C1</strong>. Pick up treated timbers at <strong>Scott TO1</strong>.</p>
         <p>At Tier 5, 1,850,000 lb of logs yield 1,350,000 lb of ties, 300,000 lb of timber and 530,000 lb of chips per day. Keep room in all three output bins or the mill can stop.</p>
         <a class="contents-link" href="#contents">Back to contents ↑</a>
       </section>
 
       <section id="page=14">
         <h2><span aria-hidden="true">14</span>Installation and upgrades</h2>
-        <p class="tip"><strong>Yard upgrade from 0.0.15 to 0.0.16.</strong> Back up your save and close Railroader. Replace only the Yard folder in Documents/Railroader/Mods. You can leave cars in place. Restart, open a copy of your save and select <strong>Use&nbsp;0.0.16</strong> if prompted. If you own the Sylva line, check <a href="#page=5">both interchanges</a>.</p>
-        <h3>Installing WLC or updating an older layout</h3>
-        <p><strong>Back up your save and mods.</strong> WLC changes the sawmill area. Some older saves may fail to load. If you’re replacing tracks, open a copy with the old mods. Haul any SY 03 pulpwood to PAN 01 and clear the old bills. Move cars and engines off WLC and all four interchange tracks. Save the copy.</p>
+        <p class="tip"><strong>Upgrading from WLC 0.1.34?</strong> Back up your save and mods. With the old mods active, open a copy. Clear the WLC service tracks, SD 02 and the East Whittier diesel track. Save the copy and close Railroader.</p>
+        <h3>Before you install</h3>
+        <p>For older layouts, clear WLC and all four interchange tracks first. If SY 03 still holds pulpwood, deliver it to PAN 01 and clear its waybills before replacing the tracks. Some older saves may fail to load.</p>
         <p><strong>Close Railroader.</strong> Move other East Whittier Yard mods, including BMR’s standalone yard, out of Mods. Do the same for mods that change the sawmill area, such as Chilly’s East Whittier Sawmill.</p>
-        <h3>Required packs for WLC 0.1.34</h3>
-        <table aria-label="Required BMR packs and minimum versions">
+        <h3>Required packs for WLC 0.1.35</h3>
+        <table aria-label="Required packs and minimum versions">
           <thead><tr><th scope="col">No.</th><th scope="col">Pack</th><th scope="col">Minimum version</th></tr></thead>
           <tbody>
             <tr><th scope="row">1</th><td><span class="field-label" aria-hidden="true">Pack</span>Building Assets</td><td><span class="field-label" aria-hidden="true">Minimum version</span>0.1.97a</td></tr>
@@ -470,9 +471,10 @@
             <tr><th scope="row">6</th><td><span class="field-label" aria-hidden="true">Pack</span>Railway Facilities</td><td><span class="field-label" aria-hidden="true">Minimum version</span>0.1.3a</td></tr>
             <tr><th scope="row">7</th><td><span class="field-label" aria-hidden="true">Pack</span>Scenery &amp; Props</td><td><span class="field-label" aria-hidden="true">Minimum version</span>0.1.3a</td></tr>
             <tr><th scope="row">8</th><td><span class="field-label" aria-hidden="true">Pack</span>Timber Industry</td><td><span class="field-label" aria-hidden="true">Minimum version</span>0.1.6a</td></tr>
+            <tr><th scope="row">9</th><td><span class="field-label" aria-hidden="true">Pack</span>MM Vehicles Pack</td><td><span class="field-label" aria-hidden="true">Minimum version</span>1.0.1</td></tr>
           </tbody>
         </table>
-        <p>Use the separate <strong>East Whittier WLC Yard 0.0.16</strong> ZIP for <a href="#page=5">both interchanges</a>. WLC accepts Yard 0.0.13 or later. The WLC build with parked vehicles also needs <strong>MM Vehicles Pack 1.0.1</strong> or later. The original 0.1.34 ZIP needs only the eight BMR packs and Yard.</p>
+        <p>Install <strong>East Whittier WLC Yard 0.0.17</strong> alongside WLC. Timber Industry 0.1.8b also requires <strong>Industrial Utilities 0.1.0b</strong> or later.</p>
         <h3>Install and check in Railroader 0.6.3</h3>
         <ol>
           <li><strong>Open Documents/Railroader/Mods.</strong> Move out old WLC and WLC Yard folders. Extract both ZIPs and the required packs here. Each mod folder should contain <strong>Info.json</strong> directly inside it.</li>
@@ -480,9 +482,9 @@
           <li><strong>Turn on Allow DLL Mods</strong> in <strong>Preferences › Features › Experimental</strong> and restart Railroader.</li>
           <li><strong>Check the installation.</strong> In a copy of your save or a new game, open <strong>Company › Locations</strong>. Look for <strong>Sawmill</strong> and <strong>Heavy&nbsp;Timber</strong>.</li>
         </ol>
-        <p>If prompted, choose <strong>Use&nbsp;0.1.34</strong> for WLC and <strong>Use&nbsp;0.0.16</strong> for Yard. If a required mod is missing, cancel and see <a href="#page=7">page 7</a>. Check cars and waybills before saving.</p>
+        <p>If prompted, choose <strong>Use&nbsp;0.1.35</strong> for WLC and <strong>Use&nbsp;0.0.17</strong> for Yard. If a required mod is missing, cancel and see <a href="#page=7">page 7</a>. Check cars and waybills before saving. If you own the Sylva line, check <a href="#page=5">both interchanges</a>.</p>
         <p class="tip"><strong>Optional Scott × WLC Integration 0.1.8</strong> needs Scott Tie Plant 0.2.9+ and Scenery &amp; Props 0.1.5a+. Use up Scott’s logs first. The patch clears any left at Scott. Reroute log cars to <a href="#page=13">Heavy Timber</a>.</p>
-        <p>With Inform’s Whittier Scenery Overhaul 1.2.0, Yard adjusts the telegraph office and its terrain mask. MM Vehicles Pack 1.0.1 supplies the five vehicles. &nbsp; <a href="https://docs.railroadergame.com/modding/installing-mods/">Railroader installation guide</a></p>
+        <p>With Inform’s Whittier Scenery Overhaul 1.2.0, Yard moves the office and truck clear of the tracks. &nbsp; <a href="https://docs.railroadergame.com/modding/installing-mods/">Railroader installation guide</a></p>
         <a class="contents-link" href="#contents">Back to contents ↑</a>
       </section>
 
@@ -490,19 +492,19 @@
         <h2><span aria-hidden="true">15</span>WLC track map</h2>
         <p>Follow the main line from Whittier and Bryson on the left toward Wilmot and Sylva on the right. Match letters A to E on the overview to the five detail maps below it.</p>
         <figure>
-          <a href="whittier-lumber/WLC-Track-Map-0.1.34.png"><img loading="lazy" src="whittier-lumber/WLC-Track-Map-0.1.34.png" width="4608" height="3259" alt="WLC track map showing the four interchange tracks below the mills, the log pond on the left and the warehouse and chip terminal on the right. Five close-ups identify the loading and service tracks."></a>
-          <figcaption>Standard WLC layout. Black dots mark track ends. <a href="whittier-lumber/WLC-Track-Map-0.1.34.png">View full size</a></figcaption>
+          <a href="whittier-lumber/WLC-Track-Map-0.1.35.png"><img loading="lazy" src="whittier-lumber/WLC-Track-Map-0.1.35.png" width="4608" height="3259" alt="WLC track map showing the four interchange tracks below the mills, the log pond on the left and the warehouse and chip terminal on the right. Five close-ups identify the loading and service tracks."></a>
+          <figcaption>Standard WLC layout. Black dots mark track ends. <a href="whittier-lumber/WLC-Track-Map-0.1.35.png">View full size</a></figcaption>
         </figure>
         <div class="manual-links">
-          <a class="download" href="whittier-lumber/WLC-Track-Map-0.1.34.png" download>Download map (PNG, 1.5 MB)</a>
-          <a href="../guide/maps/09-Whittier-Lumber-Company-0.1.34.pdf" download>Download A2 map (PDF, 769 KB)</a>
+          <a class="download" href="whittier-lumber/WLC-Track-Map-0.1.35.png" download>Download map (PNG, 1.5 MB)</a>
+          <a href="../guide/maps/09-Whittier-Lumber-Company-0.1.35.pdf" download>Download A2 map (PDF, 770 KB)</a>
           <a href="../guide/#map-09">Interactive track map</a>
-          <a href="Whittier-Lumber-Company-Operations-Manual.pdf?v=0.1.34-r11#page=15">Page 15 in the PDF ↗</a>
+          <a href="Whittier-Lumber-Company-Operations-Manual.pdf?v=0.1.35-r12#page=15">Page 15 in the PDF ↗</a>
         </div>
         <p>In the PDF, select a letter to zoom in. Select the detail heading to return to the full map.</p>
         <a class="contents-link" href="#contents">Back to contents ↑</a>
       </section>
-      <p class="manual-links"><a href="#content">Back to the top ↑</a><a href="Whittier-Lumber-Company-Operations-Manual.pdf?v=0.1.34-r11">Open the original PDF ↗</a></p>
+      <p class="manual-links"><a href="#content">Back to the top ↑</a><a href="Whittier-Lumber-Company-Operations-Manual.pdf?v=0.1.35-r12">Open the original PDF ↗</a></p>
     </div>
   </main>
   <footer>
