@@ -45,7 +45,7 @@ header .gold{color:#223b30;background:var(--gold);border-color:var(--gold)}heade
   #lessons button{font-size:12.5px;padding:7px 9px}
 }
 @media(max-width:540px){
-  #lessons{display:grid;width:100%;grid-template-columns:repeat(3,minmax(0,1fr))}
+  #lessons{display:grid;width:100%;grid-template-columns:repeat(2,minmax(0,1fr))}
   #lessons button{white-space:normal;line-height:1.2;padding:6px;gap:4px;flex-direction:column}
 }
 #lessonProgress{display:block;width:100%;height:6px;accent-color:var(--accent);margin-bottom:10px}
@@ -443,8 +443,13 @@ body:has(#stage.expanded) #toast{z-index:42}
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
 .duo button{min-width:0;gap:6px;white-space:nowrap;font-size:13px}
 .duo button:hover{background:#ffffffab;color:var(--deep)}
+.duo button[data-mode=industry]{grid-column:1 / -1}
+@media(min-width:721px){main.setup .duo button[data-mode=industry]{grid-column:auto}}
+#industryList{min-height:0;flex:1}
+#industryPanel{min-width:0}
+
 main.setup .duo{max-width:none}
-@media(min-width:721px){main.setup .duo{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:721px){main.setup .duo{grid-template-columns:repeat(5,minmax(0,1fr))}}
 #multiBar{gap:6px;margin-top:8px;font-size:12px;color:var(--quiet);flex-wrap:wrap;min-height:26px}
 #multiBar label{color:var(--deep);font-weight:600;display:flex;align-items:center;gap:5px;cursor:pointer}
 #multiSelect{margin:0;accent-color:var(--accent)}
@@ -470,9 +475,72 @@ main.setup .duo{max-width:none}
 #sceneTools input:invalid{border-color:#ac3d1b}
 main:not(.setup) .modebox{min-height:422px}
 main:not(.setup) .modebox:has(#trackselect:not([hidden])){min-height:490px}
-@media(max-width:880px){.duo button{font-size:12.5px}}</style></head>
+@media(max-width:880px){.duo button{font-size:12.5px}}
+/* Freight lists and forms share the narrow editor sidebars. */
+#industryList,#industryPanel,.ind-dialog{font-size:13px;overflow-wrap:anywhere}
+#industryList{display:flex;flex-direction:column;flex:1;min-height:195px;gap:7px;margin-top:10px}
+#industryList button,#industryPanel button,.ind-dialog button{padding:5px 8px;font-size:12.5px}
+#industryList input,#industryPanel input,#industryPanel select,.ind-dialog input,.ind-dialog select{font-size:13px;min-width:0}
+#industrySearch{width:100%}
+#industryRows{overflow:auto;scrollbar-width:thin;flex:1;min-height:90px;padding:2px;margin:0 -2px;overscroll-behavior:contain}
+#industryRows button{display:block;background:transparent;border:1px solid transparent;text-align:left;width:100%;padding:7px 9px}
+#industryRows button:hover{background:#f4f4ee}
+#industryRows button[aria-pressed=true]{background:#e7f1e9;border-color:#c4ddd0;color:var(--accent)}
+#industryRows strong,#industryRows small{display:block;overflow:hidden;text-overflow:ellipsis}
+#industryRows strong{font-size:13px;font-weight:600}
+#industryRows small{font-size:12px;color:var(--quiet);font-weight:400}
+#industryPanel{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
+#industryPanel :is(h3,h4){margin:0;color:var(--deep);font-size:14px;font-weight:650}
+#industryPanel h4{font-size:13px}
+#industryPanel code{font:12px/1.4 Consolas,monospace;color:var(--quiet);overflow-wrap:anywhere}
+#industryPanel h2+code{margin-top:-6px}
+#industryPanel .ind-row code{flex:1}
+#industryPanel section{border-top:1px solid var(--edge);padding-top:10px}
+.ind-row{display:flex;align-items:center;justify-content:space-between;gap:5px;min-width:0}
+.ind-group,.ind-components,.ind-spans,.ind-properties,.ind-series,.ind-dialog{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.ind-group>.ind-row{flex-wrap:wrap}
+.ind-group details[open]{flex-basis:100%}
+#industryPanel :is(.ind-group,.ind-spans) summary{font-size:12.5px;color:var(--accent);font-weight:600;cursor:pointer;padding-block:2px}
+#industryPanel details[open]{padding-bottom:0}
+.ind-spans details .ind-span{margin-top:7px}
+.ind-group details[open] summary{margin-bottom:5px}
+.ind-check{display:flex;align-items:center;font-weight:500;gap:6px;cursor:pointer}
+.ind-check input{margin:0;width:15px;height:15px;accent-color:var(--accent);cursor:pointer}
+.ind-field{display:grid;gap:3px;min-width:0;font-size:12px;font-weight:600}
+.ind-field input,.ind-field select,#industryComponent{padding:6px;width:100%;font-weight:400;text-overflow:ellipsis}
+.ind-field input:invalid{border-color:#b76548}
+.ind-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:7px}
+.ind-wide{grid-column:1/-1}
+.ind-fields .ind-field:only-child{grid-column:1/-1}
+.ind-series .ind-fields,.ind-span{position:relative;background:#f5f5ef;border:1px solid var(--edge);border-radius:7px;padding:7px}
+.ind-series .ind-fields>.ind-field:first-child{margin-right:25px}
+#industryPanel .ind-series button.ind-remove{position:absolute;top:6px;right:5px;padding:2px 5px}
+.ind-series>.ind-fields .ind-field:nth-child(2):nth-last-child(2){grid-column:1/-1}
+.ind-span.active{border-color:#aac9b9;background:var(--light)}
+.ind-span code{display:block;margin-top:5px}
+.ind-span .ind-check{flex-direction:column;gap:1px;font-size:11px;color:var(--quiet)}
+#industryPanel .ind-span .ind-locate{flex:1;overflow-wrap:anywhere;white-space:normal;text-align:left;justify-content:flex-start;padding:4px 6px}
+#industryPanel .ind-locate[aria-pressed=true]{color:var(--accent);border-color:#b2d0bd}
+#industryPanel .ind-span button.ind-remove{font-size:16px;line-height:1.25;padding:2px 5px}
+.ind-remove{color:#9a3b22}
+.ind-remove:hover{background:#fbece6;border-color:#d5ac9f}
+#industryPanel .ind-link{background:transparent;border:none;color:var(--accent);padding:5px 0 0;white-space:normal;text-align:left;justify-content:flex-start}
+#industryPanel .ind-link:hover{text-decoration:underline}
+.ind-warning{background:#fbf0db;color:#804915;border-radius:5px;padding:4px 6px;margin-top:5px;font-size:12px}
+#industryWarnings:empty{display:none}
+#industryFlow{border-left:3px solid #70ab94;background:var(--light);padding:7px 9px;font-size:12.5px}
+#industryFlow b{display:block;margin-bottom:4px;color:var(--accent)}
+.ind-dialog{width:min(335px,94vw - 62px)}
+.ind-dialog p{margin:3px 0}
+.ind-dialog .confirm{justify-self:start;margin:2px 0 0;padding:8px 14px}
+#industryMenu{position:fixed;z-index:180;min-width:min(195px,95vw);max-width:min(275px,95vw);max-height:calc(100dvh - 12px);overflow:auto;background:#fffefa;box-shadow:0 6px 27px #173f3338;border:1px solid var(--edge);border-radius:9px;padding:5px}
+#industryMenu strong{display:block;padding:5px 8px;overflow-wrap:anywhere;font-size:13px;color:var(--deep)}
+#industryMenu button{display:flex;width:100%;border-color:transparent;background:transparent;justify-content:flex-start;white-space:normal;text-align:left}
+#industryMenu button:is(:hover,:focus-visible){background:var(--light)}
+@media(max-width:880px){#industryRows{max-height:320px;flex-basis:215px}}</style></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="factory" viewBox="0 0 24 24"><path d="M3 21V10l6 3V9l6 3 1-9h4l1 18zM6 17h2m3 0h2m3 0h2"/></symbol>
 <symbol id="folder" viewBox="0 0 24 24"><path d="M3 19V5h7l2 3h9v11zM3 11h18"/></symbol>
 <symbol id="file" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM10 3v9h3V3M9 16h5"/></symbol>
 <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
@@ -512,11 +580,12 @@ main:not(.setup) .modebox:has(#trackselect:not([hidden])){min-height:490px}
   <div id="lessons">
     <button data-lesson="mill"><svg aria-hidden="true"><use href="#track"/></svg>Flytt en sporveksel</button>
     <button data-lesson="truck"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 17V6h12v11H8M14 10h4l4 4v3h-2M2 17h2m10 0h2"/><circle cx="6" cy="17" r="2"/><circle cx="18" cy="17" r="2"/></svg>Flytt en lastebil</button>
+    <button data-lesson="industry"><svg aria-hidden="true"><use href="#factory"/></svg>Rediger et sagbruk</button>
     <button data-lesson="scene"><svg aria-hidden="true"><use href="#road"/></svg>Veier og masker</button>
   </div>
 </div>
 <div id="projectBar" class="bar"><span class="pill" id="badge"></span><b id="project"></b><span id="status"></span>
-<div class="grow"></div><label for="example">Prøv et eksempel</label><select id="example" aria-label="Prøv et eksempel"><option value="truck">WLC · Lastebil</option><option value="mill">WLC · Sporveksel</option><option value="scene">Veier og masker</option><option value="" hidden>Egne filer</option></select></div>
+<div class="grow"></div><label for="example">Prøv et eksempel</label><select id="example" aria-label="Prøv et eksempel"><option value="truck">WLC · Lastebil</option><option value="mill">WLC · Sporveksel</option><option value="scene">Veier og masker</option><option value="industry">Sagbruk og vareflyt</option><option value="" hidden>Egne filer</option></select></div>
 <main>
   <aside id="sources">
     <div class="part" id="sourcesBox">
@@ -563,9 +632,10 @@ main:not(.setup) .modebox:has(#trackselect:not([hidden])){min-height:490px}
       <button id="layerAlert" hidden></button>
     </div>
     <div class="part modebox">
-      <h2 id="pickTitle">Hva vil du flytte?</h2>
-      <div class="duo"><button data-mode="track"><svg><use href="#track"/></svg>Spor</button><button data-mode="prop"><svg><use href="#pin"/></svg>Objekter</button><button data-mode="road"><svg><use href="#road"/></svg>Veier</button><button data-mode="mask"><svg><use href="#mask"/></svg>Masker</button></div>
+      <h2 id="pickTitle">Hva vil du redigere?</h2>
+      <div class="duo"><button data-mode="track"><svg><use href="#track"/></svg>Spor</button><button data-mode="prop"><svg><use href="#pin"/></svg>Objekter</button><button data-mode="road"><svg><use href="#road"/></svg>Veier</button><button data-mode="mask"><svg><use href="#mask"/></svg>Masker</button><button data-mode="industry"><svg aria-hidden="true"><use href="#factory"/></svg>Industrier</button></div>
       <p id="counts" class="muted"></p>
+      <div id="industryList" hidden></div>
       <div id="propselect">
         <div class="line" id="multiBar">
           <label title="Ctrl + klikk for å velge flere"><input type="checkbox" id="multiSelect">Flervalg</label>
@@ -625,6 +695,7 @@ main:not(.setup) .modebox:has(#trackselect:not([hidden])){min-height:490px}
       <h2 id="nextTitle"></h2><p id="nextHint"></p><button id="nextBtn" hidden></button>
       <button id="lessonToggle" hidden></button>
     </div>
+    <div class="part" id="industryPanel" hidden></div>
     <div class="part" id="edit">
       <div class="line"><h2>Plassering</h2><div class="grow"></div><button class="icon" id="reset" title="Tilbakestill valgt objekt"><svg><use href="#undo-icon"/></svg></button></div>
       <div id="title"></div><div id="distance"></div>
@@ -736,7 +807,7 @@ main:not(.setup) .modebox:has(#trackselect:not([hidden])){min-height:490px}
   };
   addEventListener('error',e=>record('ERROR','app.error',{type:e.error?.name,line:e.lineno,column:e.colno}));
   addEventListener('unhandledrejection',e=>record('ERROR','app.rejection',{type:e.reason?.name}));
-  info('app.start',{version:'0.1.7',platform:windows?'windows':'browser'});
+  info('app.start',{version:'0.1.8',platform:windows?'windows':'browser'});
 })();
 (() => {
   'use strict';
@@ -750,7 +821,8 @@ main:not(.setup) .modebox:has(#trackselect:not([hidden])){min-height:490px}
     'Veier':'Roads','Masker':'Masks','Veier og masker':'Roads and masks',
     'Flervalg':'Multi-select','Fjern valg':'Clear','Ctrl + klikk for å velge flere':'Ctrl + click to select more',
     'Velg grunnkart og terreng':'Choose base map and terrain',
-    'Hva vil du flytte?':'What do you want to move?', 'Koordinater og ID-er':'Coordinates and IDs','Gren':'Branch',
+    'Industrier':'Industries','Rediger et sagbruk':'Edit a sawmill','Sagbruk og vareflyt':'Sawmill and freight',
+    'Hva vil du redigere?':'What do you want to edit?', 'Koordinater og ID-er':'Coordinates and IDs','Gren':'Branch',
     'Utvid kartet':'Expand map','Kartvisning':'Map view','Detaljkart':'Detailed','Sporplan':'Schematic','Terreng':'Terrain',
     'Åpne Terrain-mappen fra Railroader':'Open the Railroader Terrain folder','Høyder fra Mapterhorn':'Elevation by Mapterhorn',
     'Koble til nytt spor':'Connect to new track','Gren som følger med':'Branch to move',
@@ -988,7 +1060,7 @@ main:not(.setup) .modebox:has(#trackselect:not([hidden])){min-height:490px}
     }
     if (!mapFile) fail(tr('Fant ikke kartfilen. Velg Info.json og kartfilen fra Data-mappen.', 'Map file missing. Select Info.json and the map file from the Data folder.'));
     const map = await json(mapFile, tr('Kartfilen', 'The map file'), MAX_TEXT);
-    if (!archive && !root && !defFile && !find('Map.json') && !isObject(map.graph) && !isObject(map.objects))
+    if (!archive && !root && !defFile && !find('Map.json') && !isObject(map.graph) && !isObject(map.objects) && !isObject(map.ops?.areas))
       fail(tr('Velg kartfilen som inneholder spor eller objekter.', 'Choose the map file containing tracks or objects.'));
     const scriptFile = choose(['Scripts/Data.rl', 'Data.rl']);
     const source = archive ? files[0].name : root.slice(0, -1) || tr('Løse filer', 'Individual files');
@@ -1727,13 +1799,468 @@ func bmrTurntableInUse(data, changed) {
   }
   globalThis.Scenery={Editor,valid,changed,same,historyLimit,world,local,keys,handles};
 })();
+// Industry edits are scoped by area. Keep only the touched records in the undo stack.
+(() => {
+  'use strict';
+  const tr=(no,en)=>globalThis.L?L(no,en):en;
+  const dict=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
+  const pair=(a,b)=>a.area===b.area&&a.id===b.id;
+  const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+  const own=(o,k)=>Object.hasOwn(o||{},k)?o[k]:undefined;
+  const named=k=>typeof k==='string'&&!!k.trim()&&!['__proto__','constructor','prototype'].includes(k)&&!/[\x00-\x1f]/.test(k);
+  function check(ok){
+    if(!ok)throw Error(tr('Ugyldig industri eller endringshistorikk.','Invalid industry or edit history.'));
+  }
+  function safe(v,depth=0){
+    check(depth<48);
+    if(Array.isArray(v))for(const item of v)safe(item,depth+1);
+    else if(dict(v))for(const [key,value] of Object.entries(v)){check(named(key));safe(value,depth+1);}
+    else check(v===null||['string','boolean'].includes(typeof v)||Number.isFinite(v));
+  }
+  function merge(out,src){
+    for(const [k,v] of Object.entries(src)){
+      if(v===null)delete out[k];
+      else if(dict(v)){
+        if(!dict(own(out,k)))out[k]={};
+        merge(out[k],v);
+      }else out[k]=structuredClone(v);
+    }
+  }
+  function diff(before,after){
+    const rows=[];
+    for(const [area,a] of Object.entries(before)){
+      const b=after[area];
+      check(dict(b?.industries));
+      for(const id of new Set([...Object.keys(a.industries),...Object.keys(b.industries)])){
+        const old=own(a.industries,id)??null,value=own(b.industries,id)??null;
+        if(!same(old,value)){
+          check(named(id)&&(value===null||dict(value)));
+          if(value)safe(value);
+          rows.push({area,id,before:old,after:value});
+        }
+      }
+    }
+    return rows;
+  }
+  function apply(areas,changes,forward){
+    const from=forward?'before':'after',to=forward?'after':'before';
+    check(Array.isArray(changes)&&changes.length>0);
+    for(const row of changes){
+      check(named(row?.area)&&named(row.id));
+      const group=own(areas,row.area)?.industries;
+      check(dict(group)&&same(own(group,row.id)??null,row[from]));
+      if(row[to]===null)delete group[row.id];
+      else{check(dict(row[to]));safe(row[to]);group[row.id]=structuredClone(row[to]);}
+    }
+  }
+  const ids=(obj)=>Object.keys(obj||{});
+  function choices(areas){
+    return ids(areas).flatMap(area=>ids(areas[area].industries).map(id=>({area,id})));
+  }
+  function record(areas,sel){
+    return own(own(areas,sel?.area)?.industries,sel?.id);
+  }
+  function selection(areas,sel){
+    const item=record(areas,sel);
+    if(!item)return {area:ids(areas)[0]||'',id:'',component:'',span:''};
+    const component=own(item.components,sel.component)?sel.component:ids(item.components)[0]||'';
+    const linked=own(item.components,component)?.trackSpans;
+    const span=own(item.trackSpans,sel.span)?sel.span:linked?.find?.(k=>own(item.trackSpans,k))||ids(item.trackSpans)[0]||'';
+    return {area:sel.area,id:sel.id,component,span};
+  }
+  function collectLoads(packs,areas){
+    const set=new Set();
+    function visit(v){
+      if(!v||typeof v!=='object')return;
+      if(typeof v.loadId==='string')set.add(v.loadId);
+      Object.values(v).forEach(visit);
+    }
+    visit(areas);
+    for(const p of packs)for(const [key,v] of Object.entries(p.defs?.objects||{})){
+      if(v?.definition?.kind==='Load')set.add(v.identifier||key);
+    }
+    return [...set].sort();
+  }
+  const spanKeys=['trackSpans','inputSpans','outputSpans'];
+  const links=c=>spanKeys.flatMap(k=>Array.isArray(c?.[k])?c[k]:[]);
+  function handles(c,id,input){
+    if(!c||c.sharedStorage===false)return false;
+    const kind=c.kind;
+    if(input&&kind==='IndustryUnloader'||!input&&['IndustryLoader','IndustrySeller','TeleportLoadingIndustry'].includes(kind))return c.loadId===id;
+    if(kind===(input?'StorageUnloader':'StorageLoader'))return c.loads?.some?.(v=>v?.loadId===id);
+    if(kind==='TeamTrack')return c.profileEntries?.some?.(v=>v?.loadId===id&&!!v.export!==input);
+    if(kind==='FormulaicIndustryComponent')return c[input?'outputTerms':'inputTerms']?.some?.(v=>v?.loadId===id);
+    return false;
+  }
+  function review(ed,graph){
+    let network;
+    const warnings=new Set();
+    let error='';
+    for(const {area,id,before,after:item} of ed.changes){
+      const prefix=area+' / '+id+' · ';
+      const invalid=msg=>{if(!error)error=prefix+msg;};
+      const warn=msg=>warnings.add(prefix+msg);
+      if(!item){
+        warn(tr('Industrien slettes. Kontroller eksisterende kontrakter og fraktbrev.','Industry removed. Check existing contracts and waybills.'));
+        continue;
+      }
+      if(typeof item.name!=='string'||!item.name.trim()||!Array.isArray(item.position)||item.position.length!==3||!item.position.every(Number.isFinite))
+        invalid(tr('Angi navn og tre koordinater.','Enter a name and three coordinates.'));
+      const spans=item.trackSpans||{},components=item.components||{};
+      if(!dict(spans)||!dict(components)){invalid(tr('Ugyldige sporområder eller komponenter.','Invalid spans or components.'));continue;}
+      const load=value=>{
+        if(typeof value!=='string'||!/^[-.\w]+\/[-.\w]+$/u.test(value))invalid(tr('Bruk en last-ID som rr/logs.','Use a load ID such as rr/logs.'));
+        else if(!ed.loads.includes(value))warn(tr('Kontroller last i tilleggsmodden · ','Check this load in its source mod · ')+value);
+      };
+      if(!ids(components).length)warn(tr('Industrien har ingen komponenter.','Industry has no components.'));
+      for(const [key,c] of Object.entries(components)){
+        if(!dict(c)||!named(c.kind)){invalid(tr('Ugyldig komponent · ','Invalid component · ')+key);continue;}
+        for(const k of spanKeys)if(c[k]!=null&&!Array.isArray(c[k]))invalid(key+' · '+k);
+        for(const span of links(c))if(!own(spans,span))invalid(key+tr(' mangler sporområde ',' needs span ')+span);
+        if(c.kind!=='FormulaicIndustryComponent'&&same(c,own(before?.components,key)))continue;
+        if(c.kind==='TeleportLoadingIndustry'&&(!c.inputSpans?.length||!c.outputSpans?.length))
+          invalid(key+tr(' trenger inn- og utspor.',' requires input and output spans.'));
+        if(['IndustryLoader','IndustryUnloader','StorageLoader','StorageUnloader','TeamTrack','RepairTrack',
+            'IndustrySeller','Interchange','ProgressionIndustryComponent'].includes(c.kind)&&!links(c).length)
+          invalid(key+tr(' trenger et sporområde.',' needs a track span.'));
+        if(['IndustryLoader','IndustryUnloader','TeleportLoadingIndustry','IndustrySeller','InterchangedIndustryLoader'].includes(c.kind)||c.loadId!=null)load(c.loadId);
+        if(c.kind==='RepairTrack'||c.repairPartsLoadId!=null)load(c.repairPartsLoadId);
+        const storage=['StorageLoader','StorageUnloader'].includes(c.kind);
+        if(storage||c.kind==='TeamTrack'){
+          const entries=storage?c.loads:c.profileEntries,tags=new Set();
+          if(!Array.isArray(entries)||!entries.length)invalid(key+tr(' trenger minst én last.',' needs at least one load.'));
+          else for(const entry of entries){
+            load(entry?.loadId);
+            if(!entry)continue;
+            if(!storage){
+              if(!named(entry.tag)||tags.has(entry.tag))invalid(key+tr(' trenger en unik kode per lastprofil.',' needs a unique tag per cargo profile.'));
+              tags.add(entry.tag);
+            }
+            for(const k of ['storage','unloadRate','carLoadRate','loadingTime'])
+              if(entry[k]!=null&&(!Number.isFinite(entry[k])||entry[k]<0))invalid(key+' · '+k);
+          }
+        }
+        for(const [field,value] of Object.entries(c)){
+          if(/Rate$|^maxStorage$/.test(field)&&(!Number.isFinite(value)||value<0))invalid(key+' · '+field);
+        }
+        if(c.kind==='FormulaicIndustryComponent')for(const side of ['inputTerms','outputTerms']){
+          const terms=c[side];
+          if(!Array.isArray(terms)||!terms.length){invalid(key+tr(' trenger både råvarer og produkter.',' needs inputs and outputs.'));continue;}
+          for(const term of terms){
+            load(term?.loadId);
+            if(!Number.isFinite(term?.unitsPerDay)||term.unitsPerDay<=0)invalid(key+tr(' trenger positiv dagsmengde.',' needs a positive daily amount.'));
+            if(!Object.values(components).some(x=>x!==c&&handles(x,term?.loadId,side==='inputTerms')))
+              warn(tr('Kontroller vareflyten for ','Check the supply chain for ')+term?.loadId);
+          }
+        }
+      }
+      for(const [name,ends] of Object.entries(spans)){
+        const users=ids(components).filter(k=>links(components[k]).includes(name));
+        if(users.length>1)warn(tr('Delt sporområde ','Shared span ')+name+' · '+users.join(', '));
+        if(!Array.isArray(ends)||ends.length!==2||ends[0]===ends[1]){
+          invalid(tr('Ugyldige endepunkter · ','Invalid endpoints · ')+name);continue;
+        }
+        if(graph&&globalThis.IndustryMap){
+          network??=IndustryMap.tracks(graph);
+          const positions=ends.map(network.read);
+          if(positions.every(Boolean)&&!network.route(...positions))
+            invalid(name+tr(' trenger to ulike punkter på sammenhengende spor.',' needs distinct endpoints on connected track.'));
+        }
+        for(const ref of ends){
+          const parts=typeof ref==='string'?ref.split('|'):[];
+          const [seg,end,dist]=parts,track=own(graph?.segments,seg);
+          if(parts.length!==3||!['a','b'].includes(end)||!/^\d+(?:\.\d*)?(?:e[+-]?\d+)?$/i.test(dist)||!Number.isFinite(+dist))
+            invalid(tr('Ugyldig sporposisjon · ','Invalid track position · ')+name);
+          else if(!track||!own(graph.nodes,track.a)||!own(graph.nodes,track.b))
+            invalid(name+tr(' mangler spor eller endepunkt · ',' needs track and both nodes · ')+seg);
+        }
+      }
+    }
+    return {error,warnings:[...warnings]};
+  }
+  class IndustryEdit{
+    constructor(s){
+      const packs=MapLayers.ordered(s.host,s.peer,MapLayers.stack(s,'track').layers,s.base);
+      const areas={};
+      for(const m of s.fileMap?[s.fileMap]:packs.map(p=>p.map)){
+        const source=m?.ops?.areas;
+        if(!source)continue;
+        safe(source);
+        if(s.fileMap)Object.assign(areas,structuredClone(source));
+        else merge(areas,source);
+      }
+      for(const a of Object.values(areas)){
+        check(dict(a));a.industries??={};check(dict(a.industries));
+        for(const v of Object.values(a.industries))check(dict(v));
+      }
+      this.original=areas;this.areas=structuredClone(areas);
+      this.loads=collectLoads(packs,areas);
+      this.past=[];this.future=[];this.changes=[];this.warnings=[];this.multi=false;
+      this.selection=[];this.select(choices(areas)[0]);
+    }
+    select(sel,add=false){
+      const row=selection(this.areas,sel);
+      const current={area:row.area,id:row.id};
+      if(!row.id)this.selection=[];
+      else if(!add)this.selection=[current];
+      else if(this.selection.some(v=>pair(v,row))){
+        this.selection=this.selection.filter(v=>!pair(v,row));
+        this.selected=selection(this.areas,this.selection.at(-1));return;
+      }else this.selection.push(current);
+      this.selected=row;
+    }
+    reconcile(){
+      this.changes=diff(this.original,this.areas);
+      this.selection=this.selection.filter(v=>record(this.areas,v));
+      if(!this.selection.length)this.select(choices(this.areas)[0]);
+      else this.selected=selection(this.areas,record(this.areas,this.selected)?this.selected:this.selection.at(-1));
+    }
+    edit(mutate,selected){
+      const next=structuredClone(this.areas);
+      mutate(next);
+      const changes=diff(this.areas,next);
+      if(!changes.length)return false;
+      this.past.push(changes);if(this.past.length>200)this.past.shift();
+      this.future=[];this.areas=next;
+      if(selected)this.select(selected);
+      this.reconcile();return true;
+    }
+    history(redo){
+      const from=redo?this.future:this.past,to=redo?this.past:this.future;
+      if(!from.length)return false;
+      const next=structuredClone(this.areas);
+      apply(next,from.at(-1),redo);this.areas=next;
+      to.push(from.pop());this.reconcile();return true;
+    }
+    remove(){
+      return this.edit(a=>{for(const {area,id} of this.selection)delete a[area].industries[id];});
+    }
+    copy(prefix){
+      const created=[],used=new Set(choices(this.areas).map(v=>v.id));
+      let n=0;
+      if(!this.edit(a=>{
+        for(const v of this.selection){
+          let id;
+          do{id=(prefix||'patch')+'-industry-'+String(++n).padStart(3,'0');}while(used.has(id));
+          const copy=structuredClone(record(a,v));
+          copy.name=(copy.name||v.id)+tr(' (kopi)',' (copy)');
+          if(Array.isArray(copy.position))copy.position[0]+=5;
+          a[v.area].industries[id]=copy;
+          used.add(id);created.push({area:v.area,id});
+        }
+      }))return false;
+      this.selection=created;this.selected=selection(this.areas,created[0]);return true;
+    }
+    // Source refs protect existing uses. Edits can bind previously unreferenced
+    // segments, including tracks created earlier in the same project.
+    protect(rail){
+      rail.sourceRefs??=rail.refs||new Set();
+      const refs=new Set(),graph=rail.after.graph;
+      let network;
+      for(const {after} of this.changes)for(const ends of Object.values(after?.trackSpans||{})){
+        if(!Array.isArray(ends)||ends.length!==2)continue;
+        for(const ref of ends)if(typeof ref==='string')refs.add(ref.split('|')[0]);
+        network??=IndustryMap.tracks(graph);
+        for(const part of network.route(...ends.map(network.read))||[])refs.add(part.edge.id);
+      }
+      rail.industryRefs=refs;rail.refs=new Set([...rail.sourceRefs,...refs]);
+    }
+    review(graph){
+      const result=review(this,graph);this.warnings=result.warnings;return result;
+    }
+    capture(){
+      return {changes:this.changes,past:this.past,future:this.future,selected:this.selected,selection:this.selection,multi:this.multi};
+    }
+    restore(data){
+      check(dict(data)&&['changes','past','future','selection'].every(k=>Array.isArray(data[k])));
+      check(data.past.length<=200&&data.future.length<=200&&typeof data.multi==='boolean');
+      const areas=structuredClone(this.original);
+      if(data.changes.length)apply(areas,data.changes,true);
+      for(const [stack,forward] of [[data.past,false],[data.future,true]]){
+        const test=structuredClone(areas);
+        for(const group of stack.slice().reverse())apply(test,group,forward);
+      }
+      check(data.selection.every(v=>record(areas,v))&&dict(data.selected));
+      if(data.selection.length)check(data.selection.some(v=>pair(v,data.selected)));
+      this.areas=areas;this.multi=data.multi;this.selection=data.selection;
+      this.selected=selection(areas,data.selected);
+      this.past=data.past;this.future=data.future;this.changes=diff(this.original,areas);
+    }
+  }
+  globalThis.IndustryEdit=IndustryEdit;
+})();
+// Guard the saved industry records, then write only fields the author changed.
+(() => {
+  'use strict';
+  const tr=(no,en)=>globalThis.L?globalThis.L(no,en):no;
+  const dict=v=>!!v&&typeof v==='object'&&[null,Object.prototype].includes(Object.getPrototypeOf(v));
+  const reject=()=>{throw Error(tr('Ugyldig verdi i industridata. Kontroller ID-er, tegn og tall.',
+    'Invalid industry data. Check IDs, characters and numbers.'));};
+  const key=k=>{
+    if(!k.trim()||Object.hasOwn(Object.prototype,k)||k==='prototype')reject();
+    return literal(k);
+  };
+  // Relay interprets \(...) inside strings and does not accept JSON \u escapes.
+  // Integer tokens are signed 32-bit. Use decimal notation for small fractions.
+  function literal(value,depth=0){
+    if(depth>48)reject();
+    if(value===null||typeof value==='boolean')return String(value);
+    if(typeof value==='string'){
+      if(/[\x00-\x1f"\\\u2028\u2029\uD800-\uDFFF]/u.test(value))reject();
+      return JSON.stringify(value);
+    }
+    if(typeof value==='number'){
+      if(!Number.isFinite(value)||Math.abs(value)>2147483647)reject();
+      const [mantissa,power]=String(Math.abs(value)).split('e-');
+      if(!power)return String(value);
+      if(Number(power)>37)reject();
+      return (value<0?'-':'')+'0.'+'0'.repeat(Number(power)-1)+mantissa.replace('.','');
+    }
+    if(Array.isArray(value))return '['+Array.from(value,v=>literal(v,depth+1)).join(', ')+']';
+    if(!dict(value))reject();
+    return '{'+Object.entries(value).map(([k,v])=>key(k)+': '+literal(v,depth+1)).join(', ')+'}';
+  }
+
+  const matches=`func bmrIndustrySame(actual, expected) {
+    if expected is Dictionary {
+        if !(actual is Dictionary) || actual.count != expected.count { return false }
+        for key in expected.keys() {
+            if !actual.has(key) || !bmrIndustrySame(actual[key], expected[key]) { return false }
+        }
+        return true
+    }
+    if expected is Array {
+        if !(actual is Array) || actual.count != expected.count { return false }
+        for i in 0..<expected.count {
+            if !bmrIndustrySame(actual[i], expected[i]) { return false }
+        }
+        return true
+    }
+    return actual == expected
+}
+
+func bmrIndustryConflict(data) {
+    var ops = data["ops"]
+    if !(ops is Dictionary) || !(ops["areas"] is Dictionary) { return "ops.areas" }
+    var areas = ops["areas"]`;
+
+  function build(edits,track,graph,{equal,safeKey,vector}){
+    const expected=[],writes=[],notes=[],touched=new Set(),seen=new Set(),created=new Set();
+    const segments=Object.create(null),positions=Object.create(null),rotations=Object.create(null);
+    const network=graph&&globalThis.IndustryMap?.tracks(graph);
+    // The track helper checks new IDs, original endpoints and moved nodes before
+    // its merge. Also cover existing spans assigned to a new component.
+    function watch(endpoint){
+      const id=typeof endpoint==='string'&&endpoint.split('|')[0];
+      if(!safeKey(id))reject();
+      touched.add(id);
+      const edge=graph?.segments?.[id];
+      if(graph&&(!safeKey(edge?.a)||!safeKey(edge?.b)||edge.a===edge.b))
+        throw Error(tr('Kontroller sporsegment ','Check track segment ')+id+'.');
+      if(track?.segmentIds.includes(id))return;
+      segments[id]=edge?[edge.a,edge.b]:null;
+      if(!edge||!graph.nodes)return;
+      for(const node of [edge.a,edge.b]){
+        if(track?.nodeIds.includes(node))continue;
+        const point=graph.nodes[node];
+        if(!vector(point?.position))throw Error(tr('Kontroller spornode ','Check track node ')+node+'.');
+        positions[node]=point.position;
+        if(vector(point.rotation))rotations[node]=point.rotation;
+      }
+    }
+    // Assignment preserves literal null values. Only an absent key means deletion.
+    function changes(path,before,after){
+      for(const k of new Set([...Object.keys(before),...Object.keys(after)])){
+        const child=path+'['+key(k)+']';
+        if(!Object.hasOwn(after,k))writes.push('    '+path+'.remove('+key(k)+')');
+        else if(dict(before[k])&&dict(after[k]))changes(child,before[k],after[k]);
+        else if(!equal(before[k],after[k]))writes.push('    '+child+' = '+literal(after[k]));
+      }
+    }
+    for(const {area,id,before,after} of edits){
+      if(!safeKey(area)||!safeKey(id)||(before!==null&&!dict(before))||(after!==null&&!dict(after)))reject();
+      const identity=literal([area,id]);
+      if(seen.has(identity))reject();
+      seen.add(identity);
+      expected.push(literal([area,id,before]));
+      literal(after);
+      if(equal(before,after))reject();
+      touched.add(id);
+      for(const collection of ['components','trackSpans']){
+        const a=before?.[collection]??{},b=after?.[collection]??{};
+        if(!dict(a)||!dict(b))reject();
+        for(const k of new Set([...Object.keys(a),...Object.keys(b)])){
+          if(!equal(a[k],b[k]))touched.add(k);
+        }
+      }
+      for(const span of Object.values(after?.trackSpans||{})){
+        if(!Array.isArray(span)||span.length!==2)reject();
+        // The stored tokens name only the first and last track. Guard the
+        // entire route drawn by the editor when the final graph is available.
+        const path=network?.route(...span.map(network.read));
+        if(path)for(const part of path)watch(part.edge.id);
+        else span.forEach(watch);
+      }
+      const parent='areas['+key(area)+']',table=parent+'["industries"]',path=table+'['+key(id)+']';
+      if(before===null){
+        if(!created.has(area))writes.push('    if !'+parent+'.has("industries") { '+table+' = {} }');
+        created.add(area);
+        writes.push('    '+path+' = '+literal(after));
+      }else if(after===null)writes.push('    '+table+'.remove('+key(id)+')');
+      else changes(path,before,after);
+      notes.push('Industry '+area+' / '+id+' | '+(before===null?'create':after===null?'delete':'edit'));
+    }
+    const guard=[matches,
+      '    var expected = [\n        '+expected.join(',\n        ')+'\n    ]',
+      '    for item in expected {',
+      '        var area = areas[item[0]]',
+      '        var id = item[1]',
+      '        if !(area is Dictionary) { return item[0] }',
+      '        var list = area["industries"]',
+      '        if item[2] == null && !area.has("industries") { continue }',
+      '        if !(list is Dictionary) { return item[0] }',
+      '        if item[2] == null {',
+      '            if list.has(id) { return id }',
+      '        } else if !bmrIndustrySame(list[id], item[2]) { return id }',
+      '    }'
+    ];
+    if(Object.keys(segments).length)guard.push(
+      '    var graph = data["graph"]',
+      '    if !(graph is Dictionary) || !(graph["segments"] is Dictionary) { return "graph.segments" }',
+      '    var ends = '+literal(segments),
+      '    for id in ends.keys() {',
+      '        var edge = graph["segments"][id]',
+      '        if !(edge is Dictionary) { return id }',
+      '        if ends[id] != null && (edge["a"] != ends[id][0] || edge["b"] != ends[id][1]) { return id }',
+      '    }'
+    );
+    if(Object.keys(positions).length)guard.push(
+      '    var nodes = graph["nodes"]',
+      '    if !(nodes is Dictionary) { return "graph.nodes" }',
+      '    var positions = '+literal(positions),
+      '    var rotations = '+literal(rotations),
+      '    for id in positions.keys() {',
+      '        var node = nodes[id]',
+      '        if !(node is Dictionary) || !bmrNear3(node["position"], positions[id], 0.05) { return id }',
+      '        if rotations.has(id) && !bmrNear3(node["rotation"], rotations[id], 0.05) { return id }',
+      '    }'
+    );
+    guard.push('    return null','}');
+    return {helper:guard.join('\n'),touched,notes,
+      check:['    var conflict = bmrIndustryConflict(data)','    if conflict != null {',
+        '        log.warning("Industry patch skipped. Check " + conflict)','        return','    }'],
+      apply:['    var areas = data["ops"]["areas"]',...writes,
+        '    log.info("Applied industry compatibility patch ('+edits.length+').")']};
+  }
+  globalThis.IndustryRelay={build};
+})();
 (() => {
   'use strict';
   const tr=(no,en)=>globalThis.L?globalThis.L(no,en):no;
   const dict = v => !!v && typeof v === 'object' && !Array.isArray(v);
   const hasScript=pack=>typeof pack.script==='string'||!!pack.hasScript;
   const vector = v => Array.isArray(v) && v.length===3 && [0,1,2].every(i=>Number.isFinite(v[i]) && Math.abs(v[i])<=1e7);
-  const plain = v => typeof v==='string' && v.length>0 && v.length<=300 && !/[\x00-\x1f"\\\u2028\u2029]/u.test(v);
+  const plain = v => typeof v==='string' && v.length>0 && v.length<=300 && !/[\x00-\x1f"\\\u2028\u2029\uD800-\uDFFF]/u.test(v);
   const Q = value => {
     if (!plain(value)) throw Error(tr('Ugyldig tegn eller tom ID i kartdataene.', 'The map contains an empty ID or invalid characters.'));
     return JSON.stringify(value);
@@ -1775,6 +2302,8 @@ func bmrTurntableInUse(data, changed) {
   const backgroundPacks=base=>(Array.isArray(base)?base:[base]).filter(Boolean);
   const hasObject=(pack,id)=>Object.hasOwn(pack?.map?.objects||{},id);
   const hasSegment=(pack,id)=>Object.hasOwn(pack?.map?.graph?.segments||{},id);
+  const industryAreas=pack=>values(pack?.map?.ops?.areas);
+  const hasIndustry=(pack,id)=>industryAreas(pack).some(([,a])=>Object.hasOwn(a?.industries||{},id));
   function scenery(pack,other,base=[]){
     const backgrounds=backgroundPacks(base);
     const items=[];
@@ -1800,25 +2329,42 @@ func bmrTurntableInUse(data, changed) {
       if(!plain(id)||!plain(s?.a)||!plain(s?.b)||hasSegment(other,id)||backgrounds.some(p=>hasSegment(p,id)))continue;
       list.push({kind:'segments',id,label:tr('Spor · ', 'Track · ')+id,a:s.a,b:s.b});
     }
+    if(!list.length){
+      const areas=industryAreas(pack);
+      for(const [area,a] of areas)for(const [id,industry] of values(a?.industries)){
+        if(!safeKey(area)||!safeKey(id)||!dict(industry)||hasIndustry(other,id)||
+          backgrounds.some(p=>hasIndustry(p,id))||areas.some(([key,b])=>key!==area&&Object.hasOwn(b?.industries||{},id)))continue;
+        list.push({kind:'industries',area,id,label:tr('Industri · ','Industry · ')+area+' / '+id});
+      }
+    }
     return list;
   }
-  function presence(marker, i){
+  function presence(marker,i,pack){
     if(!marker) throw Error(tr('Velg ett unikt kjennetegn fra hver kartmod.', 'Select one unique marker from each map mod.'));
     const {kind,id,model,a,b,objectKind,builtinId}=marker;
-    const path=kind==='objects'?'data["objects"]':'data["graph"]["segments"]';
+    const areaPath=kind==='industries'?'data["ops"]["areas"]['+Q(marker.area)+']':'';
+    const path=areaPath?areaPath+'["industries"]':kind==='objects'?'data["objects"]':'data["graph"]["segments"]';
     let condition;
-    if(kind==='segments')condition='m'+i+'["a"] != '+Q(a)+' || m'+i+'["b"] != '+Q(b);
+    if(kind==='industries'){
+      const name=pack.map?.ops?.areas?.[marker.area]?.industries?.[id]?.name;
+      condition=plain(name)?'m'+i+'["name"] != '+Q(name):'';
+    }
+    else if(kind==='segments')condition='m'+i+'["a"] != '+Q(a)+' || m'+i+'["b"] != '+Q(b);
     else if(objectKind==='Builtin'&&builtinId==='road')condition='m'+i+'["kind"] != "Builtin" || m'+i+'["builtinId"] != "road"';
     else if(Object.hasOwn(shapeFields,objectKind))condition='m'+i+'["kind"] != '+Q(objectKind);
     else condition='m'+i+'["kind"] != "Prop" || m'+i+'["identifier"] != '+Q(model);
     const exists=[
       ...(kind==='segments'?['    if !(data["graph"] is Dictionary) { return }']:[]),
+      ...(areaPath?[
+        '    if !(data["ops"] is Dictionary) || !(data["ops"]["areas"] is Dictionary) { return }',
+        '    if !('+areaPath+' is Dictionary) { return }'
+      ]:[]),
       '    if !('+path+' is Dictionary) { return }',
       '    var m'+i+' = '+path+'['+Q(id)+']',
       '    if m'+i+' == null { return }'
     ].join('\n');
     const matches=[
-      '    if !(m'+i+' is Dictionary) || '+condition+' {',
+      '    if !(m'+i+' is Dictionary)'+(condition?' || '+condition:'')+' {',
       '        log.warning("Compatibility patch skipped. Check map marker " + '+Q(id)+')',
       '        return',
       '    }'
@@ -1964,26 +2510,27 @@ func bmrTurntableInUse(data, changed) {
       ' | changed '+noteFields.join(', ');
     return {name,id,type,patch,helper,note};
   }
-  function applyChanges(edits,track){
-    if(!edits.length)return track?['    bmrApplyTrack(data)']:[];
+  function applyChanges(edits,track,industry){
+    if(!edits.length&&!industry)return track?['    bmrApplyTrack(data)']:[];
     if(new Set(edits.map(edit=>edit.id)).size!==edits.length)
       throw Error(tr('Samme objekt er valgt flere ganger.','The same object was selected more than once.'));
-    const patch=Object.fromEntries(edits.map(({id,patch})=>[id,patch]));
-    return [
-      '    var objects = data["objects"]',
-      '    if !(objects is Dictionary) { return }',
-      ...edits.flatMap(({name,id})=>[
+    const checks=[...(industry?.check||[])],writes=[];
+    if(edits.length){
+      const patch=Object.fromEntries(edits.map(({id,patch})=>[id,patch]));
+      checks.push('    var objects = data["objects"]','    if !(objects is Dictionary) { return }');
+      for(const {name,id} of edits)checks.push(
         '    if !'+name+'(objects['+Q(id)+']) {',
         '        log.warning("Scenery patch skipped. Check object " + '+Q(id)+')',
         '        return',
         '    }'
-      ]),
-      // Check every object first. The track helper validates the graph before
-      // its own merge and returns true only if that merge succeeded.
-      ...(track?['    if bmrApplyTrack(data) != true { return }']:[]),
-      '    objects.merge('+literal(patch)+')',
-      '    log.info("Applied scenery compatibility patch ('+edits.length+').")'
-    ];
+      );
+      writes.push('    objects.merge('+literal(patch)+')',
+        '    log.info("Applied scenery compatibility patch ('+edits.length+').")');
+    }
+    // Track validates its graph immediately before its merge. All remaining
+    // writes must have passed their checks before entering the track helper.
+    if(track)checks.push('    if bmrApplyTrack(data) != true { return }');
+    return [...checks,...writes,...(industry?.apply||[])];
   }
 
   // Scan comments and quoted strings together. A URL inside a string must
@@ -1998,22 +2545,32 @@ func bmrTurntableInUse(data, changed) {
     return {strings,calls,handler:/\bfunc\s+modifyMap\s*\(/.test(text)};
   }
 
-  function generate(host,peer,marks,moves,track,base=[]) {
+  function generate(host,peer,marks,moves,track,base=[],industries=[],graph=null) {
     if(!host||!peer) throw Error(tr('Åpne begge kartmoddene først.', 'Open both map mods first.'));
     const info=manifest(host,peer);
     const backgrounds=backgroundPacks(base);
-    if(marks.some(marker=>!marker||backgrounds.some(pack=>
-        marker.kind==='objects'?hasObject(pack,marker.id):hasSegment(pack,marker.id)))){
+    const validMarker=(marker,i)=>{
+      if(!marker)return false;
+      if(marker.kind==='industries'){
+        const options=markers(i?peer:host,i?host:peer,backgrounds);
+        return options.some(m=>m.kind===marker.kind&&m.id===marker.id&&m.area===marker.area);
+      }
+      const occupied=marker.kind==='objects'?hasObject:hasSegment;
+      return !backgrounds.some(pack=>occupied(pack,marker.id));
+    };
+    if(!marks.every(validMarker)){
       throw Error(tr('Velg ett unikt kjennetegn for hver mod.', 'Select one unique marker for each mod.'));
     }
-    if(!track&&!moves.length) throw Error(tr('Flytt et objekt, en vei eller en maske i kartet, eller rediger koordinatene.', 'Move an object, road or mask on the map or edit its coordinates.'));
+    if(!Array.isArray(industries))throw Error(tr('Ugyldige industriendringer.', 'Invalid industry edits.'));
+    if(!track&&!moves.length&&!industries.length) throw Error(tr('Rediger spor, objekter, veier, masker eller industri i kartet.', 'Edit track, scenery or industries on the map.'));
     if(moves.length>40) throw Error(tr('Utkastet kan inneholde opptil 40 endrede objekter, veier og masker til sammen.', 'Limit the draft to 40 edited items across Objects, Roads and Masks.'));
     const edits=moves.map((m,i)=>objectChange(m,i,host,peer,backgrounds));
-    const first=presence(marks[0],0),second=presence(marks[1],1);
+    const industry=industries.length?IndustryRelay.build(industries,track,graph,{equal,safeKey,vector}):null;
+    const first=presence(marks[0],0,host),second=presence(marks[1],1,peer);
     const helpers=[common,...(edits.some(m=>m.type==='road')?[roadGuard]:[]),
-      ...edits.map(m=>m.helper),...(track?[track.helper]:[]),[
+      ...edits.map(m=>m.helper),...(track?[track.helper]:[]),...(industry?[industry.helper]:[]),[
       'func bmrApplyPatch(data) {',first.exists,second.exists,first.matches,second.matches,
-      ...applyChanges(edits,track),'}'
+      ...applyChanges(edits,track,industry),'}'
     ].join('\n')].join('\n\n')+'\n';
     const entry='func modifyMap(map) {\n    map.modify((data) => { bmrApplyPatch(data) })\n}\n';
     const script=host.script||'';
@@ -2021,7 +2578,7 @@ func bmrTurntableInUse(data, changed) {
     const names=[...helpers.matchAll(/^func\s+(\w+)\s*\(/gm)].map(m=>m[1]);
     const refs=scriptReferences(script);
     const conflicts=names.filter(n=>refs.calls.has(n));
-    const touched=new Set([...moves.map(m=>m.id),...(track?.nodeIds||[]),...(track?.segmentIds||[]),...(track?.affectedSegmentIds||[])]);
+    const touched=new Set([...moves.map(m=>m.id),...(track?.nodeIds||[]),...(track?.segmentIds||[]),...(track?.affectedSegmentIds||[]),...(industry?.touched||[])]);
     const overlap=[...touched].filter(id=>refs.strings.has(id));
     const warnings=[];
     if(overlap.length) warnings.push(tr('Data.rl viser allerede til '+overlap.slice(0,2).join(', ')+'. Sjekk om endringen finnes fra før.', 'Data.rl already references '+overlap.slice(0,2).join(', ')+'. Check whether this fix already exists.'));
@@ -2046,7 +2603,9 @@ func bmrTurntableInUse(data, changed) {
       'Required map markers: '+marks.map(m=>m.id).join(' and '),
       ...(host.demo?['DEMONSTRATION ONLY. Example manifests and map excerpts are deliberately incomplete. Do not install.']:[]),
       '',
-      ...(track&&edits.length?['This single patch includes track and scenery. If a check fails, neither part runs.']:
+      ...(industry?['Relay checks all sections before editing the map. If a check fails, the entire patch is skipped.',
+        'Industry changes edit map definitions only. They do not adjust live inventory.',
+        ...industry.notes]:track&&edits.length?['This single patch includes track and scenery. If a check fails, neither part runs.']:
         edits.length?['Relay checks all scenery edits together. If any check fails, it skips the whole group.']:[]),
       ...edits.map(m=>m.note),
       ...(track?['Changed node IDs: '+track.nodeIds.join(', '),'Changed segment IDs: '+track.segmentIds.join(', '),
@@ -2070,10 +2629,11 @@ func bmrTurntableInUse(data, changed) {
       'The editor does not run Data.rl. Test your mod on its own, then with the other mod enabled.',
       'Check track clearances in the game. The schematic cannot confirm them.',
       ...(track?['Verify all routes, switch directions and spans.']:[]),
+      ...(industry?['Check industry spans, load IDs, storage and rates. Review existing contracts and waybills before deleting a site.']:[]),
       'Confirm that the patch leaves an unexpected layout unchanged. Reload a copy of the combined save.',
       ''
     ].join('\n');
-    return {info,code,partial,warnings,moveCount:moves.length,overlapCount:overlap.length,
+    return {info,code,partial,warnings,moveCount:moves.length,industryCount:industries.length,overlapCount:overlap.length,
       conflictCount:conflicts.length,entries:{'Info.proposed.json':info,
       [partial?'Relay-helpers.txt':'Data.proposed.rl.txt']:code,'README.txt':notes}};
   }
@@ -2128,7 +2688,24 @@ func bmrTurntableInUse(data, changed) {
     }});
     return {host,peer,lines:[[[-47,25],[35,21],[52,21]],[[-47,29],[35,25],[52,25]]]};
   }
-  globalThis.Examples={truck,mill,scene};
+  function industry(){
+    const track=(a,b,z)=>({nodes:{
+      [a]:{position:[-52,0,z],rotation:[0,90,0]},[b]:{position:[52,0,z],rotation:[0,90,0]}},
+      segments:{['S'+a]:{a,b,speedLimit:15,flags:0,groupId:''}}});
+    const host=pack('example/sawmill','Riverside','1.0.0',{graph:track('A','B',0),
+      ops:{areas:{river:{name:'Riverside',industries:{mill:{
+        name:'River Saw Mill',position:[0,0,10],usesContract:true,
+        trackSpans:{logs:['SA|a|22','SA|b|22'],lumber:['SC|a|28','SC|b|28']},
+        components:{
+          logs:{name:'Log intake',kind:'IndustryUnloader',trackSpans:['logs'],loadId:'rr/logs',carUnloadRate:720000,storageConsumptionRate:0,maxStorage:240000,orderLoads:true,orderAwayEmpties:true},
+          saw:{name:'Sawing',kind:'FormulaicIndustryComponent',trackSpans:[],inputTerms:[{loadId:'rr/logs',unitsPerDay:80000}],outputTerms:[{loadId:'rr/lumber-dimensional',unitsPerDay:60000}]},
+          boards:{name:'Lumber dock',kind:'IndustryLoader',trackSpans:['lumber'],loadId:'rr/lumber-dimensional',carLoadRate:720000,productionRate:0,maxStorage:180000,orderEmpties:true,orderAwayLoaded:true}
+        }
+      }}}}}});
+    const peer=pack('example/spurs','Transfer tracks','1.0.0',{graph:track('C','D',-18)});
+    return {host,peer,mode:'industry'};
+  }
+  globalThis.Examples={truck,mill,scene,industry};
 })();
 // Build an editable, static subset of a map. Imported scripts are never executed.
 (() => {
@@ -4150,6 +4727,7 @@ func bmrTurntableInUse(data, changed) {
   }
   const blocksExport=issue=>['cycle','order','required','limit'].includes(issue.kind);
   function stack(s,mode=s.mode){
+    if(mode==='industry')mode='track';
     // A complete track map supplies all geometry. Pack versions and load rules
     // still apply, even when the saved project has no files for a dependency.
     if(mode==='track'&&s.fileMap)
@@ -4187,8 +4765,10 @@ func bmrTurntableInUse(data, changed) {
   function review(s,moves){
     // Once there are edits, the same sources must govern export on every tab.
     // A complete map always retains the original packs' compatibility rules.
-    const mode=s.diff?(moves.length?'combined':'track'):moves.length?'prop':s.mode;
-    const track=mode!=='prop'||!!s.fileMap,scenery=mode!=='track';
+    const industry=!!s.industry?.changes.length;
+    const modesEdited=[s.diff&&'track',moves.length&&'prop',industry&&'industry'].filter(Boolean);
+    const mode=modesEdited.length>1?'combined':modesEdited[0]||s.mode;
+    const track=mode!=='prop'||!!s.fileMap,scenery=mode==='prop'||!!moves.length;
     const modes=[...(track?['track']:[]),...(scenery?['prop']:[])];
     const stacks=modes.map(mode=>stack(s,mode));
     const unique=(items,key)=>[...new Map(items.map(item=>[key(item),item])).values()];
@@ -4221,7 +4801,7 @@ func bmrTurntableInUse(data, changed) {
   function collect(s){
     const objects=Object.create(null),areas=Object.create(null);
     const backgrounds=MapLayers.stack(s).layers;
-    const layers=s.mode==='track'&&s.fileMap?[s.fileMap]:
+    const layers=(s.mode==='track'||s.mode==='industry')&&s.fileMap?[s.fileMap]:
       MapLayers.ordered(s.host,s.peer,backgrounds,s.base).map(p=>p.map);
     for(const m of layers){
       merge(objects,m?.objects);
@@ -4239,7 +4819,7 @@ func bmrTurntableInUse(data, changed) {
       features.push({id,v,asset,angle,points,order:mask?0:road?1:2});
     }
     features.sort((a,b)=>a.order-b.order||number(a.v.order)-number(b.v.order));
-    for(const area of Object.values(areas)){
+    for(const area of Object.values(s.mode==='industry'?{}:areas)){
       for(const [id,industry] of Object.entries(area?.industries||{})){
         if(valid(industry?.position))labels.push({p:industry.position,name:typeof industry.name==='string'?industry.name:id.replace(/[-_]/g,' ')});
       }
@@ -4641,6 +5221,8 @@ func bmrTurntableInUse(data, changed) {
     turnout:'<path d="m14 2 7 7-7 7-7-7Z" fill="#f1c167" stroke="#173f33" stroke-width="1.8"/>',
     point,
     track:rail,
+    industry:'<circle cx="14" cy="9" r="8" fill="#173f33" stroke="#f1c167" stroke-width="2"/><path d="M9 13V8l4 2V7l3 2V5h2v8z" fill="white"/>',
+    span:'<path d="M4 9h20" stroke="#08735c" stroke-width="5"/><g fill="white" stroke="#08735c" stroke-width="2"><circle cx="5" cy="9" r="4"/><circle cx="23" cy="9" r="4"/></g>',
     selected:'<circle cx="14" cy="9" r="8" fill="#107f6222" stroke="#08735c"/>'+point,
     locked:'<circle cx="14" cy="9" r="6" fill="#ccd1cd" stroke="#768079" stroke-width="1.7"/><path d="m10 13 8-8" stroke="#768079" stroke-width="1.8"/>',
     branch:'<path d="M2 9h24" stroke="#07654f" stroke-width="3" stroke-dasharray="6 3"/>',
@@ -4659,6 +5241,11 @@ func bmrTurntableInUse(data, changed) {
   icons.original=arrow('#a24b22','#f7deca');
   const symbol=id=>'<svg viewBox="0 0 28 18" aria-hidden="true">'+icons[id]+'</svg>';
   function entries(mode){
+    if(mode==='industry')return [
+      ['industry',L('Industri','Industry'),L('Velg et symbol for å se komponentene. Ctrl + klikk velger flere. Dra for å flytte symbolene.','Select a symbol to see its components. Ctrl + click selects more. Drag to move the symbols.')],
+      ['span',L('Sporområde','Track span'),L('Dra i et endepunkt eller flytt hele sporområdet. Fargen viser hvilket område du har valgt.','Drag an endpoint or move the whole span. The color identifies the selected span.')],
+      ['track',L('Spor','Track'),L('Fest endepunktene til spor i kartet. Kontroller kurver i spillet.','Snap endpoints to track. Verify curves in the game.')]
+    ];
     if(mode==='road'||mode==='mask')return [
       ['road',L('Veibane','Road'),L('Dra i veibanen for å flytte hele veien. Høyreklikk for å legge til et punkt.','Drag the road surface to move the entire road. Right-click to add a point.')],
       ['mask',L('Maske','Mask'),L('Rektangler er turkise, sirkler er blå og kurver er lilla.','Rectangles are teal, circles are blue and curves are purple.')],
@@ -5004,6 +5591,972 @@ func bmrTurntableInUse(data, changed) {
 })();
 (() => {
   'use strict';
+  const valid=p=>Array.isArray(p)&&p.length===3&&p.every(n=>Number.isFinite(n)&&Math.abs(n)<1e7);
+  const round=n=>+n.toFixed(3);
+  const length=part=>Math.abs(part.b-part.a);
+  const size=path=>path.reduce((sum,part)=>sum+length(part),0);
+  const point=(edge,at)=>edge.a.map((v,i)=>v+(edge.b[i]-v)*at/edge.len);
+  const location=(edge,at,end)=>({edge,at,end,p:point(edge,at)});
+  const token=(edge,at,forward)=>edge.id+(forward?'|a|':'|b|')+round(forward?at:edge.len-at);
+  const direction=(edge,sign)=>sign>0?edge.to:edge.from;
+  const limit=(edge,sign)=>sign>0?edge.len:0;
+  function pair(path){
+    if(!path)return null;
+    const first=path[0],last=path.at(-1);
+    return [token(first.edge,first.a,first.sign>0),token(last.edge,last.b,last.sign<0)];
+  }
+  // Distances are measured from the named end in metres, including elevation.
+  // As in the track editor, curves are represented by their straight chords.
+  function tracks(graph){
+    const edges=new Map(),links=new Map();
+    for(const [id,s] of Object.entries(graph?.segments||{})){
+      const a=graph.nodes?.[s?.a]?.position,b=graph.nodes?.[s?.b]?.position;
+      if(!valid(a)||!valid(b)||id.includes('|')||a[0]===b[0]&&a[2]===b[2])continue;
+      const edge={id,a,b,from:s.a,to:s.b,len:Math.hypot(...a.map((v,i)=>v-b[i]))};
+      edges.set(id,edge);
+      for(const node of [s.a,s.b]){
+        if(!links.has(node))links.set(node,[]);
+        links.get(node).push(edge);
+      }
+    }
+    function read(value){
+      const m=typeof value==='string'&&/^([^|]+)\|([ab])\|(\d+(?:\.\d*)?(?:e[+-]?\d+)?)$/i.exec(value);
+      const edge=m&&edges.get(m[1]);
+      if(!edge||!Number.isFinite(+m[3]))return null;
+      // A curve can be longer than its chord. Never rewrite a stored value on read.
+      const end=m[2].toLowerCase(),d=Math.min(edge.len,+m[3]);
+      return location(edge,end==='a'?d:edge.len-d,end);
+    }
+    // Stored ends face into the span. A snapped point has no orientation
+    // until the other endpoint determines which direction it should face.
+    function route(start,finish){
+      if(!start||!finish)return null;
+      const allows=(p,sign)=>!p.end||p.end===(sign>0?'a':'b');
+      const {edge,at}=start;
+      if(edge===finish.edge){
+        const sign=Math.sign(finish.at-at);
+        if(Math.abs(finish.at-at)<.001||!allows(start,sign)||!allows(finish,-sign))return null;
+        return [{edge,a:at,b:finish.at,sign}];
+      }
+      const queue=[],seen=new Set();
+      function visit(edge,a,sign,prev){
+        const node=direction(edge,sign);
+        if(seen.has(node))return;
+        seen.add(node);
+        queue.push({node,prev,part:{edge,a,b:limit(edge,sign),sign}});
+      }
+      for(const sign of [1,-1])if(allows(start,sign))visit(edge,at,sign,null);
+      for(const row of queue){
+        for(const next of links.get(row.node)){
+          if(next===edge)continue;
+          const sign=next.from===row.node?1:-1,a=limit(next,-sign);
+          if(next===finish.edge){
+            if(!allows(finish,-sign))continue;
+            const path=[{edge:next,a,b:finish.at,sign}];
+            for(let it=row;it;it=it.prev)path.push(it.part);
+            return size(path)<.001?null:path.reverse();
+          }
+          visit(next,a,sign,row);
+        }
+      }
+      return null;
+    }
+    function walk(target,sign,d){
+      let {edge,at}=target;
+      const visited=new Set();
+      while(!visited.has(edge)){
+        visited.add(edge);
+        const room=Math.abs(limit(edge,sign)-at);
+        if(d<=room+.00001)return token(edge,at+sign*Math.min(d,room),sign<0);
+        d-=room;
+        const node=direction(edge,sign),choices=links.get(node);
+        if(choices.length!==2)break; // Do not silently choose a branch.
+        edge=choices.find(other=>other!==edge);
+        sign=edge.from===node?1:-1;
+        at=limit(edge,-sign);
+      }
+      return null;
+    }
+    function move(path,offset,target){
+      if(!path||!target)return null;
+      let left=offset,part=path[0];
+      for(part of path){if(left<=length(part))break;left-=length(part);}
+      const {a,b}=part.edge,{a:c,b:d}=target.edge;
+      const sign=part.sign*((b[0]-a[0])*(d[0]-c[0])+(b[2]-a[2])*(d[2]-c[2])<0?-1:1);
+      const first=walk(target,-sign,offset),last=walk(target,sign,size(path)-offset);
+      return first&&last?[first,last]:null;
+    }
+    return {edges,read,route,move};
+  }
+  const el=id=>document.getElementById(id);
+  const same=(a,b)=>a?.area===b?.area&&a?.id===b?.id;
+  const site=(areas,row)=>areas[row.area].industries[row.id];
+  const chosen=row=>ed.selection.some(sel=>same(row,sel));
+  const current=row=>same(row,ed.selected)&&row.span===ed.selected.span;
+  const dark='#173f33',green='#08735c',paper='#fffdf6',gold='#f1c167';
+  const colors=['#a24b22','#306fa8','#784395','#97682c'];
+  let ed,actions,network,view,targets=[],preview=null,pending=null;
+  function set(s){
+    ed=s.industry;actions=s.industryActions;preview=null;targets=[];
+    return network=tracks(s.rail?.after?.graph);
+  }
+  function projection(x,y,[ax,ay],[bx,by]){
+    const dx=bx-ax,dy=by-ay;
+    const t=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy||1)));
+    return {t,d:Math.hypot(ax+t*dx-x,ay+t*dy-y)};
+  }
+  function nearest(x,z,r=Infinity){
+    let hit=null;
+    for(const edge of network.edges.values()){
+      const {a,b}=edge;
+      if(x<Math.min(a[0],b[0])-r||x>Math.max(a[0],b[0])+r||
+         z<Math.min(a[2],b[2])-r||z>Math.max(a[2],b[2])+r)continue;
+      const {t,d}=projection(x,z,[a[0],a[2]],[b[0],b[2]]);
+      if(d<r){r=d;hit=location(edge,edge.len*t);}
+    }
+    return hit;
+  }
+  function center(x,z){
+    const y=nearest(x,z)?.p[1]??ed?.areas[ed.selected?.area]?.position?.[1]??0;
+    return [x,y,z].map(round);
+  }
+  function snap(e){
+    const {cx,cz,w,h,k}=view;
+    return nearest(cx+(e.offsetX-w/2)/k,cz-(e.offsetY-h/2)/k,Math.min(10,14/k));
+  }
+  function* sites(){
+    for(const [area,record] of Object.entries(ed?.areas||{})){
+      for(const [id,item] of Object.entries(record.industries||{})){
+        if(item)yield {area,id,item};
+      }
+    }
+  }
+  function geometry(value){
+    const ends=[0,1].map(i=>network.read(value?.[i]));
+    return {ends,path:network.route(...ends)};
+  }
+  function bounds(selected){
+    const points=[];
+    for(const row of sites()){
+      if(selected&&!chosen(row))continue;
+      if(valid(row.item.position))points.push(row.item.position);
+      for(const value of Object.values(row.item.trackSpans||{})){
+        const {ends,path}=geometry(value);
+        for(const end of ends)if(end)points.push(end.p);
+        if(path)for(const part of path)points.push(point(part.edge,part.b));
+      }
+    }
+    if(!points.length&&selected)return bounds(false);
+    if(!points.length){
+      for(const area of Object.values(ed?.areas||{}))if(valid(area.position))points.push(area.position);
+      if(!points.length)for(const edge of network.edges.values())points.push(edge.a,edge.b);
+    }
+    return points;
+  }
+  function symbol([x,y],on){
+    const {ctx,dot,k}=view;
+    if(!on&&k<.16){dot([x,y],4,paper,dark,1.1);return;}
+    if(on)dot([x,y],15,dark,gold,1.5);
+    dot([x,y],11,paper,dark,1.4);
+    ctx.save();ctx.translate(x,y);ctx.fillStyle=paper;
+    ctx.beginPath();ctx.moveTo(-6,5);ctx.lineTo(-6,-6);ctx.lineTo(-3,-6);ctx.lineTo(-3,-1);
+    ctx.lineTo(1,-4);ctx.lineTo(1,-1);ctx.lineTo(6,-4);ctx.lineTo(6,5);ctx.closePath();ctx.fill();
+    ctx.fillStyle=dark;
+    for(const dx of [-4,-1,2])ctx.fillRect(dx,1,2,2);
+    ctx.restore();
+  }
+  function paint(path,color,active,target){
+    if(!path)return;
+    const {xy,line}=view;
+    let offset=0;
+    for(const part of path){
+      const a=xy(point(part.edge,part.a)),b=xy(point(part.edge,part.b));
+      line(a,b,paper,active?10:7);
+      line(a,b,color,active?6:4);
+      if(target)targets.push({...target,a,b,offset,meters:length(part)});
+      offset+=length(part);
+    }
+  }
+  function draw(v){
+    view=v;targets=[];
+    if(!ed)return;
+    // Undo, redo and form edits replace areas. Never finish a placement
+    // whose first click belonged to the previous revision.
+    if(pending&&pending.source!==ed.areas)cancel(false);
+    const {w,h,xy,dot,label}=view;
+    const pins=[],spans=[];
+    for(const row of sites()){
+      const on=chosen(row),p=row.item.position;
+      if(valid(p)){
+        const [x,y]=xy(on&&preview?.delta?p.map((v,i)=>v+preview.delta[i]):p);
+        if(x>=-14&&x<=w+14&&y>=-14&&y<=h+14)pins.push({...row,on,a:[x,y]});
+      }
+      if(!on)continue;
+      for(const [span,value] of Object.entries(row.item.trackSpans||{})){
+        const active=current({...row,span});
+        spans.push({...row,span,...geometry(value),active,color:active?green:colors[spans.length%colors.length]});
+      }
+    }
+    spans.sort((a,b)=>a.active-b.active);
+    for(const row of spans)paint(row.path,row.color,row.active,row);
+    for(const pin of pins){
+      if(!pin.on)continue;
+      const [x,y]=pin.a;
+      const name=String(pin.item.name||pin.id);
+      label([x,y+(y<80?35:-35)],name.length>31?name.slice(0,30)+'…':name,paper,dark);
+    }
+    for(const pin of pins.sort((a,b)=>a.on-b.on)){
+      symbol(pin.a,pin.on);
+      targets.push(pin);
+    }
+    for(const row of spans){
+      row.ends.forEach((end,index)=>{
+        if(!end)return;
+        const a=xy(end.p);
+        dot(a,row.active?7:5,row.path?row.color:'#b74323',paper,2.6);
+        if(row.active)dot(a,1.6,green,green,1);
+        targets.push({...row,a,index});
+      });
+    }
+    if(preview?.path){
+      paint(preview.path,green,true);
+      for(const end of preview.ends)dot(xy(end.p),7,dark,gold);
+    }
+    if(pending?.start)dot(xy(pending.start.p),7,dark,gold);
+    if(preview?.snap)dot(xy(preview.snap.p),6,preview.error?'#ac3e20':dark,paper,2.5);
+  }
+  function pick(e){
+    let best=null,score=Infinity;
+    for(const target of targets){
+      const {a,b,index}=target;
+      const {t,d}=projection(e.offsetX,e.offsetY,a,b||a);
+      const weight=b?20:index==null?10:0;
+      if(d>(b?7:index==null?13:10)||d+weight>score)continue;
+      score=d+weight;
+      best=b?{...target,offset:target.offset+t*target.meters}:target;
+    }
+    return best;
+  }
+  function select(row,add){
+    const {area,id,span=''}=row;
+    let component=same(row,ed.selected)?ed.selected.component:'';
+    if(span){
+      const users=Object.entries(row.item.components||{}).filter(([,c])=>
+        ['trackSpans','inputSpans','outputSpans'].some(k=>Array.isArray(c?.[k])&&c[k].includes(span)));
+      if(!users.some(([key])=>key===component))component=users[0]?.[0]||component;
+    }
+    actions.select({area,id,component,span},add,false);
+    Plot.draw();
+  }
+  function context(e){
+    if(cancel())return;
+    const row=pick(e);
+    if(!row)return;
+    if(!chosen(row)||row.span&&ed.selection.length===1&&!current(row))select(row,false);
+    actions.menu(e.clientX,e.clientY);
+  }
+  function down(e){
+    if(pending){placing(e,true);return true;}
+    const hit=pick(e);
+    if(!hit)return null;
+    if(e.ctrlKey||e.metaKey||ed.multi&&!chosen(hit)){
+      select(hit,true);return true;
+    }
+    if(!chosen(hit)||hit.span&&!current(hit))select(hit,false);
+    return {...hit,toggle:ed.multi&&!hit.span};
+  }
+  function hover(e,hint){
+    if(!e.shiftKey&&pending){placing(e,false);return;}
+    const hit=!e.shiftKey&&pick(e);
+    el('plot').style.cursor=hit?'move':'grab';
+    if(!hit){el('railHint').hidden=true;return;}
+    const title=(hit.item.name||hit.id)+(hit.span?' · '+hit.span:'');
+    const help=hit.index!=null?L('Dra enden langs sporet.','Drag this endpoint along the track.'):
+      hit.span?L('Dra hele sporområdet til et annet spor.','Drag the entire span onto another track.'):
+      chosen(hit)&&ed.selection.length>1?L('Dra alle valgte symboler.','Drag all selected symbols.'):
+      L('Dra symbolet. Ctrl+klikk for flervalg. Høyreklikk for meny.','Drag the symbol. Ctrl+click to select more. Right-click for actions.');
+    hint(e.offsetX,e.offsetY,title,help);
+  }
+  const offTrack=()=>L('Velg et punkt på sporet.','Pick a point on the track.');
+  const disconnected=()=>L('Velg to ulike punkter på sammenhengende spor.','Choose two distinct points on connected track.');
+  function move(hit,e,dx,dz,hint){
+    if(!hit.span){preview={delta:[round(dx),0,round(dz)]};return;}
+    const p=snap(e);
+    let value,error;
+    if(!p)error=offTrack();
+    else if(hit.index!=null){
+      const ends=[...hit.ends];ends[hit.index]=p;
+      value=pair(network.route(...ends));
+      if(value)value[1-hit.index]=hit.item.trackSpans[hit.span][1-hit.index];
+      else error=disconnected();
+    }else{
+      value=network.move(hit.path,hit.offset,p);
+      if(!value)error=L('For kort spor eller uklar veksel. Velg nye ender.','Track too short or turnout ambiguous. Pick new ends.');
+    }
+    preview={snap:p,value,error,...geometry(value)};
+    hint(e.offsetX,e.offsetY,error||hit.span,error?L('Slipp for å avbryte.','Release to cancel.'):value.join(' → '),!!error);
+  }
+  function finish(hit,cancelled,moved){
+    const change=preview;
+    preview=null;
+    if(cancelled)return;
+    if(!moved){if(hit.toggle)select(hit,true);return;}
+    if(change?.error){actions.notice(change.error);return;}
+    if(change?.delta){
+      actions.edit(L('Flytt industrisymboler','Move industry symbols'),areas=>{
+        for(const row of ed.selection){
+          const item=site(areas,row);
+          if(valid(item.position))item.position=item.position.map((v,i)=>change.delta[i]?round(v+change.delta[i]):v);
+        }
+      });
+    }else if(change?.value){
+      actions.edit(L('Flytt sporområde','Move span'),areas=>{site(areas,hit).trackSpans[hit.span]=change.value;});
+    }
+  }
+  function prompt(error){
+    const banner=el('placing');
+    banner.hidden=false;banner.classList.toggle('error',!!error);
+    banner.querySelector('span').textContent=error||pending.row.span+' · '+(pending.start?
+      L('Velg sluttpunkt på sporet.','Pick the end point on the track.'):
+      L('Velg startpunkt på sporet.','Pick the start point on the track.'));
+  }
+  function cancel(redraw=true){
+    if(!pending)return false;
+    const banner=el('placing');
+    banner.hidden=true;banner.querySelector('button').onclick=pending.previous;
+    el('plot').style.cursor='';el('railHint').hidden=true;
+    pending=null;preview=null;
+    if(redraw)Plot.draw();
+    return true;
+  }
+  function place(span){
+    cancel(false);
+    if(!ed?.selected?.id||ed.selection.length!==1||!span)return;
+    if(!network.edges.size){actions.notice(L('Kartet mangler spor.','There are no tracks on this map.'));return;}
+    const button=el('placing').querySelector('button');
+    pending={row:{...ed.selected,span},source:ed.areas,previous:button.onclick};
+    button.onclick=()=>cancel();
+    el('plot').style.cursor='crosshair';el('plot').focus({preventScroll:true});
+    prompt();Plot.draw();
+  }
+  function placing(e,commit){
+    const {row,start}=pending;
+    if(!same(row,ed.selected)||ed.selection.length!==1){cancel();return;}
+    const p=snap(e),path=network.route(start,p);
+    const error=!p?offTrack():start&&!path?disconnected():null;
+    if(!commit||error){
+      preview={snap:p,error,path,ends:[start,p]};
+      el('plot').style.cursor=p?'crosshair':'not-allowed';
+      prompt(commit||p?error:null);Plot.draw();return;
+    }
+    if(!start){
+      pending.start=p;preview=null;prompt();Plot.draw();return;
+    }
+    const value=pair(path);
+    cancel();
+    actions.edit(L('Plasser sporområde','Place span'),areas=>{
+      const item=site(areas,row),component=item.components?.[row.component];
+      item.trackSpans??={};
+      if(!Object.hasOwn(item.trackSpans,row.span)&&component&&component.kind!=='FormulaicIndustryComponent'){
+        component.trackSpans??=[];
+        if(!component.trackSpans.includes(row.span))component.trackSpans.push(row.span);
+      }
+      item.trackSpans[row.span]=value;
+    },row);
+  }
+  globalThis.IndustryMap={tracks,set,center,bounds,draw,context,down,hover,move,finish,place,cancel};
+})();
+(() => {
+  'use strict';
+  const $=id=>document.getElementById(id);
+  function el(tag,text,cls){
+    const e=document.createElement(tag);
+    if(text!=null)e.textContent=text;
+    if(cls)e.className=cls;
+    return e;
+  }
+  function button(text,click,id,cls){
+    const b=el('button',text,cls);b.type='button';
+    if(id)b.id=id;
+    b.onclick=click;
+    return b;
+  }
+  function row(...children){
+    const r=el('div',null,'ind-row');r.append(...children);return r;
+  }
+  function field(name,control){
+    const label=el('label',null,control.type==='checkbox'?'ind-check':'ind-field');
+    if(control.type==='checkbox')label.append(control,name);
+    else label.append(el('span',name),control);
+    return label;
+  }
+  function choice(entries,current){
+    const select=el('select');
+    for(const [id,name] of entries)select.add(new Option(name,id));
+    if(current)select.value=current;
+    return select;
+  }
+  function input(key,value,type='text'){
+    const i=el('input');i.type=type;i.dataset.field=key;i.autocomplete='off';
+    if(type==='checkbox')i.checked=!!value;
+    else i.value=value??'';
+    return i;
+  }
+  const list=x=>Array.isArray(x)?x:[];
+  const records=x=>Object.entries(x||{}).filter(([,v])=>v&&typeof v==='object'&&!Array.isArray(v));
+  const same=(a,b)=>a?.area===b.area&&a?.id===b.id;
+  const title=(id,name)=>name&&name!==id?name+' · '+id:id;
+  const spanKeys=['trackSpans','inputSpans','outputSpans'];
+  const references=(c,id)=>spanKeys.some(k=>list(c[k]).includes(id));
+  const users=(ind,id)=>records(ind.components).filter(([,c])=>references(c,id)).map(([key])=>key);
+  const types={
+    IndustryLoader:['Laster','Loader',{loadId:'',carLoadRate:0,productionRate:0,maxStorage:0,orderEmpties:true,orderAwayLoaded:true}],
+    IndustryUnloader:['Losser','Unloader',{loadId:'',carUnloadRate:0,storageConsumptionRate:0,maxStorage:0,orderLoads:true,orderAwayEmpties:true}],
+    FormulaicIndustryComponent:['Produksjonsformel','Production formula',{inputTerms:[],outputTerms:[]}],
+    TeleportLoadingIndustry:['Laster med vognflytting','Teleport loader',{loadId:'',carLoadPeriod:600,carLengthFeet:50,productionRate:0,maxStorage:0,orderEmpties:true,inputSpans:[],outputSpans:[]}],
+    TeamTrack:['Frilastspor','Team track',{idealCars:1,profileEntries:[]}],
+    StorageLoader:['Laster fra lager','Storage loader',{loads:[]}],
+    StorageUnloader:['Losser til lager','Storage unloader',{loads:[]}],
+    IndustrySeller:['Selger','Seller',{loadId:'',carLoadRate:0,ledgerCategory:'MaintenanceOfWay'}],
+    InterchangedIndustryLoader:['Ekstern laster','Interchanged loader',{loadId:'',ledgerCategory:'Fuel'}],
+    RepairTrack:['Reparasjonsspor','Repair track',{repairPartsLoadId:'rr/repair-parts',canOverhaul:true}],
+    Interchange:['Vognutveksling','Interchange',{}],
+    ProgressionIndustryComponent:['Utbygging','Progression',{}]
+  };
+  const typeName=kind=>Object.hasOwn(types,kind)?L(types[kind][0],types[kind][1]):kind||L('Ukjent type','Unknown type');
+  const componentName=(key,c)=>(c.name||key)+' · '+typeName(c.kind);
+  const formFields={
+    loadId:['Last','Load','load'],repairPartsLoadId:['Reservedeler','Repair parts','load'],
+    carTypeFilter:['Vognfilter','Car type filter','text'],ledgerCategory:['Regnskapskategori','Ledger category','text'],
+    carLoadRate:['Lastehastighet','Loading rate'],carUnloadRate:['Lossehastighet','Unloading rate'],
+    productionRate:['Produksjon/dag','Production/day'],storageConsumptionRate:['Forbruk/dag','Consumption/day'],
+    carLoadPeriod:['Lastetid','Load period'],carLengthFeet:['Vognlengde (ft)','Car length (ft)'],
+    maxStorage:['Lagerkapasitet','Storage capacity'],idealCars:['Ønsket antall vogner','Ideal cars'],
+    sharedStorage:['Felles lager','Shared storage','checkbox'],
+    orderLoads:['Bestill lastede vogner','Order loaded cars','checkbox'],
+    orderEmpties:['Bestill tomvogner','Order empty cars','checkbox'],
+    orderAwayLoaded:['Send bort lastede vogner','Send loaded cars away','checkbox'],
+    orderAwayEmpties:['Send bort tomvogner','Send empty cars away','checkbox'],
+    canOverhaul:['Tillat hovedrevisjon','Allow overhaul','checkbox'],
+    unitsPerDay:['Enheter/dag','Units/day'],storage:['Lager','Storage'],unloadRate:['Lossehastighet','Unloading rate'],
+    tag:['Kode','Tag','text'],export:['Utgående last','Outbound freight','checkbox'],loadingTime:['Lastetid','Loading time']
+  };
+
+  // Use a real form so an invalid ID can be corrected before the dialog closes.
+  function createDialog(ctx,what,copy=false){
+    const {ed,a,sel,current}=ctx;
+    const industry=what==='industry',span=what==='span';
+    const heading=industry?L('Ny industri','New industry'):span?L('Nytt sporområde','New track span'):
+      copy?L('Kopier komponent','Copy component'):L('Ny komponent','New component');
+    const form=el('form',null,'ind-dialog');
+    const area=choice(records(ed.areas).map(([key,item])=>[key,title(key,item.name)]),sel?.area);
+    const kind=choice(Object.keys(types).map(key=>[key,typeName(key)+' · '+key]));
+    const source=copy?current().components[sel.component]:null;
+    const id=input('id',copy?sel.component+'-copy':'');
+    const name=input('name',source?.name);
+    id.required=true;
+    if(industry)form.append(field(L('Område','Area'),area));
+    else if(!span&&!copy)form.append(field(L('Type','Type'),kind));
+    form.append(field('ID',id));
+    if(!span)form.append(field(L('Navn','Name'),name));
+    const note=industry?L('Plasseres i midten av kartet.','Placed at the map center.'):
+      span?L('Velg deretter to endepunkter på kartet.','Then pick two endpoints on the map.'):
+      copy?L('Kopien bruker de samme sporområdene.','The copy uses the same track spans.'):
+      L('Velg last og sporområder etterpå.','Choose cargo and track spans next.');
+    form.append(el('p',note,'muted'));
+    const ok=el('button',span?L('Velg ender','Pick endpoints'):copy?L('Kopier','Copy'):L('Opprett','Create'),'confirm');
+    ok.type='submit';form.append(ok);
+    id.oninput=area.onchange=()=>id.setCustomValidity('');
+    form.onsubmit=e=>{
+      e.preventDefault();
+      const key=id.value.trim(),label=name.value.trim()||key;
+      const dict=industry?ed.areas[area.value].industries:span?current().trackSpans:current().components;
+      if(!/^[a-zA-Z0-9_./-]+$/.test(key)||['__proto__','prototype','constructor'].includes(key)){
+        id.setCustomValidity(L('Bruk bokstaver A–Z, tall, punktum, /, _ eller -.','Use letters A–Z, numbers, periods, /, _ or -.'));
+      }else if(Object.hasOwn(dict||{},key)){
+        id.setCustomValidity(L('Denne ID-en er i bruk.','This ID is already in use.'));
+      }
+      if(!id.reportValidity())return;
+      form.closest('dialog').close();
+      if(industry){
+        $('industrySearch').value='';
+        a.edit(heading,areas=>{
+          const inds=areas[area.value].industries??={};
+          inds[key]={name:label,position:a.newPosition(),usesContract:false,components:{},trackSpans:{}};
+        },{area:area.value,id:key,component:'',span:''});
+      }else if(span)a.place(key);
+      else{
+        const comp=copy?structuredClone(source):{kind:kind.value,trackSpans:[],...structuredClone(types[kind.value][2])};
+        comp.name=label;
+        ctx.edit(heading,ind=>{(ind.components??={})[key]=comp;},{...sel,component:key,span:comp.trackSpans?.[0]||''});
+      }
+    };
+    a.modal(heading,form);
+    id.focus();id.select();
+  }
+  function typeSelector(ctx,comp){
+    const previous=comp.kind;
+    const select=choice(Object.keys(types).map(k=>[k,typeName(k)]),previous);
+    select.id='componentType';
+    select.onchange=()=>{
+      const next=select.value;
+      select.value=previous;
+      if(next===previous)return;
+      const label=L('Bytt komponenttype','Change component type');
+      const note=typeName(previous)+' → '+typeName(next)+'. '+L(
+        'ID, navn og felles innstillinger beholdes. Innstillinger som bare tilhører den gamle typen, fjernes. Sjekk last og sporområder etterpå.',
+        'Keep the ID, name and shared settings. Remove settings specific to the old type. Review loads and track assignments afterwards.');
+      ctx.a.modal(label,note,L('Bytt type','Change type'),()=>ctx.edit(label,ind=>{
+        const row=ind.components[ctx.sel.component],defaults=types[next][2];
+        for(const key of Object.keys(types[previous][2]))if(!Object.hasOwn(defaults,key))delete row[key];
+        for(const [key,value] of Object.entries(defaults))if(!Object.hasOwn(row,key))row[key]=structuredClone(value);
+        if(!['IndustryLoader','IndustryUnloader','TeleportLoadingIndustry'].includes(next))delete row.sharedStorage;
+        if(next==='FormulaicIndustryComponent'){row.trackSpans=[];delete row.carTypeFilter;}
+        row.kind=next;
+      }));
+    };
+    return field(L('Komponenttype','Component type'),select);
+  }
+  function removeComponent(ctx){
+    const {a,sel,edit}=ctx;
+    const label=L('Slett komponent','Delete component');
+    a.modal(label,sel.component+' · '+L('Sporområdene beholdes.','The track spans will be kept.'),L('Slett','Delete'),()=>{
+      edit(label,ind=>{delete ind.components[sel.component];},{...sel,component:'',span:''});
+    });
+  }
+  function removeSpan(ctx,id){
+    const {a,sel,edit,current}=ctx;
+    const label=L('Slett sporområde','Delete track span');
+    const refs=users(current(),id);
+    const note=refs.length?L('Fjerner også koblingen til ','Also unlinks ')+refs.join(', '):L('Selve sporet beholdes.','The track itself will stay in place.');
+    a.modal(label,id+' · '+note,L('Slett','Delete'),()=>{
+      edit(label,ind=>{
+        for(const [,c] of records(ind.components)){
+          for(const k of spanKeys)if(list(c[k]).includes(id))c[k]=c[k].filter(key=>key!==id);
+        }
+        delete ind.trackSpans[id];
+      },{...sel,span:sel.span===id?'':sel.span});
+    });
+  }
+
+  // A blur fires before the next click. Keep controls mounted during scalar edits
+  // and read their values from the current transaction, including after an undo.
+  let committing=false;
+  function control(ctx,get,key,name,kind='number',fallback){
+    const read=()=>get(ctx.current())?.[key]??fallback;
+    const i=input(key,read(),kind==='load'?'text':kind);
+    if(kind==='load'){
+      i.setAttribute('list','industryLoads');
+      i.placeholder=L('Velg eller skriv ID','Choose or enter ID');
+      i.spellcheck=false;
+    }
+    if(key==='carTypeFilter')i.placeholder='XM*,FM*';
+    if(kind==='number'){
+      i.required=true;i.step=key==='idealCars'?'1':'any';
+      if(typeof key!=='number')i.min='0';
+    }
+    const reset=()=>{if(kind==='checkbox')i.checked=!!read();else i.value=read()??'';};
+    i.onkeydown=e=>{
+      if(e.key==='Escape'){e.preventDefault();reset();i.blur();}
+      else if(e.key==='Enter'){e.preventDefault();i.blur();}
+    };
+    i.onchange=()=>{
+      if(!i.isConnected)return;
+      if(!i.validity.valid){
+        reset();ctx.a.notice(L('Ugyldig verdi. Forrige verdi er beholdt.','Invalid value. Kept the previous value.'));return;
+      }
+      const value=kind==='checkbox'?i.checked:kind==='number'?i.valueAsNumber:i.value.trim();
+      if(value===read()){reset();return;}
+      committing=true;
+      try{
+        ctx.edit(name,ind=>{
+          if(typeof key==='number'&&!Array.isArray(ind.position))ind.position=[null,null,null];
+          const obj=get(ind);
+          if(key==='carTypeFilter'&&!value)delete obj[key];
+          else obj[key]=value;
+        });
+      }finally{committing=false;reset();}
+    };
+    return field(name,i);
+  }
+  function fields(ctx,get,keys){
+    const grid=el('div',null,'ind-fields');
+    for(const key of keys){
+      const [nb,en,kind='number']=formFields[key];
+      const box=control(ctx,get,key,L(nb,en),kind,key==='sharedStorage'?true:undefined);
+      if(kind!=='number')box.classList.add('ind-wide');
+      grid.append(box);
+    }
+    return grid;
+  }
+  function entries(ctx,container,key,heading,addText,sample){
+    const {sel,edit,current}=ctx;
+    const component=ind=>ind.components[sel.component];
+    const entries=list(component(current())[key]);
+    const section=el('section',null,'ind-series');section.dataset.entries=key;
+    section.append(el('h4',heading));
+    entries.forEach((item,index)=>{
+      if(!item||typeof item!=='object')return;
+      const removeText=L('Fjern ','Remove ')+heading+' '+(index+1);
+      const remove=button('×',()=>edit(removeText,ind=>component(ind)[key].splice(index,1)),null,'ind-remove');
+      remove.setAttribute('aria-label',removeText);remove.title=removeText;
+      const get=ind=>component(ind)[key][index];
+      const box=fields(ctx,get,Object.keys(sample));
+      box.append(remove);
+      section.append(box);
+    });
+    const add=button(addText,()=>edit(addText,ind=>{
+      const items=component(ind)[key]??=[];
+      const entry={...sample};
+      if(key==='profileEntries'){
+        let n=1;
+        while(items.some(x=>x?.tag===String(n)))n++;
+        entry.tag=String(n);
+      }
+      items.push(entry);
+    }));
+    section.append(add);container.append(section);
+  }
+  function componentFields(ctx,box,component){
+    const {sel}=ctx,get=ind=>ind.components[sel.component];
+    const kind=component.kind;
+    const known=Object.hasOwn(types,kind);
+    const keys=new Set(Object.keys(component));
+    if(known){
+      for(const key of Object.keys(types[kind][2]))keys.add(key);
+      if(kind!=='FormulaicIndustryComponent')keys.add('carTypeFilter');
+      if(['IndustryLoader','IndustryUnloader','TeleportLoadingIndustry'].includes(kind))keys.add('sharedStorage');
+    }
+    const name=control(ctx,get,'name',L('Komponentnavn','Component name'),'text');
+    box.append(name,fields(ctx,get,Object.keys(formFields).filter(k=>keys.has(k))));
+    if(!known)box.append(el('p',L('Andre felt beholdes uendret.','Other fields are preserved.'),'muted'));
+    if(keys.has('inputTerms')||keys.has('outputTerms')){
+      const flow=el('div');flow.id='industryFlow';flow.setAttribute('aria-live','polite');
+      box.append(flow);
+    }
+    if(keys.has('inputTerms'))entries(ctx,box,'inputTerms',L('Råvarer','Inputs'),L('Legg til råvare','Add input'),{loadId:'',unitsPerDay:1});
+    if(keys.has('outputTerms'))entries(ctx,box,'outputTerms',L('Produkter','Outputs'),L('Legg til produkt','Add output'),{loadId:'',unitsPerDay:1});
+    if(keys.has('loads'))entries(ctx,box,'loads',L('Lagervarer','Stored loads'),L('Legg til last','Add load'),
+      kind==='StorageUnloader'?{loadId:'',storage:0,unloadRate:0}:{loadId:'',carLoadRate:0});
+    if(keys.has('profileEntries'))entries(ctx,box,'profileEntries',L('Lastprofiler','Cargo profiles'),L('Legg til profil','Add profile'),
+      {loadId:'',tag:'',loadingTime:1,carTypeFilter:'*',export:false});
+  }
+  function spans(ctx,container,component){
+    const {a,sel,current,edit}=ctx,ind=current();
+    const section=el('section',null,'ind-spans');
+    section.append(row(el('h3',L('Sporområder','Track spans')),button(L('+ Nytt','+ Add'),()=>createDialog(ctx,'span'),'spanAdd')));
+    const keys=spanKeys.filter(k=>k==='trackSpans'||component?.kind==='TeleportLoadingIndustry'||Array.isArray(component?.[k]));
+    const labels=[L('Bruk','Use'),L('Inn','In'),L('Ut','Out')];
+    const ids=new Set(Object.keys(ind.trackSpans||{}));
+    for(const k of keys)for(const id of list(component?.[k]))if(typeof id==='string')ids.add(id);
+    let region=section;
+    if(ids.size>4){
+      region=el('details');
+      region.open=lastEditor===ctx.ed&&same(lastSelected,sel)&&!!document.querySelector('#industryPanel .ind-spans details')?.open;
+      const count=[...ids].filter(id=>component&&references(component,id)).length;
+      region.append(el('summary',L('Tilknyttet ','Assigned ')+count+' / '+ids.size));
+      section.append(region);
+    }
+    if(ids.size)region.append(el('p',L('Velg et område for å se det på kartet.','Select a span to locate it on the map.'),'muted'));
+    for(const id of ids){
+      const box=el('div',null,'ind-span');box.dataset.span=id;
+      const missing=!Object.hasOwn(ind.trackSpans||{},id);
+      const locate=button(id,()=>a.select({...sel,span:id}),null,'ind-locate');
+      locate.disabled=missing;
+      locate.setAttribute('aria-pressed',sel.span===id);
+      const line=row(locate);
+      if(component)for(const key of keys){
+        const check=input(key,list(component[key]).includes(id),'checkbox');
+        check.disabled=missing&&!check.checked;
+        const label=labels[spanKeys.indexOf(key)];
+        check.setAttribute('aria-label',label+' · '+id);
+        check.onchange=()=>{
+          edit(L('Koble sporområde','Assign track span'),item=>{
+            const c=item.components[sel.component],old=list(c[key]);
+            c[key]=check.checked?[...old,id]:old.filter(v=>v!==id);
+          },{...sel,span:missing?sel.span:id});
+        };
+        line.append(field(label,check));
+      }
+      if(!missing){
+        const remove=button('×',()=>removeSpan(ctx,id),null,'ind-remove');
+        remove.title=L('Slett sporområde ','Delete track span ')+id;
+        remove.setAttribute('aria-label',remove.title);
+        line.append(remove);
+      }
+      box.append(line);
+      const linked=users(ind,id);
+      if(linked.length>1)box.append(el('p',L('Delt med ','Shared by ')+linked.join(', '),'ind-warning'));
+      if(missing)box.append(el('p',L('Mangler i kartet','Missing from map'),'ind-warning'));
+      else if(sel.span===id){
+        box.classList.add('active');
+        box.append(el('code',list(ind.trackSpans[id]).join(' → ')));
+        box.append(button(L('Velg nye ender','Replace endpoints'),()=>a.place(id),null,'ind-link'));
+      }
+      region.append(box);
+    }
+    container.append(section);
+  }
+
+  function context(s,a){
+    const ed=s.industry,sel=ed.selected;
+    const current=()=>ed.areas[sel?.area]?.industries?.[sel?.id];
+    const edit=(label,fn,next)=>a.edit(label,areas=>fn(areas[sel.area].industries[sel.id]),next);
+    return {ed,a,sel,current,edit};
+  }
+  function inspector(ctx,box){
+    const {ed,sel,a,current}=ctx,ind=current();
+    if(!ind){
+      box.append(el('h2',L('Industrier','Industries')),el('p',L('Velg en industri i listen eller på kartet.','Choose an industry in the list or on the map.'),'muted'));
+      return;
+    }
+    const multiple=ed.selection.length>1;
+    const heading=multiple?ed.selection.length+L(' industrier valgt',' industries selected'):ed.areas[sel.area].name||sel.area;
+    box.append(el('h2',heading));
+    if(!multiple)box.append(el('code',sel.area+' / '+sel.id));
+    const copy=button(L('Kopier','Copy'),()=>a.copy(),'industryCopy');
+    const del=button(L('Slett','Delete'),()=>a.remove(),'industryDelete','ind-remove');
+    box.append(row(button(L('Vis i kart','Locate'),()=>a.focus()),copy,del));
+    if(multiple){
+      box.append(el('p',L('Velg én industri for å redigere komponentene.','Select one industry to edit its components.'),'muted'));
+      for(const it of ed.selection){
+        const item=ed.areas[it.area]?.industries?.[it.id];
+        box.append(button(title(it.id,item?.name),()=>a.select(it),null,'ind-link'));
+      }
+      return;
+    }
+    const detail=el('div',null,'ind-group');
+    const identity=v=>v;
+    const name=control(ctx,identity,'name',L('Industrinavn','Industry name'),'text');
+    name.querySelector('input').id='industryName';
+    const pos=el('details');
+    pos.append(el('summary',L('Kartposisjon','Map position')));
+    const coords=row(...['X','Y','Z'].map((key,n)=>control(ctx,item=>item.position,n,key)));
+    pos.append(coords);
+    detail.append(name,row(control(ctx,identity,'usesContract',L('Kontrakt','Uses contract'),'checkbox'),pos));
+    box.append(detail);
+    const group=el('section',null,'ind-components');
+    group.append(row(el('h3',L('Komponent','Component')),button(L('+ Ny','+ Add'),()=>createDialog(ctx,'component'),'componentAdd')));
+    const comps=records(ind.components);
+    const comp=ind.components?.[sel.component];
+    if(comps.length){
+      const select=choice(comps.map(([k,c])=>[k,componentName(k,c)]),sel.component);
+      for(const opt of select.options)opt.title=opt.value+' · '+ind.components[opt.value].kind;
+      select.id='industryComponent';select.setAttribute('aria-label',L('Velg komponent','Select component'));
+      select.onchange=()=>a.select({...sel,component:select.value,span:''});
+      group.append(select);
+    }
+    if(comp){
+      const key=el('code',sel.component);
+      key.title=comp.kind;
+      if(Object.hasOwn(types,comp.kind))group.append(typeSelector(ctx,comp));
+      group.append(row(key,button(L('Kopier','Copy'),()=>createDialog(ctx,'component',true),'componentCopy'),
+        button(L('Slett','Delete'),()=>removeComponent(ctx),'componentDelete','ind-remove')));
+    }
+    box.append(group);
+    const formula=comp?.kind==='FormulaicIndustryComponent';
+    if(!formula)spans(ctx,box,comp);
+    if(comp){
+      const properties=el('section',null,'ind-properties');
+      properties.append(el('h3',typeName(comp.kind)));
+      componentFields(ctx,properties,comp);
+      box.append(properties);
+    }
+    if(formula)spans(ctx,box,comp);
+    box.append(el('p',L('Du endrer kartdata. Lagerbeholdningen i lagrede spill påvirkes ikke direkte.','Edits change the map definition. They do not directly change stock in saved games.'),'muted'));
+  }
+  function searchable(item){
+    const terms=[item.name,...Object.keys(item.trackSpans||{})];
+    for(const [id,c] of records(item.components)){
+      terms.push(id,c.name,c.kind,typeName(c.kind),c.loadId,c.repairPartsLoadId,c.carTypeFilter);
+      for(const k of ['inputTerms','outputTerms','loads','profileEntries']){
+        for(const entry of list(c[k]))terms.push(entry?.loadId);
+      }
+    }
+    return terms.join(' ');
+  }
+  function collection(s,ctx,listBox){
+    const {ed,a}=ctx;
+    const search=input('search',lastEditor===ed?$('industrySearch')?.value:'','search');
+    search.id='industrySearch';
+    search.placeholder=L('Søk etter navn, ID eller last','Search by name, ID or load');
+    search.setAttribute('aria-label',search.placeholder);
+    const multi=input('multi',ed.multi,'checkbox');
+    multi.id='industryMulti';multi.onchange=()=>{ed.multi=multi.checked;};
+    const toggle=field(L('Flervalg','Multi-select'),multi);
+    toggle.title=L('Ctrl + klikk for å velge flere','Ctrl + click to select more');
+    const add=button(L('+ Ny industri','+ New industry'),()=>createDialog(ctx,'industry'),'industryAdd');
+    add.disabled=!records(ed.areas).length;
+    const offset=lastEditor===ed?$('industryRows')?.scrollTop||0:0;
+    const rows=el('div');rows.id='industryRows';
+    const count=el('small',null,'muted');count.setAttribute('role','status');
+    listBox.replaceChildren(row(toggle,add),search,count,rows);
+    const filter=()=>{
+      const items=records(ed.areas).flatMap(([area,group])=>records(group.industries).map(([id,item])=>({
+        area,id,name:item.name||id,areaName:group.name||area
+      })));
+      const term=search.value.trim().toLowerCase();
+      const visible=items.filter(({area,areaName,id})=>!term||
+        [area,id,areaName,searchable(ed.areas[area].industries[id])].join(' ').toLowerCase().includes(term));
+      visible.sort((a,b)=>String(a.areaName).localeCompare(String(b.areaName))||String(a.name).localeCompare(String(b.name)));
+      count.textContent=visible.length+' / '+items.length+' · '+ed.selection.length+L(' valgt',' selected');
+      const result=document.createDocumentFragment();
+      if(!add.disabled&&!visible.length)result.append(el('p',items.length?L('Ingen treff.','No matches.'):L('Opprett en industri i et eksisterende område.','Create an industry in an existing area.'),'muted'));
+      if(add.disabled)result.append(el('p',L('Ingen områder funnet. Åpne et kart med industriområder.','No areas found. Open a map with industry areas.'),'muted'));
+      for(const {area,id,name,areaName} of visible){
+        const ref={area,id,component:'',span:''};
+        const b=button('',e=>a.select(ref,e.ctrlKey||e.metaKey||ed.multi));
+        b.dataset.area=area;b.dataset.id=id;
+        b.title=title(area,areaName)+' / '+title(id,name);
+        b.append(el('strong',name),el('small',areaName+' · '+id));
+        b.setAttribute('aria-pressed',ed.selection.some(it=>same(it,ref)));
+        b.oncontextmenu=e=>{
+          e.preventDefault();
+          if(!ed.selection.some(it=>same(it,ref)))a.select(ref,false,false);
+          menu(s,a,e.clientX,e.clientY);
+        };
+        result.append(b);
+      }
+      rows.replaceChildren(result);
+    };
+    search.oninput=filter;filter();rows.scrollTop=offset;
+    const active=Array.from(rows.children).find(b=>same(ed.selected,b.dataset));
+    if(active&&(!same(lastSelected,ed.selected)||lastEditor!==ed)){
+      const bounds=rows.getBoundingClientRect(),r=active.getBoundingClientRect();
+      if(r.top<bounds.top||r.bottom>bounds.bottom)rows.scrollTop+=r.top-bounds.top-(bounds.height-r.height)/2;
+    }
+  }
+
+  let closeCurrent=null;
+  function closeMenu(){closeCurrent?.();}
+  function menu(s,a,x,y){
+    closeMenu();
+    const ctx=context(s,a),{ed,sel,current}=ctx;
+    const panel=el('div');panel.id='industryMenu';panel.setAttribute('role','menu');
+    function option(label,fn,cls){
+      const b=button(label,()=>{closeMenu();fn();},null,cls);
+      b.setAttribute('role','menuitem');panel.append(b);
+    }
+    if(current()&&ed.selection.length){
+      const single=ed.selection.length===1;
+      panel.append(el('strong',single?current().name||sel.id:ed.selection.length+L(' valgt',' selected')));
+      option(L('Vis i kart','Locate on map'),()=>a.focus());
+      if(single){
+        option(L('Ny komponent','New component'),()=>createDialog(ctx,'component'));
+        if(current().components?.[sel.component])option(L('Kopier komponent','Copy component'),()=>createDialog(ctx,'component',true));
+        option(L('Nytt sporområde','New track span'),()=>createDialog(ctx,'span'));
+        if(sel.span)option(L('Velg nye ender','Replace endpoints'),()=>a.place(sel.span));
+      }
+      option(single?L('Kopier industri','Copy industry'):L('Kopier valgte','Copy selected'),()=>a.copy());
+      option(single?L('Slett industri','Delete industry'):L('Slett valgte','Delete selected'),()=>a.remove(),'ind-remove');
+    }
+    if(records(ed.areas).length)option(L('Ny industri','New industry'),()=>createDialog(ctx,'industry'));
+    if(!panel.children.length)return;
+    document.body.append(panel);
+    panel.style.left=Math.max(4,Math.min(x,innerWidth-panel.offsetWidth-6))+'px';
+    panel.style.top=Math.max(4,Math.min(y,innerHeight-panel.offsetHeight-6))+'px';
+    const abort=new AbortController(),opts={signal:abort.signal,capture:true};
+    const prior=document.activeElement,buttons=[...panel.querySelectorAll('button')];
+    closeCurrent=()=>{abort.abort();panel.remove();closeCurrent=null;};
+    document.addEventListener('pointerdown',e=>{if(!panel.contains(e.target))closeMenu();},opts);
+    document.addEventListener('keydown',e=>{
+      if(e.key==='Escape'||e.key==='Tab'){
+        closeMenu();prior?.focus({preventScroll:true});
+        if(e.key==='Escape'){e.preventDefault();e.stopPropagation();}
+      }else if(['ArrowDown','ArrowUp'].includes(e.key)){
+        e.preventDefault();e.stopPropagation();
+        const pos=buttons.indexOf(document.activeElement);
+        buttons[(pos+(e.key==='ArrowDown'?1:-1)+buttons.length)%buttons.length].focus();
+      }
+    },opts);
+    window.addEventListener('resize',closeMenu,opts);
+    window.addEventListener('blur',closeMenu,{signal:abort.signal});
+    buttons[0].focus({preventScroll:true});
+  }
+  let lastEditor,lastSelected;
+  function render(s,a){
+    const left=$('industryList'),right=$('industryPanel'),ed=s.industry;
+    if(!left||!right)return;
+    closeMenu();
+    if(!ed){left.replaceChildren();right.replaceChildren();lastEditor=null;return;}
+    const ctx=context(s,a);
+    if(!committing){
+      collection(s,ctx,left);
+      const content=document.createDocumentFragment();
+      inspector(ctx,content);
+      const loads=el('datalist');loads.id='industryLoads';
+      for(const id of ed.loads||[])loads.append(new Option(id,id));
+      const warnings=el('div');warnings.id='industryWarnings';
+      content.append(loads,warnings);right.replaceChildren(content);
+      lastEditor=ed;lastSelected=ed.selected;
+    }else{
+      const b=Array.from($('industryRows').children).find(b=>same(ed.selected,b.dataset));
+      const opt=$('industryComponent')?.selectedOptions[0];
+      if(opt)opt.textContent=componentName(opt.value,ctx.current().components[opt.value]);
+      if(b){
+        b.querySelector('strong').textContent=ctx.current().name||ed.selected.id;
+        b.title=title(ed.selected.area,ed.areas[ed.selected.area].name)+' / '+title(ed.selected.id,ctx.current().name);
+      }
+    }
+    const flow=$('industryFlow');
+    if(flow){
+      const c=ctx.current().components[ctx.sel.component];
+      const summary=terms=>list(terms).map(t=>(t?.loadId||'?')+' × '+(t?.unitsPerDay??'?')).join(' + ')||'—';
+      flow.replaceChildren(el('b',L('Vareflyt per dag','Daily cargo flow')),el('div',summary(c.inputTerms)+' → '+summary(c.outputTerms)));
+    }
+    const warnings=$('industryWarnings');
+    warnings.replaceChildren(...list(ed.warnings).map(text=>el('p',text,'ind-warning')));
+  }
+  globalThis.IndustryUI={render,menu,closeMenu};
+})();
+(() => {
+  'use strict';
+  globalThis.industryActions=(s,{modal,notice,refresh,changed,map})=>{
+    const ed=s.industry;
+    function commit(event,fn,focus=false){
+      try{
+        if(!fn())return;
+        changed();Diagnostics.info('industry.'+event,{count:ed.changes.length});
+        refresh();
+        if(focus)Plot.focus();
+      }catch(error){notice(error.message);}
+    }
+    function history(redo){
+      if(!Plot.isDragging())commit(redo?'redo':'undo',()=>ed.history(redo));
+    }
+    const actions={
+      modal,notice,history,
+      select(sel,additive=false,focus=true){
+        IndustryMap.cancel(false);
+        ed.select(sel,additive);
+        refresh();if(focus){map();Plot.focus();}
+      },
+      edit(label,fn,sel){
+        const previous=ed.warnings.join('\n');
+        commit('edit',()=>ed.edit(fn,sel),!!sel&&sel.id!==ed.selected.id);
+        if(ed.warnings.length&&ed.warnings.join('\n')!==previous)notice(ed.warnings[0]);
+      },
+      place(id){map();IndustryMap.place(id);},
+      focus(){map();Plot.focus();},
+      newPosition:()=>Plot.industryCenter(),
+      menu:(x,y)=>IndustryUI.menu(s,actions,x,y),
+      copy(){
+        commit('copy',()=>ed.copy(s.rail?.idPrefix),true);
+        notice(L('Kopien bruker de samme sporene. Kontroller sporområdene før eksport.','The copy uses the same tracks. Check its spans before export.'));
+      },
+      remove(){
+        if(!ed.selection.length)return;
+        modal(L('Slette valgte industrier?','Delete selected industries?'),
+          ed.selection.map(row=>row.area+' / '+row.id).join(', ')+L('. Komponentene og sporområdene blir også fjernet. Kontroller kontrakter og fraktbrev i eksisterende spill.',
+            '. This removes their components and spans. Check contracts and waybills in existing saves.'),
+          L('Slett','Delete'),()=>commit('delete',()=>ed.remove()));
+      }
+    };
+    return actions;
+  };
+})();
+(() => {
+  'use strict';
   const el=id=>document.getElementById(id), canvas=el('plot'), ctx=canvas.getContext('2d');
   const old='#a24b22';
   let hover=null,w=0,h=0,cx=0,cz=0,k=7,state,action,drag=null,hit=[],rails=[],scene,missing=0;
@@ -5078,13 +6631,18 @@ func bmrTurntableInUse(data, changed) {
     ctx.beginPath();ctx.arc(p[0],p[1],r,0,2*Math.PI);ctx.fillStyle=bg;ctx.fill();ctx.strokeStyle=col;ctx.lineWidth=weight;ctx.stroke();
   }
   function set(s,change,keepView=false){
-    if(drag?.scenery)finish(true);
+    if(drag?.scenery||drag?.industry)finish(true);
+    globalThis.IndustryMap?.cancel(false);
     hover=null;state=s;action=change;rails=[];missing=0;scene=Atlas.collect(s);
     const add=(a,b,type,id)=>{
       if(RelayDraft.vector(a)&&RelayDraft.vector(b)) rails.push({a,b,type,id});
       else missing++;
     };
-    if(s.mode==='prop'){
+    if(s.mode==='industry'){
+      const tracks=IndustryMap.set(s);
+      rails=[...tracks.edges.values()];
+      missing=Object.keys(s.rail?.after?.graph?.segments||{}).length-rails.length;
+    }else if(s.mode==='prop'){
       for(const pts of s.lines||[]){
         for(let i=1;i<pts.length;i++)add([pts[i-1][0],0,pts[i-1][1]],[pts[i][0],0,pts[i][1]],null);
       }
@@ -5109,10 +6667,11 @@ func bmrTurntableInUse(data, changed) {
     el('railHint').hidden=true;
     if(keepView)draw();else if(s.demo==='mill')focus();else fit();
   }
-  function fit(){
+  function fit(selected=false){
     if(!state)return;
     let points=[];
-    if(state.mode==='prop'&&state.items?.length)points=SceneryView.bounds(state);
+    if(state.mode==='industry')points=IndustryMap.bounds(selected===true);
+    else if(state.mode==='prop'&&state.items?.length)points=SceneryView.bounds(state);
     else if(state.mode==='track'&&state.rail){
       const ed=state.rail;
       points=[...ed.nodes.values()].filter(n=>n.links.length&&!ed.background(n)).map(n=>ed.location(n));
@@ -5127,6 +6686,7 @@ func bmrTurntableInUse(data, changed) {
     draw();
   }
   function focus(){
+    if(state?.mode==='industry')return fit(true);
     const ed=state?.rail,it=ed?.selected;
     if(!it||state?.mode!=='track')return fit();
     const p=ed.location(it);
@@ -5185,10 +6745,11 @@ func bmrTurntableInUse(data, changed) {
         dot(p,4,type);dot(q,4,type);
       }
     }
-    if(detailed()&&state.mode==='prop'){
+    if(detailed()&&(state.mode==='prop'||state.mode==='industry')){
       for(const {a,b} of contextTracks)rail(a,b,'#505f59',false,'rails');
-      Atlas.captions(view,scene,contextTracks);
+      if(state.mode==='prop')Atlas.captions(view,scene,contextTracks);
     }
+    if(state.mode==='industry')IndustryMap.draw(view);
     if(state.mode==='prop'&&state.items?.length)hit=SceneryView.draw({...view,arrow,dragHandle:drag?.key},state);
     if(state.mode==='track')RailView.draw(state.rail,{...view,hover,
       tutorial:state.demo==='mill'&&!state.lesson?.paused&&!state.proposal&&state.rail?.selected?.id==='Ni4yi5xcs'&&
@@ -5259,6 +6820,12 @@ func bmrTurntableInUse(data, changed) {
   }
   const world=(x,y)=>[cx+(x-w/2)/k,null,cz-(y-h/2)/k];
   canvas.oncontextmenu=e=>{
+    if(state?.mode==='industry'){
+      e.preventDefault();
+      el('railHint').hidden=true;
+      if(!drag)IndustryMap.context(e);
+      return;
+    }
     if(state?.mode==='prop'&&state.host&&state.peer){
       e.preventDefault();
       if(drag)return;
@@ -5279,6 +6846,14 @@ func bmrTurntableInUse(data, changed) {
     if(e.button!==0||!state||drag)return;
     el('railHint').hidden=true;
     const x=e.offsetX,y=e.offsetY;
+    if(state.mode==='industry'){
+      canvas.focus({preventScroll:true});
+      const industry=!e.shiftKey&&IndustryMap.down(e);
+      if(industry===true)return;
+      canvas.setPointerCapture(e.pointerId);
+      drag={x,y,cx,cz,id:e.pointerId,industry};
+      return;
+    }
     if(state.mode==='track'){
       const ed=state.rail;
       if(!e.shiftKey&&TrackMenu.place(ed,x,y,world(x,y),k,true))return;
@@ -5345,12 +6920,17 @@ func bmrTurntableInUse(data, changed) {
         canvas.style.cursor=hit?(locked?'not-allowed':'move'):'grab';
         hint(e.offsetX,e.offsetY,hit&&ed.label(hit)+' · '+hit.id+(locked?L(' · Låst',' · Locked'):''),
           hit&&(locked||trackTip(hit)),!!locked);
-      }else if(state.mode==='prop')objectHint(e);
+      }else if(state.mode==='industry')IndustryMap.hover(e,hint);
+      else if(state.mode==='prop')objectHint(e);
       return;
     }
     if(e.pointerId!==drag.id)return;
     const dx=(e.offsetX-drag.x)/k,dz=(e.offsetY-drag.y)/k;
-    if(drag.edit){
+    if(drag.industry){
+      if(!drag.moved&&Math.hypot(e.offsetX-drag.x,e.offsetY-drag.y)<2)return;
+      drag.moved=true;
+      IndustryMap.move(drag.industry,e,dx,-dz,hint);
+    }else if(drag.edit){
       if(!drag.moved&&Math.hypot(e.offsetX-drag.x,e.offsetY-drag.y)<2)return;
       drag.moved=true;
       const ed=state.rail,box=el('railHint');
@@ -5388,6 +6968,11 @@ func bmrTurntableInUse(data, changed) {
   function finish(cancel){
     const d=drag;if(!d)return;
     drag=null;
+    if(d.industry){
+      el('railHint').hidden=true;
+      IndustryMap.finish(d.industry,cancel,d.moved);
+      draw();
+    }
     if(d.edit){
       let changed=false,msg;
       el('railHint').hidden=true;
@@ -5419,13 +7004,14 @@ func bmrTurntableInUse(data, changed) {
   }
   canvas.onpointerup=e=>{
     if(drag?.id!==e.pointerId)return;
-    if(drag.edit||drag.scenery)canvas.onpointermove(e);
+    if(drag.edit||drag.scenery||drag.industry)canvas.onpointermove(e);
     finish(false);
   };
   canvas.onpointercancel=e=>{if(drag?.id===e.pointerId)finish(true);};
   canvas.onlostpointercapture=e=>{if(drag?.id===e.pointerId)finish(true);};
   window.addEventListener('keydown',e=>{if(e.key==='Escape'){
     if(drag)finish(true);
+    else if(state?.mode==='industry'&&IndustryMap.cancel())return;
     else if(state?.mode==='track'&&state.rail?.picking){
       hover=null;el('railHint').hidden=true;action('branch',null);
     }else if(el('stage').classList.contains('expanded'))expand(false);
@@ -5446,7 +7032,8 @@ func bmrTurntableInUse(data, changed) {
     el('mapStyle').value=view.style;terrainEnabled=view.terrain;
     draw();
   }
-  globalThis.Plot={set,fit,draw,focus,capture,restore,terrainVisible,isDragging:()=>!!drag};
+  globalThis.Plot={set,fit,draw,focus,capture,restore,terrainVisible,isDragging:()=>!!drag,
+    industryCenter:()=>IndustryMap.center(cx,cz)};
 })();
 (() => {
   'use strict';
@@ -5670,7 +7257,14 @@ func bmrTurntableInUse(data, changed) {
     }else Plot.draw();
   };
   function history(redo){
-    if(!s?.rail||Plot.isDragging()||!s.rail.history(redo))return;
+    if(!s?.rail||Plot.isDragging())return;
+    const ed=s.rail,step=(redo?ed.future:ed.past).at(-1);
+    const referenced=Object.keys((redo?step?.end:step?.start)?.segments||{}).find(id=>ed.industryRefs?.has(id));
+    if(referenced){
+      events.notice(L('Endre sporområdet som bruker dette sporet først · ','Edit the industry span using this track first · ')+referenced);
+      return;
+    }
+    if(!ed.history(redo))return;
     Diagnostics.info(redo?'track.redo':'track.undo');
     modified(true);Plot.focus();
   }
@@ -6610,8 +8204,9 @@ func bmrTurntableInUse(data, changed) {
     check([v.x,v.z,v.zoom].every(Number.isFinite)&&v.zoom>=.000001&&v.zoom<=70);
     check(['atlas','lines'].includes(v.style)&&typeof v.terrain==='boolean');
     check(w.track===null||dict(w.track));
+    check(w.industry==null||dict(w.industry));
     check(Array.isArray(w.markers)&&w.markers.length===2);
-    for(const m of w.markers)check(m===null||dict(m)&&label(m.id)&&['segments','objects'].includes(m.kind));
+    for(const m of w.markers)check(m===null||dict(m)&&label(m.id)&&(['segments','objects'].includes(m.kind)||m.kind==='industries'&&label(m.area)));
   }
   const filename=value=>string(value)?value.split(/[\\/]/).pop().slice(-256):undefined;
   function pack(p,primary=false){
@@ -6641,7 +8236,7 @@ func bmrTurntableInUse(data, changed) {
       context:pack(s.context),contextStack:stack(s.contextStack,s.context),
       fileMap:s.fileMap,beforeName:filename(s.beforeName),proposal:s.proposal,
       lines:s.demo?s.lines:undefined,millFix:s.demo==='mill'?s.millFix:undefined};
-    const data=JSON.stringify({format,version,demo:s.demo||'',mode:s.mode,sources,workspace});
+    const data=JSON.stringify({format,version:workspace.industry?2:version,demo:s.demo||'',mode:s.mode,sources,workspace});
     checkSize(new Blob([data]).size);
     return data;
   }
@@ -6675,17 +8270,18 @@ func bmrTurntableInUse(data, changed) {
     let input;
     try{input=JSON.parse(text);}catch{check(false);}
     check(dict(input)&&input.format===format);
-    if(input.version!==version)problem(tr('Prosjektet bruker et annet filformat. Sjekk versjonen av Relay Patch Builder.',
+    if(input.version!==version&&!(input.version===2&&dict(input.workspace?.industry)))problem(tr('Prosjektet bruker et annet filformat. Sjekk versjonen av Relay Patch Builder.',
       'Unsupported project version. Check your version of Relay Patch Builder.'));
     const {demo,mode,sources:a,workspace}=input;
-    check(['','truck','mill','scene'].includes(demo)&&['prop','track'].includes(mode)&&dict(a));
+    check(['','truck','mill','scene','industry'].includes(demo)&&['prop','track','industry'].includes(mode)&&dict(a));
     validateWorkspace(workspace);
     check(mode!=='track'||workspace.track!==null);
+    check(mode!=='industry'||dict(workspace.industry));
     const {host,peer,base,layer,context,fileMap,proposal,beforeName,pool}=a;
     validatePack(host);validatePack(peer);
     check(host.info.identifier!==peer.info.identifier);
     for(const p of [host,peer]){
-      check(p.map.graph||p.map.objects);
+      check(p.map.graph||p.map.objects||dict(p.map.ops?.areas));
       check(!p.hasScript||string(p.script));
       delete p.installed;delete p.file;delete p.providerPath;
       p.demo=!!demo;
@@ -6703,7 +8299,8 @@ func bmrTurntableInUse(data, changed) {
     const state={host,peer,base,mode,demo,layer,context,fileMap,beforeName,proposal};
     if(demo){
       check(!layer&&!context&&!a.auto&&!pool.length);
-      if(demo==='mill'){
+      if(demo==='industry')check(mode==='industry'&&!fileMap);
+      else if(demo==='mill'){
         check(mode==='track'&&fileMap);validateMap(a.millFix,true);state.millFix=a.millFix;
       }else{
         check(mode==='prop'&&Array.isArray(a.lines)&&a.lines.every(line=>Array.isArray(line)&&line.every(pt=>Array.isArray(pt)&&pt.length===2&&pt.every(Number.isFinite))));
@@ -6763,7 +8360,7 @@ func bmrTurntableInUse(data, changed) {
       });
     }
     if(!ready)write('loadNote',s.host||s.peer?(s.host?L('Velg nabomod for å åpne kartet.','Choose the other mod to open the map.'):L('Velg din mod for å åpne kartet.','Choose your mod to open the map.')):L('Kartet åpnes når begge moddene er valgt.','The map opens once both mods are selected.'));
-    for(const button of document.querySelectorAll('[data-mode]'))button.setAttribute('aria-pressed',String(button.dataset.mode===(s.mode==='track'?'track':s.category)));
+    for(const button of document.querySelectorAll('[data-mode]'))button.setAttribute('aria-pressed',String(button.dataset.mode===(s.mode==='prop'?s.category:s.mode)));
   }
   // Derive the next task from the actual edits, so undo and redo also move
   // the guide. The truck example already has a proposed position on entry.
@@ -6826,12 +8423,13 @@ func bmrTurntableInUse(data, changed) {
     const track=s.mode==='track',ed=track?s.rail:null,it=ed?.selected;
     const turn=it?.type==='turnout',locked=ed?.lock(it);
     const auto=turn&&!locked&&$('snap').checked;
-    const changed=track?!!s.diff:!!moves.length;
+    const industry=s.mode==='industry';
+    const changed=industry?!!s.industry?.changes.length:track?!!s.diff:!!moves.length;
     const picking=!!ed?.picking;
-    const canShow=track?!!it:!!s.current;
+    const canShow=!industry&&(track?!!it:!!s.current);
     $('precise').hidden=$('edit').hidden=!canShow;
     $('branchKey').hidden=!auto||changed;
-    $('changeKey').hidden=!changed&&track;
+    $('changeKey').hidden=industry||!changed&&track;
     $('distance').hidden=!locked&&(track?!it||!ed.touched(it):!moves.length);
     $('reset').hidden=track?!!locked||!ed.canReset()||!it||!it.ids.some(id=>ed.changed.has(id)):!s.current||!moves.some(m=>s.selection.has(m));
     $('title').classList.toggle('technical',track);
@@ -6853,7 +8451,7 @@ func bmrTurntableInUse(data, changed) {
     };
     const sourceButton=L('Vis kartgrunnlag','Show map sources');
     $('lessonProgress').hidden=true;
-    $('lessonToggle').hidden=!s.lesson||!!s.proposal;
+    $('lessonToggle').hidden=industry||!s.lesson||!!s.proposal;
     if(!$('lessonToggle').hidden)
       write('lessonToggle',s.lesson.paused?L('Fortsett øvelsen','Resume exercise'):L('Utforsk på egen hånd','Explore on your own'));
     if(markerError){
@@ -6862,6 +8460,12 @@ func bmrTurntableInUse(data, changed) {
       });
     }else if(s.problem||(!draft&&changed)){
       text(L('Utkastet kan ikke eksporteres ennå','Draft not ready to export'),error,'problem');
+    }else if(industry){
+      if(!s.industry||!Object.keys(s.industry.areas).length)
+        text(L('Ingen områder i kartet','No areas in this map'),L('Velg et grunnkart eller åpne et komplett kart under Spor.','Load the base map or open a complete map under Track.'),'problem');
+      else if(draft)text(L('Sjekk industrien','Check the industry'),L('Se over spor, varer og mengder før eksport.','Check the tracks, loads and quantities before exporting.'),'done');
+      else if(s.demo)text(L('Rediger sagbruket','Edit the sawmill'),L('Dra en hvit sirkel langs sporet. Velg Sawing for å endre hvor mye tømmer sagbruket bruker.','Drag a white handle along the track. Select Sawing to change how many logs the mill consumes.'));
+      else text(L('Velg en industri','Choose an industry'),L('Velg en rad eller et fabrikksymbol. Høyreklikk for flere valg.','Select a row or a factory symbol. Right-click for more options.'));
     }else if(!track&&!canShow&&s.items.length){
       text(L('Velg i kartet eller listen','Select on the map or in the list'),
         L('Velg et element for å flytte det. Prøv en annen kategori om listen er tom.','Choose an item to move. If the list is empty, try another category.'));
@@ -6993,7 +8597,7 @@ func bmrTurntableInUse(data, changed) {
     const {mode,moves}=draft.review;
     log.info('draft.export',{mode,script:draft.partial?'helpers':'first',
       nodes:s.diff?.nodeIds.length,segments:s.diff?.affectedSegmentIds.length,
-      objects:moves.length||null,
+      industries:s.industry?.changes.length||null,objects:moves.length||null,
       roads:moves.length?moves.filter(m=>m.category==='road').length:null,
       masks:moves.length?moves.filter(m=>m.category==='mask').length:null});
     return log.text();
@@ -7076,10 +8680,11 @@ func bmrTurntableInUse(data, changed) {
   function projectSnapshot(){
     const markers=s.marks.map((list,i)=>{
       const m=list[$('m'+i).value];
-      return m?{id:m.id,kind:m.kind}:null;
+      return m?{id:m.id,kind:m.kind,area:m.area}:null;
     });
     return ProjectFile.encode(s,{markers,view:Plot.capture(),snap:$('snap').checked,
-      track:s.rail&&!s.sourceProblem?TrackProject.capture(s.rail):null,scenery:SceneryProject.capture(s)});
+      track:s.rail&&!s.sourceProblem?TrackProject.capture(s.rail):null,scenery:SceneryProject.capture(s),
+      industry:s.industry?.capture()});
   }
   $('saveProject').onclick=async()=>{
     if(!projectReady()||!s.host||!s.peer)return;
@@ -7132,10 +8737,14 @@ func bmrTurntableInUse(data, changed) {
       TrackProject.restore(ed,workspace.track);
       next.rail=ed;next.before=ed.before;next.after=ed.after;
     }
+    if(workspace.industry){
+      next.industry=new IndustryEdit(next);
+      next.industry.restore(workspace.industry);
+    }
     const lists=markerLists(next);
     next.markerRequired=new Set();
     for(const [i,m] of workspace.markers.entries()){
-      const matches=v=>v.kind===m?.kind&&v.id===m?.id;
+      const matches=v=>v.kind===m?.kind&&v.id===m?.id&&v.area===m?.area;
       if(lists[i].some(matches))continue;
       // Older projects checked only the active background. Keep their edits,
       // but never silently substitute a different marker in a combined patch.
@@ -7218,6 +8827,10 @@ func bmrTurntableInUse(data, changed) {
       'Choose Save project (Ctrl+S) to keep all edits in one .bmrproj file. Use Open project (Ctrl+O) to resume. Keep the file private. It contains the maps and any scripts the editor read. You can reopen it without installing the mods. Terrain images come from Railroader. Export draft creates a separate ZIP for review.'));
     topics.push(L('Velg «Spor» og skriv et valgfritt ID-prefiks. WLC gir WLC_N001 for en ny node og WLC_S001 for et nytt segment. Programmet hopper over opptatte ID-er. Tøm feltet for å bruke Npatch og Spatch igjen. Prosjektet husker prefikset. Eksisterende ID-er beholdes.',
       'In Track, enter an optional ID prefix. WLC gives a new node WLC_N001 and a new segment WLC_S001. The editor skips IDs already in use. Clear the field to use Npatch and Spatch again. The project remembers your prefix. Existing IDs stay the same.'));
+    topics.push(
+      L('Velg «Industrier» og søk etter en industri, komponent eller last. Klikk på fabrikksymbolet for å se hvilke spor industrien bruker. Dra symbolet for å flytte kartmerket. Dra i selve sporområdet for å flytte hvor vognene lastes og losses.', 'Choose Industries and search for an industry, component or load. Select a factory symbol to see its tracks. Drag the symbol to move the marker. Drag the span itself to change where cars load and unload.'),
+      L('Velg «Ny industri» i et eksisterende område. Under «Komponent» kan du legge til en laster, losser eller produksjonsformel. Velg last og mengde per dag. Knytt lastere og lossere til sporområder. Høyreklikk for å kopiere eller slette. Ctrl + klikk velger flere industrier.', 'Choose New industry in an existing area. Under Component, add a loader, unloader or production formula. Choose a load and daily quantity. Assign track spans to loaders and unloaders. Right-click to copy or delete. Ctrl + click to select multiple industries.'),
+      L('Velg «Nytt sporområde» og klikk på to punkter på sammenhengende spor. Hvite håndtak justerer endene. Alle som bruker samme sporområde påvirkes. Kontroller endringer i en egen spillprofil.', 'Choose New track span and pick two points on connected track. Drag the white handles to adjust the ends. This affects every component that uses the span. Test changes in a separate game profile.'));
     const groups=[
       [L('Flytt spor og veksler','Move track and turnouts'),[1,3]],
       [L('Flytt et objekt','Move an object'),[6]],
@@ -7231,9 +8844,10 @@ func bmrTurntableInUse(data, changed) {
       [L('Flytt flere elementer sammen','Move several items together'),[12]],
       [L('Lagre og åpne prosjekter','Save and open projects'),[13]],
       [L('Velg ID-prefiks for nye spor','Choose an ID prefix for new track'),[14]],
-      [L('Kontroller og eksporter','Check and export'),[7,8]]
+      [L('Kontroller og eksporter','Check and export'),[7,8]],
+      [L('Industrier og vareflyt','Industries and freight'),[15,16,17]]
     ];
-    const first=!s.host||!s.peer?2:s.mode==='track'?0:s.selection.size>1?9:s.category==='road'?7:s.category==='mask'?8:1;
+    const first=!s.host||!s.peer?2:s.mode==='industry'?groups.length-1:s.mode==='track'?0:s.selection.size>1?9:s.category==='road'?7:s.category==='mask'?8:1;
     groups.forEach(([label,indices],i)=>{
       const group=node('details');
       group.name='builder-help';group.open=i===first;
@@ -7267,6 +8881,7 @@ func bmrTurntableInUse(data, changed) {
     render();
   }
   $('layerAlert').onclick=()=>{
+    if(s.mode==='industry')document.querySelector('[data-mode=track]').click();
     if(s.mode==='prop'){target='context';$('refIn').click();}
     else {
       $('advanced').open=true;
@@ -7295,7 +8910,7 @@ func bmrTurntableInUse(data, changed) {
       if(action==='mods'||action==='forget'){
         for(const role of ['host','peer'])if(s[role]?.installed)s[role]=null;
       }
-      s.base=Basegame.pack;s.rail=null;
+      s.base=Basegame.pack;s.rail=null;s.industry=null;
       ProjectLog.start(s);render();
     }catch(error){
       Diagnostics.failure('folders.failed',error);
@@ -7319,7 +8934,7 @@ func bmrTurntableInUse(data, changed) {
   $('refreshMods').onclick=refreshMods;
   $('baseOn').onchange=()=>{
     Basegame.enable($('baseOn').checked);s.base=Basegame.pack;
-    ProjectLog.base(s);s.rail=null;render();
+    ProjectLog.base(s);s.rail=null;s.industry=null;render();
   };
   $('basePick').onclick=()=>$('baseIn').click();
   $('baseIn').onchange=async event=>{
@@ -7327,7 +8942,7 @@ func bmrTurntableInUse(data, changed) {
     if(!files.length||busy)return;
     busy=true;document.querySelector('main').inert=true;
     try{
-      await Basegame.load(files);s.base=Basegame.pack;ProjectLog.base(s);s.rail=null;render();
+      await Basegame.load(files);s.base=Basegame.pack;ProjectLog.base(s);s.rail=null;s.industry=null;render();
     }catch(error){Diagnostics.failure('base.failed',error);showNotice(error.message);}
     finally{busy=false;document.querySelector('main').inert=false;InstalledMods.render(s,busy);}
   };
@@ -7341,6 +8956,7 @@ func bmrTurntableInUse(data, changed) {
     }
     if(!s.demo&&s.host&&s.peer){
       const trackData=[s.host,s.peer].some(p=>Object.keys(p.map.graph?.segments||{}).length);
+      if(!trackData&&!s.current&&[s.host,s.peer].some(p=>p.map.ops?.areas))s.mode='industry';
       if(s.mode==='track'&&!trackData&&s.current)s.mode='prop';
       if(s.mode==='prop'&&!s.current&&trackData)s.mode='track';
     }
@@ -7364,7 +8980,7 @@ func bmrTurntableInUse(data, changed) {
       const other=list.findIndex(m=>m.id!==s.current?.id);
       if(other>=0)sel.value=String(other);
       if(s.demo==='truck'&&i===1)sel.value=String(list.findIndex(m=>m.id==='whittierhouse-IWSO'));
-      const prior=list.findIndex(m=>m.kind===last[i]?.kind&&m.id===last[i]?.id);
+      const prior=list.findIndex(m=>m.kind===last[i]?.kind&&m.id===last[i]?.id&&m.area===last[i]?.area);
       if(prior>=0)sel.value=String(prior);
       if(list.length&&s.markerRequired?.has(i)){
         sel.prepend(new Option(L('Velg et nytt kjennetegn …','Choose a new marker…'),''));
@@ -7421,6 +9037,7 @@ func bmrTurntableInUse(data, changed) {
       const old=s.rail?.selected;
       ed.idPrefix=s.rail?.idPrefix||'';
       if(old&&ed.all.some(item=>item.key===old.key))ed.selected=ed.all.find(item=>item.key===old.key);
+      if(data.fileMap!==s.fileMap||data.layer!==s.layer)s.industry=null;
       s.fileMap=data.fileMap;s.beforeName=data.beforeName;s.layer=data.layer;s.layerStack=data.layerStack;s.proposal=data.proposal;s.sourceProblem=null;
       s.rail=ed;s.before=ed.before;s.after=ed.after;
       Diagnostics.info('track.source',{source:s.fileMap?'full-map':s.layer?'layer':'automatic',revision:!!s.proposal});
@@ -7428,7 +9045,11 @@ func bmrTurntableInUse(data, changed) {
       $('railFilter').value='all';$('railSearch').value='';$('advanced').open=false;
       render();
     };
-    if((s.proposal&&!s.demo)||s.rail?.past.length||s.rail?.future.length)modal(L('Erstatte sporutkast?','Replace the track draft?'),
+    const resetIndustries=(data.fileMap!==s.fileMap||data.layer!==s.layer)&&(s.industry?.past.length||s.industry?.future.length||s.industry?.changes.length);
+    if(resetIndustries)modal(L('Bytte kartgrunnlag?','Replace map sources?'),
+      L('Dette fjerner utkast og angrehistorikk for spor og industrier. Lagre prosjektet først for å beholde dem.','This clears track and industry edits and their history. Save the project first to keep them.'),
+      L('Erstatt','Replace'),apply);
+    else if((s.proposal&&!s.demo)||s.rail?.past.length||s.rail?.future.length)modal(L('Erstatte sporutkast?','Replace the track draft?'),
       L('Du mister sporendringene og angreloggen for spor. Du beholder endringer i objekter, veier og masker.','This clears track edits and their undo history. You keep your edits to objects, roads and masks.'),L('Erstatt','Replace'),apply);
     else apply();
   }
@@ -7468,7 +9089,7 @@ func bmrTurntableInUse(data, changed) {
       const p=key===null?await PackIO.read(files):await InstalledMods.select(key,id);
       if(state!==s)return;
       if(!s.demo&&p.info.identifier===(id==='host'?s.peer:s.host)?.info.identifier)throw Error(L('Velg to ulike kartmodder.','Choose two different map mods.'));
-      if(!p.map.graph&&!p.map.objects)throw Error(L('Kartet har ingen spor eller objekter.','This map has no tracks or objects.'));
+      if(!p.map.graph&&!p.map.objects&&!p.map.ops?.areas)throw Error(L('Kartet har ingen spor eller objekter.','This map has no tracks or objects.'));
       const t=makeState();
       if(!s.demo){t.host=s.host;t.peer=s.peer;}
       t[id]=p;
@@ -7506,8 +9127,12 @@ func bmrTurntableInUse(data, changed) {
   }
   for(const b of document.querySelectorAll('[data-mode]'))b.onclick=e=>{
     const choice=b.dataset.mode,track=choice==='track';
-    if(Plot.isDragging()||choice===(s.mode==='track'?'track':s.category))return;
-    if(s.demo&&(track||s.demo==='mill'||s.demo==='truck'&&choice!=='prop')){
+    if(Plot.isDragging()||choice===(s.mode==='prop'?s.category:s.mode))return;
+    if(choice==='industry'){
+      if(s.demo){discard(()=>start('industry'));return;}
+      s.mode='industry';Diagnostics.info('mode.change',{mode:choice});render();return;
+    }
+    if(s.demo&&(track||s.demo==='industry'||s.demo==='mill'||s.demo==='truck'&&choice!=='prop')){
       discard(()=>start(track?'mill':choice==='prop'?'truck':'scene',choice));return;
     }
     const filtering=!track&&s.mode==='prop';
@@ -7522,15 +9147,18 @@ func bmrTurntableInUse(data, changed) {
     $('saveProject').hidden=!(s.host&&s.peer);
     $('example').value=s.demo;
     $('badge').textContent=s.demo?L('EKSEMPEL','EXAMPLE'):s.project?L('PROSJEKT','PROJECT'):L('LOKALE FILER','LOCAL FILES');$('badge').classList.toggle('own',!s.demo);
-    $('project').textContent=s.demo==='scene'?L('Veier og masker','Roads and masks'):s.demo?(s.demo==='truck'?'Whittier · Sawmill':'East Whittier · Sugarmill'):s.host?.info.name||s.host?.info.identifier||L('Nytt prosjekt','New project');
+    $('project').textContent=s.demo==='industry'?L('Sagbruk og vareflyt','Sawmill and freight'):s.demo==='scene'?L('Veier og masker','Roads and masks'):s.demo?(s.demo==='truck'?'Whittier · Sawmill':'East Whittier · Sugarmill'):s.host?.info.name||s.host?.info.identifier||L('Nytt prosjekt','New project');
     packCard('host');packCard('peer');
     $('loadNote').classList.remove('issue');Guidance.setup(s,keep);Basegame.render(s);InstalledMods.render(s,busy);
     BrowserFolders.render(s);
-    const prop=s.mode==='prop';
+    const prop=s.mode==='prop',industry=s.mode==='industry';
+    IndustryUI.closeMenu();
+    $('counts').hidden=industry;
+    $('industryList').hidden=$('industryPanel').hidden=!industry||!s.host||!s.peer;
     if(s.rail){s.rail.picking=false;s.rail.rejection=null;}
     $('counts').textContent=s.host&&s.peer?s.items.length+L(' flyttbare elementer',' movable items'):L('Velg to forskjellige modder.','Choose two different mods.');
-    for(const btn of document.querySelectorAll('[data-mode]'))btn.classList.toggle('active',btn.dataset.mode===(prop?s.category:'track'));
-    $('propselect').hidden=!prop;$('trackselect').hidden=prop;
+    for(const btn of document.querySelectorAll('[data-mode]'))btn.classList.toggle('active',btn.dataset.mode===(prop?s.category:s.mode));
+    $('propselect').hidden=!prop;$('trackselect').hidden=prop||industry;
     $('sceneTools').hidden=true;
     $('reset').hidden=!prop||!s.current;$('railConnections').hidden=prop;$('snapBox').hidden=true;
     $('distance').classList.remove('lock');
@@ -7543,7 +9171,18 @@ func bmrTurntableInUse(data, changed) {
         catch(e){Diagnostics.failure('track.load.failed',e);s.sourceProblem=e.message;s.rail=new RailEdit({graph:{nodes:{},segments:{}}});}
         s.before=s.rail.before;s.after=s.rail.after;
       }
-      RailUI.view(s,{notice:showNotice,preview:update,mapTab:()=>setTab('map'),
+      s.industry?.protect(s.rail);
+      if(industry){
+        RailUI.recalc(s);
+        if(s.host&&s.peer){
+          try{
+            s.industry??=new IndustryEdit(s);
+            s.industryActions=industryActions(s,{modal,notice:showNotice,refresh:refreshIndustry,
+              changed:()=>{edited=true;},map:()=>{if(tab!=='map')setTab('map');}});
+            renderIndustry();
+          }catch(error){s.problem=error.message;IndustryUI.render({});showNotice(error.message);}
+        }
+      }else RailUI.view(s,{notice:showNotice,preview:update,mapTab:()=>setTab('map'),
         prefixChanged:()=>{edited=true;update();},
         changed:()=>{edited=true;Diagnostics.info('track.edit',{type:s.rail.selected?.type,changes:s.rail.changed.size});}});
     }else{
@@ -7562,6 +9201,20 @@ func bmrTurntableInUse(data, changed) {
     }else if(s.rail&&s.fileMap)s.rail.refreshTurntables();
     render(true);
   });
+  function renderIndustry(){
+    const ed=s.industry;
+    ed.review(s.rail.after.graph);
+    $('undo').disabled=!ed.past.length;$('redo').disabled=!ed.future.length;
+    IndustryUI.render(s,s.industryActions);
+  }
+  function refreshIndustry(){renderIndustry();update();Plot.draw();}
+  document.addEventListener('keydown',e=>{
+    if(s.mode!=='industry'||!s.industry||!projectReady()||tab!=='map'||e.target.matches('input,select,textarea'))return;
+    const key=e.key.toLowerCase();
+    if((e.ctrlKey||e.metaKey)&&['z','y'].includes(key)){
+      e.preventDefault();s.industryActions.history(key==='y'||e.shiftKey);
+    }
+  });
   function onPlot(event,m){
     if(event==='branch')RailUI.pickBranch(m);
     else if(event==='rail-select')RailUI.select(s.rail.selected);
@@ -7571,14 +9224,15 @@ func bmrTurntableInUse(data, changed) {
     else if(s.mode==='prop')SceneryUI.onPlot(event,m);
   }
   $('reset').onclick=()=>s.mode==='track'?RailUI.reset():SceneryUI.reset();
-  for(const id of ['undo','redo'])$(id).onclick=()=>(s.mode==='track'?RailUI:SceneryUI).history(id==='redo');
+  for(const id of ['undo','redo'])$(id).onclick=()=>(s.mode==='industry'?s.industryActions:s.mode==='track'?RailUI:SceneryUI)?.history(id==='redo');
   function setTab(name){
     TrackMenu.cancel();
+    IndustryUI.closeMenu();if(name!=='map')IndustryMap.cancel();
     tab=name;
     if(s.rail)s.rail.picking=false;
     for(const b of document.querySelectorAll('[data-tab]'))b.classList.toggle('active',name===b.dataset.tab);
     for(const id of ['mapLegend','mapTools','mapNote','carto'])$(id).hidden=name!=='map';
-    MapLegend.render(s.mode==='track'?'track':s.category,name==='map'&&!!s.host&&!!s.peer);
+    MapLegend.render(s.mode==='prop'?s.category:s.mode,name==='map'&&!!s.host&&!!s.peer);
     const trackMap=name==='map'&&s.mode==='track';
     $('railLegend').hidden=$('focusTrack').hidden=!trackMap;
     $('history').hidden=name!=='map'||!s.host||!s.peer;
@@ -7630,6 +9284,8 @@ func bmrTurntableInUse(data, changed) {
   function update(){
     const prop=s.mode==='prop',m=s.current,moves=s.items.filter(Scenery.changed),box=$('feedback');
     const review=MapLayers.review(s,moves);
+    const industries=s.industry?.changes||[];
+    const freight=s.industry?.review(s.rail?.after?.graph);
     box.replaceChildren();draft=null;let error='',info='',markerError=false;
     const marks=s.marks.map((arr,i)=>arr[$('m'+i).value]);
     if(prop&&m){
@@ -7641,7 +9297,9 @@ func bmrTurntableInUse(data, changed) {
       if(review.blocked)throw Error(MapLayers.describe(review.blocked));
       info=RelayDraft.manifest(s.host,s.peer);
       if(s.problem)throw Error(s.problem);
-      if(!prop&&!s.diff&&!moves.length)throw Error(!s.rail.edges.size?
+      if(freight?.error)throw Error(freight.error);
+      if(s.mode==='industry'&&!industries.length&&!moves.length&&!s.diff)throw Error(L('Rediger en industri for å lage et utkast.','Edit an industry to create a draft.'));
+      if(!prop&&!s.diff&&!moves.length&&!industries.length)throw Error(!s.rail.edges.size?
         L('Ingen spor har begge endepunkter. Legg til et kartlag.','No track has both endpoints. Add a map layer.'):
         L('Dra et spor eller en sporveksel i kartet.','Drag a track or turnout on the map.'));
       markerError=true;
@@ -7657,8 +9315,12 @@ func bmrTurntableInUse(data, changed) {
         }
       }
       markerError=marks.some(m=>!m);
-      if($('coords').querySelector(':invalid')||prop&&$('sceneTools').querySelector(':invalid'))throw Error(L('Fyll ut alle koordinater med gyldige tall.','Enter valid numbers for all coordinates.'));
-      draft=RelayDraft.generate(s.host,s.peer,marks,moves,s.diff,backgrounds());
+      if(s.mode!=='industry'&&$('coords').querySelector(':invalid')||prop&&$('sceneTools').querySelector(':invalid'))throw Error(L('Fyll ut alle koordinater med gyldige tall.','Enter valid numbers for all coordinates.'));
+      draft=RelayDraft.generate(s.host,s.peer,marks,moves,s.diff,backgrounds(),industries,s.rail?.after?.graph);
+      if(freight?.warnings.length){
+        draft.warnings.push(...freight.warnings);
+        draft.entries['README.txt']+='\nIndustry checks\n'+freight.warnings.join('\n')+'\n';
+      }
       draft.review=review;
 
       if(s.demo)box.append(node('p',L('Forkortede kart og manifester. Ikke installer eksemplet.','Sample maps and manifests are incomplete. Do not install the example.')));
@@ -7667,17 +9329,17 @@ func bmrTurntableInUse(data, changed) {
     }catch(e){
       error=e.message;
     }
-    const validate=s.problem||markerError||s.diff||moves.length||$('coords').querySelector(':invalid');
+    const validate=s.problem||markerError||industries.length||s.diff||moves.length||$('coords').querySelector(':invalid');
     if(!opening)ProjectLog.check(s,draft,review,validate?error:null);
     for(const issue of showLayers(review))box.append(node('p',issue,'warn'));
     for(const warning of review.warnings)box.append(node('p',warning,'warn'));
-    $('status').textContent=[s.diff?.summary,moves.length?moves.length+L(' elementer endret',' items edited'):''].filter(Boolean).join(' · ');
+    $('status').textContent=[s.diff?.summary,industries.length===1?L('1 industri endret','1 industry edited'):industries.length?industries.length+L(' industrier endret',' industries edited'):'',moves.length?moves.length+L(' elementer endret',' items edited'):''].filter(Boolean).join(' · ');
     $('status').title=$('status').textContent;
     if(!s.project&&!s.projectName&&s.demo==='mill'&&!s.proposal&&!s.rail?.idPrefix&&!s.rail?.changed.size&&!s.rail?.past.length)edited=false;
     $('export').disabled=!draft;
     $('export').title=error||L('Last ned et utkast som ZIP. Originalene forblir urørt.','Download a ZIP draft. Your originals stay untouched.');
     Guidance.update(s,{tab,draft,error,moves,markerError,switchMap});
-    $('empty').hidden=tab!=='map'||(prop?!!s.items.length:!!s.rail?.edges.size);
+    $('empty').hidden=tab!=='map'||s.mode==='industry'||(prop?!!s.items.length:!!s.rail?.edges.size);
     $('empty').textContent=error||L('Velg kartfiler','Choose map files');
     if(Basegame.desktop){
       const dirty=edited?'dirty':'clean',lang=document.documentElement.lang;
@@ -7697,7 +9359,7 @@ func bmrTurntableInUse(data, changed) {
       s.category==='road'?L('Dra veien for å flytte den. Dra et punkt for å endre traséen.','Drag the road to move it. Drag a point to reshape it.'):
       s.category==='mask'?L('Dra masken for å flytte den. Dra i håndtakene for å endre formen.','Drag the mask to move it. Drag a handle to reshape it.'):
       L('Dra den grønne markøren for å flytte objektet.','Drag the green marker to move the object.');
-    $('instruction').textContent=tab==='map'?(prop?tip:s.problem||trackTip):tab==='info'?L('Forslag til Info.json','Proposed Info.json'):draft?.partial?L('Hjelpefunksjoner til eksisterende Data.rl','Helpers for existing Data.rl'):L('Forslag til Scripts/Data.rl','Proposed Scripts/Data.rl');
+    $('instruction').textContent=tab==='map'?(prop?tip:s.mode==='industry'?L('Dra et endepunkt eller flytt hele sporområdet.','Drag an endpoint or move the whole track span.'):s.problem||trackTip):tab==='info'?L('Forslag til Info.json','Proposed Info.json'):draft?.partial?L('Hjelpefunksjoner til eksisterende Data.rl','Helpers for existing Data.rl'):L('Forslag til Scripts/Data.rl','Proposed Scripts/Data.rl');
     $('detail').textContent=tab==='map'?(prop?L('Ctrl + klikk for flervalg  ·  Høyreklikk for meny  ·  Skift + dra for å panorere','Ctrl + click to select more  ·  Right-click for options  ·  Shift + drag to pan'):L('Høyreklikk for meny  ·  Rull for å zoome  ·  Skift + dra for å panorere  ·  Ctrl+Z for å angre','Right-click for options  ·  Scroll to zoom  ·  Shift + drag to pan  ·  Ctrl+Z to undo')):tab==='info'?L('Sjekk load.after og resten av Info.json.','Check load.after and the rest of Info.json.'):L('Les gjennom koden før bruk. Modden endres ikke.','Review the code before use. Your mod stays untouched.');
   }
   $('copybtn').onclick=async()=>{
@@ -7714,7 +9376,11 @@ func bmrTurntableInUse(data, changed) {
     for(const k of Object.keys(files))detail.append(node('div',k));
     detail.append(node('p',L('Loggen viser mod-ID-er, versjoner og hendelser. Se gjennom den før deling.','The log lists mod IDs, versions and events. Review it before sharing.')));
     const {moves:items,issues,warnings,mode}=draft.review;
-    if(mode==='combined')detail.append(node('p',L('Spor og plasseringer inngår i samme patch.','Track and scenery edits share one patch.')));
+    if(draft.industryCount){
+      detail.append(node('p',L('Endrede industrier','Edited industries')+' · '+draft.industryCount));
+      for(const row of s.industry.changes)detail.append(node('div',row.area+' / '+row.id+' · '+(!row.before?L('Ny','New'):!row.after?L('Slettet','Deleted'):L('Endret','Edited'))));
+    }
+    if(mode==='combined'&&!draft.industryCount)detail.append(node('p',L('Spor og plasseringer inngår i samme patch.','Track and scenery edits share one patch.')));
     if(items.length){
       detail.append(node('p',L('Endrede elementer i patchen','Edited items in this patch')+' · '+items.length));
       for(const item of items)detail.append(node('div',(item.p.builtinId||item.p.kind)+' · '+item.id));
