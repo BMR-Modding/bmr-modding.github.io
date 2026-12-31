@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360">
+  <title>Switching diagram with freight spots</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#214c35"/><stop offset="1" stop-color="#0a2618"/></linearGradient>
+    <radialGradient id="halo"><stop stop-color="#e3bc76" stop-opacity=".22"/><stop offset="1" stop-color="#d2ad6c" stop-opacity="0"/></radialGradient>
+    <pattern id="grain" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7 7 0" stroke="#f2ddaa" stroke-opacity=".035" stroke-width="1"/></pattern>
+    <pattern id="graph" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#d8c38c" stroke-opacity=".12" stroke-width="1"/></pattern>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h720v360H0z"/>
+  <ellipse cx="360" cy="166" rx="355" ry="230" fill="url(#halo)"/>
+  <path fill="#0c2e20" opacity=".48" d="M0 182 103 124 167 154 270 73 367 153 427 94 566 167 635 135 720 182V360H0Z"/>
+  <path fill="none" stroke="#c9ad70" stroke-opacity=".18" stroke-width="1.5" d="m0 185 103-61 64 30 103-81 97 80 60-59 139 73 69-32 85 47M0 213l99-58 68 31 103-82 97 80 60-59 139 73 69-32 85 46"/>
+  <rect x="0" y="0" width="720" height="360" fill="url(#grain)"/>
+  <rect x="15" y="15" width="690" height="330" rx="6" fill="none" stroke="#cba463" stroke-opacity=".6" stroke-width="2"/>
+  <path stroke="#efd6a0" stroke-width="3" fill="none" d="M30 53V30h23m614 0h23v23M30 307v23h23m614 0h23v-23"/>
+  <g transform="translate(93 37)">
+ <rect x="0" y="0" width="534" height="286" rx="9" fill="#e7cb93" stroke="#f2d9a4" stroke-width="4"/>
+ <path d="M20 22h494v242H20Z" fill="#c9b783" stroke="#4c6b4e" stroke-width="1.5"/>
+ <g opacity=".2" stroke="#244831" stroke-width="1"><path d="M29 23v240"/><path d="M57 23v240"/><path d="M85 23v240"/><path d="M113 23v240"/><path d="M141 23v240"/><path d="M169 23v240"/><path d="M197 23v240"/><path d="M225 23v240"/><path d="M253 23v240"/><path d="M281 23v240"/><path d="M309 23v240"/><path d="M337 23v240"/><path d="M365 23v240"/><path d="M393 23v240"/><path d="M421 23v240"/><path d="M449 23v240"/><path d="M477 23v240"/><path d="M505 23v240"/><path d="M20 31h493"/><path d="M20 58h493"/><path d="M20 85h493"/><path d="M20 112h493"/><path d="M20 139h493"/><path d="M20 166h493"/><path d="M20 193h493"/><path d="M20 220h493"/><path d="M20 247h493"/></g>
+ <g fill="none" stroke="#5e6047" stroke-width="14" stroke-linecap="round"><path d="M36 204h460M112 204l90-65h294M204 139l68-76h224M204 139l70 116h222"/></g>
+ <g fill="none" stroke="#f5e3b4" stroke-width="8" stroke-linecap="round"><path d="M36 204h460M112 204l90-65h294M204 139l68-76h224M204 139l70 116h222"/></g>
+ <g fill="none" stroke="#183c29" stroke-width="3"><path d="M36 200h460m-460 8h460M112 200l90-65h294m-384 73 90-65h294M200 139l72-80h224m-289 80 73-72h216M200 139l74 120h222m-288-120 70 112h218"/></g>
+ <g fill="#a85f43" stroke="#173b2a" stroke-width="3"><path d="M355 31h119v23H355Z"/><path d="M305 99h99v23h-99Z"/><path d="M384 169h87v23h-87Z"/></g>
+ <g fill="#204c35" stroke="#f7dfaa" stroke-width="2"><circle cx="112" cy="204" r="10"/><circle cx="204" cy="139" r="10"/><circle cx="272" cy="63" r="10"/></g>
+ <path d="M42 180h60l-12-8m12 8-12 8M282 48h48l-12-8m12 8-12 8" fill="none" stroke="#9b533b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+ <g fill="#193e2b"><rect x="32" y="35" width="66" height="7" rx="2"/><rect x="32" y="49" width="44" height="3" rx="1"/></g>
+</g>
+</svg>

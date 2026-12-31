@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360">
+  <title>Industrial building kit and wireframe asset</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#214c35"/><stop offset="1" stop-color="#0a2618"/></linearGradient>
+    <radialGradient id="halo"><stop stop-color="#e3bc76" stop-opacity=".22"/><stop offset="1" stop-color="#d2ad6c" stop-opacity="0"/></radialGradient>
+    <pattern id="grain" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7 7 0" stroke="#f2ddaa" stroke-opacity=".035" stroke-width="1"/></pattern>
+    <pattern id="graph" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#d8c38c" stroke-opacity=".12" stroke-width="1"/></pattern>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h720v360H0z"/>
+  <ellipse cx="360" cy="166" rx="355" ry="230" fill="url(#halo)"/>
+  <path fill="#0c2e20" opacity=".48" d="M0 182 103 124 167 154 270 73 367 153 427 94 566 167 635 135 720 182V360H0Z"/>
+  <path fill="none" stroke="#c9ad70" stroke-opacity=".18" stroke-width="1.5" d="m0 185 103-61 64 30 103-81 97 80 60-59 139 73 69-32 85 47M0 213l99-58 68 31 103-82 97 80 60-59 139 73 69-32 85 46"/>
+  <rect x="0" y="0" width="720" height="360" fill="url(#grain)"/>
+  <rect x="15" y="15" width="690" height="330" rx="6" fill="none" stroke="#cba463" stroke-opacity=".6" stroke-width="2"/>
+  <path stroke="#efd6a0" stroke-width="3" fill="none" d="M30 53V30h23m614 0h23v23M30 307v23h23m614 0h23v-23"/>
+  <rect x="56" y="37" width="608" height="286" rx="14" fill="url(#graph)"/>
+<g stroke="#f0d8a3" stroke-width="3" stroke-linejoin="round">
+ <path d="m115 225 188 48 172-81-185-44Z" fill="#1b4030" opacity=".9"/>
+ <path d="m125 128 162-55 155 62-163 67Z" fill="#c89e5d"/>
+ <path d="m125 128 154 74v93l-154-70Z" fill="#b66f4b"/>
+ <path d="m279 202 163-67v90l-163 70Z" fill="#79513a"/>
+ <path d="m125 128 154 74 0-28 163-39" fill="none" stroke="#5d754f" stroke-width="5"/>
+ <path d="M155 112V78l20-9 16 6v25" fill="#976142"/><path d="M151 78l24-9 20 7-24 10Z" fill="#dec18a"/>
+ <path d="m150 158 33 16v35l-33-16Zm51 24 32 15v35l-32-15Zm-48 38 31 15v13l-31-15Z" fill="#243c2c"/>
+ <path d="m307 210 32-13v35l-32 13Zm54-23 32-13v35l-32 13Z" fill="#243c2c"/>
+ <path d="M126 188 277 257m-151-49 151 69m3-34 162-66m-162 86 162-66" stroke="#e0b781" opacity=".5"/>
+ <path d="m314 281 43-18v-33l-43 18Z" fill="#23392c"/>
+ <path d="m487 151 64-28 64 28-64 29Z" fill="#e3bc76" fill-opacity=".18"/>
+ <path d="m487 151 64 29v69l-64-29Zm128 0-64 29v69l64-29Z" fill="#b6cead" fill-opacity=".10"/>
+ <path d="M551 123v69m-64 28 64-28 64 28" fill="none" stroke-dasharray="7 5"/>
+ <circle cx="551" cy="180" r="4" fill="#f0d8a3"/><path d="M551 180v-68m0 68 72 30m-72-30-69 33" stroke-width="2"/>
+</g><path d="M104 299h178m-178-10v20m178-20v20M462 113h161m-161-8v16m161-16v16" stroke="#d8be89" stroke-width="2" stroke-dasharray="5 6" fill="none"/>
+</svg>

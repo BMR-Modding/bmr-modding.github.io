@@ -212,3 +212,16 @@ test('An embedded asset deep link still selects the specified prop', async t => 
   assert.match(await dialog.locator('#objectName').innerText(), /Brick Office/i);
   assert.equal(page.url(), site + '/#assets/prop=bmr%2Fwl-brick-office-9m');
 });
+
+test('Each portal card has a dedicated, loadable illustration', async t => {
+  const page = await open(t, '/');
+  const cards = page.locator('#portal-links .portal-card img');
+  assert.deepEqual(await cards.evaluateAll(nodes => nodes.map(img => img.getAttribute('src'))),
+    ['mods','assets','news','switching','tools','manuals','support','community'].map(name => './assets/portal/' + name + '.svg'));
+  for (let i = 0; i < await cards.count(); i++) {
+    const img = cards.nth(i);
+    await img.scrollIntoViewIfNeeded();
+    await img.waitFor();
+    assert.ok(await img.evaluate(node => node.decode().then(() => node.naturalWidth > 0)));
+  }
+});
