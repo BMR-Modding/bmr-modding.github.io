@@ -34,6 +34,22 @@ header .gold{color:#223b30;background:var(--gold);border-color:var(--gold)}heade
   #browserPrivacy strong{display:block}
 }
 .bar{gap:11px;padding:10px 24px;background:#fbfaf6;border-bottom:1px solid var(--edge);min-height:53px;flex:none}
+#lessonStart{justify-content:center;gap:12px 32px;flex-wrap:wrap;color:var(--deep)}
+#lessonStart p{font-size:12.5px;color:var(--quiet);margin-top:1px}
+#lessons{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+#lessons button{color:var(--accent);padding:8px 12px;border-color:#b8cfc2}
+#lessons button:hover{background:var(--light);border-color:var(--accent)}
+@media(max-width:880px){
+  #lessonStart{text-align:center;gap:7px}
+  #lessons{gap:5px}
+  #lessons button{font-size:12.5px;padding:7px 9px}
+}
+@media(max-width:540px){
+  #lessons{display:grid;width:100%;grid-template-columns:repeat(3,minmax(0,1fr))}
+  #lessons button{white-space:normal;line-height:1.2;padding:6px;gap:4px;flex-direction:column}
+}
+#lessonProgress{display:block;width:100%;height:6px;accent-color:var(--accent);margin-bottom:10px}
+#lessonToggle{display:block;font-size:12px;font-weight:500;text-decoration:underline;color:var(--accent);background:none;border:0;padding:4px 0;margin-top:8px}
 .bar select{font-weight:600;font-size:13px;padding:5px 9px}.bar label,#status{color:var(--quiet);font-size:13px}
 #project{white-space:nowrap;max-width:44%;overflow:hidden;text-overflow:ellipsis}
 .pill{font-size:10px;padding:3px 7px;letter-spacing:1px;border-radius:4px;color:#805113;background:#f8e8c7;font-weight:700}
@@ -491,8 +507,16 @@ main:not(.setup) .modebox:has(#trackselect:not([hidden])){min-height:490px}
   <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="11" rx="2"/><path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3M12 14v3"/></svg>
   <p><strong>Filene dine blir på maskinen din.</strong> <span>Ingen installasjon, ingen konto, ingen opplasting. Du redigerer kart og lager patcher lokalt i nettleseren.</span></p>
 </div>
-<div class="bar"><span class="pill" id="badge">EKSEMPEL</span><b id="project">East Whittier</b><span id="status"></span>
-<div class="grow"></div><label for="example">Prøv et eksempel</label><select id="example"><option value="truck">WLC · Lastebil</option><option value="mill">WLC · Sporveksel</option><option value="scene">Veier og masker</option><option value="" hidden>Egne filer</option></select></div>
+<div id="lessonStart" class="bar" hidden>
+  <div><strong>Ny her? Prøv en veiledet øvelse.</strong><p>Bruk eksempelkart uten å installere modder.</p></div>
+  <div id="lessons">
+    <button data-lesson="mill"><svg aria-hidden="true"><use href="#track"/></svg>Flytt en sporveksel</button>
+    <button data-lesson="truck"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 17V6h12v11H8M14 10h4l4 4v3h-2M2 17h2m10 0h2"/><circle cx="6" cy="17" r="2"/><circle cx="18" cy="17" r="2"/></svg>Flytt en lastebil</button>
+    <button data-lesson="scene"><svg aria-hidden="true"><use href="#road"/></svg>Veier og masker</button>
+  </div>
+</div>
+<div id="projectBar" class="bar"><span class="pill" id="badge"></span><b id="project"></b><span id="status"></span>
+<div class="grow"></div><label for="example">Prøv et eksempel</label><select id="example" aria-label="Prøv et eksempel"><option value="truck">WLC · Lastebil</option><option value="mill">WLC · Sporveksel</option><option value="scene">Veier og masker</option><option value="" hidden>Egne filer</option></select></div>
 <main>
   <aside id="sources">
     <div class="part" id="sourcesBox">
@@ -595,7 +619,12 @@ main:not(.setup) .modebox:has(#trackselect:not([hidden])){min-height:490px}
     <div id="lower"><div class="line"><strong id="instruction" aria-live="polite"></strong><div class="grow"></div><button id="backdrop" title="Les ekstra spor fra ZIP eller Map.json">+ Bakgrunnsspor</button></div><span id="detail"></span></div>
   </section>
   <aside id="inspector">
-    <div id="guide" class="part" aria-live="polite"><div id="stepTag"></div><h2 id="nextTitle"></h2><p id="nextHint"></p><button id="nextBtn" hidden></button></div>
+    <div id="guide" class="part" aria-live="polite">
+      <div id="stepTag"></div>
+      <progress id="lessonProgress" hidden></progress>
+      <h2 id="nextTitle"></h2><p id="nextHint"></p><button id="nextBtn" hidden></button>
+      <button id="lessonToggle" hidden></button>
+    </div>
     <div class="part" id="edit">
       <div class="line"><h2>Plassering</h2><div class="grow"></div><button class="icon" id="reset" title="Tilbakestill valgt objekt"><svg><use href="#undo-icon"/></svg></button></div>
       <div id="title"></div><div id="distance"></div>
@@ -707,12 +736,15 @@ main:not(.setup) .modebox:has(#trackselect:not([hidden])){min-height:490px}
   };
   addEventListener('error',e=>record('ERROR','app.error',{type:e.error?.name,line:e.lineno,column:e.colno}));
   addEventListener('unhandledrejection',e=>record('ERROR','app.rejection',{type:e.reason?.name}));
-  info('app.start',{version:'0.1.6',platform:windows?'windows':'browser'});
+  info('app.start',{version:'0.1.7',platform:windows?'windows':'browser'});
 })();
 (() => {
   'use strict';
   const selector=document.getElementById('language'),key='bmr.relay-builder.language';
   const dictionary={
+    'Ny her? Prøv en veiledet øvelse.':'New here? Try a guided exercise.',
+    'Bruk eksempelkart uten å installere modder.':'Use a sample map. No mods required.',
+    'Flytt en sporveksel':'Move a turnout','Flytt en lastebil':'Move a truck',
     'Filene dine blir på maskinen din.':'Your files stay on your computer.',
     'Ingen installasjon, ingen konto, ingen opplasting. Du redigerer kart og lager patcher lokalt i nettleseren.':'No installation, no account, no uploads. All map editing and patch generation happen locally in your browser.',
     'Veier':'Roads','Masker':'Masks','Veier og masker':'Roads and masks',
@@ -1398,6 +1430,7 @@ func bmrTurntableInUse(data, changed) {
     }` : ""}
     graph.merge(${literal(patch, 4)})
     log.info("Applied the track compatibility patch.")
+    return true
 }`;
     const affectedSegmentIds = [...affected].sort();
     const removed = [...nodeIds, ...segmentIds].filter(id => nodes[id] === null || segments[id] === null).length;
@@ -1698,6 +1731,7 @@ func bmrTurntableInUse(data, changed) {
   'use strict';
   const tr=(no,en)=>globalThis.L?globalThis.L(no,en):no;
   const dict = v => !!v && typeof v === 'object' && !Array.isArray(v);
+  const hasScript=pack=>typeof pack.script==='string'||!!pack.hasScript;
   const vector = v => Array.isArray(v) && v.length===3 && [0,1,2].every(i=>Number.isFinite(v[i]) && Math.abs(v[i])<=1e7);
   const plain = v => typeof v==='string' && v.length>0 && v.length<=300 && !/[\x00-\x1f"\\\u2028\u2029]/u.test(v);
   const Q = value => {
@@ -1930,8 +1964,8 @@ func bmrTurntableInUse(data, changed) {
       ' | changed '+noteFields.join(', ');
     return {name,id,type,patch,helper,note};
   }
-  function sceneryGroup(edits){
-    if(!edits.length)return [];
+  function applyChanges(edits,track){
+    if(!edits.length)return track?['    bmrApplyTrack(data)']:[];
     if(new Set(edits.map(edit=>edit.id)).size!==edits.length)
       throw Error(tr('Samme objekt er valgt flere ganger.','The same object was selected more than once.'));
     const patch=Object.fromEntries(edits.map(({id,patch})=>[id,patch]));
@@ -1944,6 +1978,9 @@ func bmrTurntableInUse(data, changed) {
         '        return',
         '    }'
       ]),
+      // Check every object first. The track helper validates the graph before
+      // its own merge and returns true only if that merge succeeded.
+      ...(track?['    if bmrApplyTrack(data) != true { return }']:[]),
       '    objects.merge('+literal(patch)+')',
       '    log.info("Applied scenery compatibility patch ('+edits.length+').")'
     ];
@@ -1976,12 +2013,11 @@ func bmrTurntableInUse(data, changed) {
     const helpers=[common,...(edits.some(m=>m.type==='road')?[roadGuard]:[]),
       ...edits.map(m=>m.helper),...(track?[track.helper]:[]),[
       'func bmrApplyPatch(data) {',first.exists,second.exists,first.matches,second.matches,
-      ...sceneryGroup(edits),
-      ...(track?['    bmrApplyTrack(data)']:[]),'}'
+      ...applyChanges(edits,track),'}'
     ].join('\n')].join('\n\n')+'\n';
     const entry='func modifyMap(map) {\n    map.modify((data) => { bmrApplyPatch(data) })\n}\n';
     const script=host.script||'';
-    const existing=!!script.trim();
+    const existing=hasScript(host);
     const names=[...helpers.matchAll(/^func\s+(\w+)\s*\(/gm)].map(m=>m[1]);
     const refs=scriptReferences(script);
     const conflicts=names.filter(n=>refs.calls.has(n));
@@ -2010,7 +2046,8 @@ func bmrTurntableInUse(data, changed) {
       'Required map markers: '+marks.map(m=>m.id).join(' and '),
       ...(host.demo?['DEMONSTRATION ONLY. Example manifests and map excerpts are deliberately incomplete. Do not install.']:[]),
       '',
-      ...(edits.length?['Relay checks all scenery edits together. If any check fails, it skips the whole group.']:[]),
+      ...(track&&edits.length?['This single patch includes track and scenery. If a check fails, neither part runs.']:
+        edits.length?['Relay checks all scenery edits together. If any check fails, it skips the whole group.']:[]),
       ...edits.map(m=>m.note),
       ...(track?['Changed node IDs: '+track.nodeIds.join(', '),'Changed segment IDs: '+track.segmentIds.join(', '),
         'Affected segment IDs: '+(track.affectedSegmentIds||track.segmentIds).join(', ')]:[]),
@@ -2040,7 +2077,7 @@ func bmrTurntableInUse(data, changed) {
       conflictCount:conflicts.length,entries:{'Info.proposed.json':info,
       [partial?'Relay-helpers.txt':'Data.proposed.rl.txt']:code,'README.txt':notes}};
   }
-  globalThis.RelayDraft={props,scenery,sceneryPatch,markers,generate,manifest,vector,dict};
+  globalThis.RelayDraft={props,scenery,sceneryPatch,markers,generate,manifest,vector,dict,hasScript};
 })();
 (() => {
   const prop = (identifier,position,y,folder) => ({kind:'Prop',identifier,position,rotation:[0,y,0],scale:[1,1,1],folder});
@@ -4111,8 +4148,12 @@ func bmrTurntableInUse(data, changed) {
       return Promise.resolve({layers:manual?[manual]:[],issues:[]});
     return resolve([s.peer,s.host],s.base,Basegame.desktop||globalThis.InstalledMods?.active?InstalledMods:null,manual);
   }
+  const blocksExport=issue=>['cycle','order','required','limit'].includes(issue.kind);
   function stack(s,mode=s.mode){
-    if(mode==='track'&&s.fileMap)return empty();
+    // A complete track map supplies all geometry. Pack versions and load rules
+    // still apply, even when the saved project has no files for a dependency.
+    if(mode==='track'&&s.fileMap)
+      return {layers:[],issues:(s.auto?.issues||[]).filter(i=>i.kind==='version'||blocksExport(i))};
     const resolved=mode==='track'?s.layerStack:s.contextStack;
     const manual=mode==='track'?s.layer:s.context;
     const active=resolved||(manual?{layers:[manual],issues:[]}:s.auto||empty());
@@ -4125,10 +4166,9 @@ func bmrTurntableInUse(data, changed) {
     }
     return active;
   }
-  function blocker(s){
+  function blocker(s,mode=s.mode){
     if(s.demo||!s.host||!s.peer)return;
-    const active=s.mode==='track'&&s.fileMap?s.auto:stack(s);
-    return active?.issues?.find(i=>['cycle','order','required','limit'].includes(i.kind));
+    return stack(s,mode).issues.find(blocksExport);
   }
   function describe(issue){
     const messages={
@@ -4144,7 +4184,23 @@ func bmrTurntableInUse(data, changed) {
     };
     return [messages[issue.kind],issue.id,issue.details].filter(Boolean).join(' · ');
   }
-  globalThis.MapLayers={discover,resolve,stack,ordered,blocker,describe,accepts,choose,mapId,requested};
+  function review(s,moves){
+    // Once there are edits, the same sources must govern export on every tab.
+    // A complete map always retains the original packs' compatibility rules.
+    const mode=s.diff?(moves.length?'combined':'track'):moves.length?'prop':s.mode;
+    const track=mode!=='prop'||!!s.fileMap,scenery=mode!=='track';
+    const modes=[...(track?['track']:[]),...(scenery?['prop']:[])];
+    const stacks=modes.map(mode=>stack(s,mode));
+    const unique=(items,key)=>[...new Map(items.map(item=>[key(item),item])).values()];
+    const layers=unique(stacks.flatMap(group=>group.layers),p=>JSON.stringify([p.mapId,p.info?.identifier,p.info?.version,p.source,p.file]));
+    const issues=unique(stacks.flatMap(group=>group.issues),describe);
+    const blocked=modes.map(mode=>blocker(s,mode)).find(Boolean);
+    const collect=(a,b)=>[...new Set([...(track&&a||[]),...(scenery&&b||[])])];
+    const missing=collect(s.rail?.meta.missing,s.missingLayers);
+    const warnings=collect(s.rail?.meta.warnings,s.backgroundWarnings);
+    return {moves,mode,layers,issues,blocked,missing,warnings};
+  }
+  globalThis.MapLayers={review,discover,resolve,stack,ordered,blocker,describe,accepts,choose,mapId,requested};
 })();
 (() => {
   'use strict';
@@ -5135,7 +5191,7 @@ func bmrTurntableInUse(data, changed) {
     }
     if(state.mode==='prop'&&state.items?.length)hit=SceneryView.draw({...view,arrow,dragHandle:drag?.key},state);
     if(state.mode==='track')RailView.draw(state.rail,{...view,hover,
-      tutorial:state.demo==='mill'&&!state.proposal&&state.rail?.selected?.id==='Ni4yi5xcs'&&
+      tutorial:state.demo==='mill'&&!state.lesson?.paused&&!state.proposal&&state.rail?.selected?.id==='Ni4yi5xcs'&&
         el('snap').checked&&!drag&&!state.rail.changed.size&&!state.rail.rejection,
       captions:lines=>Atlas.captions(view,scene,lines),plan:drag?.plan,branch:el('snap').checked?el('branch').value:null,detailed:detailed()});
     if(state.mode==='track')TrackMenu.paint(view,state.rail);
@@ -5490,10 +5546,10 @@ func bmrTurntableInUse(data, changed) {
     for(const btn of $('railRows').querySelectorAll('button'))btn.classList.toggle('active',btn.dataset.key===item.key);
     if(focus)Plot.focus();else Plot.draw();
   }
-  function recalc(){
-    s.problem=s.sourceProblem||null;s.diff=null;
-    try{s.diff=s.rail.diff;}
-    catch(e){s.problem=e.message;}
+  function recalc(state=s){
+    state.problem=state.sourceProblem||null;state.diff=null;
+    try{state.diff=state.rail.diff;}
+    catch(e){state.problem=e.message;}
   }
   function modified(changed){
     if(changed){events.changed();s.rail.rejection=null;}
@@ -5638,7 +5694,7 @@ func bmrTurntableInUse(data, changed) {
     e.preventDefault();const [dx,dz]=axes[e.key],step=e.shiftKey?1:0.1;
     s.rail.translate(op,[dx*step,0,dz*step]);modified(s.rail.finish(op));
   });
-  globalThis.RailUI={view,fields,select,modified,pickBranch,history,reset:()=>modified(s.rail.restore())};
+  globalThis.RailUI={view,fields,select,modified,pickBranch,history,recalc,reset:()=>modified(s.rail.restore())};
 })();
 (() => {
   'use strict';
@@ -6678,6 +6734,8 @@ func bmrTurntableInUse(data, changed) {
   function setup(s,keep){
     const ready=!!(s.host&&s.peer);
     $('browserPrivacy').hidden=Basegame.desktop||ready&&!s.demo;
+    $('lessonStart').hidden=Basegame.desktop||ready;
+    $('projectBar').hidden=!$('lessonStart').hidden;
     document.querySelector('main').classList.toggle('setup',!ready);
     document.querySelector('main').classList.toggle('example',!!s.demo);
     if(!keep){
@@ -6707,7 +6765,63 @@ func bmrTurntableInUse(data, changed) {
     if(!ready)write('loadNote',s.host||s.peer?(s.host?L('Velg nabomod for å åpne kartet.','Choose the other mod to open the map.'):L('Velg din mod for å åpne kartet.','Choose your mod to open the map.')):L('Kartet åpnes når begge moddene er valgt.','The map opens once both mods are selected.'));
     for(const button of document.querySelectorAll('[data-mode]'))button.setAttribute('aria-pressed',String(button.dataset.mode===(s.mode==='track'?'track':s.category)));
   }
-  function update(s,{tab,draft,error,moves,markerError}){
+  // Derive the next task from the actual edits, so undo and redo also move
+  // the guide. The truck example already has a proposed position on entry.
+  function practice(s,{tab,draft,moves,switchMap},text){
+    const mill=s.demo==='mill',scene=s.demo==='scene',total=scene?4:3;
+    const progress=$('lessonProgress');
+    function step(number,title,hint,action,run){
+      const label=L('Steg '+number+' av '+total,'Step '+number+' of '+total);
+      text(title,hint,number===total?'done':'',action,run);
+      write('stepTag',L('Øvelse','Exercise')+' · '+label);
+      progress.hidden=false;progress.max=total;progress.value=number;
+      progress.setAttribute('aria-label',label);
+    }
+    const click=selector=>()=>document.querySelector(selector).click();
+    const road=scene&&moves.some(m=>m.category==='road');
+    const done=mill?s.rail.joined.has('Ni4yi5xcs'):scene?road&&moves.some(m=>m.category==='mask'):
+      moves.some(m=>m.id===s.lesson.truck.id&&!Scenery.same(m.position,s.lesson.truck.position));
+    if(done&&draft){
+      if(tab==='code'){
+        const detail=mill?L('Se hvordan koden kobler vekselen til det nye sporet og skjøter det gamle.','See how the code connects the turnout to the new track and rejoins the old track.'):
+          scene?L('Veien og masken ligger i samme patch. Du kan nå prøve med egne kart.','The road and mask share one patch. You can now try your own maps.'):
+          L('Finn lastebilens ID og de nye koordinatene i koden.','Find the truck ID and its new coordinates in the code.');
+        step(total,L('Øvelse fullført','Exercise complete'),detail+' '+L('Ikke installer eksemplet.','Do not install this example.'),
+          mill?L('Neste øvelse · Lastebil','Next exercise · Truck'):scene?L('Bruk egne modder','Use my own mods'):L('Neste øvelse · Veier og masker','Next exercise · Roads and masks'),
+          ()=>switchMap(mill?'truck':scene?'':'scene'));
+      }else{
+        step(total-1,mill?L('Vekselen er koblet til','Turnout connected'):scene?L('Veien og masken er endret','Road and mask edited'):L('Lastebilen er flyttet','Truck moved'),
+          (mill?L('Den lille sirkelen viser skjøten på det gamle sporet. ','The small circle marks the joint on the old track. '):'')+
+          L('Åpne Data.rl for å se Relay-koden for endringene dine.','Open Data.rl to see the Relay code for your edits.'),
+          L('Vis Data.rl','View Data.rl'),click('[data-tab="code"]'));
+      }
+    }else if(tab!=='map'){
+      step(road?2:1,L('Fortsett i kartet','Continue on the map'),L('Gjør øvelsen i kartet før du ser over koden.','Try the edit on the map before reviewing the code.'),
+        L('Tilbake til kartet','Back to map'),click('[data-tab="map"]'));
+    }else if(mill&&s.rail.past.length){
+      step(1,L('Prøv å koble til på nytt','Try reconnecting'),L('Angre endringen og dra vekselen til sporet lyser grønt.','Undo the edit and drag the turnout until the track turns green.'),
+        L('Angre','Undo'),click('#undo'));
+    }else if(mill&&s.rail.selected?.id!=='Ni4yi5xcs'){
+      step(1,L('Velg sporvekselen','Select the turnout'),L('Den gule diamanten viser hvor sporene deler seg.','The yellow diamond marks the fork in the track.'),
+        L('Vis sporvekselen','Show turnout'),()=>RailUI.select(s.rail.nodes.get('Ni4yi5xcs'),true));
+    }else if(mill){
+      step(1,L('Flytt sporvekselen','Move the turnout'),$('snap').checked?
+        L('Dra den gule diamanten til ringen på sporet ovenfor. Slipp når sporet lyser grønt. Den stiplede grenen følger med.','Drag the yellow diamond to the ring on the track above. Release when the track turns green. The dashed branch follows the turnout.'):
+        L('Slå på «Koble til nytt spor» nedenfor for å skjøte det gamle sporet automatisk.','Turn on Connect to new track below to rejoin the old track automatically.'));
+    }else if(scene){
+      const mode=road?'mask':'road';
+      step(road?2:1,road?L('Juster en maske','Adjust a mask'):L('Endre veien','Edit the road'),
+        road?L('Velg «Masker». Dra en maske i kartet, eller bruk et hvitt håndtak for å endre formen.','Choose Masks. Drag a mask on the map or use a white handle to reshape it.'):
+          L('Dra veibanen for å flytte hele veien, eller dra en sirkel for å flytte ett veipunkt.','Drag the road surface to move the whole road, or drag a circle to move one point.'),
+        s.category===mode?'':road?L('Velg masker','Select masks'):L('Velg veier','Select roads'),click('[data-mode="'+mode+'"]'));
+    }else{
+      step(1,L('Flytt lastebilen','Move the truck'),s.current?.id===s.lesson.truck.id?
+        L('Dra den grønne lastebilen til en ny plass ved siden av sporet. Den brune viser hvor den sto.','Drag the green truck to a new spot beside the track. The brown truck shows its original position.'):
+        L('Velg lastebilen i listen over objekter.','Select the truck in the object list.')+' '+s.lesson.truck.id);
+    }
+  }
+  function update(s,context){
+    const {tab,draft,error,moves,markerError}=context;
     if(!s.host||!s.peer)return;
     const track=s.mode==='track',ed=track?s.rail:null,it=ed?.selected;
     const turn=it?.type==='turnout',locked=ed?.lock(it);
@@ -6738,6 +6852,10 @@ func bmrTurntableInUse(data, changed) {
       $('layer').focus({preventScroll:true});
     };
     const sourceButton=L('Vis kartgrunnlag','Show map sources');
+    $('lessonProgress').hidden=true;
+    $('lessonToggle').hidden=!s.lesson||!!s.proposal;
+    if(!$('lessonToggle').hidden)
+      write('lessonToggle',s.lesson.paused?L('Fortsett øvelsen','Resume exercise'):L('Utforsk på egen hånd','Explore on your own'));
     if(markerError){
       text(L('Sjekk kartkjennetegnene','Check the map markers'),error,'problem',L('Vis kjennetegn','Show markers'),()=>{
         $('checks').open=true;$('checks').scrollIntoView({block:'nearest'});
@@ -6751,6 +6869,8 @@ func bmrTurntableInUse(data, changed) {
       text(track?L('Mangler spor i kartet','Track data is missing'):L('Ingen flyttbare objekter','No movable objects'),
         track?L('Legg til et kartlag med de manglende sporpunktene, eller åpne et komplett kart.','Add a layer containing the missing points, or open a complete map.'):L('Velg «Spor» for å redigere spor og veksler.','Choose Track to edit track and turnouts.'),
         'problem',track?sourceButton:L('Vis spor','Show track'),track?sourceAction:()=>document.querySelector('[data-mode=track]').click());
+    }else if(s.lesson&&!s.lesson.paused&&!s.proposal&&!picking&&!locked&&!ed?.rejection&&(!auto||$('branch').value)){
+      practice(s,context,text);
     }else if(tab!=='map'){
       text(tab==='info'?L('Sjekk lastrekkefølgen','Check the load order'):L('Se over Relay-koden','Review the Relay code'),
         !draft&&tab==='code'?L('Gjør en endring i kartet for å lage kode.','Make a change on the map to generate code.'):L('Velg «Kart» for å redigere videre eller «Eksporter utkast» for å laste ned en ZIP-fil.','Choose Map to keep editing or Export draft to download a ZIP.'));
@@ -6834,7 +6954,7 @@ func bmrTurntableInUse(data, changed) {
   function mod(s,role){
     const p=s[role];
     if(p)log.info('mod.loaded',{role,id:p.info.identifier,version:p.info.version||'unknown',
-      source:p.installed?.source||(s.demo?'example':'manual'),script:!!p.script});
+      source:p.installed?.source||(s.demo?'example':'manual'),script:RelayDraft.hasScript(p)});
   }
   function start(s){
     log.reset();previous='';
@@ -6843,19 +6963,18 @@ func bmrTurntableInUse(data, changed) {
     base(s);
     mod(s,'host');mod(s,'peer');
   }
-  function check(s,draft,missing,error,force=false){
+  function check(s,draft,review,error,force=false){
     if(!s.host||!s.peer)return;
-    const track=s.mode==='track',meta=s.rail?.meta;
-    const {layers,issues}=MapLayers.stack(s);
+    const {mode,layers,issues,missing,blocked}=review;
+    const track=mode!=='prop',meta=s.rail?.meta;
     const context=layers.map(p=>[p.mapId,p.info?.identifier,p.info?.version,!!p.automatic]);
     const missingIds=(missing||[]).filter(id=>!issues.some(i=>i.id===id));
-    const warnings=(track?meta?.warnings:s.backgroundWarnings)?.length||0;
-    const blocked=MapLayers.blocker(s);
+    const warnings=review.warnings.length;
     const reason=blocked?.kind||(error?log.reason(error):null);
-    const signature=JSON.stringify([s.mode,context,issues.map(i=>[i.id,i.kind]),missingIds,warnings,reason,draft?.warnings.length]);
+    const signature=JSON.stringify([mode,context,issues.map(i=>[i.id,i.kind]),missingIds,warnings,reason,draft?.warnings.length]);
     if(!force&&signature===previous)return;
     previous=signature;
-    log.info('map.check',{mode:s.mode,layers:layers.length,source:track&&s.fileMap?'full-map':'packs',
+    log.info('map.check',{mode,layers:layers.length,source:track&&s.fileMap?'full-map':'packs',
       revision:track&&!!s.proposal});
     for(const p of layers)log.info('layer.loaded',{id:p.mapId||'manual',pack:p.info?.identifier,
       version:p.info?.version,source:p.automatic?p.source:'manual'});
@@ -6863,20 +6982,20 @@ func bmrTurntableInUse(data, changed) {
     for(const id of missingIds)log.warn('layer.issue',{id,reason:'missing'});
     if(warnings)log.warn('map.warnings',{count:warnings,locked:track?meta?.lockedCount:null,
       skippedNodes:track?meta?.skippedNodes:null,skippedSegments:track?meta?.skippedEdges:null});
-    if(reason)log.warn('draft.blocked',{mode:s.mode,reason});
+    if(reason)log.warn('draft.blocked',{mode,reason});
     if(draft?.warnings.length)log.warn('draft.review',{count:draft.warnings.length,existingScript:draft.partial,
-      peerScript:!!s.peer.script,overlap:draft.overlapCount,conflicts:draft.conflictCount});
+      peerScript:RelayDraft.hasScript(s.peer),overlap:draft.overlapCount,conflicts:draft.conflictCount});
   }
   function exporting(s,draft){
     // Repeat the active inputs in case a long edit session trimmed older events.
     base(s);mod(s,'host');mod(s,'peer');
-    check(s,draft,s.mode==='track'?s.rail?.meta.missing:s.missingLayers,null,true);
-    const track=s.mode==='track';
-    log.info('draft.export',{mode:s.mode,script:draft.partial?'helpers':'first',
-      nodes:track?s.diff.nodeIds.length:null,segments:track?s.diff.affectedSegmentIds.length:null,
-      objects:track?null:draft.moveCount,
-      roads:track?null:s.items.filter(m=>m.category==='road'&&Scenery.changed(m)).length,
-      masks:track?null:s.items.filter(m=>m.category==='mask'&&Scenery.changed(m)).length});
+    check(s,draft,draft.review,null,true);
+    const {mode,moves}=draft.review;
+    log.info('draft.export',{mode,script:draft.partial?'helpers':'first',
+      nodes:s.diff?.nodeIds.length,segments:s.diff?.affectedSegmentIds.length,
+      objects:moves.length||null,
+      roads:moves.length?moves.filter(m=>m.category==='road').length:null,
+      masks:moves.length?moves.filter(m=>m.category==='mask').length:null});
     return log.text();
   }
   globalThis.ProjectLog={start,mod,base,catalog,check,exporting};
@@ -7014,8 +7133,14 @@ func bmrTurntableInUse(data, changed) {
       next.rail=ed;next.before=ed.before;next.after=ed.after;
     }
     const lists=markerLists(next);
+    next.markerRequired=new Set();
     for(const [i,m] of workspace.markers.entries()){
-      if(m&&!lists[i].some(v=>v.kind===m.kind&&v.id===m.id))throw Error('Invalid project marker');
+      const matches=v=>v.kind===m?.kind&&v.id===m?.id;
+      if(lists[i].some(matches))continue;
+      // Older projects checked only the active background. Keep their edits,
+      // but never silently substitute a different marker in a combined patch.
+      if(m&&!markerLists(next,[next.mode])[i].some(matches))throw Error('Invalid project marker');
+      if(m||lists[i].length)next.markerRequired.add(i);
     }
     next.savedMarkers=workspace.markers;
     // Check the saved scene before touching the active editor or its log.
@@ -7079,7 +7204,7 @@ func bmrTurntableInUse(data, changed) {
       L('Dra en sporlinje for å flytte begge endepunktene. Dra et punkt for å flytte de tilkoblede sporendene.','Drag a line to move both ends. Drag a point to move the connected track ends.'),
       L('Dra i et tomt område for å panorere. Hold Skift for å panorere over spor. Zoom med musehjulet. Når kartet har fokus, flytter piltastene utvalget 0,1 m og Skift + pil flytter det 1 m. Esc avbryter mens du drar. Ctrl+Z angrer siste endring.','Drag empty space to pan, or hold Shift to pan over track. Scroll to zoom. When the map has focus, press an arrow key to move the selection 0.1 m or Shift + arrow to move it 1 m. Esc cancels a drag. Ctrl+Z undoes the last edit.'),
       L('Grå punkter er låst. Programmet finner kartlag som WLC Yard i ModDev og Mods. Trykk på laget for detaljer. Under Kartgrunnlag og import kan du velge et annet lag eller åpne et komplett kart.','Grey points are locked. The editor finds layers such as WLC Yard in ModDev and Mods. Click the layer for details. Use Map sources and import to choose a layer manually or open a complete map.'),
-      L('Under «Objekter» kan du dra den grønne markøren eller angi koordinatene. Bruk «Bakgrunnsspor» for å vise spor fra et ekstra kartlag. Eksporter spor for seg og objekter sammen med veier og masker.','In Objects, drag the green marker or enter coordinates. Use Background track to show track from another layer. Export objects, roads and masks together. Export track separately.'),
+      L('Under «Objekter» kan du dra den grønne markøren eller angi koordinatene. Bruk «Bakgrunnsspor» for å vise spor fra et ekstra kartlag. Spor, objekter, veier og masker eksporteres i én patch.','In Objects, drag the green marker or enter coordinates. Use Background track to show track from another layer. Export draft includes track, objects, roads and masks in one patch.'),
       L('Velg ett unikt kjennetegn fra hver mod. Se over Data.rl og Info.json før du eksporterer. Har modden allerede en Data.rl, fletter du inn funksjonene fra Relay-helpers.txt i den.','Pick one unique marker from each mod. Review Data.rl and Info.json before exporting. If your mod already has a Data.rl file, merge the functions from Relay-helpers.txt into it.'),
       L('Kartet viser rette linjer mellom kjente punkter. Kontroller kurver, høyder, sporveksler, industrispenn og klaring i en egen testprofil. Lagre prosjektet før du lukker vinduet.','The map draws straight lines between known points. Verify curves, elevations, turnouts, industry spans and clearance in an isolated game profile. Save the project before you close the window.')
     ];
@@ -7088,9 +7213,9 @@ func bmrTurntableInUse(data, changed) {
     topics.push(
       L('Dra i veibanen for å flytte hele veien. Dra en sirkel for å flytte ett punkt. Høyreklikk mellom to punkter for å sette inn et nytt. Du kan fjerne et punkt hvis minst to blir igjen. Under «Koordinater» kan du endre høyde og vinkel. Vinkelen måles i forhold til veien.','Drag the road surface to move the whole road or a circle to move one point. Right-click between two points to insert another. You can remove a point if at least two remain. Use Coordinates to change height and heading. Each point’s heading is relative to the road.'),
       L('Dra i masken for å flytte den. Bruk håndtakene på kantene og i hjørnene for å endre størrelsen. På en kurvemaske kan du dra i hver ende eller velge en ende og justere høyde og vinkel. Kontroller kurven i spillet. Kartet viser bare omtrentlig form.','Drag a mask to move it. Use the edge and corner handles to resize it. On a curve mask, drag either end or select an end to adjust its height and heading. The preview is approximate. Check the curve in the game.'),
-      L('Velg ett element og slå på «Flervalg». Klikk på flere elementer i kartet eller i listene under «Objekter», «Veier» og «Masker». Du kan også bruke Ctrl + klikk. Dra ett element for å flytte hele gruppen. «Fjern valg» beholder endringene. Ctrl+Z angrer siste steg. Alle endrede objekter, veier og masker inngår i én patch. Eksporter spor separat.','Select an item and turn on Multi-select. Click more items on the map or in the Objects, Roads and Masks lists. You can also use Ctrl + click. Drag one item to move the group. Clear deselects everything and keeps your edits. Ctrl+Z undoes the last step. The patch includes all edited objects, roads and masks. Export track separately.'));
-    topics.push(L('Velg «Lagre prosjekt» (Ctrl+S) for å lagre begge utkastene i én .bmrproj-fil. Bruk «Åpne prosjekt» (Ctrl+O) for å fortsette. Filen inneholder kartdata og eventuelle skript fra moddene. Hold den privat. Du kan åpne prosjektet uten å installere moddene. Terrengbilder hentes fra Railroader. «Eksporter utkast» lager en separat ZIP for gjennomgang.',
-      'Choose Save project (Ctrl+S) to keep both drafts in one .bmrproj file. Use Open project (Ctrl+O) to resume. Keep the file private. It contains the maps and any scripts the editor read. You can reopen it without installing the mods. Terrain images come from Railroader. Export draft creates a separate ZIP for review.'));
+      L('Velg ett element og slå på «Flervalg». Klikk på flere elementer i kartet eller i listene under «Objekter», «Veier» og «Masker». Du kan også bruke Ctrl + klikk. Dra ett element for å flytte hele gruppen. «Fjern valg» beholder endringene. Ctrl+Z angrer siste steg. Patchen tar med alle endrede objekter, veier og masker sammen med sporendringene.','Select an item and turn on Multi-select. Click more items on the map or in the Objects, Roads and Masks lists. You can also use Ctrl + click. Drag one item to move the group. Clear deselects everything and keeps your edits. Ctrl+Z undoes the last step. The patch includes all track edits, objects, roads and masks you changed.'));
+    topics.push(L('Velg «Lagre prosjekt» (Ctrl+S) for å lagre alle endringene i én .bmrproj-fil. Bruk «Åpne prosjekt» (Ctrl+O) for å fortsette. Filen inneholder kartdata og eventuelle skript fra moddene. Hold den privat. Du kan åpne prosjektet uten å installere moddene. Terrengbilder hentes fra Railroader. «Eksporter utkast» lager en separat ZIP for gjennomgang.',
+      'Choose Save project (Ctrl+S) to keep all edits in one .bmrproj file. Use Open project (Ctrl+O) to resume. Keep the file private. It contains the maps and any scripts the editor read. You can reopen it without installing the mods. Terrain images come from Railroader. Export draft creates a separate ZIP for review.'));
     topics.push(L('Velg «Spor» og skriv et valgfritt ID-prefiks. WLC gir WLC_N001 for en ny node og WLC_S001 for et nytt segment. Programmet hopper over opptatte ID-er. Tøm feltet for å bruke Npatch og Spatch igjen. Prosjektet husker prefikset. Eksisterende ID-er beholdes.',
       'In Track, enter an optional ID prefix. WLC gives a new node WLC_N001 and a new segment WLC_S001. The editor skips IDs already in use. Clear the field to use Npatch and Spatch again. The project remembers your prefix. Existing IDs stay the same.'));
     const groups=[
@@ -7118,14 +7243,28 @@ func bmrTurntableInUse(data, changed) {
     });
     modal(L('Slik bruker du kartet','Using the map'),body);
   };
-  $('new').onclick=()=>discard(()=>start(''));
-  $('example').onchange=()=>{const name=$('example').value;$('example').value=s.demo;discard(()=>start(name));};
+  function switchMap(name){
+    if(!projectReady())return;
+    discard(()=>start(name));
+  }
+  $('new').onclick=()=>switchMap('');
+  $('example').onchange=()=>{const name=$('example').value;$('example').value=s.demo;switchMap(name);};
+  for(const button of document.querySelectorAll('[data-lesson]'))button.onclick=()=>switchMap(button.dataset.lesson);
+  $('lessonToggle').onclick=()=>{s.lesson.paused=!s.lesson.paused;update();Plot.draw();};
   function start(type,category=type==='scene'?'road':type?'prop':s.category){
+    // A trip through sample maps must not clear a mod already chosen on setup.
+    const setup=s.lesson?.setup||(!s.host||!s.peer?{host:s.host,peer:s.peer,mode:s.mode,category:s.category}:null);
     const mode=s.mode;s=makeState();s.demo=type;s.category=category;edited=false;
-    if(!type)s.mode=mode;
+    if(!type)Object.assign(s,setup||{mode});
     if(type){s.base=null;Object.assign(s,Examples[type]());}
     if(type==='mill'){s.mode='track';s.fileMap=s.before;s.millFix=s.after;}
-    ProjectLog.start(s);prepare();render();
+    ProjectLog.start(s);prepare();
+    if(type&&!Basegame.desktop){
+      s.lesson={paused:false,setup};
+      if(type==='truck')s.lesson.truck={id:s.current.id,position:[...s.current.position]};
+      if(type==='mill')$('snap').checked=true;
+    }
+    render();
   }
   $('layerAlert').onclick=()=>{
     if(s.mode==='prop'){target='context';$('refIn').click();}
@@ -7206,11 +7345,11 @@ func bmrTurntableInUse(data, changed) {
       if(s.mode==='prop'&&!s.current&&trackData)s.mode='track';
     }
   }
-  function backgrounds(state=s){
-    return [...new Set([state.base,...(state.auto?.layers||[]),...MapLayers.stack(state).layers])].filter(Boolean);
+  function backgrounds(state=s,modes=['track','prop']){
+    return [...new Set([state.base,...(state.auto?.layers||[]),...modes.flatMap(mode=>MapLayers.stack(state,mode).layers)])].filter(Boolean);
   }
-  function markerLists(state){
-    const background=backgrounds(state);
+  function markerLists(state,modes){
+    const background=backgrounds(state,modes);
     return [RelayDraft.markers(state.host,state.peer,background),RelayDraft.markers(state.peer,state.host,background)];
   }
   function setMarkers(){
@@ -7227,7 +7366,11 @@ func bmrTurntableInUse(data, changed) {
       if(s.demo==='truck'&&i===1)sel.value=String(list.findIndex(m=>m.id==='whittierhouse-IWSO'));
       const prior=list.findIndex(m=>m.kind===last[i]?.kind&&m.id===last[i]?.id);
       if(prior>=0)sel.value=String(prior);
-      sel.onchange=()=>{Diagnostics.info('marker.change',{role:i?'peer':'host'});edited=true;update();};
+      if(list.length&&s.markerRequired?.has(i)){
+        sel.prepend(new Option(L('Velg et nytt kjennetegn …','Choose a new marker…'),''));
+        sel.value='';sel.options[0].disabled=true;
+      }
+      sel.onchange=()=>{s.markerRequired?.delete(i);Diagnostics.info('marker.change',{role:i?'peer':'host'});edited=true;update();};
     }
   }
   for(const id of ['host','peer']){
@@ -7403,7 +7546,11 @@ func bmrTurntableInUse(data, changed) {
       RailUI.view(s,{notice:showNotice,preview:update,mapTab:()=>setTab('map'),
         prefixChanged:()=>{edited=true;update();},
         changed:()=>{edited=true;Diagnostics.info('track.edit',{type:s.rail.selected?.type,changes:s.rail.changed.size});}});
-    }else SceneryUI.view(s,{preview:update,map:()=>{if(tab!=='map')setTab('map');},notice:showNotice,changed:()=>{edited=true;}});
+    }else{
+      // Reopened scenery projects may contain track edits before Track is ever shown.
+      if(s.rail&&!s.sourceProblem)RailUI.recalc(s);
+      SceneryUI.view(s,{preview:update,map:()=>{if(tab!=='map')setTab('map');},notice:showNotice,changed:()=>{edited=true;}});
+    }
     setTab(keep?tab:'map');refreshBackground(keep);
   }
   document.addEventListener('localechange',()=>{
@@ -7442,9 +7589,8 @@ func bmrTurntableInUse(data, changed) {
     $('code').scrollTop=0;update();
   }
   for(const btn of document.querySelectorAll('[data-tab]'))btn.onclick=()=>setTab(btn.dataset.tab);
-  function showLayers(missing){
-    const {layers,issues}=MapLayers.stack(s);
-    const auto=layers.filter(p=>p.automatic);
+  function showLayers({layers,issues,missing}){
+    const auto=MapLayers.stack(s).layers.filter(p=>p.automatic);
     const name=p=>String(p.info.name||p.mapId).replace(/\s+/g,' ').trim()+' '+p.info.version;
     const panel=$('detected'),list=$('layerList');
     panel.hidden=!auto.length;
@@ -7473,14 +7619,17 @@ func bmrTurntableInUse(data, changed) {
       alert.textContent=alerts.join(' · ')+' · '+(s.mode==='track'?L('Vis kartgrunnlag','Show map sources'):L('Velg fil','Choose file'));
       alert.title=L('Velg kartlaget manuelt','Choose the map layer manually');
     }
-    if(draft&&auto.length){
-      const rows=auto.map(p=>[p.mapId,p.info.identifier,p.info.version,p.source].join(' | ').replace(/[\r\n]/g,' '));
-      draft.entries['README.txt']+='\nMap layers loaded automatically (bottom to top)\n'+rows.join('\n')+'\n';
+    if(draft){
+      const rows=layers.filter(p=>p.automatic).map(p=>[p.mapId,p.info.identifier,p.info.version,p.source].join(' | ').replace(/[\r\n]/g,' '));
+      if(rows.length)draft.entries['README.txt']+='\nMap layers loaded automatically\n'+rows.join('\n')+'\n';
+      const versions=issues.filter(i=>i.kind==='version').map(i=>[i.id,i.details].filter(Boolean).join(' · ').replace(/[\r\n]/g,' '));
+      if(versions.length)draft.entries['README.txt']+='\nIncompatible versions. Check before applying this patch.\n'+versions.join('\n')+'\n';
     }
     return issues.filter(i=>i.kind!=='missing').map(MapLayers.describe);
   }
   function update(){
-    const prop=s.mode==='prop',m=s.current,moves=prop?s.items.filter(Scenery.changed):[],box=$('feedback');
+    const prop=s.mode==='prop',m=s.current,moves=s.items.filter(Scenery.changed),box=$('feedback');
+    const review=MapLayers.review(s,moves);
     box.replaceChildren();draft=null;let error='',info='',markerError=false;
     const marks=s.marks.map((arr,i)=>arr[$('m'+i).value]);
     if(prop&&m){
@@ -7489,15 +7638,14 @@ func bmrTurntableInUse(data, changed) {
     }
     try{
       if(!s.host||!s.peer)throw Error(L('Åpne én mod i hvert felt.','Open one map mod in each slot.'));
-      const blocker=MapLayers.blocker(s);
-      if(blocker)throw Error(MapLayers.describe(blocker));
+      if(review.blocked)throw Error(MapLayers.describe(review.blocked));
       info=RelayDraft.manifest(s.host,s.peer);
       if(s.problem)throw Error(s.problem);
-      if(!prop&&!s.diff)throw Error(!s.rail.edges.size?
+      if(!prop&&!s.diff&&!moves.length)throw Error(!s.rail.edges.size?
         L('Ingen spor har begge endepunkter. Legg til et kartlag.','No track has both endpoints. Add a map layer.'):
         L('Dra et spor eller en sporveksel i kartet.','Drag a track or turnout on the map.'));
       markerError=true;
-      if(!prop)for(const marker of marks){
+      if(s.diff)for(const marker of marks){
         if(marker?.kind==='segments'){
           const seg=s.before.graph.segments[marker.id];
           if(!seg||seg.a!==marker.a||seg.b!==marker.b)throw Error(L('Velg et annet kjennetegn. Fant ikke de forventede endepunktene for spor ','Choose another marker. Could not match both endpoints of track ')+marker.id);
@@ -7511,25 +7659,24 @@ func bmrTurntableInUse(data, changed) {
       markerError=marks.some(m=>!m);
       if($('coords').querySelector(':invalid')||prop&&$('sceneTools').querySelector(':invalid'))throw Error(L('Fyll ut alle koordinater med gyldige tall.','Enter valid numbers for all coordinates.'));
       draft=RelayDraft.generate(s.host,s.peer,marks,moves,s.diff,backgrounds());
+      draft.review=review;
 
       if(s.demo)box.append(node('p',L('Forkortede kart og manifester. Ikke installer eksemplet.','Sample maps and manifests are incomplete. Do not install the example.')));
       for(const warning of draft.warnings)box.append(node('p',warning,'warn'));
-      if(!s.demo&&!s.host.script)box.append(node('p',L('Be om godkjenning før du legger til moddens første skript.','Get approval before adding the first script to this mod.')));
+      if(!s.demo&&!draft.partial)box.append(node('p',L('Be om godkjenning før du legger til moddens første skript.','Get approval before adding the first script to this mod.')));
     }catch(e){
       error=e.message;
     }
-    const missing=prop?s.missingLayers:s.rail?.meta.missing;
     const validate=s.problem||markerError||s.diff||moves.length||$('coords').querySelector(':invalid');
-    if(!opening)ProjectLog.check(s,draft,missing,validate?error:null);
-    for(const issue of showLayers(missing))box.append(node('p',issue,'warn'));
-    const mapWarnings=prop?s.backgroundWarnings:s.rail?.meta.warnings;
-    for(const warning of mapWarnings||[])box.append(node('p',warning,'warn'));
-    $('status').textContent=!prop&&s.diff?s.diff.summary:draft&&prop?moves.length+L(' endret',' edited'):'';
+    if(!opening)ProjectLog.check(s,draft,review,validate?error:null);
+    for(const issue of showLayers(review))box.append(node('p',issue,'warn'));
+    for(const warning of review.warnings)box.append(node('p',warning,'warn'));
+    $('status').textContent=[s.diff?.summary,moves.length?moves.length+L(' elementer endret',' items edited'):''].filter(Boolean).join(' · ');
     $('status').title=$('status').textContent;
     if(!s.project&&!s.projectName&&s.demo==='mill'&&!s.proposal&&!s.rail?.idPrefix&&!s.rail?.changed.size&&!s.rail?.past.length)edited=false;
     $('export').disabled=!draft;
     $('export').title=error||L('Last ned et utkast som ZIP. Originalene forblir urørt.','Download a ZIP draft. Your originals stay untouched.');
-    Guidance.update(s,{tab,draft,error,moves,markerError});
+    Guidance.update(s,{tab,draft,error,moves,markerError,switchMap});
     $('empty').hidden=tab!=='map'||(prop?!!s.items.length:!!s.rail?.edges.size);
     $('empty').textContent=error||L('Velg kartfiler','Choose map files');
     if(Basegame.desktop){
@@ -7566,18 +7713,20 @@ func bmrTurntableInUse(data, changed) {
     const detail=node('div');detail.append(node('p',s.demo?L('Forkortet eksempel. Ikke installer det i spillet.','Incomplete example. Do not install it in the game.'):L('ZIP-filen inneholder et utkast til gjennomgang. Den skal ikke installeres som en mod.','The ZIP contains a draft for review. Do not install it as a mod.')));
     for(const k of Object.keys(files))detail.append(node('div',k));
     detail.append(node('p',L('Loggen viser mod-ID-er, versjoner og hendelser. Se gjennom den før deling.','The log lists mod IDs, versions and events. Review it before sharing.')));
-    if(s.mode==='prop'){
-      const items=s.items.filter(Scenery.changed);
+    const {moves:items,issues,warnings,mode}=draft.review;
+    if(mode==='combined')detail.append(node('p',L('Spor og plasseringer inngår i samme patch.','Track and scenery edits share one patch.')));
+    if(items.length){
       detail.append(node('p',L('Endrede elementer i patchen','Edited items in this patch')+' · '+items.length));
       for(const item of items)detail.append(node('div',(item.p.builtinId||item.p.kind)+' · '+item.id));
     }
     if(s.diff)detail.append(node('p',s.diff.summary),node('p',L('Berørte spor: ','Affected tracks: ')+s.diff.affectedSegmentIds.join(', ')));
-    for(const w of [...draft.warnings,...MapLayers.stack(s).issues.map(MapLayers.describe),...(s.mode==='track'?s.rail?.meta.warnings||[]:s.backgroundWarnings||[])])detail.append(node('p',w));
+    for(const w of [...draft.warnings,...issues.map(MapLayers.describe),...warnings])detail.append(node('p',w));
     detail.append(node('p',L('Test i en separat spillprofil. Originalfilene forblir urørt.','Test in an isolated game profile. The originals stay untouched.')));
     modal(L('Eksporter utkast','Export draft'),detail,L('Last ned ZIP','Download ZIP'),()=>{
       try{
         files['Diagnostics.log']=ProjectLog.exporting(s,draft);
-        const name='Relay-'+(s.demo?'EXAMPLE-':'')+s.host.info.identifier.replace(/[^A-Za-z0-9_.-]/g,'-').slice(0,80)+'-'+(s.mode==='track'?'track':s.items.some(m=>m.category!=='prop'&&Scenery.changed(m))?'scenery':'prop')+'-draft.zip';
+        const kind=mode==='prop'&&items.some(m=>m.category!=='prop')?'scenery':mode;
+        const name='Relay-'+(s.demo?'EXAMPLE-':'')+s.host.info.identifier.replace(/[^A-Za-z0-9_.-]/g,'-').slice(0,80)+'-'+kind+'-draft.zip';
         saveFile(name,PackIO.zip(files),'application/zip');
       }catch(e){Diagnostics.failure('draft.export.failed',e);showNotice(e.message);}
     });
@@ -7590,7 +7739,9 @@ func bmrTurntableInUse(data, changed) {
       s.mode='track';start('');
     }).catch(error=>{Diagnostics.failure('startup.failed',error);showNotice(error.message);console.error(error);})
       .finally(()=>document.body.classList.remove('starting'));
-  }else if(BrowserFolders.remembered&&location.hash!=='#truck'){
-    s.mode='track';start('');folders('restore');
-  }else start(location.hash==='#truck'?'truck':'mill');
+  }else if(location.hash==='#truck')start('truck');
+  else{
+    s.mode='track';start('');
+    if(BrowserFolders.remembered)folders('restore');
+  }
 })();</script></body></html>
