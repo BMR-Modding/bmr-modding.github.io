@@ -16,6 +16,9 @@ class ImportTests(unittest.TestCase):
     def setUp(self):
         self.page = sync.INDEX.read_text(encoding="utf-8")
 
+    def test_importer_writes_only_the_mod_catalogue(self):
+        self.assertEqual(sync.INDEX.relative_to(sync.INDEX.parents[1]).as_posix(), "mods/index.html")
+
     def test_idempotent_additions(self):
         records = {
             2073: fixture(2073, "Existing entry"),

@@ -1,6 +1,6 @@
 # BMR Modding
 
-Bear Mountain Railway publishes an independent Railroader resource site at [bmr-modding.com](https://bmr-modding.com/). Browse Maintenance of Way and Pre-MoW releases or filter by uploader. Press the slash key to search by mod, town, freight or Nexus ID. The earlier Bjorn releases have their own section under Pre-MoW. Each entry links to the original Nexus Mods page and uploader profile. The [switching guide](https://bmr-modding.com/guide/) maps ten Railroader layouts and freight routes from Ela to Sylva. The [prop rotation calculator](https://bmr-modding.com/tools/) runs entirely in the browser.
+Bear Mountain Railway publishes an independent Railroader resource site at [bmr-modding.com](https://bmr-modding.com/). The homepage has team announcements and links to the site's resources. Open [Mods](https://bmr-modding.com/mods/) to browse Maintenance of Way and Pre-MoW releases or filter by uploader. Press the slash key to search by mod, town, freight or Nexus ID. The earlier Bjorn releases have their own section under Pre-MoW. Each entry links to the original Nexus Mods page and uploader profile. The [switching guide](https://bmr-modding.com/guide/) maps ten Railroader layouts and freight routes from Ela to Sylva. The [prop rotation calculator](https://bmr-modding.com/tools/) runs entirely in the browser.
 
 The mod library and both catalogue views follow the browser’s colour preference. Select a cover to enlarge it and open the gallery on Nexus Mods. Images load directly from Nexus Mods, so the covers require an internet connection even during local preview.
 
@@ -10,7 +10,7 @@ Select **Report a bug** from an enlarged cover to include the edition and Nexus 
 
 The [asset catalogue](https://bmr-modding.com/catalogue/) is a separate development preview for Railroader 0.6.3. The December 29 snapshot covers 871 props in nine packs. Building Assets 0.1.98b is a development build. Regional Structures is excluded. The public mod library lists released versions only.
 
-The Assets link opens the catalogue within the home page at #assets. The standalone /catalogue/ address remains available. Each card loads its main image and requests the side, rear or top view when selected. The catalogue stores a content hash for each additional WebP image. Keep the preview labels and source versions on each prop when updating the snapshot. Verify that each image path resolves, that direct links such as `#prop=bmr%2Ftank-access-ladder-8m` open the correct card and that saved lists export as CSV.
+The Assets link opens the catalogue within the home page at #assets. When refreshing the generated standalone catalogue, keep its Mods link pointing to /mods/. The homepage also preserves old #mod-<ID> links by sending them to /mods/#mod-<ID>. The standalone /catalogue/ address remains available. Each card loads its main image and requests the side, rear or top view when selected. The catalogue stores a content hash for each additional WebP image. Keep the preview labels and source versions on each prop when updating the snapshot. Verify that each image path resolves, that direct links such as `#prop=bmr%2Ftank-access-ladder-8m` open the correct card and that saved lists export as CSV.
 
 ## Publishing
 
@@ -63,14 +63,16 @@ When changing editions, update the web text, table headings and mobile labels, a
 
 The importer queries the [Nexus Mods API](https://graphql.nexusmods.com/) by game and account ID for BjornS87, AShadowbox, Malidene and TechnicallySpeaking. Only published, non-adult listings are eligible. It adds new IDs with the title, summary, uploader, image and original links. It leaves existing entries intact, including earlier releases and shared dependencies. Edit existing cards manually for corrections, updates or withdrawals. A removed card will return if its ID is still eligible on Nexus.
 
-The script looks for explicit edition labels. Ambiguous releases go under **Edition unconfirmed**. Move a confirmed article to the appropriate library in `index.html`, keeping its ID. Preserve the three `nexus:` insertion comments. Hide the unconfirmed section and button again when empty.
+The script looks for explicit edition labels. Ambiguous releases go under **Edition unconfirmed**. Move a confirmed article to the appropriate library in `mods/index.html`, keeping its ID. Preserve the three `nexus:` insertion comments. Hide the unconfirmed section and button again when empty.
 
-Run `python3 -B .github/scripts/test_sync_mods.py` for offline tests and `python3 -B .github/scripts/sync_mods.py --check` to preview additions. A scheduled check with no new IDs makes no commit. A failed query leaves the site untouched. The workflow uses the repository's built-in token to commit only `index.html` and request a Pages build.
+Run `python3 -B .github/scripts/test_sync_mods.py` for offline tests and `python3 -B .github/scripts/sync_mods.py --check` to preview additions. A scheduled check with no new IDs makes no commit. A failed query leaves the site untouched. The workflow uses the repository's built-in token to commit only `mods/index.html` and request a Pages build.
 
 ## Updating the site
 
+- Edit the dated team message in the homepage’s `.team-message` block; the cards below it link to the permanent sections.
+
 - Verify Nexus links, edition names and dependency minimums against the public release pages. Keep development versions out of the catalog.
-- Add new releases to the appropriate section in `index.html`. Use `mod-` followed by the Nexus ID for each article. Keep a shared release in one article with `data-edition="both"`. Update the initial count and uploader options for the static page.
+- Add new releases to the appropriate section in `mods/index.html`. Use `mod-` followed by the Nexus ID for each article. Keep a shared release in one article with `data-edition="both"`. Update the initial count and uploader options for the static page.
 - Use the release’s Nexus thumbnail URLs in `src` and `srcset`, and its full cover URL in `data-full`. Match the game and mod IDs and link the cover to the Images tab. Include descriptive alt text and check the full cover at mobile and desktop sizes.
 - Check the guide against the corresponding release before changing track names or instructions. The original BMR screenshots open at full resolution.
 - Check all pages at phone and desktop widths. Test negative turns, decimal commas and wraparound at 360 degrees.

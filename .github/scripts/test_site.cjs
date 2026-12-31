@@ -150,3 +150,65 @@ for (const colorScheme of ['light', 'dark']) {
     assert.deepEqual(changed, []);
   });
 }
+
+test('Portal shows the greeting and eight public destinations', async t => {
+  const page = await open(t, '/');
+  await page.locator('#new-year-2027').waitFor();
+  assert.equal(await page.locator('.catalogue article').count(), 0);
+  const cards = page.locator('#portal-links a.portal-card');
+  assert.deepEqual(await cards.evaluateAll(links => links.map(a => a.getAttribute('href'))),
+    ['./mods/', './#assets', './railroader-news/', './guide/', './tools/', './manuals/', './report/', 'https://discord.gg/bmr-modding']);
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({width, height: 900});
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+    assert.ok(await page.locator('#portal-links').isVisible());
+  }
+});
+
+test('The portal Mods card opens a searchable catalogue', async t => {
+  const page = await open(t, '/');
+  await page.locator('#portal-links a[href="./mods/"]').click();
+  await page.waitForURL(site + '/mods/');
+  await page.locator('#search').fill('2073');
+  assert.equal(await page.locator('#count').innerText(), '1 mod');
+  assert.equal(await page.locator('.catalogue article:visible').count(), 1);
+  assert.ok(await page.locator('#mod-2073').isVisible());
+  assert.equal(await page.locator('.brand').evaluate(a => a.href), site + '/');
+});
+
+test('Old mod anchors open the matching mod on its new page', async t => {
+  const page = await open(t, '/#mod-2073');
+  await page.waitForURL(site + '/mods/#mod-2073');
+  assert.ok(await page.locator('#mod-2073').isVisible());
+});
+
+test('Asset navigation preserves the embedded catalogue and returns home', async t => {
+  const page = await open(t, '/');
+  await page.locator('#portal-links a[href="./#assets"]').click();
+  await page.locator('#asset-view').waitFor();
+  assert.equal(page.url(), site + '/#assets');
+  assert.equal(await page.locator('#portal-links').isVisible(), false);
+  await page.locator('.brand').click();
+  await page.locator('#portal-links').waitFor();
+  assert.equal(await page.locator('#asset-view').isVisible(), false);
+});
+
+test('Mods navigation from the report page points to the separate catalogue', async t => {
+  const page = await open(t, '/report/');
+  assert.equal(await page.getByRole('navigation').getByRole('link', {name:'Mods', exact:true}).evaluate(a => a.href), site + '/mods/');
+});
+
+test('The mod image viewer keeps the report link on the correct release', async t => {
+  const page = await open(t, '/mods/#mod-2073');
+  await page.locator('#mod-2073 .photo').click();
+  await page.locator('#viewer[open]').waitFor();
+  assert.equal(await page.locator('.report-link').evaluate(a => a.href), site + '/report/?mod=2073');
+});
+
+test('An embedded asset deep link still selects the specified prop', async t => {
+  const page = await open(t, '/#assets/prop=bmr%2Fwl-brick-office-9m');
+  const dialog = page.frameLocator('#asset-view').locator('#detail[open]');
+  await dialog.waitFor();
+  assert.match(await dialog.locator('#objectName').innerText(), /Brick Office/i);
+  assert.equal(page.url(), site + '/#assets/prop=bmr%2Fwl-brick-office-9m');
+});

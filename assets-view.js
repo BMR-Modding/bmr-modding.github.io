@@ -1,8 +1,8 @@
-// Keep the mod filters and the catalogue independent under the site's common header.
+// Keep the portal and the embedded catalogue independent under the shared header.
 const assetView = document.getElementById('asset-view');
-const modLibrary = document.getElementById('content');
+const homeContent = document.getElementById('content');
 const assetsLink = document.querySelector('nav a[href="./#assets"]');
-const modsLink = document.querySelector('nav a[href="./"]');
+const homeLink = document.querySelector('.brand');
 let catalogueReady = false;
 
 function requestedProp() {
@@ -16,11 +16,16 @@ function openCatalogue() {
 }
 
 function showSection() {
+  const legacy = /^#mod-(\d+)$/.exec(location.hash);
+  if (legacy) {
+    location.replace('./mods/#mod-' + legacy[1]);
+    return;
+  }
   const showAssets = location.hash === '#assets' || location.hash.startsWith('#assets/prop=');
-  modLibrary.hidden = showAssets;
+  homeContent.hidden = showAssets;
   assetView.hidden = !showAssets;
-  const current = showAssets ? assetsLink : modsLink;
-  const other = showAssets ? modsLink : assetsLink;
+  const current = showAssets ? assetsLink : homeLink;
+  const other = showAssets ? homeLink : assetsLink;
   current.setAttribute('aria-current', 'page');
   other.removeAttribute('aria-current');
   if (showAssets) {
