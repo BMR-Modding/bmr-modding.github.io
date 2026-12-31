@@ -633,7 +633,105 @@ main:not(.setup) .modebox:has(#trackselect:not([hidden])){min-height:490px}
 #mergeBlocked{padding:10px;border-radius:6px}
 #mergePreview pre{box-sizing:border-box;max-width:100%;overflow:auto;max-height:34vh;white-space:pre-wrap;overflow-wrap:anywhere;background:#edf5ef;color:#124d35;border-radius:8px;padding:12px 14px;font:13px/1.5 Consolas,monospace}
 #mergePreview label{display:flex;align-items:flex-start;gap:8px;cursor:pointer;font-weight:600;margin-top:13px;white-space:normal}
-#includeMerged{width:16px;height:16px;flex:none;accent-color:var(--accent)}</style></head>
+#includeMerged{width:16px;height:16px;flex:none;accent-color:var(--accent)}
+#validationTools,.sourceCaption,.sourceKey,.sourceButtons{display:flex;align-items:center;gap:7px}
+#validationTools button{font-size:13px;white-space:nowrap;font-weight:600;padding:7px 11px}
+#sourceToggle.on{background:var(--light);border-color:var(--accent)}
+#testPatch{background:var(--deep);color:white;border-color:var(--deep)}
+#testPatch:hover{background:var(--accent)}
+#testPatch::before{content:'✓';color:#ffdb86;margin-right:6px}
+#projectBar #project{flex-shrink:2;min-width:0}
+#sourcePanel{position:absolute;z-index:7;top:55px;left:12px;width:min(305px,calc(100% - 26px));max-height:calc(100% - 68px);overflow:auto;background:#fffef9f7;border-radius:12px;box-shadow:0 6px 30px #06190d24;border:1px solid #bbcfc4;padding:13px;font-size:13px;overscroll-behavior:contain;overflow-wrap:anywhere}
+#sourcePanel .line,.resultActions{justify-content:space-between}
+#sourcePanel label,.sourceKey{display:flex;gap:8px;padding:5px 0;align-items:center}
+#sourcePanel label{cursor:pointer;white-space:normal}
+#sourcePanel hr{border:none;border-top:1px solid var(--edge);margin:6px 0}
+#sourcePanel p{font-size:12px;color:var(--quiet);margin:6px 0}
+#sourcePanel input{flex:none;accent-color:var(--accent)}
+#sourceClose{padding:3px 9px;font-size:18px}
+.sourceDot{display:inline-block;flex:none;width:11px;height:11px;border-radius:50%;box-shadow:inset 0 0 0 1px #122c212f}
+.sourceKey{margin-left:24px}
+#sourceInfo,.sourceCards,.sourceEvidence,.sourceCaption{overflow-wrap:anywhere}
+#sourceInfo>summary{font-weight:600;color:var(--accent);font-size:13px}
+.sourceCards{font-size:13px;line-height:1.45}
+.sourceCards details{margin:9px 0;background:#f2f6f3;border-radius:7px;padding:7px}
+.sourceCards summary{font-weight:600;cursor:pointer}
+.sourceCards ol{margin:5px 0 0;padding-left:19px}
+.sourceCards ol li{margin:5px 0}
+.sourceCards small{display:block;color:var(--quiet);font-size:12px}
+.sourceCards p{margin:6px 0 2px}
+.sourceCaption{margin:12px 0 6px;color:var(--deep)}
+.sourceCaution{color:#874304}
+.sourceButtons{flex-wrap:wrap;margin-top:12px}
+.sourceButtons button{padding:6px;font-size:12px}
+#conflictRows .sourceEvidence{color:#1b5b52;border-left:2px solid #88b7a5;padding-left:7px;margin:6px 0;font-size:12px}
+#industryMenu{max-height:calc(100dvh - 10px);overflow:auto}
+#dlg:has(#testResults){width:665px;max-width:94vw}
+#testResults{overflow-wrap:anywhere;min-width:0}
+#testResults details{padding:10px 0;border-top:1px solid var(--edge)}
+#testResults summary{font-weight:600;cursor:pointer;font-size:14px;color:var(--deep)}
+#testResults details p{font-size:13px;line-height:1.55;white-space:pre-line}
+#testSummary{border-radius:8px;border-left:4px solid #369369;padding:13px 16px;background:#eaf4ed}
+#testSummary.needsReview{border-color:#bf751e;background:#fff5df}
+#testResults #testSummary p{font-size:13px;margin:5px 0}
+#testResults #testSummary p:last-child{color:var(--quiet)}
+.resultCounts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.resultCounts button{display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:10px 12px;color:#244038;white-space:normal;font-size:12px}
+.resultCounts button strong{font-size:22px;color:var(--accent)}
+.resultCounts button:first-child strong{color:#a74b13}
+.resultActions{margin:10px 0;flex-wrap:wrap}
+.resultActions small{color:var(--quiet)}
+#saveReport{font-weight:600;color:var(--accent)}
+#testResults .resultLocation{display:block;width:100%;padding:10px;text-align:left;line-height:1.5;font-size:13px;font-weight:400;margin:6px 0;white-space:normal;overflow-wrap:anywhere}
+#testResults .resultLocation small{display:block;color:var(--accent);margin-top:4px;font-weight:600}
+@media(max-width:1080px){#projectBar{flex-wrap:wrap;gap:5px 9px}#projectBar #status{max-width:36%;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}}
+@media(max-width:640px){#projectBar #validationTools{order:5;width:100%}#validationTools button{flex:1}#projectBar #project{max-width:42%}#projectBar #status{display:none}.resultCounts button{padding:8px}}
+#routeTools{flex:none;margin-top:8px;font-size:12.5px;overflow-wrap:anywhere}
+#routeCheck{border:1px solid var(--edge);border-radius:7px;background:#f6f8f4}
+#routeCheck summary{cursor:pointer;padding:7px 9px;color:var(--accent);font-weight:600;font-size:13px}
+#routeCheck[open]{padding:0 9px 9px}
+#routeCheck[open] summary{padding-inline:0}
+.routeEnds{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px}
+#routeTools button{font-size:12.5px;color:var(--accent);padding:5px 7px}
+#routeTools button[aria-pressed=true]{color:white;background:#025ba0;border-color:#025ba0}
+.routeEnds input{padding:5px 7px;font:12.5px Consolas,monospace;width:100%}
+.routeEnds input[aria-invalid=true]{border-color:#b52d25}
+#routeHint,#routeResult small{display:block;margin-top:6px;font-size:12px;color:var(--quiet)}
+.routeActions{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}
+#routeResult{margin-top:9px;border-top:1px solid var(--edge);padding-top:8px}
+#routeResult label{display:flex;align-items:baseline;gap:6px;margin-block:4px;cursor:pointer}
+#routeResult label input{accent-color:var(--accent);margin:0}
+#routeResult label span::before{content:"";display:inline-block;border-top:3px dashed #a24b22;width:18px;margin:0 6px 3px 0}
+#routeResult #routeAfter span::before{border-top:3px solid #025ba0}
+#routeResult [data-status=broken]{color:#9a2e24}
+#routeResult [data-status=unknown]{color:#815011}
+main:not(.setup) .modebox:has(#routeTools:not([hidden]) #routeCheck[open]),#trackselect:has(#routeCheck[open]){flex:1 0 auto}
+#trackselect:has(#routeCheck[open]) #railRows{flex-basis:110px}
+#projectUpdate{margin-top:9px;overflow-wrap:anywhere;font-size:12px}
+#projectUpdate>div:not(:empty){padding:8px 10px;margin-bottom:7px;color:var(--accent);background:var(--light);border-radius:7px}
+#compareProject{width:100%;white-space:normal;color:var(--accent)}
+dialog:has(#updateDialog){width:660px;max-width:94vw}
+#updateChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+#updateChoices>div{padding:12px;background:var(--light);border-radius:8px}
+#updateChoices label{font-weight:650}
+#updateChoices p{margin:4px 0 10px;font-size:13px;color:var(--quiet)}
+#updateChoices select{width:100%;margin:0 0 8px;font-size:13px}
+#updateChoices>div>div,#updateActions{display:flex;gap:6px;flex-wrap:wrap}
+#updateDialog button{white-space:normal}
+#refreshProjectMods{margin:0 8px 5px 0}
+#compareSources{background:var(--accent);color:white}
+#updateStatus{font-weight:600}
+#projectChanges summary small{display:block;font-weight:400;color:var(--quiet)}
+#projectChanges .updateAttention,#projectChanges .updateAttention summary,#projectUpdate .updateAttention{color:#914913}
+#projectUpdate .updateAttention{margin-top:8px}
+#projectUpdate summary{cursor:pointer;font-weight:600}
+#projectUpdate details p{margin-top:5px}
+#updateActions{justify-content:flex-end;margin-top:16px}
+#updateActions .confirm{margin:0}
+@media(max-width:600px){
+  dialog:has(#updateDialog){padding:18px}
+  #updateChoices{grid-template-columns:minmax(0,1fr)}
+}</style></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
 <symbol id="factory" viewBox="0 0 24 24"><path d="M3 21V10l6 3V9l6 3 1-9h4l1 18zM6 17h2m3 0h2m3 0h2"/></symbol>
@@ -681,12 +779,16 @@ main:not(.setup) .modebox:has(#trackselect:not([hidden])){min-height:490px}
   </div>
 </div>
 <div id="projectBar" class="bar"><span class="pill" id="badge"></span><b id="project"></b><span id="status"></span>
-<div class="grow"></div><label for="example">Prøv et eksempel</label><select id="example" aria-label="Prøv et eksempel"><option value="truck">WLC · Lastebil</option><option value="mill">WLC · Sporveksel</option><option value="scene">Veier og masker</option><option value="industry">Sagbruk og vareflyt</option><option value="" hidden>Egne filer</option></select></div>
+<div class="grow"></div><div id="validationTools" hidden>
+  <button id="sourceToggle" aria-controls="sourcePanel" aria-expanded="false"></button>
+  <button id="testPatch"></button>
+</div><label for="example">Prøv et eksempel</label><select id="example" aria-label="Prøv et eksempel"><option value="truck">WLC · Lastebil</option><option value="mill">WLC · Sporveksel</option><option value="scene">Veier og masker</option><option value="industry">Sagbruk og vareflyt</option><option value="" hidden>Egne filer</option></select></div>
 <main>
   <aside id="sources">
     <div class="part" id="sourcesBox">
       <div class="line"><h2 id="sourceTitle"></h2><div class="grow"></div><button id="swapMods"></button></div>
       <p id="sourceHint" class="muted"></p>
+      <div id="projectUpdate" hidden></div>
       <div id="folderSetup" hidden>
         <div class="connections">
           <div>
@@ -742,6 +844,7 @@ main:not(.setup) .modebox:has(#trackselect:not([hidden])){min-height:490px}
         <div id="objects"></div>
       </div>
       <div id="trackselect" hidden>
+        <div id="routeTools" hidden></div>
         <div id="prefixBox">
           <div class="line"><label for="idPrefix">ID-prefiks</label>
             <input id="idPrefix" type="text" placeholder="Automatisk" autocomplete="off" spellcheck="false" autocapitalize="off" aria-describedby="prefixHint">
@@ -782,6 +885,7 @@ main:not(.setup) .modebox:has(#trackselect:not([hidden])){min-height:490px}
         <select id="mapStyle" aria-label="Kartvisning"><option value="atlas">Detaljkart</option><option value="lines">Sporplan</option></select>
         <button id="addTerrain" title="Åpne Terrain-mappen fra Railroader"><svg><use href="#folder"/></svg>Terreng</button>
       </div>
+      <section id="sourcePanel" aria-labelledby="sourceHeading" hidden></section>
       <div id="terrainCredit" hidden><a href="https://mapterhorn.com/attribution/" target="_blank" rel="noreferrer">Høyder fra Mapterhorn</a></div>
       <div id="placing" hidden><span role="status"></span><button type="button">Esc</button></div>
       <div id="railHint" role="tooltip" hidden></div><div id="mapNote"></div><div id="empty" hidden>Åpne to kartmodder for å starte.</div>
@@ -819,6 +923,7 @@ main:not(.setup) .modebox:has(#trackselect:not([hidden])){min-height:490px}
         </div>
       </div>
     </div>
+    <details class="part" id="sourceInfo" hidden><summary></summary><div></div></details>
     <div id="legendSlot">
       <details class="part" id="legendPanel">
         <summary><span id="legendTitle">Tegnforklaring</span><span id="legendSamples" aria-hidden="true"></span></summary>
@@ -917,7 +1022,7 @@ main:not(.setup) .modebox:has(#trackselect:not([hidden])){min-height:490px}
   };
   addEventListener('error',e=>record('ERROR','app.error',{type:e.error?.name,line:e.lineno,column:e.colno}));
   addEventListener('unhandledrejection',e=>record('ERROR','app.rejection',{type:e.reason?.name}));
-  info('app.start',{version:'0.1.12',platform:windows?'windows':'browser'});
+  info('app.start',{version:'0.1.13',platform:windows?'windows':'browser'});
 })();
 (() => {
   'use strict';
@@ -1627,7 +1732,7 @@ func bmrTurntableInUse(data, changed) {
       " · " + affected.size + (affected.size === 1 ? tr(" berørt segment", " affected segment") : tr(" berørte segmenter", " affected segments")) +
       (fresh.length ? " · " + fresh.length + (fresh.length === 1 ? tr(" ny ID", " new ID") : tr(" nye ID-er", " new IDs")) : "") +
       (removed ? " · " + removed + tr(" fjernet", " removed") : "");
-    return {helper, nodeIds, segmentIds, affectedSegmentIds, summary};
+    return {helper, nodeIds, segmentIds, affectedSegmentIds, summary, patch};
   }
 
   // A bounded excerpt from the WLC demonstration. Coordinates are in game units.
@@ -2786,7 +2891,9 @@ func bmrIndustryConflict(data) {
       'Confirm that the patch leaves an unexpected layout unchanged. Reload a copy of the combined save.',
       ''
     ].join('\n');
-    return {info,code,partial,warnings,touched,mergeInstructions,moveCount:moves.length,industryCount:industries.length,overlapCount:overlap.length,
+    // Keep the same validated payloads available for a local, isolated replay.
+    const delta={graph:track?.patch||{},objects:Object.fromEntries(edits.map(e=>[e.id,e.patch])),industries};
+    return {info,code,partial,warnings,touched,mergeInstructions,delta,moveCount:moves.length,industryCount:industries.length,overlapCount:overlap.length,
       conflictCount:conflicts.length,entries:{'Info.proposed.json':info,
       [partial?'Relay-helpers.txt':'Data.proposed.rl.txt']:code,'README.txt':notes}};
   }
@@ -2948,6 +3055,9 @@ func bmrIndustryConflict(data) {
     const omitted = [];
     const scriptReview={rows:[],uncertain:false,reserved:new Set()};
     const steps=globalThis.MapScripts?MapScripts.sequence(layers,raw,scriptReview,missing):layers;
+    // Record applied inputs in their actual order. Editing permissions continue
+    // to use the position and endpoint owners, independently of attribution.
+    const trace=[];
     const providers={nodes:new Map(),segments:new Map()};
     const current=layers.some(l=>globalThis.MapScripts?.hasPolicy(l.pack));
 
@@ -2959,6 +3069,7 @@ func bmrIndustryConflict(data) {
         Array.isArray(obj.definition.mapLayers) && obj.definition.mapLayers.includes(base.mapId));
       const g = scriptGraph===undefined?pack.map?.graph:scriptGraph;
       if (g === undefined) continue;
+      trace.push({pack,graph:g,script:scriptGraph!==undefined,load:!!load});
       if (g !== null && !dict(g)) throw Error(label + tr(" har ugyldig graph.", " has an invalid graph."));
       if (g === null || g.turntables === null) turntables = table();
       else if (g.turntables !== undefined) {
@@ -3073,6 +3184,8 @@ func bmrIndustryConflict(data) {
         if (!backgroundEdges.has(id)) modEnds.add(end);
       }
     }
+    // Preserve substantive locks before adding ordinary read-only background locks.
+    const routeLocks=new Set(Object.keys(blocked));
     for (const id of Object.keys(nodes)) {
       if (!degree.has(id)) lock(id, tr("Ingen komplette forbindelser til ", "No complete connections to ") + id + ".");
       if (lowerLayer(sources[id]) && !modEnds.has(id)) {
@@ -3091,7 +3204,7 @@ func bmrIndustryConflict(data) {
     if (scripted.length) warnings.push(tr("Kartet viser bare lagrede data. Programmet kjører ikke Relay-skriptene fra ",
       "The preview uses saved map data. It does not run Relay scripts from ") + scripted.join(", ") + ".");
     for(const id of scriptReview.reserved)reservedIds.add(id);
-    return {before, blocked, warnings, sources, edgeLayers, omitted, background, backgroundEdges, missing, reservedIds,scriptReview,
+    return {before, blocked, routeLocks, warnings, sources, edgeLayers, omitted, background, backgroundEdges, missing, reservedIds,scriptReview,trace,
       lockedCount:count, skippedNodes, skippedEdges};
   }
   globalThis.ResolveTrack = {fromPacks};
@@ -4040,13 +4153,111 @@ func bmrIndustryConflict(data) {
   globalThis.Terrain = { load, clear, hasData: () => active !== null, draw, heightAt,
     get revision() { return active?.revision; } };
 })();
+// A placement names a definition. Only the definition's pack can tell us
+// who supplied it, and several local packs can declare the same identifier.
+(() => {
+  'use strict';
+  const valid=id=>typeof id==='string'&&id.length<=256&&/^[\w.-]+\/[\w.-]+$/.test(id)&&!/(^|\/)\.{1,2}($|\/)/.test(id);
+  const versionOk=v=>typeof v==='string'&&v.length<=64&&/^[\w.+-]*$/.test(v);
+  const compare=(a,b)=>a.id.localeCompare(b.id,'en')||a.version.localeCompare(b.version,'en')||
+    a.name.localeCompare(b.name,'en')||Number(b.base)-Number(a.base);
+  function provider(id,name,version,base){
+    name=typeof name==='string'?name.replace(/\s+/g,' ').trim():'';
+    if(!name||name.length>256||/[\\\x00-\x1f]|(?:^|\s|:|\.)\//.test(name))name=id;
+    return {id,name,version:versionOk(version)?version:'',base};
+  }
+  function identifiers(items){
+    const ids=new Set();
+    for(const item of items){
+      const kind=item?.definition?.kind;
+      if(typeof kind==='string'&&kind.trim()&&kind!=='Map'&&valid(item.identifier))ids.add(item.identifier);
+    }
+    return [...ids];
+  }
+  function packs(s){
+    return new Set([s.base,s.host,s.peer,s.layer,s.context,...(s.auto?.layers||[]),
+      ...(s.layerStack?.layers||[]),...(s.contextStack?.layers||[])].filter(Boolean));
+  }
+  const cache=new WeakMap();
+  function index(s){
+    const local=!s.demo&&!s.assetSources;
+    const catalog=local&&globalThis.InstalledMods?.snapshot?.assets;
+    const game=local&&globalThis.Basegame?.assets;
+    const inputs=[s.host,s.peer,s.base,s.auto,s.layer,s.context,s.layerStack,s.contextStack,s.assetSources,catalog,game];
+    const prior=cache.get(s);
+    if(prior&&inputs.every((v,i)=>prior.inputs[i]===v))return prior.byId;
+    const byId=new Map(),selected=new Set(),providers=new Map();
+    function add(id,name,version,base,ids){
+      if(!valid(id)||!Array.isArray(ids))return;
+      const row=provider(id,name,version,base),key=JSON.stringify(row);
+      if(!providers.has(key))providers.set(key,{row,ids:new Set()});
+      const p=providers.get(key);
+      for(const identifier of ids){
+        if(!valid(identifier)||p.ids.has(identifier))continue;
+        p.ids.add(identifier);
+        if(!byId.has(identifier))byId.set(identifier,[]);
+        byId.get(identifier).push(p.row);
+      }
+    }
+    for(const pack of packs(s)){
+      if(!pack.info)continue;
+      const {identifier:id,name,version}=pack.info;
+      selected.add(id);
+      add(id,name,version,pack===s.base,pack.assetIds??identifiers(Object.values(pack.defs?.objects||{})));
+    }
+    // A catalog refresh may replace a pack in place, even at the same version.
+    // Keep the definitions read alongside the selected map until it is replaced.
+    for(const p of catalog||[])if(p&&!selected.has(p.id))add(p.id,p.name,p.version,false,p.identifiers);
+    for(const p of game||[])if(p)add(p.id,p.name,p.version,true,p.identifiers);
+    for(const p of s.assetSources||[])add(p.id,p.name,p.version,p.base,p.identifiers);
+    for(const rows of byId.values())rows.sort(compare);
+    cache.set(s,{inputs,byId});
+    return byId;
+  }
+  const lookup=(s,id)=>valid(id)?index(s).get(id)||[]:[];
+
+  // Store evidence for placements and freight actually referenced by this
+  // project. Never copy the installation inventory or raw definitions.
+  function capture(s){
+    const used=new Set();
+    function loads(obj,depth=0){
+      if(!obj||typeof obj!=='object'||depth>48)return;
+      if(valid(obj.loadId))used.add(obj.loadId);
+      for(const child of Object.values(obj))loads(child,depth+1);
+    }
+    for(const map of [...Array.from(packs(s),p=>p.map),s.fileMap,s.proposal]){
+      for(const placement of Object.values(map?.objects||{}))if(valid(placement?.identifier))used.add(placement.identifier);
+      loads(map?.ops?.areas);
+    }
+    for(const item of s.items||[])if(valid(item.after?.identifier))used.add(item.after.identifier);
+    loads(s.industry?.areas);
+    const rows=new Map(),byId=index(s);
+    for(const id of [...used].sort())for(const row of byId.get(id)||[]){
+      if(!rows.has(row))rows.set(row,{...row,identifiers:[]});
+      rows.get(row).identifiers.push(id);
+    }
+    return [...rows.values()].sort(compare);
+  }
+  function restore(saved=[]){
+    function check(ok){
+      if(!ok)throw Error(globalThis.L?L('Ugyldige kilder i prosjektfilen.','Invalid asset sources in the project.'):'Invalid asset sources in the project.');
+    }
+    check(Array.isArray(saved));
+    return saved.map(row=>{
+      check(valid(row?.id)&&typeof row.name==='string'&&row.name.length<=256&&versionOk(row.version)&&
+        typeof row.base==='boolean'&&Array.isArray(row.identifiers)&&row.identifiers.every(valid));
+      return {...provider(row.id,row.name,row.version,row.base),identifiers:row.identifiers};
+    });
+  }
+  globalThis.AssetSources={lookup,identifiers,capture,restore};
+})();
 (() => {
   'use strict';
   const tr=(no,en)=>globalThis.L?globalThis.L(no,en):en;
   const desktop=globalThis.location?.origin==='https://relay.bmr.invalid';
   const mapId='rr/bushnell-whittier',root='nc-bryson-terrain';
   const paths=/^(Info\.json|Definitions\.json|Data\/Map\.json|Terrain\/(Terrain\.json|tile_-?\d+_-?\d+\.riff))$/;
-  let current=null,enabled=true,issue='',ownsTerrain=false;
+  let current=null,enabled=true,issue='',ownsTerrain=false,assets=[];
   async function fetchResource(name){
     const response=await fetch('/base/'+name,{cache:'no-store',credentials:'omit'});
     if(!response.ok)throw Error(tr('Kunne ikke lese grunnkartet.','Could not read the base map.'));
@@ -4065,11 +4276,17 @@ func bmrIndustryConflict(data) {
   }
   // Follow only the known game path. The caller can remember just the pack
   // handle instead of retaining access to the whole installation.
-  async function terrainDirectory(handle){
+  async function terrainDirectory(handle,assetRoots){
     const folders=['Railroader_Data','StreamingAssets','AssetPacksCore',root];
     const level=folders.findIndex(name=>name.toLowerCase()===handle.name.toLowerCase());
     try{
-      for(const name of folders.slice(level+1))handle=await handle.getDirectoryHandle(name);
+      for(const name of folders.slice(level+1)){
+        if(assetRoots&&name==='AssetPacksCore'){
+          try{assetRoots.push(await handle.getDirectoryHandle('AssetPacks'));}catch{}
+        }
+        if(assetRoots&&name===root)assetRoots.unshift(handle);
+        handle=await handle.getDirectoryHandle(name);
+      }
       return handle;
     }catch(error){
       if(!['NotFoundError','TypeMismatchError'].includes(error.name))throw error;
@@ -4077,8 +4294,8 @@ func bmrIndustryConflict(data) {
         'Select the Railroader installation folder or nc-bryson-terrain.'));
     }
   }
-  async function loadDirectory(handle){
-    const pack=await terrainDirectory(handle);
+  async function loadDirectory(handle,assetRoots=[]){
+    const pack=await terrainDirectory(handle,assetRoots);
     const data=await pack.getDirectoryHandle('Data'),terrain=await pack.getDirectoryHandle('Terrain');
     async function json(folder,name,prefix=''){
       const file=await (await folder.getFileHandle(name)).getFile();
@@ -4093,11 +4310,11 @@ func bmrIndustryConflict(data) {
       if(files.length>=maxFiles)throw Error(tr('For mange terrengfliser.','Too many terrain tiles.'));
       files.push({name,webkitRelativePath:root+'/Terrain/'+name,getFile:()=>entry.getFile()});
     }
-    return load(files);
+    return load(files,{assetRoots});
   }
   function clear(){
     if(ownsTerrain)Terrain.clear();
-    current=null;enabled=true;issue='';ownsTerrain=false;
+    current=null;enabled=true;issue='';ownsTerrain=false;assets=[];
   }
   async function load(files,index={}){
     const selected=[],terrain=[];
@@ -4115,8 +4332,10 @@ func bmrIndustryConflict(data) {
        !Array.isArray(map.terrainTileSets)||!map.terrainTileSets.includes('rr/nc-bryson')||
        !Object.keys(pack.map.graph?.nodes||{}).length||!Object.keys(pack.map.graph?.segments||{}).length)
       throw Error(tr('Ukjent grunnkart. Sjekk Railroader-installasjonen.','Unknown base map. Check your Railroader installation.'));
+    const providers=index.assetRoots?.length?await globalThis.BrowserCatalog?.gameAssets(index.assetRoots):index.assets;
     const tiles=await Terrain.load(terrain);
     current={...pack,mapId,build:index.build||'',branch:index.branch||'',tiles};
+    assets=Array.isArray(providers)?providers:[];
     enabled=ownsTerrain=true;
     issue='';
     return current;
@@ -4159,6 +4378,7 @@ func bmrIndustryConflict(data) {
   globalThis.Basegame={
     desktop,discover,handles,load,terrainDirectory,loadDirectory,clear,render,status,
     get pack(){return enabled?current:null;},
+    get assets(){return assets;},
     get build(){return current?.build;},
     enable(value){enabled=!!value;},
     hasTerrain(s){return Terrain.hasData()&&(!ownsTerrain||(!s?.demo&&!!s?.base));},
@@ -4237,6 +4457,32 @@ func bmrIndustryConflict(data) {
     check(definitions?.objects&&typeof definitions.objects==='object');
     return {info,items:Object.values(definitions.objects)};
   }
+  function addAssets(assets,{info,items}){
+    const identifiers=AssetSources.identifiers(items);
+    if(identifiers.length)assets.push({id:info.identifier,name:label(info.name,info.identifier),version:info.version,identifiers});
+  }
+  async function* children(dir){
+    for await(const child of dir.values?dir.values():dir.entries())yield Array.isArray(child)?child[1]:child;
+  }
+  // Scan only immediate pack directories under the game's two native roots.
+  // The terrain pack itself is already read and verified by Basegame.
+  async function gameAssets(roots){
+    const assets=[],budget={left:32*MiB};
+    let remaining=4096;
+    for(const dir of roots){
+      try{
+        for await(const handle of children(dir)){
+          if(--remaining<0||budget.left<=0)break;
+          if(handle.kind!=='directory'||handle.name==='nc-bryson-terrain')continue;
+          try{
+            const pack=await manifest(name=>disk(handle,name),'',budget);
+            if(pack)addAssets(assets,pack);
+          }catch{} // One malformed definition must not disable the base map.
+        }
+      }catch{} // This installation may grant access to only the terrain.
+    }
+    return assets;
+  }
   async function mapFile(get,prefix,item){
     check(validId(item.identifier)&&item.definition?.kind==='Map');
     const ref=item.definition.mapData;
@@ -4260,7 +4506,8 @@ func bmrIndustryConflict(data) {
     const map=JSON.parse(await text(data.file,32,budget));
     check(map&&typeof map==='object'&&!Array.isArray(map));
     const nested=await get(prefix+'Scripts/Data.rl'),flat=await get(prefix+'Data.rl');
-    const result={info,defs:{objects:[item]},map,mapId:entry.id,source:entry.source,hasScript:!!(nested||flat)};
+    const result={info,defs:{objects:[item]},assetIds:AssetSources.identifiers(items),
+      map,mapId:entry.id,source:entry.source,hasScript:!!(nested||flat)};
     if(primary){
       check(!(nested&&flat));
       result.script=result.hasScript?await text(nested||flat,4,budget):null;
@@ -4271,13 +4518,14 @@ func bmrIndustryConflict(data) {
   }
 
   async function scan(home){
-    const entries=[],choices=new Map(),budget={left:128*MiB};
+    const entries=[],assets=[],choices=new Map(),budget={left:128*MiB};
     let remaining=16384,skipped=0,found=false;
     const full=()=>remaining<=0||entries.length>=4096||budget.left<=0;
     async function index(handle,get,prefix,source,location){
       const pack=await manifest(get,prefix,budget);
       if(!pack)return;
       const {info,items}=pack,packId=info.identifier,packName=label(info.name,packId);
+      addAssets(assets,pack);
       const required=info.dependencies?.required;
       const gameRules=Array.isArray(required)?required.flatMap(rule=>{
         const match=typeof rule==='string'&&rule.trim().match(/^rr\/game\s+(.+)$/);
@@ -4298,8 +4546,7 @@ func bmrIndustryConflict(data) {
       }
     }
     async function walk(dir,source,parent='',depth=0){
-      for await(const child of dir.values?dir.values():dir.entries()){
-        const handle=Array.isArray(child)?child[1]:child;
+      for await(const handle of children(dir)){
         if(full()){skipped++;break;}
         remaining--;
         const name=handle.name;
@@ -4327,14 +4574,14 @@ func bmrIndustryConflict(data) {
       if(root){found=true;await walk(root,source);}
     }
     if(!found)throw new DOMException('Missing ModDev or Mods','NotFoundError');
-    return {entries,skipped,async read(entry,primary=false){
+    return {entries,assets,skipped,async read(entry,primary=false){
       check(choices.has(entry));
       return read(choices.get(entry),primary);
     }};
   }
-  globalThis.BrowserCatalog={scan};
+  globalThis.BrowserCatalog={scan,gameAssets};
 })();
-// Persist only the three directories the editor reads, and only on request.
+// Persist only ModDev, Mods and the terrain directory, and only on request.
 // Never save a parent directory, mod metadata, map contents or a project here.
 (() => {
   'use strict';
@@ -4390,9 +4637,9 @@ func bmrIndustryConflict(data) {
     const catalog=await BrowserCatalog.scan({getDirectoryHandle:name=>folders[name]});
     InstalledMods.useBrowser(catalog);
   }
-  async function load(role,source){
+  async function load(role,source,assetRoots){
     if(role==='mods')await scan(source);
-    else await Basegame.loadDirectory(source.terrain);
+    else await Basegame.loadDirectory(source.terrain,assetRoots);
     permissions[role]='granted';
     delete issues[role];
   }
@@ -4432,7 +4679,7 @@ func bmrIndustryConflict(data) {
       await reconnect(role,true);
       return permissions[role]==='granted';
     }
-    const next={};
+    const next={},assetRoots=[];
     try{
       const options={...read,id:'bmr-railroader-'+role};
       if(role==='mods')options.startIn='documents';
@@ -4442,9 +4689,9 @@ func bmrIndustryConflict(data) {
           try{next[name]=await root.getDirectoryHandle(name);}
           catch(error){if(error.name!=='NotFoundError')throw error;}
         }
-      }else next.terrain=await Basegame.terrainDirectory(root);
+      }else next.terrain=await Basegame.terrainDirectory(root,assetRoots);
       // Do not replace a working connection if the user cancels or picks a wrong folder.
-      await load(role,next);
+      await load(role,next,assetRoots);
     }catch(error){
       if(error.name!=='AbortError')issues[role]=error.name==='NotAllowedError'?'denied':'wrong';
       return false;
@@ -4546,7 +4793,8 @@ func bmrIndustryConflict(data) {
   function setSnapshot(data){
     if(!Array.isArray(data?.entries))throw Error('Invalid mod catalog');
     const entries=data.entries.filter(clean);
-    snapshot={...catalog(entries),skipped:(data.skipped||0)+data.entries.length-entries.length};
+    snapshot={...catalog(entries),assets:Array.isArray(data.assets)?data.assets:[],
+      skipped:(data.skipped||0)+data.entries.length-entries.length};
   }
   function useBrowser(data){
     if(Basegame.desktop)return;
@@ -5029,9 +5277,9 @@ func bmrIndustryConflict(data) {
       features.push({id,v,asset,angle,points,order:mask?0:road?1:2});
     }
     features.sort((a,b)=>a.order-b.order||number(a.v.order)-number(b.v.order));
-    for(const area of Object.values(s.mode==='industry'?{}:areas)){
+    for(const [areaId,area] of Object.entries(s.mode==='industry'?{}:areas)){
       for(const [id,industry] of Object.entries(area?.industries||{})){
-        if(valid(industry?.position))labels.push({p:industry.position,name:typeof industry.name==='string'?industry.name:id.replace(/[-_]/g,' ')});
+        if(valid(industry?.position))labels.push({id,areaId,p:industry.position,name:typeof industry.name==='string'?industry.name:id.replace(/[-_]/g,' ')});
       }
     }
     return {features,labels};
@@ -5105,15 +5353,21 @@ func bmrIndustryConflict(data) {
   }
   function features({ctx,w,h,k,xy},scene,state){
     const moved=new Map(state.mode==='prop'?(state.items||[]).map(it=>[it.id,it]):[]);
+    const src=globalThis.SourceView;
+    scene.readOnly=[];
     for(const feature of scene.features){
       const {id,v,asset,order,angle,points}=feature;
+      if(globalThis.SourceView&&!SourceView.visible('objects',id))continue;
       const m=moved.get(id);
       // Editable footprints are painted once by SceneryView using the current
       // geometry. Keeping the previous copy here would hide the before outline.
       if(m&&(order!==2||m===state.current||state.selection.has(m)))continue;
       if(order!==2&&Scenery.valid(v)){
         feature.shape??=SceneryView.geometry(v);
-        SceneryView.backdrop({ctx,w,h,k,xy},v,feature.shape);
+        const shape=SceneryView.backdrop({ctx,w,h,k,xy},v,feature.shape,src?.color('objects',id));
+        if(shape&&src?.inspecting&&state.mode==='prop'){
+          scene.readOnly.push({item:{id,category:order===1?'road':'mask'},shape,handles:[],active:true});
+        }
         continue;
       }
       const [x,y]=xy(m?.position||v.position);
@@ -5162,13 +5416,19 @@ func bmrIndustryConflict(data) {
         ctx.fillStyle='#7b7a66aa';ctx.fillRect(-.6,-.6,1.2,1.2);
       }
       ctx.restore();
+      if(!m&&src?.inspecting&&x>=-10&&x<=w+10&&y>=-10&&y<=h+10){
+        const ink=src.color('objects',id);
+        if(ink){circle(ctx,x,y,5,'#fff');circle(ctx,x,y,4,ink);}
+        if(state.mode==='prop')scene.readOnly.push({item:{id,category:'prop'},point:[x,y],handles:[],active:true});
+      }
     }
   }
   function captions({ctx,w,h,k,xy,line},scene,tracks){
     if(k<.16||!scene.labels.length)return;
     const placed=[];
     ctx.save();ctx.font='bold 14px Georgia';ctx.textAlign='center';ctx.strokeStyle='#fffdf1';ctx.lineWidth=3;ctx.fillStyle='#544131';
-    for(const {name,p} of scene.labels){
+    for(const {name,p,id,areaId} of scene.labels){
+      if(globalThis.SourceView&&!SourceView.visible('industries',id,areaId))continue;
       const [x,y]=xy(p);
       if(x<0||x>w||y<0||y>h)continue;
       const width=Math.min(ctx.measureText(name).width,190)/2+5;
@@ -5186,6 +5446,7 @@ func bmrIndustryConflict(data) {
       ctx.save();
       if(candidate)line([x,y],[x,y+candidate-4],'#67503a9e',1);
       ctx.restore();
+      ctx.fillStyle=globalThis.SourceView?.color('industries',id,areaId)||'#544131';
       ctx.strokeText(name,x,y+candidate,190);ctx.fillText(name,x,y+candidate,190);placed.push([x,y+candidate-5,width]);
     }
     ctx.restore();
@@ -5313,7 +5574,7 @@ func bmrIndustryConflict(data) {
   function draw(edit,{ctx,w,h,k,xy,line,dot,label,rail,plan,branch,detailed,captions,tutorial,hover}){
     handles=[];lines=[];
     if(!edit)return;
-    const {graph,base,selected}=edit;
+    const {graph,base,selected}=edit,src=globalThis.SourceView;
     const copper='#b75c32',green='#08735c',dark='#173f33';
     const inside=([x,y])=>x>=-16&&x<=w+16&&y>=-16&&y<=h+16;
     const selectedNodes=new Set(selected?.ids);
@@ -5322,17 +5583,19 @@ func bmrIndustryConflict(data) {
     const snap=plan&&!plan.error;
     const active=[];
     for(const [id,e] of Object.entries(base.segments)){
+      if(src&&!src.visible('segments',id))continue;
       const current=edit.edges.get(id);
       if(current&&!edit.touched(current))continue;
       const a=xy(base.nodes[e.a].position),b=xy(base.nodes[e.b].position);
       line(a,b,copper,2.3,[7,4]);
     }
     for(const id of edit.changed){
-      if(!base.nodes[id])continue;
+      if(!base.nodes[id]||src&&!src.visible('nodes',id))continue;
       const a=xy(base.nodes[id].position),b=coords.get(id);
-      if(dist(a,b)>8){dot(a,4,copper);line(a,b,copper,1,[3,5]);}
+      if(b&&dist(a,b)>8){dot(a,4,copper);line(a,b,copper,1,[3,5]);}
     }
     for(const item of edit.edges.values()){
+      if(src&&!src.visible('segments',item.id))continue;
       const splice=snap&&plan.through.includes(item);
       const [a,b]=item.ids.map(id=>splice&&id===selected.id?xy(plan.centre):coords.get(id));
       if(Math.max(a[0],b[0])< -16||Math.min(a[0],b[0])>w+16||Math.max(a[1],b[1])< -16||Math.min(a[1],b[1])>h+16)continue;
@@ -5355,6 +5618,10 @@ func bmrIndustryConflict(data) {
       for(const {item,a,b,color} of lines)rail(a,b,color,item===selected,'rails');
       captions(lines);
     }
+    if(src?.inspecting)for(const {item,a,b} of lines){
+      const ink=src.color('segments',item.id);
+      if(ink)line(a,b,ink,3.2);
+    }
     for(const {item,a,b} of active){
       if(item===selected)line(a,b,'#ffd363',2.4);
       if(edit.picking&&selected.links.includes(item))line(a,b,item.id===hover?'#007e55':'#f4bc42',3.8);
@@ -5366,15 +5633,16 @@ func bmrIndustryConflict(data) {
     if(snap)dot(xy(plan.centre),5,green,'#def0da',2);
     for(const item of edit.nodes.values()){
       const a=coords.get(item.id);
-      if(!inside(a)||edit.background(item)&&item!==selected&&!selectedNodes.has(item.id))continue;
+      if(!inside(a)||src&&!src.visible('nodes',item.id)||edit.background(item)&&!src?.inspecting&&item!==selected&&!selectedNodes.has(item.id))continue;
       handles.push({item,a});
       const turn=item.type==='turnout', chosen=selectedNodes.has(item.id);
       const locked=!!edit.lock(item);
-      const stroke=locked?'#909991':edit.changed.has(item.id)?green:dark;
+      const ink=src?.color('nodes',item.id);
+      const stroke=ink||(locked?'#909991':edit.changed.has(item.id)?green:dark);
       const r=chosen?7:turn?6.5:k<1?2.7:4.4;
       if(chosen)dot(a,14,locked?'#909991':green,'#107f6222',1.5);
       if(turn){
-        ctx.save();ctx.translate(...a);ctx.rotate(Math.PI/4);ctx.fillStyle=locked?'#cbd0c8':'#f1c167';
+        ctx.save();ctx.translate(...a);ctx.rotate(Math.PI/4);ctx.fillStyle=ink||(locked?'#cbd0c8':'#f1c167');
         ctx.fillRect(-r,-r,2*r,2*r);ctx.strokeStyle=stroke;ctx.lineWidth=1.9;ctx.strokeRect(-r,-r,2*r,2*r);ctx.restore();
         if(item===selected&&graph.nodes[item.id].rotation){
           const angle=graph.nodes[item.id].rotation[1]*Math.PI/180;
@@ -5382,7 +5650,7 @@ func bmrIndustryConflict(data) {
           const tail=[a[0]-Math.sin(angle)*2,a[1]+Math.cos(angle)*2];
           for(const sign of [-1,1])line(tip,[tail[0]+sign*3*Math.cos(angle),tail[1]+sign*3*Math.sin(angle)],stroke,1.6);
         }
-      }else dot(a,r,stroke,locked?'#ccd1cd':edit.changed.has(item.id)?'#75c6a9':'#fffefa',1.7);
+      }else dot(a,r,stroke,ink||(locked?'#ccd1cd':edit.changed.has(item.id)?'#75c6a9':'#fffefa'),1.7);
       if(locked&&k>=1)line([a[0]-3,a[1]+3],[a[0]+3,a[1]-3],stroke,1.4);
     }
     if(selected){
@@ -5697,7 +5965,7 @@ func bmrIndustryConflict(data) {
     if(shape.closed){ctx.fillStyle=color+opacity;ctx.fill();}
     else stroke(ctx,color+opacity,Math.max(4,shape.width));
   }
-  function backdrop(view,v,geometry){
+  function backdrop(view,v,geometry,ink){
     const shape=project(geometry,view);
     if(!shape)return;
     const {ctx}=view;
@@ -5711,7 +5979,9 @@ func bmrIndustryConflict(data) {
       const color=({10:'#84b4be',20:'#d9c8aa',21:'#cebfa6',22:'#c6b698',23:'#c2bbab',30:'#c8d5a6',40:'#a8c08e',50:'#93ad7e'})[v.biomeClass]||'#d7cbb3';
       mask(ctx,shape,color,v.biomeClass==null?'38':'ac');
     }
+    if(ink)stroke(ctx,ink,3.4);
     ctx.restore();
+    return shape;
   }
   function paintShape(ctx,row){
     const {shape,selected,active,item}=row;
@@ -5775,7 +6045,8 @@ func bmrIndustryConflict(data) {
     if(single)label([b[0],b[1]+(state.demo==='truck'?74:44)],diff>1?L('Ny posisjon','New position'):L('Dra for å flytte','Drag to move'),'#fff',green);
   }
   function draw(view,state){
-    const rows=layout(state,view),{ctx}=view;
+    const src=globalThis.SourceView;
+    const rows=layout(state,view).filter(row=>!src||src.visible('objects',row.item.id)),{ctx}=view;
     ctx.save();ctx.lineCap=ctx.lineJoin='round';
     // Fill the masks first so road centrelines and small markers stay visible.
     for(const category of ['mask','road']){
@@ -5792,6 +6063,12 @@ func bmrIndustryConflict(data) {
     ctx.setLineDash([]);
     for(const selected of [false,true])for(const row of rows){
       if(row.item.category==='prop'&&row.selected===selected)props(view,state,row);
+    }
+    if(src?.inspecting)for(const row of rows){
+      const ink=src.color('objects',row.item.id);
+      if(!ink)continue;
+      if(row.shape){trace(ctx,row.shape);stroke(ctx,ink,3.4);}
+      else view.dot(row.point,5,'#fff',ink,1);
     }
     for(const row of rows)if(row.handles.length)grips(view,state,row);
     ctx.restore();
@@ -5996,6 +6273,7 @@ func bmrIndustryConflict(data) {
     const {w,h,xy,dot,label}=view;
     const pins=[],spans=[];
     for(const row of sites()){
+      if(globalThis.SourceView&&!SourceView.visible('industries',row.id,row.area))continue;
       const on=chosen(row),p=row.item.position;
       if(valid(p)){
         const [x,y]=xy(on&&preview?.delta?p.map((v,i)=>v+preview.delta[i]):p);
@@ -6003,12 +6281,13 @@ func bmrIndustryConflict(data) {
       }
       if(!on)continue;
       for(const [span,value] of Object.entries(row.item.trackSpans||{})){
+        if(globalThis.SourceView&&!SourceView.visible('trackSpans',row.id,row.area,span))continue;
         const active=current({...row,span});
         spans.push({...row,span,...geometry(value),active,color:active?green:colors[spans.length%colors.length]});
       }
     }
     spans.sort((a,b)=>a.active-b.active);
-    for(const row of spans)paint(row.path,row.color,row.active,row);
+    for(const row of spans)paint(row.path,globalThis.SourceView?.color('trackSpans',row.id,row.area,row.span)||row.color,row.active,row);
     for(const pin of pins){
       if(!pin.on)continue;
       const [x,y]=pin.a;
@@ -6017,6 +6296,8 @@ func bmrIndustryConflict(data) {
     }
     for(const pin of pins.sort((a,b)=>a.on-b.on)){
       symbol(pin.a,pin.on);
+      const color=globalThis.SourceView?.color('industries',pin.id,pin.area);
+      if(color)dot(pin.a,15,color,'#0000',3);
       targets.push(pin);
     }
     for(const row of spans){
@@ -6085,7 +6366,8 @@ func bmrIndustryConflict(data) {
       hit.span?L('Dra hele sporområdet til et annet spor.','Drag the entire span onto another track.'):
       chosen(hit)&&ed.selection.length>1?L('Dra alle valgte symboler.','Drag all selected symbols.'):
       L('Dra symbolet. Ctrl+klikk for flervalg. Høyreklikk for meny.','Drag the symbol. Ctrl+click to select more. Right-click for actions.');
-    hint(e.offsetX,e.offsetY,title,help);
+    const origin=globalThis.SourceView?.tip(hit.span?'trackSpans':'industries',hit.id,hit.area,hit.span);
+    hint(e.offsetX,e.offsetY,title,[origin,help].filter(Boolean).join(' · '));
   }
   const offTrack=()=>L('Velg et punkt på sporet.','Pick a point on the track.');
   const disconnected=()=>L('Velg to ulike punkter på sammenhengende spor.','Choose two distinct points on connected track.');
@@ -6652,6 +6934,7 @@ func bmrIndustryConflict(data) {
       panel.append(el('strong',single?current().name||sel.id:ed.selection.length+L(' valgt',' selected')));
       option(L('Vis i kart','Locate on map'),()=>a.focus());
       if(single){
+        for(const [id,,label] of globalThis.SourceView?.actions()||[])option(label,()=>SourceView.run(id));
         option(L('Ny komponent','New component'),()=>createDialog(ctx,'component'));
         if(current().components?.[sel.component])option(L('Kopier komponent','Copy component'),()=>createDialog(ctx,'component',true));
         option(L('Nytt sporområde','New track span'),()=>createDialog(ctx,'span'));
@@ -8091,7 +8374,8 @@ func bmrIndustryConflict(data) {
   }
   function result(a,b,level,at,title,detail,fix){
     const key='scenery:'+JSON.stringify([a.category,a.id,b.category,b.id]);
-    return {key,level,title,detail,fix,at:at.slice(),mode:a.category,itemId:a.id,side:a.side,ids:[a.id,b.id]};
+    return {key,level,title,detail,fix,at:at.slice(),mode:a.category,itemId:a.id,side:a.side,ids:[a.id,b.id],
+      sourceRefs:[['objects',a.id],[b.category==='track'?'segments':'objects',b.id]]};
   }
   const label=a=>a.id+' ('+a.v.identifier+')';
   function propPair(a,b){
@@ -8620,7 +8904,7 @@ func bmrIndustryConflict(data) {
     function add(kind,ids,level,title,detail,fix,where={}){
       const key='data:'+kind+':'+JSON.stringify(ids);
       const sources=['version','layer','unverified','pack-id','map-id'].includes(kind);
-      rows.set(key,{key,level,title,detail,fix,sources,mode:null,...where,at:point(where.at)?.slice()||null});
+      rows.set(key,{key,level,title,detail,fix,sources,dataKind:kind,sourceIds:ids,mode:null,...where,at:point(where.at)?.slice()||null});
     }
     const {host,peer,base,layers=[]}=input;
     const packs=[...new Set([host,peer,...layers,base].filter(Boolean))];
@@ -8740,6 +9024,7 @@ func bmrIndustryConflict(data) {
     return rows;
   }
   class ConflictScan{
+    static baseline(s,marks){return scan(s,marks,true);}
     static current(s,marks,moving){return scan(s,marks,false,moving);}
     static background(s){
       const meta=s.rail?.meta||(s.fileMap?{}:ResolveTrack.fromPacks(s.host,s.peer,MapLayers.stack(s,'track').layers,s.base));
@@ -9630,6 +9915,7 @@ func bmrIndustryConflict(data) {
   const expanded=()=>$('stage').classList.contains('expanded');
   const mobile=()=>matchMedia('(max-width:880px)').matches;
   let scan=new ConflictScan();
+  let sourceIndex;
   let current,rows=[],filtered=[],selected,level='',limit=40,counts={},navigate,raw,decisions,markers,events;
   function layout(){
     if(expanded())$('stage').append(panel);
@@ -9670,6 +9956,7 @@ func bmrIndustryConflict(data) {
     if(raw===next&&decisions===state.intentional)return;
     raw=next;decisions=state.intentional;
     rows=Assistance.decorate(state,next);
+    sourceIndex=globalThis.MapSources?.create(state,rows);
     if(!rows.some(r=>r.key===selected))selected=null;
     counts=Object.fromEntries(levels.map(k=>[k,0]));
     for(const row of rows)counts[row.level]++;
@@ -9743,7 +10030,7 @@ func bmrIndustryConflict(data) {
       b.title=level===k?L('Vis alle','Show all'):L('Vis bare denne typen','Show only this level');
     }
     const query=search.value.trim().toLocaleLowerCase();
-    filtered=rows.filter(r=>(!level||r.level===level)&&(!query||(r.title+' '+r.detail+' '+r.fix).toLocaleLowerCase().includes(query)));
+    filtered=rows.filter(r=>(!level||r.level===level)&&(!query||(r.title+' '+r.detail+' '+r.fix+' '+(sourceIndex?.finding(r)||'')).toLocaleLowerCase().includes(query)));
     actions();
     $('conflictSummary').textContent=!rows.length?summary():!filtered.length?
       L('Ingen treff. Fjern søket eller klikk på valgt filter igjen.','No matches. Clear the search or select the active filter again.'):
@@ -9761,6 +10048,8 @@ func bmrIndustryConflict(data) {
       else if(row.sources)top.append(make('small',L('Vis modder','Show mods')));
       const earlier=row.level==='resolved'?L('Tidligere funn · ','Previous finding · '):'';
       b.append(top,make('strong',row.title),make('span',earlier+row.detail));
+      const from=sourceIndex?.finding(row);
+      if(from)b.append(make('span',from,'sourceEvidence'));
       if(evidence(row))b.append(make('span',evidence(row),'scriptEvidence'));
       b.append(make('span',row.level==='resolved'?
         L('Ikke lenger funnet i kartet. Kontroller endringen i spillet.','No longer detected. Check the change in the game.'):
@@ -9846,7 +10135,7 @@ func bmrIndustryConflict(data) {
     files['README.txt']+='\n'+title()+'\n'+summary()+'\n';
     Diagnostics.info('conflict.review',counts);
   }
-  globalThis.ConflictPanel={update,draw,review,layout,
+  globalThis.ConflictPanel={update,draw,review,layout,rows:()=>rows,sourceIndex:()=>sourceIndex,
     inset:()=>expanded()&&!panel.hidden?panel.offsetWidth+62:0};
 })();
 (() => {
@@ -10024,10 +10313,11 @@ func bmrIndustryConflict(data) {
       for(let y=(h/2+cz*k)%s;y<h;y+=s)line([0,y],[w,y],col,.7);
     }
     const contextTracks=[];
-    for (const {a,b,type} of rails){
+    for (const {a,b,type,id} of rails){
+      if(id&&globalThis.SourceView&&!SourceView.visible('segments',id))continue;
       const p=xy(a), q=xy(b);
       if(Math.max(p[0],q[0])< -15||Math.min(p[0],q[0])>w+15||Math.max(p[1],q[1])< -15||Math.min(p[1],q[1])>h+15)continue;
-      if(!type&&detailed()){contextTracks.push({a:p,b:q});rail(p,q,'#505f59',false,'bed');continue;}
+      if(!type&&detailed()){contextTracks.push({a:p,b:q,id});rail(p,q,'#505f59',false,'bed');continue;}
       if(!type){
         const size=Math.min(16,k*1.44);
         if(size>4){
@@ -10035,13 +10325,19 @@ func bmrIndustryConflict(data) {
           line(p,q,'#707f76',size);line(p,q,'#f3f1e7',size-2.6);
           line(p,q,'#b7b3a8ab',size-2.6,[Math.max(1.3,size*.16),size*.36]);
         }else line(p,q,'#81928a',1.8);
+        const ink=id&&globalThis.SourceView?.color('segments',id);
+        if(ink)line(p,q,ink,3.2);
       }else{
         line(p,q,type,type===old?3.7:2.6,type===old?[7,4]:[]);
         dot(p,4,type);dot(q,4,type);
       }
     }
     if(detailed()&&(state.mode==='prop'||state.mode==='industry')){
-      for(const {a,b} of contextTracks)rail(a,b,'#505f59',false,'rails');
+      for(const {a,b,id} of contextTracks){
+        rail(a,b,'#505f59',false,'rails');
+        const ink=id&&globalThis.SourceView?.color('segments',id);
+        if(ink)line(a,b,ink,3.2);
+      }
       if(state.mode==='prop')Atlas.captions(view,scene,contextTracks);
     }
     if(state.mode==='industry')IndustryMap.draw(view);
@@ -10052,6 +10348,7 @@ func bmrIndustryConflict(data) {
       captions:lines=>Atlas.captions(view,scene,lines),plan:drag?.plan,branch:el('snap').checked?el('branch').value:null,detailed:detailed()});
     if(state.mode==='track')TrackMenu.paint(view,state.rail);
     ConflictPanel.draw(view);
+    globalThis.RouteView?.draw(view,state);
     if(detailed()){
       ctx.save();ctx.translate(w-32,h-(terrainVisible()?106:78));
       dot([0,0],16,'#64736470','#fffdf2ea',1);
@@ -10075,16 +10372,25 @@ func bmrIndustryConflict(data) {
   function objectAt(e){
     return e.shiftKey?null:SceneryView.pick(hit,e.offsetX,e.offsetY,e.ctrlKey||e.metaKey||state.multi);
   }
+  function backgroundAt(e){
+    if(e.shiftKey||!detailed()||!globalThis.SourceView?.inspecting)return;
+    return SceneryView.pick(scene?.readOnly||[],e.offsetX,e.offsetY)?.item.id;
+  }
   function objectHint(e){
     const target=objectAt(e),item=target?.item;
     const selected=item&&state.selection.has(item);
     canvas.style.cursor=!item?'grab':target.key?'crosshair':selected?'move':'pointer';
-    if(!item){el('railHint').hidden=true;return;}
+    if(!item){
+      const id=backgroundAt(e);
+      if(id)hint(e.offsetX,e.offsetY,id+' · '+L('Bakgrunn','Background'),SourceView.tip('objects',id),true);
+      else el('railHint').hidden=true;
+      return;
+    }
     const name=item.p.identifier||({
       Builtin:L('Vei','Road'),CircleMask:L('Sirkelmaske','Circle mask'),
       RectangleMask:L('Rektangelmaske','Rectangle mask'),CurveMask:L('Kurvemaske','Curve mask')
     })[item.p.kind];
-    const owner=item.side==='host'?L('Din mod','Your mod'):L('Nabomod','Other mod');
+    const owner=globalThis.SourceView?.tip('objects',item.id)||(item.side==='host'?L('Din mod','Your mod'):L('Nabomod','Other mod'));
     const tip=target.key?
       (item.category==='road'||item.p.kind==='CurveMask'?L('Dra for å flytte punktet.','Drag to move the point.'):L('Dra for å endre størrelse.','Drag to resize.')):
       selected&&state.selection.size>1?L('Dra for å flytte alle valgte.','Drag to move the selection.'):
@@ -10127,6 +10433,8 @@ func bmrIndustryConflict(data) {
       if(drag)return;
       el('railHint').hidden=true;
       const target=objectAt(e)||SceneryView.pick(hit,e.offsetX,e.offsetY,true);
+      const id=!target&&backgroundAt(e);
+      if(id){SourceView.background(id,e);return;}
       action('scenery-menu',{item:target?.item??null,key:target?.key??null,afterKey:target?.afterKey,
         world:world(e.offsetX,e.offsetY),clientX:e.clientX,clientY:e.clientY});
       return;
@@ -10152,6 +10460,7 @@ func bmrIndustryConflict(data) {
     }
     if(state.mode==='track'){
       const ed=state.rail;
+      if(!e.shiftKey&&globalThis.RouteView?.picking()&&RouteView.pick(e,RailView.pick(x,y),true,hint))return;
       if(!e.shiftKey&&TrackMenu.place(ed,x,y,world(x,y),k,true))return;
       if(ed?.picking&&!e.shiftKey){
         const id=RailView.branchAt(x,y,ed.selected);
@@ -10197,6 +10506,7 @@ func bmrIndustryConflict(data) {
     if(!drag){
       if(state.mode==='track'){
         const ed=state.rail;
+        if(!e.shiftKey&&globalThis.RouteView?.picking()&&RouteView.pick(e,RailView.pick(e.offsetX,e.offsetY),false,hint))return;
         if(!e.shiftKey&&TrackMenu.place(ed,e.offsetX,e.offsetY,world(e.offsetX,e.offsetY),k,false))return;
         if(ed?.picking&&!e.shiftKey){
           const id=RailView.branchAt(e.offsetX,e.offsetY,ed.selected);
@@ -10215,7 +10525,7 @@ func bmrIndustryConflict(data) {
         const locked=hit&&state.rail.lock(hit);
         canvas.style.cursor=hit?(locked?'not-allowed':'move'):'grab';
         hint(e.offsetX,e.offsetY,hit&&ed.label(hit)+' · '+hit.id+(locked?L(' · Låst',' · Locked'):''),
-          hit&&(locked||trackTip(hit)),!!locked);
+          hit&&[globalThis.SourceView?.tip(...SourceView.track(hit)),locked||trackTip(hit)].filter(Boolean).join(' · '),!!locked);
       }else if(state.mode==='industry')IndustryMap.hover(e,hint);
       else if(state.mode==='prop')objectHint(e);
       return;
@@ -10307,6 +10617,7 @@ func bmrIndustryConflict(data) {
   canvas.onlostpointercapture=e=>{if(drag?.id===e.pointerId)finish(true);};
   window.addEventListener('keydown',e=>{if(e.key==='Escape'){
     if(drag)finish(true);
+    else if(globalThis.RouteView?.cancel())return;
     else if(state?.mode==='industry'&&IndustryMap.cancel())return;
     else if(state?.mode==='track'&&state.rail?.picking){
       hover=null;el('railHint').hidden=true;action('branch',null);
@@ -10697,15 +11008,17 @@ func bmrIndustryConflict(data) {
     const options={point:projected(ed,item,point),branch:item?.type==='turnout'?$('branch').value:''};
     const ctx={ed,item,options};
     show(item?ed.label(item):L('Tomt kart','Empty map'),item?.id||xz(point),x,y,commands(item),id=>blocked(ctx,id),
-      (id,label)=>execute(ctx,id,label),'track');
+      (id,label)=>execute(ctx,id,label),'track',!!item);
   }
-  function show(heading,subtitle,x,y,rows,reasonFor,runAction,source){
+  function show(heading,subtitle,x,y,rows,reasonFor,runAction,source,hasItem=false){
     cancel();
     $('menuHeading').querySelector('strong').textContent=heading;
     $('menuHeading').querySelector('small').textContent=subtitle;
-    for(const row of rows){
+    const sources=hasItem&&globalThis.SourceView?SourceView.actions():[];
+    for(const row of sources.length?[...rows,null,...sources]:rows){
       if(!row){list.append(document.createElement('hr'));continue;}
-      const [id,icon,label,help]=row,b=document.createElement('button'),reason=reasonFor(id);
+      const [id,icon,label,help]=row,b=document.createElement('button');
+      const sourceAction=sources.includes(row),reason=sourceAction?'':reasonFor(id);
       b.type='button';b.dataset.action=id;b.setAttribute('role','menuitem');
       b.setAttribute('aria-disabled',String(!!reason));b.setAttribute('aria-description',reason||help);
       b.classList.toggle('danger',danger.has(id));
@@ -10716,7 +11029,7 @@ func bmrIndustryConflict(data) {
       b.onclick=()=>{
         if(reason){describe();return;}
         close();focus();
-        try{runAction(id,label);}catch(e){Diagnostics.failure(source+'.command.failed',e,{action:id});notice(e.message);}
+        try{if(sourceAction)SourceView.run(id);else runAction(id,label);}catch(e){Diagnostics.failure(source+'.command.failed',e,{action:id});notice(e.message);}
       };
       list.append(b);
     }
@@ -11269,7 +11582,7 @@ func bmrIndustryConflict(data) {
       add('clearSelection','links',L('Fjern valg','Clear selection'),L('Fjern markeringen og behold endringene.','Deselect everything and keep your edits.'),()=>select(null));
     }
     TrackMenu.show(item?name(item):L('Tomt kart','Empty map'),item?.id||'',clientX,clientY,rows,
-      id=>blocked[id],id=>commands[id](),'scenery');
+      id=>blocked[id],id=>commands[id](),'scenery',!!item);
   }
   function view(state,callbacks){
     s=state;events=callbacks;
@@ -11624,6 +11937,7 @@ func bmrIndustryConflict(data) {
       context:pack(s.context),contextStack:stack(s.contextStack,s.context),
       fileMap:s.fileMap,beforeName:filename(s.beforeName),proposal:s.proposal,
       lines:s.demo?s.lines:undefined,millFix:s.demo==='mill'?s.millFix:undefined};
+    if(globalThis.AssetSources&&!s.demo)sources.assetSources=AssetSources.capture(s);
     const policy=[s.host,s.peer].map(p=>globalThis.MapScripts?.policy(p));
     if(policy.some(Boolean))sources.trackPolicy=policy;
     const data=JSON.stringify({format,version:sources.trackPolicy?3:workspace.industry?2:version,demo:s.demo||'',mode:s.mode,sources,workspace});
@@ -11687,6 +12001,7 @@ func bmrIndustryConflict(data) {
     check(Array.isArray(pool)&&pool.length<=192);
     for(const p of pool){validatePack(p);check(label(MapLayers.mapId(p)));}
     const state={host,peer,base,mode,demo,layer,context,fileMap,beforeName,proposal};
+    if(globalThis.AssetSources&&!demo)state.assetSources=AssetSources.restore(a.assetSources);
     if(demo){
       check(!layer&&!context&&!a.auto&&!pool.length);
       if(demo==='industry')check(mode==='industry'&&!fileMap);
@@ -12004,6 +12319,1655 @@ func bmrIndustryConflict(data) {
   }
   globalThis.ProjectLog={start,mod,base,catalog,check,exporting};
 })();
+// Attribute the data the editor actually saw. Never infer a pack from an ID prefix.
+(()=>{
+  'use strict';
+  const tr=(no,en)=>globalThis.L?L(no,en):en;
+  const own=(obj,key)=>Object.hasOwn(obj||{},key)?obj[key]:undefined;
+  const eq=(a,b)=>a===b||JSON.stringify(a)===JSON.stringify(b);
+  const key=(kind,id,area,part)=>JSON.stringify([kind,id,area||'',part||'']);
+  const name=src=>[src.name||src.id,src.version].filter(Boolean).join(' ');
+  const clean=v=>String(v||'').replace(/[\r\n\t]+/g,' ').slice(0,240);
+  const indexCache=new WeakMap();
+  function trackMeta(s){
+    if(s.fileMap)return {before:s.fileMap};
+    if(s.rail?.meta?.before)return s.rail.meta;
+    const inputs=[s.base,s.peer,s.host,s.auto,s.layer,s.layerStack];
+    const cached=indexCache.get(s);
+    if(cached&&inputs.every((p,i)=>p===cached.inputs[i]))return cached.meta;
+    let meta;
+    try{meta=ResolveTrack.fromPacks(s.host,s.peer,MapLayers.stack(s,'track').layers,s.base);}
+    catch{meta={incomplete:true};}
+    indexCache.set(s,{inputs,meta});
+    return meta;
+  }
+  function create(s,rows=[]){
+    const unknown={name:tr('Ukjent kilde','Unknown source'),id:'@unknown',role:'unknown'};
+    const edit={name:tr('Denne patchen','Current patch'),id:'@edit',role:'edit'};
+    const layers=mode=>MapLayers.ordered(s.host,s.peer,MapLayers.stack(s,mode).layers,s.base);
+    const track=layers('track'),props=layers('prop');
+    const packs=[...new Set([...track,...props])],sources=new Map();
+    for(const p of packs){
+      const role=p===s.host?'host':p===s.peer?'peer':p===s.base?'base':'layer';
+      const id=p.info?.identifier||p.mapId;
+      const label=role==='base'?tr('Grunnspill','Base game'):p.info?.name||id||tr('Manuelt kartlag','Manual layer');
+      sources.set(p,{role,id:id||'@'+role,name:clean(label),version:clean(p.info?.version||p.build),mapId:p.mapId});
+    }
+    const meta=trackMeta(s);
+    const base=meta.before?.graph||s.rail?.before?.graph||{},graph=s.rail?.graph||base;
+    // The bundled exercise includes explicit ownership for the two approach tracks.
+    const trace=s.demo==='mill'?track.map(pack=>({pack,graph:pack.map?.graph})):meta.trace||[];
+    // A scenery-only backdrop can add tracks that are absent in the track editor.
+    let extra;
+    if(s.context)try{extra=ResolveTrack.fromPacks(s.host,s.peer,MapLayers.stack(s,'prop').layers,s.base);}catch{}
+    const objects=new Map((s.items||[]).map(v=>[v.id,v]));
+    const cache=new Map(),flags=new Set(),clashes=new Set();
+    const catalog=[...sources.values(),edit,unknown];
+    let links;
+    function branches(id){
+      if(!links){
+        links=new Map();
+        for(const [segment,record] of Object.entries(graph.segments||{})){
+          for(const end of [record?.a,record?.b]){
+            if(!links.has(end))links.set(end,[]);
+            links.get(end).push(segment);
+          }
+        }
+      }
+      const edges=links.get(id)||[];
+      return edges.length===3?edges.map(segment=>get('segments',segment)):[];
+    }
+    function get(kind,id,area,part){
+      const k=key(kind,id,area,part);
+      if(cache.has(k))return cache.get(k);
+      const events=[],isTrack=kind==='segments'||kind==='nodes',obj=kind==='objects';
+      let origin=unknown,asset,active=false,current,original,edited=false,parents=[];
+      function add(source,record,script=false){
+        if(record===undefined)return;
+        if(record===null&&!active)return;
+        const removed=record===null;
+        if(!active)origin=source;
+        active=!removed;
+        if(obj&&(!record||Object.hasOwn(record,'identifier')))asset=record?.identifier;
+        const fields=removed?[]:Object.keys(record);
+        events.push({source,script,removed,fields});
+      }
+      if(isTrack){
+        original=own(base[kind],id);
+        current=own(graph[kind],id);
+        const backdrop=!original&&!current&&own(extra?.before?.graph?.[kind],id);
+        for(const step of backdrop?extra.trace:trace){
+          const g=step.graph;
+          const row=g===null||g?.[kind]===null?null:own(g?.[kind],id);
+          add(sources.get(step.pack)||unknown,row,step.script);
+        }
+        if(!backdrop){
+          edited=!eq(original,current);
+          if(kind==='segments'&&current&&original){
+            edited||=[current.a,current.b].some(n=>!eq(own(base.nodes,n)?.position,own(graph.nodes,n)?.position));
+          }
+          if(!original&&current){
+            parents=(s.rail?.inherited?.[id]?.sources||[]).map(parent=>{
+              const found=trace.find(t=>own(t.graph?.segments,parent));
+              return {id:parent,source:sources.get(found?.pack)||unknown};
+            });
+          }
+        }
+      }else if(obj){
+        const item=objects.get(id);
+        const full=s.fileMap&&s.mode!=='prop'&&!item;
+        if(full)asset=own(s.fileMap.objects,id)?.identifier;
+        else for(const p of props)add(sources.get(p),p.map?.objects===null?null:own(p.map?.objects,id));
+        if(item){
+          original=item.p;current=item.after;asset=current.identifier;
+          edited=!eq(original,current);
+        }
+      }else{
+        function read(areas){
+          const a=own(areas,area);
+          if(a===null||a?.industries===null)return null;
+          const data=own(a?.industries,id);
+          return !data||kind==='industries'?data:data[kind]===null?null:own(data[kind],part);
+        }
+        if(!s.fileMap)for(const p of track){
+          const ops=p.map?.ops;
+          add(sources.get(p),ops===null||ops?.areas===null?null:read(ops?.areas));
+        }
+        if(s.industry){
+          original=read(s.industry.original);current=read(s.industry.areas);
+          edited=!eq(original,current);
+        }
+      }
+      if(edited){
+        if(!original&&current)origin=edit;
+        const fields=Object.keys({...original,...current}).filter(f=>!eq(original?.[f],current?.[f]));
+        events.push({source:edit,fields,removed:!current});
+      }
+      const providers=asset?globalThis.AssetSources?.lookup(s,asset)||[]:[];
+      const arms=kind==='nodes'?branches(id):[];
+      const data={kind,id,area,part,origin,asset,providers,events,parents,edited,branches:arms,
+        modified:edited||events.length>1||events.some(e=>e.script)||arms.some(e=>e.edited||e.origin.id!==origin.id),
+        conflict:flags.has(k),ambiguous:clashes.has(k)||providers.length>1};
+      cache.set(k,data);
+      return data;
+    }
+    function references(row){
+      if(row.sourceRefs)return row.sourceRefs;
+      const refs=[],values=row.sourceIds||[];
+      const push=(kind,id,area,part)=>{if(id)refs.push([kind,id,area,part]);};
+      if(row.dataKind==='duplicate')push(values.at(-3),values.at(-1),values.at(-2));
+      else if(row.dataKind==='marker')push(values[1],values[3],values[2]);
+      else if(row.area&&row.id){
+        push('industries',row.id,row.area);
+        if(row.dataKind==='component')push('components',row.id,row.area,values[2]);
+        if(row.dataKind==='span')push('trackSpans',row.id,row.area,values.at(-1));
+      }else if(row.dataKind==='anchor')push('objects',values[0]);
+      else if(row.key?.startsWith('source:segment:'))push('segments',row.key.slice(15));
+      else if(row.key?.startsWith('source:node:'))push('nodes',row.key.slice(12));
+      else for(const id of row.ids||[]){
+        if(row.mode!=='track'&&(objects.has(id)||props.some(p=>own(p.map?.objects,id))))push('objects',id);
+        else if(own(graph.segments,id)||own(base.segments,id)||own(extra?.before?.graph?.segments,id))push('segments',id);
+        else push('nodes',id);
+      }
+      return refs;
+    }
+    for(const row of rows){
+      if(!['error','warning'].includes(row.level))continue;
+      for(const ref of references(row)){
+        flags.add(key(...ref));
+        if(row.dataKind==='duplicate')clashes.add(key(...ref));
+      }
+    }
+    function describe(d){
+      const history=d.events.map(e=>name(e.source)+(e.script?' (Relay)':'')+(e.removed?' (−)':''));
+      if(!history.length||d.origin===unknown&&d.edited)history.unshift(unknown.name);
+      for(const parent of d.parents)history.push(tr('fra ','from ')+parent.id+' · '+name(parent.source));
+      if(d.asset)history.push(d.asset+' · '+(d.providers.length?d.providers.map(name).join(' / '):unknown.name));
+      const description=history.join(' → ')+(d.ambiguous?' · '+tr('Flere kilder','Multiple sources'):'');
+      return [description,...d.branches.map(row=>row.id+' · '+describe(row))].join('  /  ');
+    }
+    function finding(row){
+      const info=references(row).map(ref=>{
+        const d=get(...ref);
+        return [d.part||d.id,describe(d)].join(' · ');
+      });
+      if(!info.length||row.dataKind==='duplicate'){
+        const ids=row.sourceIds||[];
+        for(const p of catalog)if(ids.includes(p.id)||p.mapId&&ids.includes(p.mapId)){
+          if(!info.some(line=>line.includes(name(p))))info.push(name(p));
+        }
+      }
+      return [...new Set(info)].join('  /  ');
+    }
+    function visible(d,filter){
+      if(filter.conflicts&&!d.conflict&&!d.ambiguous||filter.modified&&!d.modified)return false;
+      if(filter.only)return d.origin.id===filter.only||d.events.some(e=>e.source.id===filter.only);
+      return !filter.hidden?.has(d.origin.id)&&!(d.edited&&filter.hidden?.has(edit.id));
+    }
+    return {get,finding,describe,visible,catalog,meta,graph,unknown,edit};
+  }
+  globalThis.MapSources={create,name,trackMeta};
+})();
+// Source visibility is presentation state. It never modifies map inputs or permissions.
+(()=>{
+  'use strict';
+  const $=id=>document.getElementById(id);
+  const colors={base:'#73818c',host:'#00764c',peer:'#c35c14',layer:'#884aad',edit:'#126ac9',
+    script:'#c38a00',clash:'#cc293d',unknown:'#53585b'};
+  const panel=$('sourcePanel'),toggle=$('sourceToggle'),box=$('sourceInfo');
+  const node=(tag,text,cls)=>{
+    const n=document.createElement(tag);
+    if(text!=null)n.textContent=text;
+    if(cls)n.className=cls;
+    return n;
+  };
+  function button(id,label,fn){
+    const b=node('button',label);b.id=id;b.type='button';b.onclick=fn;return b;
+  }
+  const fresh=()=>({hidden:new Set(),colors:false,modified:false,conflicts:false,highlight:'',only:''});
+  let state,index,hooks,filter=fresh(),language,prior,selected=[];
+  const names=()=>({base:L('Grunnspill','Base game'),host:L('Din mod','Your mod'),peer:L('Nabomod','Other mod'),
+    layer:L('Ekstra kartlag','Map layer'),edit:L('Denne patchen','Current patch'),unknown:L('Ukjent kilde','Unknown source'),
+    script:L('Endret av Relay','Changed by Relay'),clash:L('Motstridende kilder','Conflicting sources')});
+  function role(d){
+    if(d.ambiguous)return 'clash';
+    if(d.edited)return 'edit';
+    if(d.events.some(e=>e.script))return 'script';
+    return d.origin.role;
+  }
+  function color(kind,id,area,part){
+    if(!index||!filter.colors&&!filter.highlight)return;
+    const d=index.get(kind,id,area,part);
+    if(filter.highlight)return index.visible(d,{only:filter.highlight})?'#007f75':'#b7bcb5';
+    return colors[role(d)];
+  }
+  function visible(kind,id,area,part){
+    if(!index||!filter.only&&!filter.hidden.size&&!filter.modified&&!filter.conflicts)return true;
+    return index.visible(index.get(kind,id,area,part),filter);
+  }
+  const track=item=>[item.type==='segment'?'segments':'nodes',item.id];
+  function tip(...args){
+    if(!index)return '';
+    const data=index.get(...args);
+    return index.describe({...data,branches:[]});
+  }
+  function open(show){
+    panel.hidden=!show;
+    toggle.setAttribute('aria-expanded',String(show));
+    if(show){
+      hooks.map();renderFilters();panel.querySelector('button').focus({preventScroll:true});
+      if(matchMedia('(max-width:880px)').matches)panel.scrollIntoView({block:'nearest'});
+    }
+  }
+  toggle.onclick=()=>open(panel.hidden);
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&!panel.hidden&&!$('dlg').open){open(false);toggle.focus();}
+  });
+  function redraw(){
+    const on=filter.colors||filter.highlight||filter.hidden.size||filter.modified||filter.conflicts||filter.only;
+    toggle.classList.toggle('on',!!on);
+    toggle.textContent=L('Kartkilder','Map sources')+(on?' •':'');
+    if(!panel.hidden)renderFilters();
+    Plot.draw();
+  }
+  function swatch(role){
+    const span=node('i',null,'sourceDot');span.style.backgroundColor=colors[role];return span;
+  }
+  function renderFilters(){
+    if(!index)return;
+    const head=node('div',null,'line'),title=node('h2',L('Kartkilder','Map sources'));
+    title.id='sourceHeading';
+    const close=button('sourceClose','×',()=>open(false));close.setAttribute('aria-label',L('Lukk','Close'));
+    head.append(title,close);
+    const focus=document.activeElement?.id,y=panel.scrollTop;
+    panel.replaceChildren(head);
+    function check(id,text,checked,fn,src){
+      const label=node('label'),input=node('input');input.type='checkbox';input.id=id;input.checked=!!checked;
+      label.append(input);
+      if(src){
+        input.dataset.role=src.role;label.title=src.id;
+        label.append(swatch(src.role));
+      }
+      label.append(node('span',text));
+      input.onchange=()=>{fn(input.checked);redraw();};
+      panel.append(label);
+    }
+    check('colorSources',L('Fargelegg etter kilde','Color by source'),filter.colors,on=>{filter.colors=on;filter.highlight='';});
+    const labels=names();
+    for(const [i,src] of index.catalog.entries()){
+      const text=['host','peer','layer'].includes(src.role)?labels[src.role]+' · '+MapSources.name(src):labels[src.role];
+      check('packSource'+i,text,filter.only?filter.only===src.id:!filter.hidden.has(src.id),on=>{
+        if(filter.only)filter.hidden=new Set(index.catalog.map(e=>e.id).filter(id=>id!==filter.only));
+        filter.only='';if(on)filter.hidden.delete(src.id);else filter.hidden.add(src.id);
+      },src);
+    }
+    if(filter.colors)for(const r of ['script','clash']){
+      const key=node('div',null,'sourceKey');key.append(swatch(r),labels[r]);panel.append(key);
+    }
+    panel.append(node('hr'));
+    check('sourceModified',L('Bare endrede elementer','Modified elements only'),filter.modified,on=>filter.modified=on);
+    check('sourceConflicts',L('Bare konflikter','Conflicts only'),filter.conflicts,on=>filter.conflicts=on);
+    if(filter.highlight)panel.append(node('p',L('Fremhevet','Highlighted')+' · '+filter.highlight));
+    panel.append(node('p',L('Skjulte lag er med i kontroll og eksport.','Hidden layers still count in checks and exports.')),
+      button('sourceReset',L('Vis alt','Show all'),()=>{filter=fresh();redraw();}));
+    panel.scrollTop=y;
+    if(focus&&panel.contains($(focus)))$(focus).focus({preventScroll:true});
+  }
+  function active(){
+    if(!index)return [];
+    if(state.mode==='track'){
+      const it=state.rail?.selected;
+      return it?[index.get(...track(it))]:[];
+    }
+    if(state.mode==='prop')return state.current?[index.get('objects',state.current.id)]:[];
+    const sel=state.industry?.selected;
+    if(!sel?.id)return [];
+    const {id,area,component,span}=sel,rows=[index.get('industries',id,area)];
+    if(component)rows.push(index.get('components',id,area,component));
+    if(span)rows.push(index.get('trackSpans',id,area,span));
+    return rows;
+  }
+  function body(rows,expanded){
+    const div=node('div',null,'sourceCards');
+    const kind={nodes:L('Punkt','Node'),segments:L('Spor','Segment'),objects:L('Plassering','Placement'),
+      industries:L('Industri','Industry'),components:L('Komponent','Component'),trackSpans:L('Sporområde','Track span')};
+    function field(tag,value){
+      const row=node('p');row.append(node('strong',tag+' · '),String(value));div.append(row);
+    }
+    for(const d of rows){
+      const line=node('div',null,'sourceCaption');
+      line.append(swatch(role(d)),node('strong',kind[d.kind]+' · '+(d.part||d.id)));div.append(line);
+      field(L('Opprinnelse','Original source'),MapSources.name(d.origin));
+      if(!['edit','unknown'].includes(d.origin.role))div.append(node('small',d.origin.id));
+      if(d.origin.role==='unknown'&&state.fileMap)div.append(node('small',L('Det komplette kartet oppgir ingen opprinnelig mod.','The full map has no original pack details.')));
+      for(const parent of d.parents)field(L('Avledet fra','Derived from'),parent.id+' · '+MapSources.name(parent.source));
+      if(d.branches.length){
+        const details=node('details');details.open=expanded;
+        details.append(node('summary',L('Spor i vekselen','Turnout tracks')+' · '+d.branches.length));
+        for(const arm of d.branches)details.append(node('p',arm.id+' · '+index.describe(arm)));
+        div.append(details);
+      }
+      if(d.asset){
+        field(L('Modell-ID','Asset ID'),d.asset);
+        field(d.providers.length>1?L('Mulige leverandører','Possible providers'):L('Modell fra','Asset provided by'),
+          d.providers.map(p=>MapSources.name(p)+(p.base?' · '+names().base:'')+' · '+p.id).join(' / ')||names().unknown);
+      }
+      if(d.ambiguous)div.append(node('p',L('Flere kilder. Kontroller innlastingsrekkefølgen.','Multiple sources. Check load order.'),'sourceCaution'));
+      if(d.events.length>1||d.events.some(e=>e.script||e.source===index.edit)){
+        const history=node('details');history.open=expanded;
+        history.append(node('summary',L('Endringshistorikk','Change history')+' · '+d.events.length));
+        const steps=node('ol');
+        for(const e of d.events){
+          const text=[MapSources.name(e.source),e.script?'Relay':null,e.removed?L('Fjernet','Removed'):e.fields.join(', ')].filter(Boolean).join(' · ');
+          steps.append(node('li',text));
+        }
+        history.append(steps);
+        field(L('Sist endret av','Last changed by'),MapSources.name(d.events.at(-1).source)+(d.events.at(-1).script?' · Relay':''));
+        div.append(history);
+      }
+    }
+    return div;
+  }
+  function cards(){
+    selected=active();box.hidden=!selected.length;
+    if(!selected.length)return;
+    const d=selected.at(-1);
+    box.querySelector('summary').textContent=L('Kilde','Source')+' · '+MapSources.name(d.origin);
+    const content=body(selected,false);
+    const buttons=node('div',null,'sourceButtons');
+    for(const [id,,label] of actions().slice(2))buttons.append(button(id,label,()=>run(id)));
+    content.append(buttons);box.lastElementChild.replaceWith(content);
+  }
+  const actions=()=>[
+    ['sourceShow','links',L('Vis kilde','Show source'),L('Se hvilken pakke elementet kommer fra.','See where this element came from.')],
+    ['sourceHistory','coords',L('Vis endringshistorikk','Show change history'),L('Se bidragene fra kartlag, Relay og patchen.','Review contributions by layers, Relay and this patch.')],
+    ['sourceLight','node',L('Fremhev kilden','Highlight source'),L('Vis alle bidrag fra denne kilden.','Emphasise contributions from this source.')],
+    ['sourceOnly','links',L('Isoler kilden','Isolate source'),L('Vis bare elementer fra denne kilden.','Show only elements from this source.')],
+    ['sourceCopy','coords',L('Kopier kildeinfo','Copy source info'),L('Kopier ID-er og kilder.','Copy IDs and sources.')]
+  ];
+  function background(id,e){
+    const rows=[index.get('objects',id)];
+    TrackMenu.show(L('Bakgrunn','Background'),id,e.clientX,e.clientY,actions(),()=>'',action=>run(action,rows),'source');
+  }
+  async function run(id,rows=active()){
+    if(!rows.length)return;
+    const d=rows.at(-1);
+    if(id==='sourceCopy'){
+      const text=rows.map(r=>[r.area,r.id,r.part,index.describe(r)].filter(Boolean).join(' · ')).join('\n');
+      try{await navigator.clipboard.writeText(text);hooks.showNotice(L('Kildeinfo kopiert','Source info copied'));}
+      catch{
+        const el=node('textarea');el.readOnly=true;el.value=text;el.rows=6;el.style.width='100%';
+        hooks.modal(L('Kopier med Ctrl+C','Copy with Ctrl+C'),el);el.select();
+      }
+    }else if(id==='sourceLight'||id==='sourceOnly'){
+      filter=fresh();filter[id==='sourceLight'?'highlight':'only']=d.origin.id;
+      open(true);redraw();
+    }else hooks.modal(actions().find(a=>a[0]===id)[2],body(rows,true));
+  }
+  function update(s,rows,events){
+    hooks=events;
+    const changed=s!==state,lang=document.documentElement.lang;
+    if(changed){filter=fresh();panel.hidden=true;toggle.setAttribute('aria-expanded','false');}
+    state=s;
+    const ready=!!(s.host&&s.peer);
+    $('validationTools').hidden=!ready;
+    const refresh=changed||language!==lang||prior!==rows;
+    if(refresh)index=ready?(ConflictPanel.sourceIndex()||MapSources.create(s,rows)):null;
+    prior=rows;language=lang;
+    cards();
+    if(refresh){
+      if(!panel.hidden)renderFilters();
+      toggle.textContent=L('Kartkilder','Map sources')+(changed?'':toggle.classList.contains('on')?' •':'');
+      if(changed)toggle.classList.remove('on');
+    }
+  }
+  globalThis.SourceView={update,actions,run,background,visible,color,tip,track,
+    get inspecting(){return !!(filter.colors||filter.highlight||filter.only||filter.modified||filter.conflicts||filter.hidden.size);}};
+})();
+// Static reachability on the loaded track. A route may use either switch setting,
+// but never a reversal between the diverging legs of one turnout.
+(() => {
+  'use strict';
+  const tr=(no,en)=>globalThis.L?L(no,en):en;
+  const own=(o,k)=>Object.hasOwn(o||{},k)?o[k]:undefined;
+  const valid=p=>Array.isArray(p)&&p.length===3&&p.every(Number.isFinite);
+  const midpoint=(a,b)=>a.map((v,i)=>(v+b[i])/2);
+  const result=(status,reason,detail,path=[],at=null)=>({status,reason,detail,path,at:at?.slice()||null});
+  function describe(row){
+    const status={connected:tr('Mulig rute','Possible route'),broken:tr('Brudd','Break'),
+      unknown:tr('Usikkert','Uncertain'),absent:tr('Finnes ikke','Absent')};
+    return [status[row.status],row.detail].filter(Boolean).join(' · ');
+  }
+  function compareResults(before,after){
+    const a=before.status,b=after.status;
+    const change=a==='absent'?'added':b==='absent'?'removed':
+      a==='unknown'||b==='unknown'?'unknown':
+      a!==b?(b==='connected'?'gained':'lost'):
+      before.reason!==after.reason||before.path.length!==after.path.length||
+        before.path.some((id,i)=>id!==after.path[i])?'changed':'unchanged';
+    return {before,after,change};
+  }
+
+  // Each segment has two directions. Keeping them distinct lets a loop return
+  // to a switch from a different arm. Coordinates never create connections.
+  function network(graph,{partial=false,meta}={}){
+    const points=new Map(),edges=new Map();
+    for(const [id,node] of Object.entries(graph?.nodes||{})){
+      if(!valid(node?.position))continue;
+      const blocked=meta?.routeLocks?.has(id)||own(meta?.blocked,id)&&!meta.background?.has(id);
+      points.set(id,{id,p:node.position,links:[],issue:blocked?'layer':''});
+    }
+    for(const table of Object.values(graph?.turntables||{})){
+      if(Array.isArray(table?.nodeIds))for(const id of table.nodeIds){
+        if(points.has(id))points.get(id).issue='turntable';
+      }
+    }
+    for(const [id,s] of Object.entries(graph?.segments||{})){
+      const u=points.get(s?.a),v=points.get(s?.b);
+      if(!u||!v||u.p[0]===v.p[0]&&u.p[2]===v.p[2]){
+        if(u)u.issue='geometry';
+        if(v)v.issue='geometry';
+        continue;
+      }
+      const a={id,from:u,to:v},b={id,from:v,to:u};
+      a.reverse=b;b.reverse=a;
+      u.links.push(a);v.links.push(b);
+      edges.set(id,{a,b,len:Math.hypot(...u.p.map((x,i)=>x-v.p[i]))});
+    }
+    for(const point of points.values()){
+      const {links,p}=point;
+      if(links.length>3)point.issue='crossing';
+      else if(links.length===3){
+        // The stem points away from both other arms. Perpendicular or
+        // ambiguous chords need an in-game check of the actual curves.
+        const dot=(a,b)=>(a.to.p[0]-p[0])*(b.to.p[0]-p[0])+(a.to.p[2]-p[2])*(b.to.p[2]-p[2]);
+        point.stem=links.find(a=>links.every(b=>a===b||dot(a,b)<0));
+        const arms=links.filter(a=>a!==point.stem);
+        if(!point.stem||dot(...arms)<=0)point.issue='direction';
+      }
+      for(const out of links){
+        out.reverse.next=point.issue?[]:links.filter(other=>other!==out&&
+          (!point.stem||out===point.stem||other===point.stem));
+      }
+    }
+    return {edges,partial:partial||!graph?.nodes||!graph?.segments,graph};
+  }
+
+  function unavailable(net,id){
+    const incomplete=own(net.graph?.segments,id)||net.partial;
+    return {...result(incomplete?'unknown':'broken','missing',tr('Mangler spor eller endepunkt','Missing track or endpoint')+' · '+id),segment:id};
+  }
+  function trail(row){
+    const path=[];
+    for(;row;row=row.prev)path.push(row.arc.id);
+    return path.reverse();
+  }
+  function walk(initial,accept){
+    const seen=new Set(initial),queue=initial.map(arc=>({arc}));
+    for(const row of queue){
+      if(accept(row))return {found:row};
+      for(const arc of row.arc.next)if(!seen.has(arc)){
+        seen.add(arc);queue.push({arc,prev:row});
+      }
+    }
+    return {queue};
+  }
+  function search(net,start,finish){
+    const {found,queue}=walk(start,row=>finish.includes(row.arc));
+    if(found){
+      const path=trail(found);
+      return result('connected','route',path.length+tr(' spor',path.length===1?' segment':' segments'),path);
+    }
+    // If both searches reach the same switch, mark the forbidden transition
+    // there. Otherwise show the reachable end nearest the destination.
+    const reached=new Map(queue.map(row=>[row.arc.to,row]));
+    const meet=walk(finish.map(arc=>arc.reverse),row=>reached.has(row.arc.to)).found;
+    const target=midpoint(finish[0].from.p,finish[0].to.p);
+    let last=meet&&reached.get(meet.arc.to),nearest=Infinity;
+    if(!last)for(const row of queue){
+      const {p}=row.arc.to;
+      const d=Math.hypot(...p.map((v,i)=>v-target[i]));
+      if(d<nearest&&!row.arc.next.length){last=row;nearest=d;}
+    }
+    last??=queue[0];
+    const {id,p,issue}=last.arc.to;
+    const uncertain=net.partial||issue||!meet&&queue.some(row=>row.arc.to.issue);
+    const reason=issue||(meet?'turnout':'gap');
+    const message=issue?tr('Kontroller forbindelsen ved ','Check the connection at '):
+      meet?tr('Vekselen krever retningsskifte ved ','Turnout requires a reversal at '):
+      tr('Ingen rute funnet. Sjekk spor ved ','No route found. Check track at ');
+    return result(uncertain?'unknown':'broken',reason,message+id,trail(last),p);
+  }
+  function trace(graph,start,finish,options){
+    const net=network(graph,options),first=net.edges.get(start),last=net.edges.get(finish);
+    if(!first||!last)return unavailable(net,!first?start:finish);
+    return search(net,[first.a,first.b],[last.a,last.b]);
+  }
+  function compare(before,after,start,finish,options){
+    const a=trace(before,start,finish,options),b=trace(after,start,finish,options);
+    // A removed ID has no position in that map. Mark its location on the other
+    // map without guessing which nearby track might have replaced it.
+    for(const [row,other] of [[a,after],[b,before]])if(row.reason==='missing'){
+      const edge=own(other?.segments,row.segment);
+      const u=own(other?.nodes,edge?.a)?.position,v=own(other?.nodes,edge?.b)?.position;
+      if(valid(u)&&valid(v))row.at=midpoint(u,v);
+    }
+    return {start,finish,...compareResults(a,b)};
+  }
+
+  // A location names the end it is measured from, facing into the span.
+  function spanRoute(net,ends){
+    const invalid=()=>result('broken','endpoints',tr('Kontroller begge ender av sporområdet','Check both ends of the span'));
+    if(ends===undefined)return result('broken','missing-span',tr('Komponenten mangler sporområdet','Component refers to a missing span'));
+    if(!Array.isArray(ends)||ends.length!==2)return invalid();
+    const points=[];
+    for(const value of ends){
+      const m=typeof value==='string'&&/^([^|]+)\|([ab])\|(\d+(?:\.\d*)?(?:e[+-]?\d+)?)$/i.exec(value);
+      if(!m||!Number.isFinite(+m[3]))return invalid();
+      const edge=net.edges.get(m[1]);
+      if(!edge)return unavailable(net,m[1]);
+      points.push({edge,arc:edge[m[2].toLowerCase()],distance:+m[3]});
+    }
+    const [a,b]=points,same=a.edge===b.edge;
+    if(same&&a.arc===b.arc)return invalid();
+    const length=same?a.edge.len-a.distance-b.distance:
+      a.edge.len-a.distance+b.edge.len-b.distance;
+    // A stored offset may exceed the drawn chord on a curved segment.
+    if(points.some(p=>p.distance>p.edge.len+.001)||length<-.001)
+      return result('unknown','curve',tr('Kontroller kurvelengden i spillet','Check curve length in the game'));
+    const route=search(net,[a.arc],[b.arc.reverse]);
+    if(route.status!=='connected')return route;
+    if(route.path.length<=2&&length<.001)return invalid();
+    return {...route,outward:[a.arc.reverse,b.arc.reverse]};
+  }
+
+  function spans(areas){
+    const rows=new Map();
+    for(const [area,group] of Object.entries(areas||{}))for(const [id,item] of Object.entries(group?.industries||{})){
+      const declared=item?.trackSpans||{},names=new Set(Object.keys(declared)),exchange=new Set();
+      for(const component of Object.values(item?.components||{})){
+        for(const key of ['trackSpans','inputSpans','outputSpans']){
+          if(!Array.isArray(component?.[key]))continue;
+          for(const span of component[key])if(typeof span==='string'){
+            names.add(span);
+            if(component.kind==='Interchange')exchange.add(span);
+          }
+        }
+      }
+      for(const span of names)rows.set(JSON.stringify([area,id,span]),
+        {area,id,span,ends:own(declared,span),exchange:exchange.has(span)});
+    }
+    return rows;
+  }
+
+  // Search *from* all interchange tracks once, then reverse the directions.
+  // This keeps the cost of checking many single-segment spans linear.
+  function reaches(arcs){
+    return new Set(walk([...arcs],()=>false).queue.map(row=>row.arc.reverse));
+  }
+  function checkSpans(graph,rows,options){
+    const net=network(graph,options),targets=new Set(),unclear=[];
+    let missing=false;
+    for(const row of rows.values()){
+      row.route=spanRoute(net,row.ends);
+      if(!row.exchange)continue;
+      if(row.route.status!=='connected')missing=true;
+      else for(const id of row.route.path){
+        const {a,b}=net.edges.get(id);
+        targets.add(a);targets.add(b);
+      }
+    }
+    if(targets.size)for(const {a,b} of net.edges.values()){
+      if(a.from.issue)unclear.push(a);
+      if(b.from.issue)unclear.push(b);
+    }
+    const access=reaches(targets),unknown=reaches(unclear);
+    for(const row of rows.values()){
+      if(row.route.status!=='connected')continue;
+      const {outward,path}=row.route;
+      delete row.route.outward;
+      const exits=outward.flatMap(arc=>arc.next).filter(arc=>!path.includes(arc.id));
+      const uncertain=net.partial||outward.some(arc=>arc.to.issue);
+      if(!exits.length){
+        row.route=result(uncertain?'unknown':'broken','isolated',
+          tr('Ingen tilkobling til spor utenfor sporområdet','No connection to track outside the span'),path,outward[0].to.p);
+      }else if(!row.exchange&&(targets.size||missing)){
+        if(exits.some(arc=>access.has(arc)))row.route.detail=tr('Rute til vognutveksling','Route to interchange');
+        else row.route=result(uncertain||missing||exits.some(arc=>unknown.has(arc))?'unknown':'broken','interchange',
+          tr('Fant ingen rute til vognutveksling','No route found to an interchange'),path,exits[0].from.p);
+      }else row.route.detail=tr('Tilkoblet spor','Connecting track')+' · '+exits[0].id;
+    }
+  }
+  // Batch proposed locations in one network pass. Keep the real interchange
+  // targets from each map, even for spans that have not been created there yet.
+  function access(graph,areas,candidates,meta){
+    const rows=spans(areas);
+    for(const candidate of candidates)rows.set(candidate,{ends:candidate.ends});
+    checkSpans(graph,rows,{meta});
+    return new Map(candidates.map(candidate=>[candidate,rows.get(candidate).route]));
+  }
+  function review(beforeGraph,afterGraph,beforeAreas,afterAreas=beforeAreas,options){
+    const before=spans(beforeAreas),after=spans(afterAreas);
+    if(before.size)checkSpans(beforeGraph,before,options);
+    if(after.size)checkSpans(afterGraph,after,options);
+    const absent=result('absent','absent',''),rows=[];
+    for(const key of new Set([...before.keys(),...after.keys()])){
+      const a=before.get(key),b=after.get(key),{area,id,span}=a||b;
+      rows.push({area,id,span,...compareResults(a?.route||absent,b?.route||absent)});
+    }
+    return rows;
+  }
+  globalThis.Routes={trace,compare,review,describe,access};
+})();
+(() => {
+  'use strict';
+  const $=id=>document.getElementById(id),box=$('routeTools');
+  const sides=['before','after'];
+  let state,hooks,sources=[],pending='',chosen={},history=[],comparison=null;
+  box.innerHTML='<details id="routeCheck"><summary></summary>'+
+    '<div class="routeEnds"><button id="routeStart" type="button"></button>'+
+    '<input id="routeFrom" list="routeChoices" autocomplete="off" spellcheck="false">'+
+    '<button id="routeFinish" type="button"></button>'+
+    '<input id="routeTo" list="routeChoices" autocomplete="off" spellcheck="false"></div>'+
+    '<datalist id="routeChoices"></datalist><div id="routeHint" role="status"></div>'+
+    '<div class="routeActions"><button id="routeUndo" type="button"></button>'+
+    '<button id="routeClear" type="button"></button></div>'+
+    '<div id="routeResult" role="status" hidden><strong></strong>'+
+    '<label id="routeBefore"><input type="checkbox" checked><span></span></label>'+
+    '<label id="routeAfter"><input type="checkbox" checked><span></span></label>'+
+    '<button id="routeLocate" type="button"></button><small></small></div></details>';
+  const check=$('routeCheck'),hint=$('routeHint'),summary=$('routeResult');
+  const controls=[
+    {key:'start',button:$('routeStart'),input:$('routeFrom')},
+    {key:'finish',button:$('routeFinish'),input:$('routeTo')}
+  ];
+  const selection=()=>chosen.start&&chosen.finish?{...chosen}:null;
+  const picking=()=>!!pending&&check.open&&!box.hidden;
+  function prompt(){
+    return pending==='start'?L('Klikk på startsporet. Esc avbryter.','Click the start track. Esc cancels.'):
+      pending?L('Klikk på målsporet. Esc avbryter.','Click the destination track. Esc cancels.'):
+      L('Velg i kartet eller skriv en spor-ID og trykk Enter.','Pick on the map or enter a track ID and press Enter.');
+  }
+  function show(){
+    for(const {key,button,input} of controls){
+      button.setAttribute('aria-pressed',String(pending===key));
+      input.value=chosen[key]||'';
+      input.removeAttribute('aria-invalid');
+    }
+    $('routeUndo').disabled=!history.length;
+    $('routeClear').disabled=!pending&&!chosen.start&&!chosen.finish;
+    hint.textContent=prompt();
+    if(check.open){
+      $('plot').style.cursor=pending?'crosshair':'';
+      $('railHint').hidden=true;
+    }
+    summary.hidden=!comparison;
+    if(!comparison)return;
+    const labels={gained:L('Ny forbindelse','Connection gained'),lost:L('Mistet forbindelse','Connection lost'),
+      changed:L('Endret rute','Route changed'),unchanged:L('Uendret rute','Route unchanged'),
+      unknown:L('Kontroller ruten','Check the route')};
+    summary.querySelector('strong').textContent=labels[comparison.change];
+    for(const side of sides){
+      const value=comparison[side],el=$(side==='before'?'routeBefore':'routeAfter');
+      el.dataset.status=value.status;
+      el.querySelector('span').textContent=(side==='before'?L('Før','Before'):L('Etter','After'))+' · '+Routes.describe(value);
+      el.title=value.path.join(' → ');
+    }
+    const at=comparison.after.at||comparison.before.at;
+    $('routeLocate').hidden=!at;
+    $('routeLocate').onclick=()=>{hooks.map?.();Plot.locate(at);};
+    summary.querySelector('small').textContent=L('Ingen rygging. Sjekk sporveksler og kurver i spillet.',
+      'No reversals. Verify switches and curves in the game.');
+  }
+  function update(s,services){
+    const next=[s,s.host,s.peer,s.fileMap,s.layer,s.base];
+    if(next.some((v,i)=>v!==sources[i])){
+      chosen={};pending='';history=[];comparison=null;check.open=false;
+      for(const field of summary.querySelectorAll('input'))field.checked=true;
+    }
+    state=s;hooks=services;sources=next;
+    box.hidden=s.mode!=='track'||!s.rail?.edges.size||!s.host||!s.peer;
+    if(box.hidden||s.rail.picking)pending='';
+    if(box.hidden)return;
+    check.querySelector('summary').textContent=L('Sjekk rute','Check route');
+    $('routeUndo').textContent=L('Angre valg','Undo pick');
+    $('routeClear').textContent=L('Fjern rute','Clear route');
+    $('routeLocate').textContent=L('Vis på kartet','Show on map');
+    for(const {key,button,input} of controls){
+      const first=key==='start';
+      button.textContent=first?L('A · Start','A · Start'):L('B · Mål','B · Finish');
+      button.title=first?L('Velg startspor i kartet','Pick start track on map'):L('Velg målspor i kartet','Pick destination track on map');
+      input.placeholder=L('Spor-ID','Track ID');
+      input.setAttribute('aria-label',first?L('Startspor-ID','Start track ID'):L('Målspor-ID','Destination track ID'));
+    }
+    comparison=selection()&&Routes.compare(s.rail.base,s.rail.graph,chosen.start,chosen.finish,
+      {partial:hooks.partial,meta:s.rail.meta});
+    show();
+  }
+  function cancel(){
+    if(!pending)return false;
+    pending='';$('plot').style.cursor='';show();return true;
+  }
+  function choose(key,id,onMap){
+    if(chosen[key]!==id){
+      history.push(chosen);chosen={...chosen,[key]:id};
+    }
+    pending=onMap&&key==='start'&&!chosen.finish?'finish':'';
+    hooks.changed();
+  }
+  for(const {key,button,input} of controls){
+    button.onclick=()=>{
+      if(pending===key){cancel();return;}
+      TrackMenu.cancel();hooks.map?.();pending=key;
+      show();$('plot').focus({preventScroll:true});
+    };
+    function suggest(){
+      const list=$('routeChoices'),query=input.value.toLowerCase();
+      list.replaceChildren();
+      for(const id of state.rail.edges.keys())if(id.toLowerCase().includes(query)){
+        list.append(new Option(id));if(list.childElementCount>=40)break;
+      }
+    }
+    function commit(){
+      const id=input.value.trim();
+      if(!state.rail.edges.has(id)){
+        if(chosen[key]||pending)choose(key,null,false);
+        input.value=id;
+        input.setAttribute('aria-invalid','true');
+        hint.textContent=L('Fant ikke spor-ID-en i kartet.','Track ID not found on this map.');
+        return false;
+      }
+      choose(key,id,false);
+      return true;
+    }
+    input.onfocus=input.oninput=suggest;
+    input.onchange=()=>{if(input.value!==chosen[key])commit();};
+    input.onkeydown=e=>{
+      if(e.key==='Escape'){pending='';show();e.stopPropagation();return;}
+      if(e.key!=='Enter')return;
+      e.preventDefault();
+      if(commit()&&key==='start')$('routeTo').focus();
+    };
+  }
+  $('routeUndo').onclick=()=>{pending='';chosen=history.pop()||{};hooks.changed();};
+  $('routeClear').onclick=()=>{pending='';chosen={};history=[];hooks.changed();};
+  for(const field of summary.querySelectorAll('input'))field.onchange=()=>Plot.draw();
+  check.ontoggle=()=>{if(!check.open)cancel();Plot.draw();};
+  document.addEventListener('pointerdown',e=>{
+    if(pending&&(e.button!==0||!box.contains(e.target)&&e.target!==$('plot')&&!$('mapTools').contains(e.target)))cancel();
+  },true);
+  $('plot').addEventListener('keydown',e=>{
+    if(picking()&&e.key.startsWith('Arrow')){e.preventDefault();e.stopPropagation();}
+  });
+  function pick(e,item,commit,tooltip){
+    if(!picking())return false;
+    const track=item?.type==='segment'?item:item?.links?.length===1?item.links[0]:null;
+    const help=track?prompt():L('Klikk på et spor litt unna vekselen.','Click a track away from the switch.');
+    if(!commit){
+      $('plot').style.cursor=track?'pointer':'crosshair';
+      tooltip(e.offsetX,e.offsetY,track?.id||help,track?help:prompt());
+    }else if(track)choose(pending,track.id,true);
+    else hooks.notice(help);
+    return true;
+  }
+  function draw({ctx,xy,line,dot,label,w,h},s){
+    if(s!==state||s.mode!=='track'||!check.open||box.hidden)return;
+    const blue='#025ba0',copper='#a24b22',red='#b52d25',paper='#fffdf6';
+    const screen=(graph,id)=>{
+      const edge=graph.segments[id];
+      return edge&&[xy(graph.nodes[edge.a].position),xy(graph.nodes[edge.b].position)];
+    };
+    const inside=([x,y])=>x>=0&&x<=w&&y>=0&&y<=h;
+    const issues=[];
+    ctx.save();
+    if(comparison)for(const side of sides){
+      const before=side==='before',el=$(before?'routeBefore':'routeAfter');
+      if(!el.querySelector('input').checked)continue;
+      const {path,status,at}=comparison[side],graph=before?s.rail.base:s.rail.graph;
+      for(const id of path){
+        const edge=screen(graph,id);
+        if(edge)line(...edge,before?copper:blue,before?7:3.5,before?[9,6]:[]);
+      }
+      if(at)issues.push({p:xy(at),status});
+    }
+    for(const {key} of controls){
+      const id=chosen[key],edge=id&&(screen(s.rail.graph,id)||screen(s.rail.base,id));
+      if(!edge)continue;
+      const [a,b]=edge,p=[(a[0]+b[0])/2,(a[1]+b[1])/2];
+      if(inside(p))label(p,key==='start'?'A':'B',paper,blue);
+    }
+    for(const {p:[x,y],status} of issues){
+      if(!inside([x,y]))continue;
+      const color=status==='broken'?red:'#93530d';
+      dot([x,y],10,color,paper,2.5);
+      for(const d of [-5,5])line([x-5,y-d],[x+5,y+d],color,3);
+      label([x,y>48?y-27:y+27],status==='broken'?L('Brudd','Break'):L('Sjekk','Check'),paper,color);
+    }
+    ctx.restore();
+  }
+  globalThis.RouteView={update,pick,picking,draw,cancel,selection};
+})();
+// Rehearse the validated writes on isolated data. No Relay source is evaluated.
+(()=>{
+  'use strict';
+  const tr=(no,en)=>globalThis.L?L(no,en):en;
+  const dict=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
+  const own=(obj,k)=>Object.hasOwn(obj||{},k)?obj[k]:undefined;
+  function same(a,b){
+    if(a===b)return true;
+    if(!a||!b||typeof a!=='object'||typeof b!=='object'||Array.isArray(a)!==Array.isArray(b))return false;
+    const keys=Object.keys(a);
+    return keys.length===Object.keys(b).length&&keys.every(k=>Object.hasOwn(b,k)&&same(a[k],b[k]));
+  }
+  function merge(dest,delta){
+    for(const [k,v] of Object.entries(delta)){
+      if(v===null)delete dest[k];
+      else if(dict(v)){
+        const item=own(dest,k);
+        const next=dict(item)?item:Object.create(null);
+        merge(next,v);
+        Object.defineProperty(dest,k,{value:next,writable:true,enumerable:true,configurable:true});
+      }else Object.defineProperty(dest,k,{value:structuredClone(v),writable:true,enumerable:true,configurable:true});
+    }
+    return dest;
+  }
+  function marker(m,p,graph,areas,objects){
+    if(!m)return false;
+    if(m.kind==='segments'){
+      const edge=own(graph?.segments,m.id);
+      return !!edge&&edge.a===m.a&&edge.b===m.b;
+    }
+    if(m.kind==='industries'){
+      const ind=own(own(areas,m.area)?.industries,m.id);
+      const expected=own(own(p?.map?.ops?.areas,m.area)?.industries,m.id)?.name;
+      return !!ind&&(!expected||ind.name===expected);
+    }
+    const obj=own(objects,m.id);
+    return !!obj&&obj.kind===(m.objectKind||'Prop')&&(!m.model||obj.identifier===m.model)&&
+      (!m.builtinId||obj.builtinId===m.builtinId);
+  }
+  function peerAbsent(s,m,uncertain){
+    // Remove the optional pack, retain every other known layer as a conservative control.
+    if(!m||uncertain||s.fileMap||s.demo)return 'unknown';
+    const packs=[s.host,s.base,...MapLayers.stack(s,'track').layers,...MapLayers.stack(s,'prop').layers].filter(Boolean);
+    if(packs.some(p=>m.kind==='objects'?own(p.map?.objects,m.id):m.kind==='industries'?
+      own(own(p.map?.ops?.areas,m.area)?.industries,m.id):
+      own(p.map?.graph?.segments,m.id)||globalThis.MapScripts?.supplies(p,m.id)))return 'collision';
+    if(s.host.info?.dependencies?.required?.some(rule=>typeof rule==='string'&&rule.split(/\s+/)[0]===s.peer.info.identifier))return 'unknown';
+    return 'skipped';
+  }
+  function partial(s,meta){
+    const stacks=['track','prop'].map(mode=>MapLayers.stack(s,mode));
+    const inputs=[s.host,s.peer,s.base,...stacks.flatMap(stack=>stack.layers)];
+    return !!(s.sourceProblem||meta?.incomplete||meta?.scriptReview?.uncertain||meta?.omitted?.length||meta?.missing?.length||
+      meta?.scriptReview?.rows?.some(r=>r.status==='legacy')||stacks.some(stack=>stack.issues.length)||
+      inputs.some(p=>p&&!p.demo&&(p.hasScript&&!p.script||p.script&&!globalThis.MapScripts?.analysis(p))));
+  }
+  function simulate(s,marks,draft,context){
+    const {before,after,ed,uncertain,failed}=context;
+    if(!draft?.delta)return {simulation:'unavailable',absent:'unknown'};
+    const absent=peerAbsent(s,marks[1],uncertain||failed);
+    const objects=Object.create(null);
+    for(const p of MapLayers.ordered(s.host,s.peer,MapLayers.stack(s,'prop').layers,s.base)){
+      for(const m of marks)if(m?.kind==='objects'&&Object.hasOwn(p.map?.objects||{},m.id))
+        merge(objects,{[m.id]:p.map.objects[m.id]});
+    }
+    if(s.fileMap?.objects)for(const m of marks)if(m?.kind==='objects')objects[m.id]=own(s.fileMap.objects,m.id);
+    if(failed||![s.host,s.peer].every((p,i)=>marker(marks[i],p,before,ed.original,objects)))
+      return {simulation:'blocked',absent};
+    const delta=draft.delta;
+    // A separately opened map can disagree with the original placements.
+    // Require exact placement evidence rather than relaxing the generated guards.
+    if(s.fileMap&&!s.demo)for(const item of s.items){
+      if(Object.hasOwn(delta.objects,item.id)&&!same(item.p,own(s.fileMap.objects,item.id)))
+        return {simulation:'blocked',absent,failedId:item.id};
+    }
+    const graph=merge(structuredClone(before),delta.graph);
+    const areas=structuredClone(ed.original);
+    let matches=same(graph,after);
+    for(const {area,id,before:expected,after:replacement} of delta.industries){
+      const sites=own(areas,area)?.industries;
+      if(!sites||!same(own(sites,id)??null,expected))return {simulation:'blocked',absent};
+      if(replacement===null)delete sites[id];
+      else sites[id]=structuredClone(replacement);
+    }
+    matches&&=same(areas,ed.areas);
+    const ids=new Set(Object.keys(delta.objects));
+    const items=s.items.map(item=>{
+      const fresh=structuredClone(item.p);
+      if(ids.delete(item.id))merge(fresh,delta.objects[item.id]);
+      matches&&=same(fresh,item.after);
+      return {...item,after:fresh,position:fresh.position,rotation:fresh.rotation};
+    });
+    if(!matches||ids.size)return {simulation:'mismatch',absent};
+    const rail={...s.rail,before:{graph:before},graph,after:{graph},meta:context.meta};
+    const state={...s,rail,items,industry:{...ed,areas}};
+    return {simulation:'matched',absent,state};
+  }
+  function run(s,marks,draft,route,problem){
+    const meta=MapSources.trackMeta(s),before=s.rail?.before?.graph||meta.before?.graph||{nodes:{},segments:{}};
+    const after=s.rail?.graph||before;
+    const original=ConflictScan.baseline(s,marks);
+    const failed=!!meta.incomplete||!!s.sourceProblem||[...original.keys()].some(k=>/^source:(graph|track|scenery|data|industry)$/.test(k));
+    let ed;
+    try{ed=s.industry||new IndustryEdit(s);}catch{ed={original:{},areas:{},changes:[]};}
+    const uncertain=partial(s,meta);
+    const {simulation,absent,state,failedId}=simulate(s,marks,draft,{before,after,ed,meta,uncertain,failed});
+    const rejected=simulation==='blocked'||simulation==='mismatch';
+    const now=rejected?original:ConflictScan.current(state||s,marks);
+    const findings=globalThis.Assistance?Assistance.decorate(s,[...now.values()]):[...now.values()];
+    const complete=!failed&&![...now.keys()].some(k=>/^source:(graph|track|scenery|data|industry)$/.test(k));
+    const resolved=complete?[...original.values()].filter(r=>!now.has(r.key)):[];
+    const added=findings.filter(r=>!original.has(r.key));
+    const remaining=findings.filter(r=>original.has(r.key));
+    const index=MapSources.create(s,findings);
+    const options={partial:uncertain||!complete||!!s.demo,meta};
+    const target=rejected?before:after;
+    const spans=globalThis.Routes?.review(before,target,ed.original,rejected?ed.original:ed.areas,options)||[];
+    const path=route?.start&&route.finish&&globalThis.Routes?.compare(before,target,route.start,route.finish,options);
+    const review=!complete||uncertain||simulation!=='matched'||absent!=='skipped'||
+      findings.some(r=>['warning','error'].includes(r.level))||!!draft?.warnings?.length||
+      spans.some(r=>r.after.status!=='connected')||!!path&&path.after.status!=='connected';
+    const report={index,simulation,failedId,absent,resolved,added,remaining,review,spans,path,complete,uncertain};
+    report.sections=sections(report,s,draft,marks,problem);
+    report.text=['BMR Relay Patch Builder 0.1.13 · '+tr('Testrapport','Test report'),
+      ...report.sections.flatMap(section=>['',section.title,...section.lines]),''].join('\n');
+    return report;
+  }
+  const simulationLabels=()=>({
+    matched:tr('Utkastet ga samme resultat som endringene i kartet.','The replay matched the edited map.'),
+    mismatch:tr('Utkastet ga et annet resultat. Sjekk feltene før bruk.','The replay differed from the edited map. Review the changes before use.'),
+    blocked:tr('Kartet eller kjennetegnene kunne ikke bekreftes.','Could not verify the map or its markers.'),
+    unavailable:tr('Ingen gyldig eksport ennå. Viser kartkontrollen.','No valid draft yet. Showing the map checks.')
+  });
+  function sections(r,s,draft,marks,problem){
+    const {index}=r,all=[];
+    const group=(title,lines,targets)=>all.push({title,lines:lines.filter(Boolean),targets});
+    const absent={
+      skipped:tr('Kjennetegnet mangler. Patchen skal hoppes over.','Marker absent. The patch should be skipped.'),
+      collision:tr('Et annet lag kan levere kjennetegnet. Velg et nytt.','Another layer can supply this marker. Choose another.'),
+      unknown:tr('Kan ikke bekrefte utfallet fra disse kartdataene.','Cannot confirm the outcome from these map sources.')
+    };
+    group(tr('Lokal kartkontroll','Local map checks'),[
+      simulationLabels()[r.simulation],r.failedId&&tr('Avvik i komplett kart','Placement differs on the full map')+' · '+r.failedId,
+      ['blocked','mismatch'].includes(r.simulation)?tr('Funn og ruter viser kartet før patchen.','Findings and routes show the map before the patch.'):null,
+      problem,r.uncertain||!r.complete?tr('Ufullstendig kartgrunnlag. Kontroller traséen i spillet.','Incomplete map evidence. Verify the route in game.'):null,
+      tr('Uten nabomod','Without the other mod')+' · '+absent[r.absent],
+      tr('Bare støttede kartendringer testes. Ingen skript kjøres. Sjekk vekselretning, klaring og drift i Railroader.',
+         'Checks supported map changes only. No scripts run. Verify turnout direction, clearance and operations in Railroader.')]);
+    const unverified=new Set([s.host,s.peer,s.base,...['prop','track'].flatMap(mode=>MapLayers.stack(s,mode).layers)]
+      .filter(p=>p?.hasScript&&!p.script).map(p=>p.info?.identifier||p.mapId||index.unknown.name));
+    const list=index.catalog.filter(p=>!['edit','unknown'].includes(p.role)).map(p=>MapSources.name(p)+' · '+p.id);
+    group(tr('Kartkilder','Map sources'),[...list,
+      ...[...unverified].map(id=>id+' · '+tr('Skriptet er ikke lest. Kontroller kartlaget i spillet.','Script not read. Verify this layer in game.')),...marks.filter(Boolean).map(m=>
+        tr('Kjennetegn','Marker')+' · '+m.id+' · '+index.describe(index.get(m.kind,m.id,m.area))),
+      ...(index.meta.scriptReview?.rows||[]).map(row=>row.pack+' · '+row.message)]);
+    const changed=[],add=d=>changed.push([d.area,d.id,d.part,index.describe(d)].filter(Boolean).join(' · '));
+    for(const id of s.diff?.nodeIds||[])add(index.get('nodes',id));
+    for(const id of s.diff?.affectedSegmentIds||[])add(index.get('segments',id));
+    for(const item of s.items)if(!same(item.p,item.after))add(index.get('objects',item.id));
+    for(const {id,area,before,after} of s.industry?.changes||[]){
+      add(index.get('industries',id,area));
+      for(const kind of ['components','trackSpans'])for(const part of new Set([...Object.keys(before?.[kind]||{}),...Object.keys(after?.[kind]||{})])){
+        if(!same(before?.[kind]?.[part],after?.[kind]?.[part]))add(index.get(kind,id,area,part));
+      }
+    }
+    group(tr('Endringer og kilder','Changes and sources')+' · '+changed.length,changed);
+    function summary(title,rows){
+      const levels={warning:tr('Advarsel','Warning'),error:tr('Feil','Error'),info:tr('Info','Info'),
+        intentional:tr('Tilsiktet','Intentional'),resolved:tr('Løst','Resolved')};
+      group(title+' · '+rows.length,rows.map(row=>[levels[row.level]||row.level,row.title,row.detail,index.finding(row)].filter(Boolean).join(' · ')),rows);
+    }
+    summary(tr('Nye funn','New findings'),r.added);
+    summary(tr('Gjenværende funn','Remaining findings'),r.remaining);
+    summary(tr('Ikke lenger funnet','No longer detected'),r.resolved);
+    const compare=v=>Routes.describe(v.before)+' → '+Routes.describe(v.after);
+    if(r.path){
+      const route=r.path;
+      const source=id=>id+' · '+index.describe(index.get('segments',id));
+      group(tr('Valgt rute','Selected route'),[route.start+' → '+route.finish,compare(route),
+        ...['before','after'].map((k,i)=>(i?tr('Etter','After'):tr('Før','Before'))+' · '+(route[k].path.join(' → ')||'—')),
+        ...[...new Set([route.start,route.finish,...route.before.path,...route.after.path])].map(source)]);
+    }
+    const connected=r.spans.filter(row=>row.after.status==='connected').length;
+    const total=r.spans.filter(row=>row.after.status!=='absent').length;
+    const title=tr('Sporområder med forbindelse','Connected industry spans')+' · '+connected+' / '+total;
+    const sites=new Map();
+    for(const row of r.spans){
+      const key=JSON.stringify([row.area,row.id]);
+      if(!sites.has(key))sites.set(key,{...row,total:0,ok:0,was:0,original:0});
+      const site=sites.get(key);
+      if(row.after.status!=='absent')site.total++;
+      if(row.before.status!=='absent')site.original++;
+      if(row.after.status==='connected')site.ok++;
+      if(row.before.status==='connected')site.was++;
+    }
+    const target=row=>{
+      const site=own(own(s.industry?.areas,row.area)?.industries,row.id);
+      return {mode:'industry',area:row.area,id:row.id,at:row.after.at||row.before.at||site?.position};
+    };
+    const industries=[...sites.values()];
+    if(industries.length)group(tr('Tilgang per industri','Access by industry'),industries.map(row=>[row.area,row.id,
+      row.was+' / '+row.original+' → '+row.ok+' / '+row.total,index.describe(index.get('industries',row.id,row.area))].join(' · ')),industries.map(target));
+    const rows=[...r.spans].sort((a,b)=>Number(b.change==='lost')-Number(a.change==='lost')||
+      Number(a.after.status==='connected')-Number(b.after.status==='connected'));
+    group(title,rows.map(row=>[row.area,row.id,row.span,compare(row),index.describe(index.get('trackSpans',row.id,row.area,row.span))].join(' · ')),rows.map(target));
+    if(draft?.warnings?.length)group(tr('Eksportmerknader','Export notes'),draft.warnings);
+    return all;
+  }
+  globalThis.PatchTest={run,partial};
+})();
+(()=>{
+  'use strict';
+  const $=id=>document.getElementById(id);
+  const make=(tag,text,cls)=>{
+    const el=document.createElement(tag);
+    if(text!=null)el.textContent=text;
+    if(cls)el.className=cls;
+    return el;
+  };
+  let input;
+  function report(){
+    const {s,marks,draft,problem}=input;
+    return PatchTest.run(s,marks,draft,RouteView.selection(),problem);
+  }
+  function show(){
+    const {modal,saveFile,showNotice,projectReady,locate}=input.hooks;
+    if(!projectReady())return;
+    try{
+      const data=report(),body=make('div');
+      body.id='testResults';
+      const cover=make('section',null,data.review?'needsReview':'checked');
+      cover.id='testSummary';
+      cover.append(make('strong',data.review?L('Kontroller funnene','Review findings'):L('Kartkontrollen er fullført','Map checks complete')));
+      for(const text of data.sections[0].lines)cover.append(make('p',text));
+      const actions=make('div',null,'line resultActions');
+      const save=make('button',L('Last ned rapport','Download report'));
+      save.type='button';save.id='saveReport';
+      save.onclick=()=>saveFile('Test-report.txt',data.text,'text/plain;charset=utf-8');
+      actions.append(make('small',L('Rapporten lagres lokalt.','The report stays on your device.')),save);
+      const comparisons=make('div',null,'resultCounts');
+      const nav=[];
+      for(const section of data.sections.slice(1)){
+        const box=make('details');
+        const title=make('summary',section.title);
+        box.append(title);
+        if(!section.lines.length)box.append(make('p',L('Ingen','None')));
+        let offset=0;
+        const more=make('button',L('Vis flere','Show more'));
+        more.type='button';
+        function append(){
+          more.remove();
+          for(const [i,text] of section.lines.slice(offset,offset+40).entries()){
+            const row=section.targets?.[offset+i];
+            if(row&&(row.at?.length===3||row.markerIndex!=null||row.sources)){
+              const locateButton=make('button',text,'resultLocation');
+              locateButton.type='button';locateButton.dataset.locate=row.key||row.id||'';
+              locateButton.append(make('small',row.markerIndex!=null||row.sources?L('Vis kilder','Show sources'):L('Vis i kart','Show on map')));
+              locateButton.onclick=()=>{$('dlg').close();locate(row);};
+              box.append(locateButton);
+            }else box.append(make('p',text));
+          }
+          offset+=40;
+          if(offset<section.lines.length)box.append(more);
+        }
+        more.onclick=append;
+        if(section.lines.length<=40)append();
+        box.ontoggle=()=>{if(box.open&&!offset)append();};
+        nav.push(box);
+      }
+      for(const [i,count] of [data.added.length,data.remaining.length,data.resolved.length].entries()){
+        const stat=make('button');
+        stat.type='button';
+        stat.append(make('strong',count),make('span',[L('Nye','New'),L('Gjenstår','Remaining'),L('Borte','Cleared')][i]));
+        stat.onclick=()=>{const dest=nav[i+2];dest.open=true;dest.scrollIntoView({block:'nearest'});};
+        comparisons.append(stat);
+      }
+      body.append(cover,comparisons,actions,...nav);
+      modal(L('Test patch','Test patch'),body);
+      Diagnostics.info('patch.test',{new:data.added.length,remaining:data.remaining.length,resolved:data.resolved.length,
+        simulation:data.simulation,absent:data.absent,spans:data.spans.length});
+    }catch(error){Diagnostics.failure('patch.test.failed',error);showNotice(error.message);}
+  }
+  function update(s,marks,draft,problem,hooks){
+    input={s,marks,draft,problem,hooks};
+    const b=$('testPatch');
+    b.textContent=L('Test patch','Test patch');
+    b.title=L('Sammenlign kart, ruter og konflikter lokalt','Compare maps, routes and conflicts locally');
+    b.onclick=show;
+  }
+  globalThis.TestView={report,update};
+})();
+// Compare private project snapshots. The live editors are never replay targets.
+(() => {
+  'use strict';
+  const tr=(no,en)=>globalThis.L?L(no,en):en;
+  const roles=['host','peer'];
+  const keys=o=>Object.keys(o||{});
+  const union=(...lists)=>[...new Set(lists.flat())];
+  const own=(o,id)=>Object.hasOwn(o||{},id)?o[id]:undefined;
+  const same=Scenery.same;
+  const dependencies=s=>[s.auto,s.layerStack,s.contextStack].flatMap(stack=>
+    (stack?.layers||[]).filter(p=>p!==s.layer&&p!==s.context));
+  const matching=(p,entries)=>entries.filter(e=>e.packId===p.info.identifier&&(!MapLayers.mapId(p)||MapLayers.mapId(p)===e.id));
+  function updates(s,snapshot){
+    if(!snapshot)return [];
+    const rows=new Map();
+    for(const p of [s.host,s.peer,...dependencies(s)]){
+      const {identifier:id,version:from}=p.info;
+      if(!from)continue;
+      const entries=snapshot[p===s.host?'host':'peer'].entries;
+      for(const entry of matching(p,entries)){
+        if(MapLayers.accepts(entry.version,'> '+(rows.get(id)?.to||from)))rows.set(id,{id,from,to:entry.version});
+      }
+    }
+    return [...rows.values()];
+  }
+
+  function sourceChanges(old,next){
+    const p=next||old;
+    const row={id:p.info.identifier,map:MapLayers.mapId(p),from:old?.info.version,to:next?.info.version,
+      added:[],removed:[],changed:[]};
+    function table(a,b,prefix=''){
+      for(const id of union(keys(a),keys(b))){
+        if(same(own(a,id),own(b,id)))continue;
+        const group=!Object.hasOwn(a||{},id)?'added':!Object.hasOwn(b||{},id)?'removed':'changed';
+        row[group].push(prefix+id);
+      }
+    }
+    const a=old?.map,b=next?.map;
+    for(const group of ['nodes','segments'])table(a?.graph?.[group],b?.graph?.[group]);
+    table(a?.objects,b?.objects);
+    const left=a?.ops?.areas,right=b?.ops?.areas;
+    for(const area of union(keys(left),keys(right)))table(own(left,area)?.industries,own(right,area)?.industries,area+' / ');
+    row.script=(old?.script||'')!==(next?.script||'')||!!(old?.script||old?.hasScript)!==!!(next?.script||next?.hasScript);
+    row.different=!!(row.script||row.added.length||row.removed.length||row.changed.length||
+      !same(old?.info,next?.info)||!same(old?.defs,next?.defs)||!same(a,b));
+    return row;
+  }
+
+  // Re-run the normal resolver for every saved stack. An offline project can
+  // use a pinned layer only where the local catalogue has no provider at all.
+  async function refreshLayers(s,next,provider,result){
+    const local=provider?await provider.list():[],loaded=new Map(),retained=new Set();
+    async function resolve(saved,manual){
+      const entries=local.slice(),fallback=new Map();
+      for(const p of saved.layers){
+        const id=MapLayers.mapId(p);
+        if(p===manual||local.some(e=>e.id===id))continue;
+        const entry={id,key:'saved-'+entries.length,packId:p.info.identifier,version:p.info.version,source:p.source};
+        entries.push(entry);fallback.set(entry,p);
+      }
+      const sources={list:()=>entries,read:e=>{
+        if(fallback.has(e)){retained.add(e.id);return fallback.get(e);}
+        if(!loaded.has(e))loaded.set(e,provider.read(e));
+        return loaded.get(e);
+      }};
+      return MapLayers.resolve([next.peer,next.host],next.base||{build:''},sources,manual);
+    }
+    next.auto=await resolve(s.auto);
+    for(const name of ['layer','context'])if(s[name]){
+      next[name+'Stack']=await resolve(s[name+'Stack'],s[name]);
+      result.notes.push(tr('Beholdt manuelt kartlag','Kept the manual layer')+' · '+(MapLayers.mapId(s[name])||s[name].source));
+    }
+    for(const id of retained)result.notes.push(tr('Bruker lagret kartlag','Using the saved layer')+' · '+id);
+    const issues=['track','prop'].flatMap(mode=>MapLayers.stack(next,mode).issues.map(MapLayers.describe));
+    result.blocked.push(...new Set(issues));
+    const index=state=>new Map(dependencies(state).map(p=>[JSON.stringify([p.info.identifier,MapLayers.mapId(p)]),p]));
+    const a=index(s),b=index(next);
+    for(const key of union([...a.keys()],[...b.keys()]))result.sources.push(sourceChanges(a.get(key),b.get(key)));
+  }
+
+  const changed=()=>tr('Kilden eller tilkoblingen er endret.','The source or connection changed.');
+  function record(report,kind,id,reason){
+    const list=reason?report.review:report.kept;
+    if(!list.some(r=>r.kind===kind&&r.id===id))list.push({kind,id,reason});
+  }
+
+  // Check the whole approach to a moved point, including new connections and
+  // inherited segment settings. A skipped graph operation invalidates later uses
+  // of its IDs even when both projects started without those IDs.
+  function replayTrack(old,fresh,data,report){
+    const staged=structuredClone(data),skipped=new Set();
+    const a=old.base,b=fresh.base;
+    const connections=g=>{
+      const links=new Map();
+      for(const [id,seg] of Object.entries(g.segments))for(const end of [seg.a,seg.b]){
+        if(!links.has(end))links.set(end,[]);
+        links.get(end).push(id);
+      }
+      return links;
+    };
+    const left=connections(a),right=connections(b);
+    const inputs=(ed,id)=>(ed.meta.trace||[]).filter(r=>Object.hasOwn(r.graph?.nodes||{},id)||Object.hasOwn(r.graph?.segments||{},id))
+      .map(r=>[r.pack.info?.identifier,MapLayers.mapId(r.pack),r.script,r.load,own(r.graph.nodes,id),own(r.graph.segments,id)]);
+    function matches(id){
+      return !skipped.has(id)&&same(a.nodes[id],b.nodes[id])&&same(a.segments[id],b.segments[id])&&
+        same(inputs(old,id),inputs(fresh,id))&&
+        old.meta.sources?.[id]===fresh.meta.sources?.[id]&&old.meta.edgeLayers?.get(id)===fresh.meta.edgeLayers?.get(id)&&
+        old.meta.blocked?.[id]===fresh.meta.blocked?.[id]&&old.refs?.has(id)===fresh.refs?.has(id)&&
+        (!!a.nodes[id]||!!a.segments[id]||!fresh.meta.reservedIds?.has(id));
+    }
+    const touches=(start,end,inherited)=>{
+      const targets=union(keys(end.nodes),keys(end.segments));
+      const ids=new Set([...targets,...Object.values(inherited||{}).flatMap(v=>v.sources)]);
+      for(const key of keys(end.segments))for(const seg of [start.segments?.[key],end.segments[key]]){
+        if(seg){ids.add(seg.a);ids.add(seg.b);}
+      }
+      return {targets,ids};
+    };
+    function accept({targets,ids=new Set(targets)}){
+      const check=new Set(ids);
+      for(const id of ids){
+        for(const key of union(left.get(id)||[],right.get(id)||[])){
+          check.add(key);
+          const edge=a.segments[key]||b.segments[key];
+          check.add(edge.a);check.add(edge.b);
+        }
+      }
+      const mismatch=[...check].find(id=>!matches(id));
+      for(const id of targets){
+        if(mismatch)skipped.add(id);
+        record(report,'track',id,mismatch?changed()+' · '+mismatch:'');
+      }
+      return !mismatch;
+    }
+    const base=staged.checkpoint;
+    if(!accept(touches(a,base.graph,base.inherited))){
+      base.graph={nodes:{},segments:{}};base.inherited={};
+    }
+    base.moves=base.moves.filter(m=>accept({targets:[m.id]}));
+    base.joined=base.joined.filter(matches);
+    const operations=[...old.past,...old.future.slice().reverse()];
+    staged.cursor=0;
+    staged.history=staged.history.filter((op,i)=>{
+      const edit=operations[i];
+      const target=Array.isArray(op.end)?{targets:edit.item.ids}:touches(edit.start,op.end,op.inherited);
+      if(!accept(target))return false;
+      if(i<data.cursor)staged.cursor++;
+      return true;
+    });
+    staged.branches=staged.branches.filter(([point,edge])=>matches(point)&&matches(edge));
+    // A selection can disappear even when there were no edits to the selected ID.
+    const choices=new Set(fresh.all.map(v=>v.key));
+    for(const delta of [base.graph,...staged.history.slice(0,staged.cursor).map(op=>op.end)]){
+      for(const group of ['nodes','segments'])for(const [id,value] of Object.entries(delta[group]||{})){
+        const key=group[0]+':'+id;
+        if(value)choices.add(key);else choices.delete(key);
+      }
+    }
+    if(!choices.has(staged.selected))staged.selected=choices.values().next().value??null;
+    TrackProject.restore(fresh,staged);
+    return staged;
+  }
+
+  function keepMarkers(s,next,markers,hooks,result){
+    const lists=hooks.markerLists(next);
+    return markers.map((m,i)=>{
+      if(!m)return null;
+      const source=({map})=>m.kind==='objects'?own(map.objects,m.id):m.kind==='segments'?
+        own(map.graph?.segments,m.id):own(own(map.ops?.areas,m.area)?.industries,m.id);
+      if(lists[i].some(v=>m.id===v.id&&m.kind===v.kind&&m.area===v.area)&&
+          same(source(s[roles[i]]),source(next[roles[i]])))return m;
+      record(result,'marker',m.id,tr('Velg et nytt kjennetegn.','Choose a new marker.'));
+      return null;
+    });
+  }
+
+  // Both history stacks are scoped to their original record. Dropping an ID
+  // from only the active edits would resurrect a stale value on undo or redo.
+  function filterEdits(data,field,keep){
+    const groups=stack=>stack.map(group=>group.filter(keep)).filter(group=>group.length);
+    return {...data,[field]:data[field].filter(keep),past:groups(data.past),future:groups(data.future)};
+  }
+  function replayScenery(s,next,data,result){
+    const available=new Set();
+    const background=[next.base,...next.auto.layers,...MapLayers.stack(next,'prop').layers].filter(Boolean);
+    for(const role of roles){
+      const other=next[role==='host'?'peer':'host'];
+      for(const {id,p} of RelayDraft.scenery(next[role],other,background)){
+        if(Scenery.valid(p)&&same(own(s[role].map.objects,id),p))available.add(id);
+      }
+    }
+    const staged=filterEdits(data,'edits',({id})=>{
+      record(result,'scenery',id,available.has(id)?'':changed());
+      return available.has(id);
+    });
+    staged.selection=data.selection.filter(id=>available.has(id));
+    if(!available.has(data.current)){staged.current=staged.selection[0]??null;staged.handle=null;}
+    return staged;
+  }
+  function replayIndustry(s,next,old,fresh,data,result){
+    const a=new IndustryEdit(s),b=new IndustryEdit(next);
+    const inputs=state=>{
+      const packs=MapLayers.ordered(state.host,state.peer,MapLayers.stack(state,'track').layers,state.base);
+      return (area,id)=>packs.flatMap(p=>{
+        const value=own(own(p.map.ops?.areas,area)?.industries,id);
+        return value===undefined?[]:[[p.info?.identifier,MapLayers.mapId(p),value]];
+      });
+    };
+    const priorInputs=inputs(s),newInputs=inputs(next);
+    // Compare the approaches too. A new branch or missing exit leaves the
+    // span's own two endpoints intact but can make its loading track unusable.
+    const route=({graph,meta})=>{
+      const network=IndustryMap.tracks(graph),adjacent=new Map();
+      for(const [id,seg] of Object.entries(graph.segments))for(const end of [seg.a,seg.b]){
+        if(!adjacent.has(end))adjacent.set(end,[]);
+        adjacent.get(end).push(id);
+      }
+      const joint=id=>[graph.nodes[id],meta.routeLocks?.has(id),adjacent.get(id)?.sort().map(k=>[k,graph.segments[k]])];
+      return ends=>network.route(...ends.map(network.read))?.map(({edge})=>
+        [edge.id,joint(edge.from),joint(edge.to)]);
+    };
+    const left=route(old),right=route(fresh);
+    const locations=v=>Object.values(v?.trackSpans||{});
+    function sameRoute(ends){
+      if(!Array.isArray(ends)||ends.length!==2)return false;
+      const prior=left(ends);
+      return !!prior&&same(prior,right(ends));
+    }
+    const rows=[...data.changes,...data.past.flat(),...data.future.flat()];
+    const key=r=>JSON.stringify([r.area,r.id]),skip=new Map();
+    const checks=new Map();
+    for(const row of rows){
+      for(const ends of [...locations(row.before),...locations(row.after)]){
+        checks.set(JSON.stringify([row.area,row.id,ends]),{site:key(row),ends});
+      }
+    }
+    if(checks.size){
+      const candidates=[...checks.values()];
+      const before=Routes.access(old.graph,a.original,candidates,old.meta);
+      const after=Routes.access(fresh.graph,b.original,candidates,fresh.meta);
+      for(const candidate of candidates){
+        const prior=before.get(candidate),next=after.get(candidate);
+        if(prior.status!==next.status||prior.reason!==next.reason)
+          skip.set(candidate.site,tr('Tilgangen til sporområdet er endret.','Access to the track span changed.'));
+      }
+    }
+    for(const row of rows){
+      const {area,id,before,after}=row;
+      const group=own(b.original,area)?.industries,source=own(own(a.original,area)?.industries,id);
+      if(!group||!same(source,own(group,id))||!same(priorInputs(area,id),newInputs(area,id))||
+          !source&&Object.values(b.original).some(v=>own(v.industries,id)))skip.set(key(row),changed());
+      else if([...locations(before),...locations(after)].some(ends=>!sameRoute(ends)))
+        skip.set(key(row),tr('Kontroller traséen gjennom sporområdet.','Check the route through the track span.'));
+      else if(source){
+        // Undo checks the exact serialized baseline, including JSON key order.
+        for(const side of ['before','after'])if(same(row[side],source))row[side]=group[id];
+      }
+    }
+    const staged=filterEdits(data,'changes',r=>{
+      record(result,'industry',r.area+' / '+r.id,skip.get(key(r)));
+      return !skip.has(key(r));
+    });
+    const selected=staged.selection.filter(r=>{
+      const change=staged.changes.find(c=>key(c)===key(r));
+      return change?change.after:own(own(b.original,r.area)?.industries,r.id);
+    });
+    staged.selection=selected;
+    if(!selected.some(r=>key(r)===key(staged.selected)))staged.selected=selected[0]||{};
+    b.restore(staged);
+    next.industry=b;
+    return b.capture();
+  }
+
+  async function compare(snapshot,picks,hooks,provider=null){
+    const {state:s,workspace:w}=await ProjectFile.decode(snapshot);
+    const next={...s},work={...w};
+    const result={review:[],kept:[],blocked:[],notes:[],sources:[],copy:null};
+    // Installed maps store only their map definition. Recover asset IDs for
+    // pinned sources before indexing the newly read packs and local catalogue.
+    for(const p of [s.base,s.layer,s.context,...dependencies(s),...roles.filter(k=>!picks[k]).map(k=>s[k])]){
+      if(!p?.info||!s.assetSources)continue;
+      const rows=s.assetSources.filter(row=>row.id===p.info.identifier&&row.version===p.info.version);
+      if(rows.length)p.assetIds=union(AssetSources.identifiers(Object.values(p.defs?.objects||{})),...rows.map(r=>r.identifiers));
+    }
+    delete next.assetSources;
+    if(s.demo){
+      result.blocked.push(tr('Eksempler kan ikke oppdateres.','Examples cannot be updated.'));
+      return result;
+    }
+    for(const role of roles){
+      const old=s[role],p=next[role]={...(picks[role]||old)};
+      const id=old.info.identifier,map=MapLayers.mapId(old);
+      if(id!==p.info?.identifier||map&&map!==MapLayers.mapId(p)){
+        result.blocked.push(tr('Velg samme mod og kart','Choose the same mod and map')+' · '+[id,map].filter(Boolean).join(' · '));
+        return result;
+      }
+      await MapScripts.prepare(p);
+      result.sources.push(sourceChanges(old,p));
+      if(MapScripts.policy(old)!==MapScripts.policy(p))
+        result.notes.push(id+' · '+tr('Kontroller ny tolkning av Data.rl.','Review the new interpretation of Data.rl.'));
+    }
+    await refreshLayers(s,next,provider,result);
+    if(s.fileMap)result.blocked.push(tr('Kan ikke bekrefte et separat komplett kart mot nye modversjoner. Bruk automatisk kartgrunnlag for å oppdatere.',
+      'A separate complete map cannot be verified against new mod versions. Use automatic map layers to update.'));
+    if(result.blocked.length)return result;
+    let old,fresh;
+    if(w.track||w.industry||s.proposal||roles.some(role=>next[role].script||s[role].script)){
+      old=hooks.loadGraph(s,s);
+      if(s.proposal&&!same(old.before,hooks.loadGraph({...next,proposal:null},next).before)){
+        result.blocked.push(tr('Sporene er endret. Kontroller det importerte etterkartet mot det nye grunnlaget.',
+          'Tracks changed. Check the imported revision against the new map.'));
+        return result;
+      }
+      fresh=hooks.loadGraph(next,next);
+      for(const row of fresh.meta.scriptReview?.rows||[]){
+        if(['unknown','route','integrated','inactive'].includes(row.status)){
+          (row.status==='unknown'?result.blocked:result.notes).push(row.pack+' · '+row.message);
+        }
+      }
+      if(result.blocked.length)return result;
+    }
+    work.markers=keepMarkers(s,next,w.markers,hooks,result);
+    work.scenery=replayScenery(s,next,w.scenery,result);
+    if(w.track)work.track=replayTrack(TrackProject.restore(old,w.track),fresh,w.track,result);
+    if(w.industry)work.industry=replayIndustry(s,next,old,fresh,w.industry,result);
+    // Keep external evidence when a standalone project is updated offline.
+    // A replacement map may no longer supply an old asset, so never restore it here.
+    const selected=new Set([s,next].flatMap(v=>[v.base,v.host,v.peer,v.layer,v.context,...dependencies(v)])
+      .map(p=>p?.info?.identifier));
+    const saved=(s.assetSources||[]).filter(p=>!selected.has(p.id)&&
+      !(p.base?globalThis.Basegame?.assets:globalThis.InstalledMods?.snapshot?.assets)?.length);
+    if(saved.length){
+      next.assetSources=[...AssetSources.capture(next),...saved];
+      result.notes.push(tr('Bruker lagrede modellkilder uten ny kontroll','Using saved asset sources without rechecking')+
+        ' · '+saved.map(p=>p.id).join(', '));
+    }
+    result.copy=await ProjectFile.decode(ProjectFile.encode(next,work));
+    return result;
+  }
+  const element=(tag,text,id)=>{
+    const el=document.createElement(tag);
+    if(text!=null)el.textContent=text;
+    if(id)el.id=id;
+    return el;
+  };
+  const label=role=>role==='host'?L('Din mod','Your mod'):L('Nabomod','Other mod');
+  const skipped=new WeakMap();
+  const scans=new WeakMap();
+  function reviewList(rows){
+    const box=element('details');
+    box.open=true;
+    box.className='updateAttention';
+    box.append(element('summary',L('Utelatt fra kopien. Kontroller manuelt','Left out of the copy. Review manually')+' · '+rows.length));
+    const kinds={track:L('Spor','Track'),industry:L('Industri','Industry'),scenery:L('Plassering','Placement'),marker:L('Kjennetegn','Marker')};
+    for(const row of rows)box.append(element('p',kinds[row.kind]+' · '+row.id+' — '+row.reason));
+    return box;
+  }
+  function summary(box,result){
+    const groups={added:L('Nye','Added'),removed:L('Fjernet','Removed'),changed:L('Endret','Changed')};
+    for(const source of result.sources){
+      const versions=[source.from||'–',source.to||'–'].join(' → ');
+      const details=element('details');
+      details.append(element('summary',source.id+' · '+versions));
+      if(source.map&&source.map!==source.id)details.append(element('p',source.map));
+      if(source.script)details.append(element('p',L('Data.rl er endret.','Data.rl changed.')));
+      for(const [key,title] of Object.entries(groups)){
+        if(source[key].length)details.append(element('p',title+' · '+source[key].join(', ')));
+      }
+      const counts=keys(groups).map(k=>groups[k]+' '+source[k].length).join(' · ');
+      details.firstChild.append(element('small',source.different?counts:L('Uendret','Unchanged')));
+      box.append(details);
+    }
+    for(const note of result.notes)box.append(element('p',note));
+    for(const note of result.blocked){
+      const line=element('p',note);line.className='updateAttention';box.append(line);
+    }
+    if(result.blocked.length)return;
+    if(result.kept.length)box.append(element('p',L('Beholdte ID-er','Retained IDs')+' · '+result.kept.map(r=>r.id).join(', ')));
+    if(result.review.length)box.append(reviewList(result.review));
+  }
+  function chooseSource(s,role,invalidate){
+    const name='update-'+role,box=element('div'),select=element('select',null,name),p=s[role];
+    const title=element('label',label(role));
+    title.htmlFor=name;
+    const files=element('div');
+    let manual;
+    for(const folder of [false,true]){
+      const input=element('input',null,name+(folder?'-folder':'-files'));
+      input.hidden=true;input.type='file';input.multiple=true;
+      if(folder)input.webkitdirectory=true;else input.accept='.zip,.json,.rl';
+      const button=element('button',folder?L('Mappe','Folder'):L('ZIP eller filer','ZIP or files'));
+      button.onclick=()=>input.click();
+      input.onchange=()=>{
+        if(!input.files.length)return;
+        manual=[...input.files];input.value='';
+        select.querySelector('[value="manual"]')?.remove();
+        const text=manual[0].webkitRelativePath?.split('/')[0]||manual[0].name;
+        select.append(new Option(text+' · '+manual.length+L(' valgt',' selected'),'manual'));
+        select.value='manual';invalidate();
+      };
+      files.append(button,input);
+    }
+    function reload(){
+      const entries=matching(p,InstalledMods.snapshot?.[role].entries||[]);
+      const selected=select.value==='manual'?select.selectedOptions[0]:null;
+      select.replaceChildren(new Option(L('Behold lagret kart','Keep saved map'),'saved'));
+      for(const e of entries)select.append(new Option([e.version,e.source,e.providerPath||e.file,e.id].join(' · '),e.key));
+      if(selected){select.append(selected);select.value='manual';}
+      else if(entries.length>1){
+        const prompt=new Option(L('Velg blant flere treff …','Choose between matches…'),'');
+        prompt.disabled=true;select.prepend(prompt);select.value='';
+      }else if(entries.length===1&&MapLayers.accepts(entries[0].version,'>= '+p.info.version))select.value=entries[0].key;
+    }
+    async function read(){
+      if(!select.value)throw Error(label(role)+' · '+L('Velg én kilde.','Choose one source.'));
+      if(select.value==='saved')return;
+      return select.value==='manual'?PackIO.read(manual):InstalledMods.select(select.value,role);
+    }
+    select.onchange=invalidate;
+    reload();
+    box.append(title,element('p',[p.info.identifier,p.info.version].filter(Boolean).join(' · ')),select,files);
+    return {box,reload,read};
+  }
+  function openComparison(s,hooks){
+    if(!hooks.projectReady())return;
+    const dialog=document.getElementById('dlg'),body=element('div',null,'updateDialog');
+    const controls=element('div'),choices=element('div',null,'updateChoices');
+    const refresh=element('button',null,'refreshProjectMods');
+    const check=element('button',L('Sammenlign','Compare'),'compareSources');
+    const status=element('p',null,'updateStatus'),box=element('div',null,'projectChanges');
+    const cancel=element('button',L('Avbryt','Cancel'),'cancelUpdate');
+    const footer=element('div',null,'updateActions');
+    status.setAttribute('role','status');
+    const invalidate=()=>{box.replaceChildren();status.textContent='';footer.replaceChildren(cancel);};
+    const sources=roles.map(role=>chooseSource(s,role,invalidate));
+    choices.append(...sources.map(v=>v.box));
+    const prior=hooks.projectName(),stem=prior.replace(/\.bmrproj$/i,'').slice(0,165);
+    const name=stem+(prior.toLowerCase()===stem.toLowerCase()+'-updated.bmrproj'?'-updated-2':'-updated')+'.bmrproj';
+    const active=()=>body.isConnected&&dialog.open;
+    async function run(action){
+      invalidate();controls.inert=true;
+      status.textContent=L('Leser lokale kartkilder …','Reading local map sources…');
+      try{await action();}
+      catch(error){
+        if(!active())return;
+        invalidate();
+        status.textContent=error.projectMessage||error.message||L('Kunne ikke sammenligne kartene.','Could not compare maps.');
+      }finally{controls.inert=false;}
+    }
+    function refreshLabel(){
+      refresh.textContent=InstalledMods.active?L('Les modlisten på nytt','Refresh mod list'):L('Velg Railroader-mappe','Choose Railroader folder');
+      refresh.hidden=!InstalledMods.active&&!BrowserFolders.available;
+    }
+    refreshLabel();
+    refresh.onclick=()=>run(async()=>{
+      if(Basegame.desktop)await InstalledMods.refresh();
+      else if(InstalledMods.active)await BrowserFolders.refresh();
+      else await BrowserFolders.choose('mods');
+      if(!active())return;
+      refreshLabel();sources.forEach(v=>v.reload());
+      scans.set(s.host,null);
+      update(s,hooks);
+      status.textContent=InstalledMods.active&&!InstalledMods.snapshot?.failed?L('Modlisten er oppdatert.','Mod list refreshed.'):
+        L('Kunne ikke lese modlisten. Velg modfiler manuelt.','Mod list unavailable. Choose mod files manually.');
+    });
+    check.onclick=()=>run(async()=>{
+      const picks={};
+      for(const [i,source] of sources.entries())picks[roles[i]]=await source.read();
+      if(!active())return;
+      const result=await compare(hooks.projectSnapshot(),picks,hooks,InstalledMods.active&&!InstalledMods.snapshot?.failed?InstalledMods:null);
+      if(!active())return;
+      summary(box,result);
+      if(!result.copy){
+        status.textContent=L('Løs problemene før du oppdaterer.','Resolve these issues before updating.');return;
+      }
+      if(!result.sources.some(row=>row.different)&&!result.notes.length&&!result.review.length){
+        status.textContent=L('Ingen endringer i kartkildene.','No changes to map sources.');return;
+      }
+      if(result.review.length)skipped.set(result.copy.state.host,result.review);
+      scans.set(result.copy.state.host,null);
+      const apply=hooks.stageProject(result.copy,name,true);
+      status.textContent=L('Kontroller endringene før du åpner kopien.','Review the changes before opening the copy.');
+      const confirm=element('button',L('Åpne oppdatert kopi','Open updated copy'),'openUpdatedProject');
+      confirm.className='confirm';
+      confirm.onclick=()=>{
+        dialog.close();
+        if(apply()===false)return;
+        Diagnostics.info('project.updated',{kept:result.kept.length,review:result.review.length});
+        hooks.showNotice(L('Kopien er åpnet. Bruk «Lagre prosjekt» for å lagre den.','Copy opened. Use Save project to keep it.'));
+      };
+      box.append(element('p',L('Kopien erstatter den åpne økten. Lagre den med et nytt navn.','The copy replaces this session. Save it under a new name.')+' '+name));
+      footer.append(confirm);
+    });
+    cancel.onclick=()=>dialog.close();
+    footer.append(cancel);
+    controls.append(choices,refresh,check);
+    body.append(element('p',L('Velg én kilde per mod. Vi leser kartlagene på nytt og beholder den opprinnelige prosjektfilen.',
+      'Choose one source per mod. The builder checks map layers again and leaves the original project file untouched.')),
+      controls,status,box,footer);
+    hooks.modal(L('Sammenlign modversjoner','Compare mod versions'),body);
+    dialog.addEventListener('close',()=>body.remove(),{once:true});
+  }
+  function update(s,hooks){
+    const box=document.getElementById('projectUpdate');
+    box.replaceChildren();
+    box.hidden=!!s.demo||!s.project||!s.host||!s.peer;
+    if(box.hidden)return;
+    const offer=element('div'),button=element('button',L('Sammenlign modversjoner','Compare mod versions'),'compareProject');
+    const list=()=>{
+      button.disabled=false;
+      const newer=updates(s,InstalledMods.snapshot);
+      if(!newer.length)return;
+      offer.replaceChildren(element('b',L('Nyere lokale versjoner','Newer local versions')),
+        ...newer.map(r=>element('div',r.id+' · '+r.from+' → '+r.to)));
+    };
+    // A folder may have changed between app startup and opening the project.
+    // Scan metadata once without reading either mod's script or changing maps.
+    if(InstalledMods.active&&!scans.has(s.host))scans.set(s.host,Basegame.desktop?InstalledMods.refresh():BrowserFolders.refresh());
+    const pending=scans.get(s.host);
+    if(pending){
+      button.disabled=true;
+      const done=()=>{scans.set(s.host,null);list();};
+      pending.then(done,done);
+    }else list();
+    button.onclick=()=>openComparison(s,hooks);
+    box.append(offer,button);
+    if(skipped.has(s.host))box.append(reviewList(skipped.get(s.host)));
+  }
+  globalThis.ProjectUpdate={updates,compare,update};
+})();
 (() => {
   'use strict';
   const $=id=>document.getElementById(id);
@@ -12129,7 +14093,7 @@ func bmrIndustryConflict(data) {
         'Could not save the project. Try again in a different folder.'));
     }finally{projectBusy(false);}
   };
-  function stageProject({state,workspace},name){
+  function stageProject({state,workspace},name,updated=false){
     const next={...makeState(),...state,project:true,projectName:name,intentional:new Map(workspace.intentional)};
     SceneryUI.prepare(next);
     SceneryProject.restore(next,workspace.scenery);
@@ -12160,16 +14124,17 @@ func bmrIndustryConflict(data) {
     return ()=>{
       const previous=s,wasEdited=edited,view=Plot.capture(),snap=$('snap').checked;
       try{
-        opening=true;s=next;edited=false;
+        opening=true;s=next;edited=updated;
         $('searchBox').value='';$('snap').checked=workspace.snap;
         render();Plot.restore(workspace.view);
       }catch(error){
         s=previous;edited=wasEdited;$('snap').checked=snap;
-        render();Plot.restore(view);openFailed(error);return;
+        render();Plot.restore(view);openFailed(error);return false;
       }finally{opening=false;}
       ProjectLog.start(s);
       Diagnostics.info('project.opened',{mode:s.mode});
       update();
+      if(updated)return true;
       showNotice(s.demo?L('Eksempelprosjektet er åpnet.','Example project opened.'):
         L('Prosjektet er åpnet med lagrede kartdata. Sjekk modversjonene før du bruker patchen.',
           'Opened the saved maps. Check mod versions before using the patch.'));
@@ -12236,6 +14201,13 @@ func bmrIndustryConflict(data) {
       L('Velg «Nytt sporområde» og klikk på to punkter på sammenhengende spor. Hvite håndtak justerer endene. Alle som bruker samme sporområde påvirkes. Kontroller endringer i en egen spillprofil.', 'Choose New track span and pick two points on connected track. Drag the white handles to adjust the ends. This affects every component that uses the span. Test changes in a separate game profile.'));
     topics.push(L('Åpne «Konflikter» over kartet. Velg et funn for å se stedet eller kontrollere innstillingene. Klikk på samme filter igjen for å vise alle. Grønt betyr at kontrollen ikke lenger finner problemet. Prøv endringen i spillet.',
       'Open Conflicts above the map. Select a finding to see its location or check the settings. Select the same filter again to show all findings. Green means the check no longer finds the issue. Test the change in the game.'));
+    topics.push(
+      L('Velg et element og åpne «Kilde» for å se opprinnelse og endringshistorikk. En mod kan plassere en modell fra en annen pakke. Velg «Kartkilder» for å vise farger og filtrere kartet. Høyreklikk på elementet for å kopiere opplysningene.',
+        'Select an item and expand Source to see its origin and change history. A mod can place a model supplied by another pack. Use Map sources to color or filter the map. Right-click an item to copy its source information.'),
+      L('Velg «Sjekk rute» under Spor. Velg start og mål i kartet eller skriv inn spor-ID-ene. «Test patch» sammenligner kartet før og etter, viser kilder og kontrollerer tilgangen til industrispor. Du kan laste ned rapporten selv om eksport er sperret.',
+        'Under Track, open Check route. Pick start and finish on the map or enter track IDs. Test patch compares the maps, lists sources and checks access to industry tracks. You can download the report even if export is unavailable.'),
+      L('Når du åpner et lagret prosjekt, kan du velge «Sammenlign modversjoner». Se over endringer som krever manuell kontroll før du åpner en oppdatert kopi. Lagre kopien under et nytt navn.',
+        'When you reopen a project, choose Compare mod versions. Review any edits that need manual work before opening an updated copy. Save the copy under a new name.'));
     const groups=[
       [L('Flytt spor og veksler','Move track and turnouts'),[1,3]],
       [L('Flytt et objekt','Move an object'),[6]],
@@ -12247,9 +14219,11 @@ func bmrIndustryConflict(data) {
       [L('Rediger en vei','Edit a road'),[10]],
       [L('Flytt og form masker','Move and resize masks'),[11]],
       [L('Flytt flere elementer sammen','Move several items together'),[12]],
-      [L('Lagre og åpne prosjekter','Save and open projects'),[13]],
+      [L('Lagre og åpne prosjekter','Save and open projects'),[13,21]],
       [L('Velg ID-prefiks for nye spor','Choose an ID prefix for new track'),[14]],
       [L('Finn konflikter','Find conflicts'),[18]],
+      [L('Finn kartkilder','Identify map sources'),[19]],
+      [L('Sjekk rute og test patch','Check a route and test a patch'),[20]],
       [L('Kontroller og eksporter','Check and export'),[7,8]],
       [L('Industrier og vareflyt','Industries and freight'),[15,16,17]]
     ];
@@ -12560,6 +14534,7 @@ func bmrIndustryConflict(data) {
     if(filtering&&!s.multi&&s.selection.size<2&&!e.ctrlKey&&!e.metaKey)Plot.fit();
   };
   function render(keep=false){
+    ProjectUpdate.update(s,{projectReady,modal,showNotice,projectSnapshot,projectName,stageProject,loadGraph,markerLists});
     setMarkers();
     $('saveProject').hidden=!(s.host&&s.peer);
     $('example').value=s.demo;
@@ -12755,6 +14730,9 @@ func bmrIndustryConflict(data) {
         else {update();Plot.draw();}
       }
     });
+    SourceView.update(s,ConflictPanel.rows(),{modal,showNotice,map:()=>setTab('map')});
+    RouteView.update(s,{notice:showNotice,changed:()=>{update();Plot.draw();},map:()=>setTab('map'),
+      partial:!!s.demo||PatchTest.partial(s,s.rail?.meta)});
     if(prop&&m){
       const len=Math.hypot(...m.position.map((n,i)=>n-m.p.position[i]));
       $('distance').textContent=(len>0?fmt(+len.toFixed(2))+L(' m flytting · ',' m moved · '):'')+moves.length+L(' endret',' edited');
@@ -12810,6 +14788,7 @@ func bmrIndustryConflict(data) {
     $('status').title=$('status').textContent;
     if(!s.project&&!s.projectName&&s.demo==='mill'&&!s.proposal&&!s.rail?.idPrefix&&!s.rail?.changed.size&&!s.rail?.past.length&&!s.intentional?.size)edited=false;
     $('export').disabled=!draft;
+    TestView.update(s,marks,draft,validate?error:'',{modal,saveFile,showNotice,projectReady,locate:locateConflict});
     $('export').title=error||L('Last ned et utkast som ZIP. Originalene forblir urørt.','Download a ZIP draft. Your originals stay untouched.');
     Guidance.update(s,{tab,draft,error,moves,markerError,switchMap});
     $('empty').hidden=tab!=='map'||s.mode==='industry'||(prop?!!s.items.length:!!s.rail?.edges.size);
@@ -12843,14 +14822,24 @@ func bmrIndustryConflict(data) {
     setMarkers();
     update();
     if(!draft)return;
-    const files={...draft.entries,'Diagnostics.log':''};
+    const report=TestView.report();
+    const files={...draft.entries,'Test-report.txt':report.text,'Diagnostics.log':''};
+    files['README.txt']+='\nTest-report.txt lists local checks, sources and findings. Review this report before testing the draft in Railroader.\n';
     files['README.txt']+='\nDiagnostics.log lists project events, mod IDs and versions. Review it before sharing. Keep the log with this draft, outside the installed mod.\n';
     const detail=node('div');detail.append(node('p',s.demo?L('Forkortet eksempel. Ikke installer det i spillet.','Incomplete example. Do not install it in the game.'):L('ZIP-filen inneholder et utkast til gjennomgang. Den skal ikke installeres som en mod.','The ZIP contains a draft for review. Do not install it as a mod.')));
     const contents=node('div');
     detail.append(contents);
     const list=()=>contents.replaceChildren(...Object.keys(files).map(k=>node('div',k)));
     list();
-    detail.append(node('p',L('Loggen viser mod-ID-er, versjoner og hendelser. Se gjennom den før deling.','The log lists mod IDs, versions and events. Review it before sharing.')));
+    detail.append(node('p',L('Se gjennom rapporten og loggen før deling. De viser blant annet kildepakker, versjoner og ID-er.',
+      'Review the report and log before sharing. They include source packs, versions and IDs.')));
+    if(report.review){
+      const summary=node('details');
+      summary.append(node('summary',L('Se testresultat','Review test results')));
+      for(const line of report.sections[0].lines)summary.append(node('p',line));
+      if(['blocked','mismatch'].includes(report.simulation))summary.open=true;
+      detail.append(summary);
+    }
     const {moves:items,issues,warnings,mode}=draft.review;
     if(draft.industryCount){
       detail.append(node('p',L('Endrede industrier','Edited industries')+' · '+draft.industryCount));
