@@ -578,7 +578,62 @@ main:not(.setup) .modebox:has(#trackselect:not([hidden])){min-height:490px}
 #conflictReview{margin:12px 0;padding:12px;border-radius:6px;background:#f2f5ef;overflow-wrap:anywhere}
 #conflictReview p{margin:6px 0}
 #conflictReview summary{cursor:pointer;font-weight:600}
-#conflictReview .conflictBadge{margin-right:5px}</style></head>
+#conflictReview .conflictBadge{margin-right:5px}
+#conflictToggle[data-level=intentional] b,.conflictBadge[data-level=intentional]{background:#556681}
+#conflictFilters button[data-level=intentional]{grid-column:1/-1}
+#conflictActions{display:grid;gap:6px;grid-template-columns:minmax(0,1fr);padding:10px;border:1px solid #bacfc4;background:#eaf3ed;border-radius:10px}
+#conflictActions strong{font-size:13px;overflow-wrap:anywhere}
+#conflictActions button{white-space:normal}
+#openSolutions{background:var(--accent);color:#fff;border-color:var(--accent)}
+#openSolutions:hover{background:var(--deep)}
+#toggleIntentional{border-color:#cedbd4;font-size:12px}
+.scriptEvidence{display:block;border-left:3px solid #db9b34;background:#fff4d8;padding:7px 9px;color:#654314;font-weight:500;overflow-wrap:anywhere}
+#dlg:has(#solutionPreview){width:650px;max-width:94vw;padding:22px 24px;max-height:93dvh}
+#solutionPreview{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+#solutionPreview p{margin:0}
+.solutionIssue{color:var(--quiet);font-weight:600;font-size:13px}
+#solutionPreview label{font-weight:600;font-size:13px;color:var(--deep);margin-bottom:-6px}
+#solutionChoice{width:100%;text-overflow:ellipsis}
+#solutionMap{display:block;width:100%;border:1px solid #d5d8ca;border-radius:9px}
+.solutionTabs,.solutionFooter{display:flex;gap:6px;flex-wrap:wrap}
+.solutionTabs{justify-content:center}
+.solutionTabs button{color:var(--quiet);padding:6px 12px}
+.solutionTabs button[aria-pressed=true]{background:#e6f3ee;border-color:var(--accent);color:var(--deep)}
+.solutionTabs button:is([data-view=before],[data-view=after])::before{content:"";display:block;width:18px;border-top:3px dashed #bd392f}
+.solutionTabs button[data-view=after]::before{border-top:3px solid #087250}
+.solutionClear,.solutionBlocked{padding:11px 13px;border-radius:9px;font-size:13px;line-height:1.48}
+.solutionClear{background:#eaf4eb;color:#174936}
+.solutionBlocked{background:#fff2d8;color:#714611}
+#solutionCheck details{margin-top:6px}
+.solutionFooter{justify-content:flex-end}
+#solutionPreview .confirm{margin:0}
+#solutionPreview .confirm:disabled{background:#e6ebe9;color:#5f6b67;opacity:1}
+@media(max-width:520px){
+  #dlg:has(#solutionPreview){padding:16px 13px}
+  #solutionPreview{gap:9px;font-size:13px}
+  .solutionTabs button{padding:6px;font-size:12px;gap:4px}
+  .solutionTabs button:is([data-view=before],[data-view=after])::before{width:12px}
+  .solutionFooter button{flex:auto}
+}
+#groundPreview{max-height:min(40vh,320px);overflow:auto;margin:14px 0 6px}
+#groundPreview table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+#groundPreview :is(th,td){padding:7px 8px;text-align:right;border-bottom:1px solid var(--edge)}
+#groundPreview th:first-child{text-align:left;font-weight:500;overflow-wrap:anywhere}
+#groundPreview thead th{position:sticky;top:0;background:var(--light);color:var(--deep)}
+#groundPreview td:last-child{color:var(--accent);font-weight:600}
+#scriptSources{margin-top:9px;padding:8px 10px;color:var(--deep);background:#ebf4ed;border:1px solid #ccdcd2;border-radius:8px;font-size:13px;overflow-wrap:anywhere}
+#scriptSources.uncertain,#mergeBlocked{color:#70440c;background:#fff4db;border-color:#ead29e}
+#scriptSources summary,#mergePreview summary{cursor:pointer;font-weight:600}
+#scriptSources strong{display:block;margin-top:10px;font-size:12px}
+#scriptSources p{margin:4px 0 8px;line-height:1.4}
+#scriptSources small,#mergePreview small{display:block;line-height:1.5;margin-top:7px;font-size:12px}
+#dlg:has(#mergePreview){width:650px;max-width:94vw;overflow-wrap:anywhere}
+#mergePreview{margin:16px 0 12px;border-top:1px solid var(--edge);font-size:14px;min-width:0}
+#mergePreview h3{font-size:16px;margin:14px 0 8px}
+#mergeBlocked{padding:10px;border-radius:6px}
+#mergePreview pre{box-sizing:border-box;max-width:100%;overflow:auto;max-height:34vh;white-space:pre-wrap;overflow-wrap:anywhere;background:#edf5ef;color:#124d35;border-radius:8px;padding:12px 14px;font:13px/1.5 Consolas,monospace}
+#mergePreview label{display:flex;align-items:flex-start;gap:8px;cursor:pointer;font-weight:600;margin-top:13px;white-space:normal}
+#includeMerged{width:16px;height:16px;flex:none;accent-color:var(--accent)}</style></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
 <symbol id="factory" viewBox="0 0 24 24"><path d="M3 21V10l6 3V9l6 3 1-9h4l1 18zM6 17h2m3 0h2m3 0h2"/></symbol>
@@ -671,6 +726,7 @@ main:not(.setup) .modebox:has(#trackselect:not([hidden])){min-height:490px}
         <div id="layerList"></div>
       </details>
       <button id="layerAlert" hidden></button>
+      <details id="scriptSources" hidden><summary></summary><div></div></details>
     </div>
     <div class="part modebox">
       <h2 id="pickTitle">Hva vil du redigere?</h2>
@@ -739,6 +795,7 @@ main:not(.setup) .modebox:has(#trackselect:not([hidden])){min-height:490px}
       <div id="conflictFilters"></div>
       <input type="search" id="conflictSearch" autocomplete="off">
       <p id="conflictSummary" role="status"></p>
+      <div id="conflictActions" hidden></div>
       <div id="conflictRows"></div>
       <button type="button" id="conflictMore" hidden></button>
     </section>
@@ -860,7 +917,7 @@ main:not(.setup) .modebox:has(#trackselect:not([hidden])){min-height:490px}
   };
   addEventListener('error',e=>record('ERROR','app.error',{type:e.error?.name,line:e.lineno,column:e.colno}));
   addEventListener('unhandledrejection',e=>record('ERROR','app.rejection',{type:e.reason?.name}));
-  info('app.start',{version:'0.1.9',platform:windows?'windows':'browser'});
+  info('app.start',{version:'0.1.12',platform:windows?'windows':'browser'});
 })();
 (() => {
   'use strict';
@@ -1119,7 +1176,7 @@ main:not(.setup) .modebox:has(#trackselect:not([hidden])){min-height:490px}
     const source = archive ? files[0].name : root.slice(0, -1) || tr('Løse filer', 'Individual files');
     if (background) return { info, map, defs, source, hasScript: !!scriptFile };
     const script = scriptFile ? await text(scriptFile, 4 * MiB) : null;
-    return { info, map, script, defs, source };
+    return { info, map, script, defs, source, dataMap:mapFile===find('Data/Map.json') };
   }
 
   function zip(entries) {
@@ -1312,14 +1369,16 @@ func bmrTurntableInUse(data, changed) {
 
 `;
 
+  // In Relay 0.6.3 a continue after declaring obj can exhaust the stack on large maps.
   const referenceGuard = `func bmrTrackInUse(data, changed) {
     var objects = data["objects"]
     if objects is Dictionary {
         for key in objects.keys() {
             var obj = objects[key]
-            if !(obj is Dictionary) || !(obj["anchor"] is Dictionary) { continue }
-            var id = bmrLocationRef(obj["anchor"]["location"], changed)
-            if id != null { return id }
+            if obj is Dictionary && obj["anchor"] is Dictionary {
+                var id = bmrLocationRef(obj["anchor"]["location"], changed)
+                if id != null { return id }
+            }
         }
     }
     var ops = data["ops"]
@@ -1345,7 +1404,7 @@ func bmrTurntableInUse(data, changed) {
 
 `;
 
-  function build(before, after, inherited = {}) {
+  function build(before, after, inherited = {}, sourceRefs) {
     const a = validatedGraph(before, tr("Førkartet", "The original map"));
     const b = validatedGraph(after, tr("Etterkartet", "The edited map"));
     const nodes = diff(a.nodes, b.nodes, true);
@@ -1453,8 +1512,13 @@ func bmrTurntableInUse(data, changed) {
     if (![...anchors].some(id => own(b.nodes, id))) fail(tr("Endringen mangler et felles anker i før- og etterkartet.",
       "The change needs an anchor shared by the original and edited maps."));
     const ends = Object.create(null), positions = Object.create(null), rotations = Object.create(null);
+    const guarded = new Set(obsolete);
     for (const [id, s] of Object.entries(a.segments)) {
       if (!watched.has(s.a) && !watched.has(s.b) && !own(properties, id)) continue;
+      // A script loaded earlier can attach a span to a previously free
+      // segment. Protect its geometry even if neither endpoint ID changed.
+      // Preserve deliberate manual edits of already referenced tracks.
+      if (sourceRefs && !sourceRefs.has(id) && (nodes[s.a]?.position || nodes[s.b]?.position)) guarded.add(id);
       ends[id] = [s.a, s.b];
       anchors.add(s.a); anchors.add(s.b);
     }
@@ -1466,7 +1530,7 @@ func bmrTurntableInUse(data, changed) {
     const patch = {};
     if (nodeIds.length) patch.nodes = nodes;
     if (segmentIds.length) patch.segments = segments;
-    const helper = turntableGuard + (obsolete.size ? referenceGuard : "") + `func bmrApplyTrack(data) {
+    const helper = turntableGuard + (guarded.size ? referenceGuard : "") + `func bmrApplyTrack(data) {
     var graph = data["graph"]
     if !(graph is Dictionary) { return }
     var nodes = graph["nodes"]
@@ -1522,8 +1586,8 @@ func bmrTurntableInUse(data, changed) {
     if tableRef != null {
         log.warning("Track patch skipped. Check turntables: " + tableRef)
         return
-    }${obsolete.size ? `
-    var inUse = bmrTrackInUse(data, ${literal([...obsolete])})
+    }${guarded.size ? `
+    var inUse = bmrTrackInUse(data, ${literal([...guarded])})
     if inUse != null {
         log.warning("Track patch skipped. Check track spans or anchored objects using " + inUse)
         return
@@ -1814,6 +1878,37 @@ func bmrTurntableInUse(data, changed) {
       this.begin(items);
       try{fn();return this.finish();}
       catch(e){this.finish(true);throw e;}
+    }
+    checkGround(rows){
+      if(this.active||!rows.length||rows.some(({item,before})=>
+        !this.items.has(item)||item.category!=='prop'||item.locked||item.p.locked||item.after.locked||
+        item.p.kind!=='Prop'||item.after.kind!=='Prop'||!valid(item.p)||!valid(item.after)||!same(item.after,before)))
+        fail('Velg redigerbare objekter og kontroller høydene på nytt.',
+          'Select editable objects and check their heights again.');
+    }
+    // Keep disk reads and confirmation outside the edit. Other tools remain usable.
+    async groundPreview(items,heightAt){
+      const rows=Array.from(items,item=>({item,before:structuredClone(item.after)}));
+      this.checkGround(rows);
+      // Bound concurrent reads even when the group spans many different tiles.
+      for(let i=0;i<rows.length;i+=8){
+        await Promise.all(rows.slice(i,i+8).map(async row=>{
+          const [x,y,z]=row.before.position;
+          const height=await heightAt(x,z);
+          if(!number(height))fail('Mangler terrenghøyde for '+row.item.id+'. Ingen høyder ble endret.',
+            'No terrain height for '+row.item.id+'. No heights changed.');
+          row.height=round(height,y);
+        }));
+      }
+      this.checkGround(rows);
+      return rows;
+    }
+    applyGround(rows){
+      this.checkGround(rows);
+      if(rows.some(row=>!number(row.height)))invalid();
+      return this.edit(rows.map(row=>row.item),()=>{
+        for(const {item,height} of rows)item.after.position[1]=height;
+      });
     }
     reset(items){
       return this.edit(items,()=>{for(const m of items)m.after=structuredClone(m.p);});
@@ -2379,7 +2474,8 @@ func bmrIndustryConflict(data) {
         label:(category==='road'?tr('Vei','Road'):p.kind)+' · '+id});
     }
     for(const [id,s] of values(pack?.map.graph?.segments)){
-      if(!plain(id)||!plain(s?.a)||!plain(s?.b)||hasSegment(other,id)||backgrounds.some(p=>hasSegment(p,id)))continue;
+        if(!plain(id)||!plain(s?.a)||!plain(s?.b)||hasSegment(other,id)||globalThis.MapScripts?.supplies(other,id)||
+           backgrounds.some(p=>hasSegment(p,id)))continue;
       list.push({kind:'segments',id,label:tr('Spor · ', 'Track · ')+id,a:s.a,b:s.b});
     }
     if(!list.length){
@@ -2604,6 +2700,7 @@ func bmrIndustryConflict(data) {
     const backgrounds=backgroundPacks(base);
     const validMarker=(marker,i)=>{
       if(!marker)return false;
+      if(marker.kind==='segments'&&globalThis.MapScripts?.supplies(i?host:peer,marker.id))return false;
       if(marker.kind==='industries'){
         const options=markers(i?peer:host,i?host:peer,backgrounds);
         return options.some(m=>m.kind===marker.kind&&m.id===marker.id&&m.area===marker.area);
@@ -2636,9 +2733,9 @@ func bmrIndustryConflict(data) {
     const warnings=[];
     if(overlap.length) warnings.push(tr('Data.rl viser allerede til '+overlap.slice(0,2).join(', ')+'. Sjekk om endringen finnes fra før.', 'Data.rl already references '+overlap.slice(0,2).join(', ')+'. Check whether this fix already exists.'));
     if(conflicts.length) warnings.push(tr('Funksjonsnavn i utkastet er allerede i bruk. Gi disse funksjonene nye navn før du fletter inn koden.', 'Some function names in the draft are already in use. Rename those functions before merging.'));
-    if(existing) warnings.push(tr('Data.rl finnes allerede. Flett inn koden fra Relay-helpers.txt manuelt. Eksporten endrer ingen skript.', 'Data.rl already exists. Merge the code from Relay-helpers.txt by hand. The export leaves your scripts untouched.'));
+    if(existing) warnings.push(tr('Data.rl finnes allerede. Se alternativene i eksportvinduet. Originalfilen forblir urørt.', 'Data.rl already exists. Review the export options. The original file stays untouched.'));
     if(!host.demo&&track)warnings.push(tr('Bruk kart med alle tilkoblinger. Kontroller endrede spor og industrispenn i spillet.', 'Use maps with all connections included. Check the changed tracks and industry spans in the game.'));
-    if(peer.script) warnings.push(tr('Nabomodden bruker Relay. Her ser du kartet før skriptene kjører.', 'The other mod uses Relay. The preview shows the map before scripts run.'));
+    if(peer.script) warnings.push(tr('Nabomodden bruker Relay. Kontroller den aktive traséen i spillet.', 'The other mod uses Relay. Check the active route in game.'));
     const partial=existing;
     const code=partial?[
       '// Integration draft only. Keep existing functions.',
@@ -2649,6 +2746,12 @@ func bmrIndustryConflict(data) {
       ]:['// Append the helpers and the modifyMap handler below.']),
       '',helpers,...(!refs.handler?[entry]:[])
     ].join('\n'):'import log\n\n'+helpers+'\n'+entry;
+    const mergeInstructions=[
+      'Check for duplicate fixes and rename conflicting helpers before merging Relay-helpers.txt into Scripts/Data.rl.',
+      'Keep one "import log" at the top of the file, one modifyMap handler and all other existing code.',
+      'If you already have modifyMap, call bmrApplyPatch(data) inside its map.modify callback after your map changes.',
+      'Replace "data" with the name of your callback parameter.'
+    ].join('\n');
     const notes=[
       'Railroader 0.6.3 | Relay compatibility draft', '',
       'Host: '+host.info.identifier+' '+host.info.version,
@@ -2669,10 +2772,7 @@ func bmrIndustryConflict(data) {
       'This is a review draft. Do not install the ZIP as a mod.',
       'Compare Info.proposed.json with your working copy of Info.json. List the ID of the other mod once in load.after.',
       'Keep the original game requirement, dependencies and any other load hints. Leave the other mod untouched.',
-      ...(existing?['Check for duplicate fixes and rename conflicting helpers before merging Relay-helpers.txt into Scripts/Data.rl.',
-      'Keep one "import log" at the top of the file, one modifyMap handler and all other existing code.',
-      'If you already have modifyMap, call bmrApplyPatch(data) inside its map.modify callback after your map changes.',
-      'Replace "data" with the name of your callback parameter.']:
+      ...(existing?[mergeInstructions]:
       ['Before adding your first script, review Data.proposed.rl.txt with the project owner.',
       'Save the approved script as Scripts/Data.rl in your working copy.']),
       '',
@@ -2686,11 +2786,11 @@ func bmrIndustryConflict(data) {
       'Confirm that the patch leaves an unexpected layout unchanged. Reload a copy of the combined save.',
       ''
     ].join('\n');
-    return {info,code,partial,warnings,moveCount:moves.length,industryCount:industries.length,overlapCount:overlap.length,
+    return {info,code,partial,warnings,touched,mergeInstructions,moveCount:moves.length,industryCount:industries.length,overlapCount:overlap.length,
       conflictCount:conflicts.length,entries:{'Info.proposed.json':info,
       [partial?'Relay-helpers.txt':'Data.proposed.rl.txt']:code,'README.txt':notes}};
   }
-  globalThis.RelayDraft={props,scenery,sceneryPatch,markers,generate,manifest,vector,dict,hasScript};
+  globalThis.RelayDraft={props,scenery,sceneryPatch,markers,generate,manifest,vector,dict,hasScript,scriptReferences};
 })();
 (() => {
   const prop = (identifier,position,y,folder) => ({kind:'Prop',identifier,position,rotation:[0,y,0],scale:[1,1,1],folder});
@@ -2846,13 +2946,18 @@ func bmrIndustryConflict(data) {
     const claimed = {nodes:new Set(), segments:new Set()};
     let skippedNodes = 0, skippedEdges = 0;
     const omitted = [];
+    const scriptReview={rows:[],uncertain:false,reserved:new Set()};
+    const steps=globalThis.MapScripts?MapScripts.sequence(layers,raw,scriptReview,missing):layers;
+    const providers={nodes:new Map(),segments:new Map()};
+    const current=layers.some(l=>globalThis.MapScripts?.hasPolicy(l.pack));
 
-    for (const {key, pack, label, maps} of layers) {
+    for (const {key,pack,label,maps,scriptGraph,load} of steps) {
       if (!pack) continue;
-      if (pack.script || pack.hasScript) scripted.push(label);
+      const scriptedEdit=scriptGraph!==undefined&&!load;
+      if (scriptGraph===undefined&&(pack.script || pack.hasScript)&&!globalThis.MapScripts?.hasPolicy(pack)) scripted.push(label);
       const onBase = !!base?.mapId && maps.some(obj =>
         Array.isArray(obj.definition.mapLayers) && obj.definition.mapLayers.includes(base.mapId));
-      const g = pack.map?.graph;
+      const g = scriptGraph===undefined?pack.map?.graph:scriptGraph;
       if (g === undefined) continue;
       if (g !== null && !dict(g)) throw Error(label + tr(" har ugyldig graph.", " has an invalid graph."));
       if (g === null || g.turntables === null) turntables = table();
@@ -2867,6 +2972,7 @@ func bmrIndustryConflict(data) {
         const owners = isNode ? positionLayer : edgeLayers;
         if (changes === null) {
           raw[kind].clear(); claimed[kind].clear(); owners.clear(); conflicts[kind].clear();
+          providers[kind].clear();
           continue;
         }
         if (!dict(changes)) throw Error(label + tr(" har ugyldig graph.", " has an invalid graph.") + kind + ".");
@@ -2878,19 +2984,27 @@ func bmrIndustryConflict(data) {
           }
           if (change === null) {
             raw[kind].delete(id); claimed[kind].delete(id); owners.delete(id); conflicts[kind].delete(id);
+            providers[kind].delete(id);
             continue;
           }
           const old = raw[kind].get(id);
           const fields = isNode ? ["position", "rotation"] : ["a", "b"];
           const overridesBase = onBase && owners.get(id)==='base' && !claimed[kind].has(id);
-          if (!overridesBase && dict(old) && (!dict(change) || fields.some(field =>
+          const parent=providers[kind].get(id);
+          const inherited=current&&parent&&parent!==pack&&owners.get(id)==='context'&&
+            maps.some(m=>m.definition.role==='patch'&&Array.isArray(m.definition.mapLayers)&&
+              m.definition.mapLayers.includes(globalThis.MapLayers?.mapId(parent)));
+          if (!overridesBase&&!inherited&&!scriptedEdit && dict(old) && (!dict(change) || fields.some(field =>
             own(old, field) && own(change, field) && !same(old[field], change[field])))) {
             const affected = conflicts[kind].get(id) || new Set();
             if (!isNode) { affected.add(old.a); affected.add(old.b); }
             conflicts[kind].set(id, affected);
           }
           if (dict(change) && (isNode ? own(change, "position") : own(change, "a") || own(change, "b"))) {
-            owners.set(id, key);
+            if(!scriptedEdit||!owners.has(id)){
+              owners.set(id, key);
+              providers[kind].set(id,pack);
+            }
           }
           if (key!=='base' && dict(change) && fields.some(field=>own(change,field))) claimed[kind].add(id);
           raw[kind].set(id, merge(old, change));
@@ -2976,7 +3090,8 @@ func bmrIndustryConflict(data) {
     if (count) warnings.push(count + (count === 1 ? tr(" node er låst.", " node is locked.") : tr(" noder er låst.", " nodes are locked.")));
     if (scripted.length) warnings.push(tr("Kartet viser bare lagrede data. Programmet kjører ikke Relay-skriptene fra ",
       "The preview uses saved map data. It does not run Relay scripts from ") + scripted.join(", ") + ".");
-    return {before, blocked, warnings, sources, edgeLayers, omitted, background, backgroundEdges, missing, reservedIds,
+    for(const id of scriptReview.reserved)reservedIds.add(id);
+    return {before, blocked, warnings, sources, edgeLayers, omitted, background, backgroundEdges, missing, reservedIds,scriptReview,
       lockedCount:count, skippedNodes, skippedEdges};
   }
   globalThis.ResolveTrack = {fromPacks};
@@ -3201,7 +3316,8 @@ func bmrIndustryConflict(data) {
         ' would belong only to the background map. Restore its original position and heading first.'));
     }
     buildDiff(after,inherited=this.inherited){
-      const patch=TrackPatch.build(this.before,after,inherited);
+      const refs=this.sourceRefs||this.refs||globalThis.Turnouts?.references(this.before,this.original);
+      const patch=TrackPatch.build(this.before,after,inherited,refs);
       this.checkShared(after.graph,patch.nodeIds);
       return patch;
     }
@@ -3670,7 +3786,7 @@ func bmrIndustryConflict(data) {
   }
   globalThis.Topology={reason,apply,joinPair,routeConflict,settingSources,nextId};
 })();
-// Optional local terrain backdrop. No tile or manifest data leaves the browser.
+// Optional local terrain backdrop and ground elevations. All tile data stays local.
 // Railroader 0.6.3 format: https://docs.railroadergame.com/modding/terrain-tiles/
 (() => {
   'use strict';
@@ -3722,21 +3838,22 @@ func bmrIndustryConflict(data) {
       if (available.has(key)) throw Error(tr('Duplikat av terrengflis ', 'Duplicate terrain tile ') + key);
       available.set(key, file);
     }
-    const tiles = [], seen = new Set();
+    const tiles = [], byKey = new Map();
     for (const t of data.tiles) {
       const x = t?.x, z = t?.y, key = x + ',' + z;
-      if (!Number.isSafeInteger(x) || !Number.isSafeInteger(z) || seen.has(key))
+      if (!Number.isSafeInteger(x) || !Number.isSafeInteger(z) || byKey.has(key))
         throw Error(tr('Ugyldige koordinater for terrengfliser i Terrain.json.', 'Invalid tile coordinates in Terrain.json.'));
-      seen.add(key);
       const file = available.get(key);
-      if (file) tiles.push({ x, z, file });
+      const tile = file && { x, z, file };
+      byKey.set(key, tile);
+      if (tile) tiles.push(tile);
     }
     if (!tiles.length) throw Error(tr(
       'Fant ingen RIFF-filer som passer til Terrain.json.',
       'No RIFF files match Terrain.json.'));
     if (ticket !== generation) throw Error(tr('Innlastingen av terrenget ble avbrutt.', 'Terrain loading cancelled.'));
-    active = { dimension, resolution, tiles, cache: new Map(), pending: [], running: 0 };
-    return { count: tiles.length, missing: seen.size - tiles.length };
+    active = { dimension, resolution, tiles, byKey, revision:ticket, cache: new Map(), pending: [], running: 0 };
+    return { count: tiles.length, missing: byKey.size - tiles.length };
   }
 
   // Parse little-endian fields explicitly. Chunks may be out of order or padded.
@@ -3768,17 +3885,55 @@ func bmrIndustryConflict(data) {
         }
       }
     }
-    check(info && heights && info.min <= info.max);
+    check(info && heights);
     const { pixels, stride } = heights;
+    // R16 uses the RIFF range. Terrain.json lists narrower bounds for many 0.6.3 tiles.
+    if (stride === 2) check(info.min <= info.max);
     const gain = (info.max - info.min) / 65535;
     const height = stride === 2 ? i => info.min + d.getUint16(pixels + 2 * i, true) * gain
       : i => d.getFloat32(pixels + 4 * i, true);
     return { height, biomes };
   }
 
-  function shade(buffer, layer) {
+  async function readTile(layer, tile, visibleOnly = false) {
+    const file = tile.file.getFile ? await tile.file.getFile() : tile.file;
+    if (layer !== active || visibleOnly && !layer.visible.has(tile)) return null;
+    const limit = 24 * 1024 * 1024;
+    if (file.size > limit) throw Error('Oversized terrain tile');
+    const data = await file.arrayBuffer();
+    if (layer !== active || visibleOnly && !layer.visible.has(tile)) return null;
+    if (data.byteLength > limit) throw Error('Oversized terrain tile');
+    return decode(data, layer.resolution);
+  }
+
+  // Bilinear interpolation on the original vertex grid, independent of zoom or shading.
+  async function heightAt(x, z) {
+    const layer = active;
+    if (!layer || !Number.isFinite(x) || !Number.isFinite(z)) return null;
+    const { dimension:d, resolution:n, byKey } = layer;
+    const a = Math.floor(x / d), b = Math.floor(z / d);
+    // Adjacent tiles share their last row and column. Include the outer edges.
+    let tile = byKey.get(a + ',' + b);
+    if (!tile && x === a*d) tile = byKey.get((a-1) + ',' + b);
+    if (!tile && z === b*d) tile = byKey.get(a + ',' + (b-1));
+    if (!tile && x === a*d && z === b*d) tile = byKey.get((a-1) + ',' + (b-1));
+    if (!tile) return null;
+    // Share concurrent reads, then release the full raster. The next preview reads fresh data.
+    tile.sampling ??= readTile(layer, tile).catch(() => null).finally(() => { tile.sampling = null; });
+    const data = await tile.sampling;
+    if (!data || active !== layer) return null;
+    const last = n - 1;
+    const u = (x - tile.x*d) * last / d, v = (z - tile.z*d) * last / d;
+    const col = Math.min(last-1, Math.floor(u)), row = Math.min(last-1, Math.floor(v));
+    const mix = (lo, hi, t) => lo * (1-t) + hi * t;
+    const line = i => mix(data.height(i), data.height(i+1), u-col);
+    const start = row*n + col;
+    const y = mix(line(start), line(start+n), v-row);
+    return Number.isFinite(y) ? y : null;
+  }
+
+  function shade({height, biomes}, layer) {
     const { dimension, resolution } = layer;
-    const { height, biomes } = decode(buffer, resolution);
     const tile = typeof OffscreenCanvas === 'function' ? new OffscreenCanvas(side, side)
       : document.createElement('canvas');
     tile.width = tile.height = side;
@@ -3826,11 +3981,8 @@ func bmrIndustryConflict(data) {
     tile.busy = true;
     layer.running++;
     try {
-      const file = tile.file.getFile ? await tile.file.getFile() : tile.file;
-      if (layer !== active || !layer.visible.has(tile)) return;
-      if (file.size > 24 * 1024 * 1024) throw Error('Oversized terrain tile');
-      const data = await file.arrayBuffer();
-      if (layer !== active || !layer.visible.has(tile)) return;
+      const data = await readTile(layer, tile, true);
+      if (!data || layer !== active || !layer.visible.has(tile)) return;
       layer.cache.set(tile, shade(data, layer));
       if (layer.cache.size > maxCached) layer.cache.delete(layer.cache.keys().next().value);
     } catch {
@@ -3885,7 +4037,8 @@ func bmrIndustryConflict(data) {
     return result;
   }
 
-  globalThis.Terrain = { load, clear, hasData: () => active !== null, draw };
+  globalThis.Terrain = { load, clear, hasData: () => active !== null, draw, heightAt,
+    get revision() { return active?.revision; } };
 })();
 (() => {
   'use strict';
@@ -4111,6 +4264,7 @@ func bmrIndustryConflict(data) {
     if(primary){
       check(!(nested&&flat));
       result.script=result.hasScript?await text(nested||flat,4,budget):null;
+      result.dataMap=data.path.toLowerCase()===(prefix+'Data/Map.json').toLowerCase();
     }
     result.size=53*MiB-budget.left;
     return result;
@@ -6611,6 +6765,929 @@ func bmrIndustryConflict(data) {
     return actions;
   };
 })();
+// Recognise only Relay statements whose effect on the graph is known.
+(() => {
+  'use strict';
+
+  const mapLoad = ['map', '.', 'merge', '(', 'json', '.', 'load', '(', '"Data/Map.json"', ')', ')'];
+  const signature = ['func', 'modifyMap', '(', 'map', ')', '{'];
+  const matches = (tokens, start, sequence) => sequence.every((token, i) => tokens[start + i] === token);
+  const dictionary = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+  const reserved = new Set(('map json log modifyMap Array Dictionary Integer Float String Bool static ' +
+    'import as from export var let func class enum if else for in while switch ' +
+    'case default break continue return true false null is self super try catch finally throw yield init').split(' '));
+  const identifier = id => !!id && /^[a-zA-Z_]\w*$/.test(id) && !reserved.has(id);
+
+  function tokenize(source, breaks) {
+    if (typeof source !== 'string' || source.length > 4 * 1024 * 1024) return [];
+    // Only // starts a Relay 0.6.3 comment. Keep a whole /* ... */ example
+    // as one invalid token so its text cannot contribute writes.
+    const pattern = /[ \t\r\n]+|\/\/[^\r\n]*|\/\*[\s\S]*?\*\/|"(?:[^"\\\r\n]|\\["'\\nrt])*"|'(?:[^'\\\r\n]|\\["'\\nrt])*'|[a-zA-Z_]\w*|-?(?:0|[1-9]\d*)(?:\.\d+)?|=>|./y;
+    const tokens = [];
+    pattern.lastIndex = source.startsWith('\uFEFF') ? 1 : 0;
+    while (pattern.lastIndex < source.length) {
+      const start = pattern.lastIndex;
+      const token = pattern.exec(source)?.[0];
+      if (!token || token === '"' || token === "'" || token === '/' && source[start + 1] === '*' ||
+          source.startsWith('"""', start) || source.startsWith("'''", start) || tokens.length >= 150000) {
+        // Preserve a detected handler, but never accept a truncated script.
+        tokens.push('<invalid>');
+        break;
+      }
+      if (/[\r\n]/.test(token)) breaks.add(tokens.length);
+      if (/^[ \t\r\n]/.test(token) || token.startsWith('//')) continue;
+      tokens.push(token);
+    }
+    return tokens;
+  }
+
+  // Parse a dictionary argument one value at a time. A repeated key is
+  // ambiguous, and joining tokens before parsing can turn "1 2" into 12.
+  function literalCall(tokens, index) {
+    let i = index;
+    function expect(token) {
+      if (tokens[i++] !== token) throw new SyntaxError();
+    }
+    function value(depth) {
+      if (depth > 64) throw new SyntaxError();
+      const token = tokens[i++];
+      if (token === '{') {
+        const object = {};
+        if (tokens[i] !== '}') {
+          for (;;) {
+            if (tokens[i]?.[0] !== '"') throw new SyntaxError();
+            const key = JSON.parse(tokens[i++]);
+            if (Object.hasOwn(object, key) || Object.hasOwn(Object.prototype, key) || key === 'prototype') throw new SyntaxError();
+            expect(':');
+            object[key] = value(depth + 1);
+            if (tokens[i] !== ',') break;
+            i++;
+          }
+        }
+        expect('}');
+        return object;
+      }
+      if (token === '[') {
+        const values = [];
+        if (tokens[i] !== ']') {
+          for (;;) {
+            values.push(value(depth + 1));
+            if (tokens[i] !== ',') break;
+            i++;
+          }
+        }
+        expect(']');
+        return values;
+      }
+      const atom = JSON.parse(token);
+      if (typeof atom === 'number' && !Number.isFinite(atom)) throw new SyntaxError();
+      return atom;
+    }
+    try {
+      const argument = value(0);
+      expect(')');
+      return {argument, end: i};
+    } catch {
+      return null;
+    }
+  }
+
+  // Keep evidence of writes even in a guarded callback or a generated helper.
+  // Index the actual calls so the strict pass can reject gaps between them.
+  function collect(tokens, breaks, result) {
+    const writes = new Set(), calls = new Map();
+    const scopes = [];
+    let inHandler = false, data, alias;
+    for (let j = 0; j < tokens.length; j++) {
+      const token = tokens[j];
+      if (token === '{') {
+        scopes.push({inHandler, data, alias});
+        if (matches(tokens, j + 1 - signature.length, signature)) inHandler = true;
+        else if (tokens[j - 1] === '=>' && tokens[j - 2] === ')') data = tokens[j - 3];
+        else if (tokens[j - 5] === 'func' && tokens[j - 4] !== 'modifyMap' && tokens[j - 1] === ')') data = tokens[j - 2];
+      } else if (token === '}') {
+        ({inHandler, data, alias} = scopes.pop() || {});
+      } else if (token === 'var' && data && matches(tokens, j + 2, ['=', data, '[', '"graph"', ']']) &&
+          (breaks.has(j + 7) || tokens[j + 7] === ';' || tokens[j + 7] === '}')) {
+        alias = tokens[j + 1];
+        j += 6;
+      } else if (tokens[j - 1] === '.') {
+        continue;
+      } else if (tokens[j + 1] === '=' && tokens[j + 2] !== '=') {
+        if (token === alias) alias = undefined;
+        if (token === data) data = undefined;
+      } else if (inHandler && matches(tokens, j, mapLoad)) {
+        calls.set(j, {operation: {kind: 'load'}, end: j + mapLoad.length});
+        result.loadsMap = true;
+      } else if ((inHandler && token === 'map') || token === alias || token === data) {
+        const direct = token === data && matches(tokens, j + 1, ['[', '"graph"', ']']);
+        if (!direct && token === data) continue;
+        const dot = j + (direct ? 4 : 1);
+        if (!matches(tokens, dot, ['.', 'merge', '(', '{'])) continue;
+        const call = literalCall(tokens, dot + 3);
+        const graph = token === 'map' ? call?.argument.graph : call?.argument;
+        if (!dictionary(graph) || !Object.values(graph).every(table => table === null ||
+          dictionary(table) && Object.values(table).every(row => row === null || dictionary(row)))) continue;
+        for (const table of Object.values(graph)) {
+          if (dictionary(table)) for (const id of Object.keys(table)) writes.add(id);
+        }
+        if (token !== 'map' || Object.keys(call.argument).length === 1) {
+          calls.set(j, {operation: {kind: 'patch', graph}, end: call.end, graphOnly: token !== 'map'});
+        }
+        j = call.end - 1;
+      }
+    }
+    result.writes = [...writes];
+    return calls;
+  }
+
+  function analyze(source) {
+    const breaks = new Set();
+    const tokens = tokenize(source, breaks);
+    const handler = tokens.some((_, i) => matches(tokens, i, ['func', 'modifyMap', '(']));
+    const result = {supported: false, handler, loadsMap: false, operations: [], writes: []};
+    if (!handler) return result;
+    const calls = collect(tokens, breaks, result);
+    const imports = new Set();
+    let i = 0;
+    function boundary() {
+      if (tokens[i] !== ';') return breaks.has(i) || tokens[i] === '}';
+      i++;
+      return true;
+    }
+    while (tokens[i] === 'import' && ['json', 'log'].includes(tokens[i + 1])) {
+      const name = tokens[i + 1];
+      i += 2;
+      if (imports.has(name) || !boundary()) return result;
+      imports.add(name);
+    }
+    if (result.loadsMap && !imports.has('json')) return result;
+    if (!matches(tokens, i, signature) || signature.some((_, j) => j > 0 && breaks.has(i + j))) return result;
+    i += signature.length;
+    const operations = [];
+    let loads = 0;
+    while (tokens[i] === 'map') {
+      if (calls.has(i)) {
+        const {operation, end} = calls.get(i);
+        // A small script can replay a map of up to 32 MiB many times.
+        if (operation.kind === 'load' && ++loads > 8) return result;
+        operations.push(operation);
+        i = end;
+        if (!boundary()) return result;
+        continue;
+      }
+      const data = tokens[i + 5];
+      if (!identifier(data) || !matches(tokens, i, ['map', '.', 'modify', '(', '(', data, ')', '=>', '{'])) return result;
+      i += 9;
+      if (tokens[i] === 'var') {
+        const alias = tokens[i + 1];
+        if (!identifier(alias) || alias === data || !matches(tokens, i + 2, ['=', data, '[', '"graph"', ']'])) return result;
+        i += 7;
+        if (!boundary()) return result;
+      }
+      while (calls.get(i)?.graphOnly) {
+        operations.push(calls.get(i).operation);
+        i = calls.get(i).end;
+        if (!boundary()) return result;
+      }
+      if (!matches(tokens, i, ['}', ')'])) return result;
+      i += 2;
+      if (!boundary()) return result;
+    }
+    if (tokens[i] !== '}' || i + 1 !== tokens.length) return result;
+    return {...result, supported: true, operations};
+  }
+
+  globalThis.RelayLiterals = {analyze};
+})();
+// Only operate on the local map copy. No script runs in the editor.
+// The two route profiles below require the reviewed text, version AND map guards.
+(() => {
+  'use strict';
+  const tr=(no,en)=>globalThis.L?L(no,en):en;
+  const cache=new WeakMap();
+  const griz='griz1231/east-whittier-sugarmill',wlc='bmr/whittier-lumber-company';
+  const yard='bmr/bmr-east-whittier-wlc-yard',route='rr/bushnell-whittier';
+  const profiles=new Map([
+    [griz,['1.0.2','39380960c6aec78fc3520e89c3c03e95651aa841b2376ff67017b0dbd6cbb2c7']],
+    [wlc,['0.1.34','2b35affd176dd980cff78610e3e00317cbf71225c345ba1346d9f0bc0c6ed23d']]
+  ]);
+  function analysis(pack){
+    const data=cache.get(pack);
+    if(data&&data.source===pack.script&&data.id===pack.info?.identifier&&data.version===pack.info?.version)return data;
+  }
+  async function prepare(pack,legacy=false){
+    if(!pack?.script||pack.demo)return;
+    const {identifier:id,version}=pack.info,source=pack.script;
+    const summary=RelayLiterals.analyze(source);
+    const data={id,version,source,summary,legacy};
+    const profile=profiles.get(id);
+    if(!legacy&&profile?.[0]===version&&globalThis.crypto?.subtle){
+      const bytes=new TextEncoder().encode(source.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').trim());
+      const digest=await crypto.subtle.digest('SHA-256',bytes);
+      const actual=Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('');
+      if(actual===profile[1])data.known=id;
+    }
+    cache.set(pack,data);
+  }
+  const hasPolicy=p=>!!p?.script&&!!analysis(p)&&!analysis(p).legacy;
+  function policy(p){
+    const a=analysis(p);
+    if(!a||a.legacy)return null;
+    return a.known||(a.summary.supported&&a.summary.operations.length?'literal-1':'review-1');
+  }
+  function confirmedMap(layer){
+    const declared=layer.maps[0]?.definition?.mapData??'Map.json';
+    return layer.pack.dataMap===true&&typeof declared==='string'&&
+      /^(?:\.\/)?(?:Data\/)?Map\.json$/i.test(declared)&&!!layer.pack.map?.graph;
+  }
+  function supplies(pack,id){
+    const a=analysis(pack);
+    if(!a)return false;
+    a.writes??=new Set(a.summary.writes);
+    return a.writes.has(id);
+  }
+  // Read literals only from the exact reviewed versions. Preserve a new author's
+  // script or a changed branch as an unresolved source.
+  const read=(text,name,close)=>JSON.parse(text.split(name)[1].split(close)[0].replace(/\/\/[^\n\r]*/g,'')+close[0]);
+  function mill(raw,pack){
+    const text=pack.script,nodes=raw.nodes,segments=raw.segments;
+    const list=name=>read(text,'var '+name+' = ',']');
+    if(!nodes.has('Nts4')||!list('requiredNodes').every(id=>nodes.has(id))||
+        !list('requiredSegments').every(id=>segments.has(id)))return;
+    const alternate=segments.has('Ssc50hzl6');
+    const removed=list(alternate?'sugarmillBaseSegments':'eastWhittierWorksSegments');
+    const active=list(alternate?'eastWhittierWorksSegments':'sugarmillBaseSegments');
+    const g=pack.map.graph;
+    if(!active.every(id=>g?.segments?.[id])||!removed.every(id=>g.segments[id]))return;
+    const drop={[alternate?'Ssc50hzl6':'Stky02qiu']:null};
+    if(segments.has('Sozekko5c'))for(const id of list('WIBEwyeSegments'))drop[id]=null;
+    const selected={...g.segments};
+    for(const id of removed)delete selected[id];
+    return {alternate,removed,drop:{segments:drop},patch:{...g,segments:selected}};
+  }
+  function approach(raw,pack){
+    const text=pack.script,{nodes,segments}=raw;
+    if(segments.has('Stky02qiu')||segments.has('SwlcSugarTail'))return;
+    const expected=read(text,'var expected = ','}');
+    for(const [id,[a,b]] of Object.entries(expected)){
+      const e=segments.get(id);
+      if(!nodes.has(a)||!nodes.has(b)||e?.a!==a||e?.b!==b)return;
+    }
+    const anchors=read(text,'var anchors = ','}');
+    for(const [id,target] of Object.entries(anchors)){
+      const p=nodes.get(id)?.position;
+      if(!RelayDraft.vector(p)||target.some((v,i)=>Math.abs(p[i]-v)>.05))return;
+    }
+    const affected=read(text,'var affected = ',']');
+    for(const [id,e] of segments)if(!Object.hasOwn(expected,id)&&
+      (affected.includes(e?.a)||affected.includes(e?.b)))return;
+    return JSON.parse(text.split('graph.merge(')[1].split('})')[0]+'}');
+  }
+
+  // Native layers first, then only the script steps whose inputs we can prove.
+  // The resolver consumes each step before this generator checks the next guard.
+  function* sequence(layers,raw,review,missing){
+    const scripts=[];
+    const base=layers.find(l=>l.key==='base')?.pack;
+    const note=(p,status,message,ids=[])=>{
+      review.rows.push({pack:p.info.identifier,status,message,ids});
+      if(status==='unknown')review.uncertain=true;
+    };
+    const unresolved=p=>note(p,'unknown',tr('Ukjent kartlogikk. Kontroller sporene mot et komplett kart.',
+      'Unrecognised map logic. Compare the tracks with a complete map.'));
+    for(const layer of layers){
+      const {pack:p}=layer;
+      if(!p)continue;
+      const a=analysis(p);
+      if(!p.script||p.demo||!a||a.legacy){
+        if(p.script&&!p.demo){
+          if(a?.legacy)note(p,'legacy',tr('Lagret med opprinnelige kartlag. Velg moddene på nytt for ny analyse.',
+            'Saved with original layers. Select both mods again for a fresh analysis.'));
+          else unresolved(p);
+        }
+        yield layer;continue;
+      }
+      const summary=a.summary;
+      if((a.known===griz||summary.loadsMap)&&!confirmedMap(layer)){
+        note(p,'unknown',tr('Skriptet leser Data/Map.json. Åpne riktig mappe eller ZIP for å bekrefte kartfilen.',
+          'The script loads Data/Map.json. Open the matching folder or ZIP to verify the file.'));
+        yield layer;continue;
+      }
+      if(a.known===griz){
+        if(base?.mapId!==route||missing.length){
+          note(p,'unknown',tr('Last inn grunnkartet og påkrevde kartlag for å velge trasé.',
+            'Load the base map and required layers to select the route.'));
+          yield layer;
+        }else scripts.push([layer,a]);
+        continue;
+      }
+      if(a.known===wlc){
+        yield layer;scripts.push([layer,a]);continue;
+      }
+      if(!summary.supported){
+        if(summary.handler||summary.writes.length||/\bmodifyMap\b/.test(p.script))unresolved(p);
+        yield layer;continue;
+      }
+      if(summary.loadsMap&&!p.map?.graph){
+        unresolved(p);yield layer;continue;
+      }
+      if(!summary.loadsMap||layer.maps.some(m=>m.definition.role==='patch'))yield layer;
+      if(summary.operations.length)scripts.push([layer,a]);
+    }
+    let branch;
+    for(const [layer,a] of scripts){
+      const {pack:p}=layer;
+      if(a.known===griz){
+        const choice=mill(raw,p);
+        if(!choice){
+          unresolved(p);continue;
+        }
+        branch=choice.alternate?'alternate':'base';
+        for(const id of choice.removed)review.reserved.add(id);
+        yield {...layer,scriptGraph:choice.drop};
+        yield {...layer,scriptGraph:choice.patch,load:true};
+        const name=choice.alternate?'East Whittier Works':tr('Grunnkart','Base route');
+        const ids=[...Object.keys(choice.drop.segments),...choice.removed];
+        note(p,'route',name+' · '+tr('Utelatte spor','Excluded tracks')+' · '+ids.join(', '),ids);
+        continue;
+      }
+      if(a.known===wlc){
+        if(branch==='alternate'||!layers.some(l=>l.pack?.info?.identifier===griz)){
+          note(p,'inactive',tr('Sugarmill-rettelsen er ikke aktiv for denne traséen.',
+            'The Sugarmill fix is inactive on this route.'));continue;
+        }
+        const dependency=layers.find(l=>l.pack?.info?.identifier===yard);
+        const guard=branch==='base'&&dependency&&MapLayers.requested(p).includes(yard)&&
+          p.info.load?.after?.includes(griz)&&!missing.length;
+        const patch=guard&&approach(raw,p);
+        if(!patch){
+          note(p,'unknown',tr('Kunne ikke bekrefte WLC-tilkoblingen. Sjekk rekkefølge, kartlag og innkjøring.',
+            'WLC connection unverified. Check load order, layers and approach tracks.'));continue;
+        }
+        yield {...layer,scriptGraph:patch};
+        const ids=[...Object.keys(patch.nodes),...Object.keys(patch.segments)];
+        note(p,'integrated',tr('WLC kobler allerede Sugarmill til uttrekkssporet. Ikke legg til samme rettelse på nytt.',
+          'WLC already connects Sugarmill to the drill track. Avoid adding a second fix.'),ids);
+        continue;
+      }
+      const ids=[];
+      for(const step of a.summary.operations){
+        const load=step.kind==='load',g=load?p.map.graph:step.graph;
+        if(!load)for(const k of ['nodes','segments'])ids.push(...Object.keys(g[k]||{}));
+        yield {...layer,scriptGraph:g,load};
+      }
+      note(p,'literal',tr('Tolket faste sporendringer','Read literal track changes')+
+        (a.summary.loadsMap?' · Data/Map.json':'')+(ids.length?' · '+ids.length+' ID':'')+'.',ids);
+    }
+  }
+  globalThis.MapScripts={prepare,analysis,hasPolicy,policy,supplies,sequence};
+})();
+// Plan insertions in a conservative subset of Relay. Imported code stays text.
+(() => {
+  'use strict';
+  const tr=(no,en)=>globalThis.L?globalThis.L(no,en):no;
+  const decline=(reason,duplicate=false)=>({ok:false,reason,code:'',diff:'',duplicate});
+  const invalid=()=>tr('Ufullstendig eller ukjent Relay-syntaks. Flett inn koden manuelt.',
+    'Incomplete or unsupported Relay syntax. Merge the helpers by hand.');
+  const ambiguous=()=>tr('Fant ingen entydig plass for kallet i modifyMap. Flett inn koden manuelt.',
+    'No unambiguous insertion point in modifyMap. Merge the helpers by hand.');
+  const collision=name=>tr('Navnet er allerede i bruk i Data.rl. Kontroller ','This name is already in use in Data.rl. Check ')+name+'.';
+  const reserved=new Set('import as from export var let func class enum static if else for in while switch case default break continue return true false null is self super try catch finally throw yield init'.split(' '));
+  const types=new Set(['Array','Dictionary','Integer','Float','String','Bool']);
+  const identifier=s=>/^[a-zA-Z_]\w*$/.test(s)&&!reserved.has(s);
+  const string=s=>/^["']/.test(s);
+  const assign=new Set(['=','+=','-=','*=','/=']);
+  const binary=new Set(['+','-','*','/','%','==','!=','<','<=','>','>=','&&','||','??','is','as','..<','...']);
+  const fail=reason=>{throw new SyntaxError(reason||invalid());};
+
+  function scan(source){
+    // Relay 0.6.3 only supports // comments. Decline interpolated and triple-quoted
+    // strings rather than treating their contents as executable tokens.
+    const token=/[ \t\r\n]+|\/\/[^\r\n]*|[a-zA-Z_]\w*|\d+(?:\.\d+)?|"(?:[^"\\\r\n]|\\["'\\nrt])*"|'(?:[^'\\\r\n]|\\["'\\nrt])*'|=>|[!=<>+*/-]=|&&|\|\||\?\?|\.\.[.<]|[()[\]{},.:;!+*/%=<>-]/y;
+    const tokens=[];
+    let pos=source.startsWith('\uFEFF')?1:0;
+    while(pos<source.length){
+      if(source.startsWith('/*',pos)||source.startsWith('"""',pos)||source.startsWith("'''",pos))fail();
+      token.lastIndex=pos;
+      const value=token.exec(source)?.[0];
+      if(!value||tokens.length>150000)fail();
+      if(!/^\s|^\/\//.test(value))tokens.push({value,pos});
+      pos=token.lastIndex;
+    }
+    return tokens;
+  }
+
+  // Read declarations and statement boundaries, without evaluating expressions.
+  function inspect(source,tokens){
+    let i=0,depth=0,loops=0,logged=false,json=false,handler=null,callback=null;
+    const globals=new Set();
+    const peek=(n=0)=>tokens[i+n]?.value??'';
+    function take(value){
+      if(peek()!==value)return false;
+      i++;
+      return true;
+    }
+    const need=value=>{if(!take(value))fail();};
+    const name=()=>identifier(peek())?tokens[i++].value:fail();
+    const lineBreak=()=>/[\r\n]/.test(source.slice(tokens[i-1].pos+peek(-1).length,tokens[i]?.pos));
+    const end=()=>{if(!take(';')&&peek()&&peek()!=='}'&&!lineBreak())fail();};
+    const enter=()=>{if(++depth>80)fail();};
+    function declare(scope,id){
+      if(scope.has(id)||id==='log'||id==='modifyMap'||scope===globals&&types.has(id)||
+        callback&&(id===callback.param||id===handler.param))fail(collision(id));
+      scope.add(id);
+    }
+    function list(close,read){
+      if(take(close))return;
+      do{read();}while(take(','));
+      need(close);
+    }
+    function expression(){
+      enter();
+      const start=i;
+      let writable=identifier(peek());
+      for(;;){
+        while(take('!')||take('-')){}
+        if(take('(')){
+          if(!callback&&identifier(peek())&&peek(1)===')'&&peek(2)==='=>'){
+            const scope=new Set();
+            declare(scope,name());need(')');need('=>');body(scope);
+          }else{expression();need(')');}
+        }
+        else if(take('['))list(']',expression);
+        else if(take('{'))list('}',()=>{expression();need(':');expression();});
+        else if(string(peek())||/^\d/.test(peek())||['null','true','false'].includes(peek()))i++;
+        else if(name()==='modifyMap')fail(ambiguous());
+        while(true){
+          if(take('(')){writable=false;list(')',expression);}
+          else if(take('[')){expression();need(']');}
+          else if(take('.')){
+            if(callback&&peek()==='modify')fail(ambiguous());
+            name();
+          }else break;
+        }
+        if(!binary.has(peek()))break;
+        writable=false;
+        i++;
+      }
+      depth--;
+      return writable&&!(i===start+1&&(peek(-1)==='log'||callback&&[callback.param,handler.param].includes(peek(-1))));
+    }
+    function literal(){
+      enter();
+      if(take('{')){
+        const keys=new Set();
+        list('}',()=>{
+          if(!string(peek()))fail();
+          const key=tokens[i++].value.slice(1,-1);
+          if(keys.has(key))fail();
+          keys.add(key);
+          need(':');literal();
+        });
+      }else if(take('['))list(']',literal);
+      else if(string(peek())||['true','false','null'].includes(peek()))i++;
+      else{
+        take('-');
+        if(!/^\d/.test(peek()))fail();
+        i++;
+      }
+      depth--;
+    }
+    function variable(scope){
+      declare(scope,name());
+      need('=');
+      expression();
+    }
+    function body(scope=new Set()){
+      enter();
+      need('{');
+      while(peek()!=='}'){
+        if(take('var')||take('let'))variable(scope);
+        else if(take('return')){
+          if(callback)callback.returns=true;
+          if(peek()!=='}'&&peek()!==';'&&!lineBreak())expression();
+        }else if(take('if')){
+          expression();body();
+          while(take('else')){
+            const conditional=take('if');
+            if(conditional)expression();
+            body();
+            if(!conditional)break;
+          }
+        }else if(take('for')||take('while')){
+          const block=new Set();
+          if(peek(-1)==='for'){declare(block,name());need('in');}
+          expression();loops++;body(block);loops--;
+        }else if(take('continue')||take('break')){
+          if(!loops)fail();
+        }else{
+          const writable=expression();
+          if(assign.has(peek())){
+            if(!writable||lineBreak())fail(ambiguous());
+            i++;expression();
+          }else if(peek(-1)!==')')fail();
+        }
+        end();
+      }
+      depth--;
+      return tokens[i++].pos;
+    }
+    function mapHandler(){
+      if(handler)fail(ambiguous());
+      const param=name();
+      if(param==='log'||param==='modifyMap')fail(collision(param));
+      handler={param};
+      need(')');
+      if(lineBreak())fail();
+      need('{');
+      if(peek()!=='}'){
+        if(!take(param)||!take('.'))fail(ambiguous());
+        if(take('modify')){
+          need('(');need('(');
+          const data=name();
+          if(data===param||data==='log'||data==='modifyMap')fail(collision(data));
+          callback={param:data};
+          need(')');need('=>');
+          callback.close=body(new Set([data]));
+          handler.callback=callback;
+          callback=null;
+          need(')');
+        }else if(take('merge')){
+          need('(');
+          if(peek()==='{')literal();
+          else{
+            if(!json||param==='json')fail();
+            need('json');need('.');need('load');need('(');
+            if(!string(peek()))fail();
+            i++;need(')');
+          }
+          need(')');
+        }else fail(ambiguous());
+        end();
+      }
+      if(peek()!=='}')fail(ambiguous());
+      handler.close=tokens[i++].pos;
+    }
+    while(peek()){
+      if(take('import')){
+        const module=name();
+        if(module==='log'){
+          if(logged||peek()==='as')fail(collision('log'));
+          logged=true;
+        }else{
+          if(module==='json'&&peek()!=='as')json=true;
+          declare(globals,take('as')?name():module);
+        }
+      }else if(take('func')){
+        if(lineBreak())fail();
+        const id=name();
+        if(lineBreak())fail();
+        need('(');
+        if(id==='modifyMap')mapHandler();
+        else{
+          declare(globals,id);
+          const scope=new Set();
+          list(')',()=>declare(scope,name()));
+          if(lineBreak())fail();
+          body(scope);
+        }
+      }else if(take('var')||take('let'))variable(globals);
+      else fail();
+      end();
+    }
+    return {logged,handler,globals};
+  }
+
+  function insertion(source,close,statement,nl){
+    const line=source.slice(source.lastIndexOf('\n',close-1)+1,close);
+    const indent=line.match(/^[\t ]*/)[0];
+    const unit=indent.includes('\t')?'\t':'    ';
+    const offset=line.trim()?close:close-indent.length;
+    return source.slice(0,offset)+(offset===close&&line?nl:'')+indent+unit+statement+nl+
+      (line.trim()?indent:'')+source.slice(offset);
+  }
+
+  function plan(source,helperDraft){
+    try{
+      if(typeof source!=='string'||typeof helperDraft!=='string')fail();
+      const draft=helperDraft.replace(/\r\n/g,'\n');
+      const helpers=draft.slice(draft.search(/^func /m)).trimEnd();
+      const generated=inspect(helpers,scan(helpers));
+      const names=generated.globals;
+      const entry='func modifyMap(map) {\n    map.modify((data) => { bmrApplyPatch(data) })\n}';
+      const tokens=scan(source);
+      const existing=tokens.find(t=>names.has(t.value));
+      if(existing)return decline(collision(existing.value),true);
+      const {logged,handler}=inspect(source,tokens);
+      if(!helpers.startsWith('func bmrNear3(')||!names.has('bmrApplyPatch')||generated.logged||
+         [...names].some(name=>!name.startsWith('bmr'))||!!generated.handler===!!handler||
+         generated.handler&&!helpers.endsWith(entry))fail();
+      const nl=source.includes('\r\n')?'\r\n':'\n';
+      let code=source;
+      const diff=[];
+      if(handler){
+        const {param,callback}=handler;
+        // An earlier guard can skip the rest of its callback. Keep our call
+        // independent in this case, still inside the single modifyMap handler.
+        const inside=callback&&!callback.returns;
+        const close=inside?callback.close:handler.close;
+        const data=param==='data'?'patchData':'data';
+        const statement=inside?'bmrApplyPatch('+callback.param+')':param+'.modify(('+data+') => { bmrApplyPatch('+data+') })';
+        code=insertion(code,close,statement,nl);
+        diff.push('@@ Data.rl L'+source.slice(0,close).split('\n').length+' · modifyMap('+param+')'+
+          (inside?' · '+param+'.modify':'')+' @@','+ '+statement);
+      }
+      if(!logged){
+        const pos=source.startsWith('\uFEFF')?1:0;
+        code=code.slice(0,pos)+'import log'+nl+code.slice(pos);
+        diff.unshift('@@ Data.rl L1 @@','+ import log');
+      }
+      code+=(code.endsWith('\n')?nl:nl+nl)+helpers.replace(/\n/g,nl)+nl;
+      diff.push('@@ '+tr('Slutten av Data.rl','End of Data.rl')+' @@',
+        '+ '+names.size+tr(' hjelpefunksjoner fra ',' helper functions from ')+'Relay-helpers.txt');
+      if(!handler)diff.push(...entry.split('\n').map(row=>'+ '+row));
+      return {ok:true,reason:'',code,diff:diff.join('\n'),duplicate:false};
+    }catch(error){
+      if(!(error instanceof SyntaxError))throw error;
+      return decline(error.message);
+    }
+  }
+  globalThis.RelayMerge={plan};
+})();
+(() => {
+  'use strict';
+  const tr=(no,en)=>globalThis.L?globalThis.L(no,en):en;
+  const number=n=>tr(n.toFixed(2).replace('.',','),n.toFixed(2));
+  const mm=n=>Math.round(1000*Math.abs(n))+' mm';
+  const rad=Math.PI/180;
+  // A tangent can point either way. Compare lines modulo 180 degrees.
+  const skew=angle=>Math.asin(Math.abs(Math.sin(angle)))/rad;
+
+  function connections(graph){
+    const links=new Map();
+    function add(id,to,segment){
+      if(!links.has(id))links.set(id,[]);
+      links.get(id).push({to,segment});
+    }
+    for(const [segment,{a,b}] of Object.entries(graph.segments)){
+      add(a,b,segment);
+      add(b,a,segment);
+    }
+    return links;
+  }
+
+  function geometry(graph,id,links){
+    const p=graph.nodes[id].position;
+    const arms=links.map(link=>{
+      const q=graph.nodes[link.to].position;
+      const x=q[0]-p[0],z=q[2]-p[2],y=q[1]-p[1];
+      const length=Math.hypot(x,z);
+      return {...link,x,y,z,yaw:Math.atan2(x,z),length,slope:length?y/length:0};
+    });
+    // A new turnout can reuse existing arms. Keep their old signed grades.
+    if(arms.length!==3)return {arms};
+    const vertical=arms.find(arm=>!arm.length);
+    if(vertical)return {arms,vertical};
+    // Use the most nearly opposite pair as the through track. Measure the
+    // rise along its axis, not along the longer diagonal to the branch.
+    const pairs=arms.map((a,i)=>{
+      const b=arms[(i+1)%3],branch=arms[(i+2)%3];
+      return {a,b,branch,bend:Math.acos(-Math.cos(a.yaw-b.yaw))/rad};
+    }).sort((a,b)=>a.bend-b.bend);
+    const {a,b,branch,bend}=pairs[0];
+    if(bend>30)return {arms,bend};
+    const fork=180-pairs[2].bend;
+    // Anchor both elevation checks to A and B. A misplaced switch must
+    // not make an otherwise correct branch look too high or too low.
+    const dx=b.x-a.x,dz=b.z-a.z;
+    const scale=(b.y-a.y)/(dx*dx+dz*dz);
+    const height=Math.abs(a.y-scale*(a.x*dx+a.z*dz));
+    const rise=Math.abs(branch.y-a.y-scale*((branch.x-a.x)*dx+(branch.z-a.z)*dz));
+    // Use local approach directions for the tangent checks. Splitting a
+    // long approach without changing its grade must not tilt the tangent.
+    const x=Math.sin(b.yaw)-Math.sin(a.yaw),z=Math.cos(b.yaw)-Math.cos(a.yaw);
+    const axis=Math.atan2(x,z),grade=(b.slope-a.slope)/Math.hypot(x,z);
+    const gradeBreak=Math.abs(a.slope+b.slope);
+    function tangent(rotation,heading){
+      if(!rotation)return;
+      const yaw=rotation[1]*rad;
+      // RailEdit uses negative pitch for a climb along the recorded yaw.
+      const pitch=-Math.atan(grade*Math.cos(yaw-axis));
+      return {heading:skew(yaw-heading),pitch:skew(rotation[0]*rad-pitch)};
+    }
+    const centre=tangent(graph.nodes[id].rotation,axis);
+    for(const arm of arms)arm.tangent=tangent(graph.nodes[arm.to].rotation,arm.yaw);
+    return {arms,a,b,branch,bend,fork,rise,gradeBreak,height,centre};
+  }
+
+  function angles(id,now,prev,warn){
+    if(!now)return;
+    if(now.heading>20&&now.heading>(prev?.heading||0)+.01)
+      warn('heading:'+id,'Retningen ved '+id+' avviker '+number(now.heading)+'° fra sporet. Sjekk kurven.',
+        'The heading at '+id+' differs from the track by '+number(now.heading)+'°. Check the curve.');
+    if(now.pitch>.05&&now.pitch>(prev?.pitch||0)+.01)
+      warn('pitch:'+id,'Hellingsvinkelen ved '+id+' avviker '+number(now.pitch)+'° fra stigningsplanet. Sjekk høydene og vinkelen.',
+        'The pitch at '+id+' differs from the grade plane by '+number(now.pitch)+'°. Check the elevations and pitch.');
+  }
+
+  function check(before,after,diff){
+    if(!diff)return [];
+    const rows=[],moved=new Set(diff.nodeIds);
+    const old=connections(before),changed=new Set();
+    for(const segment of diff.segmentIds){
+      const prev=before.segments[segment],next=after.segments[segment];
+      if(prev&&next&&[prev.a,prev.b].includes(next.a)&&[prev.a,prev.b].includes(next.b))continue;
+      for(const edge of [prev,next])if(edge){changed.add(edge.a);changed.add(edge.b);}
+    }
+    for(const [id,links] of connections(after)){
+      if(links.length!==3||!changed.has(id)&&!moved.has(id)&&!links.some(l=>moved.has(l.to)))continue;
+      const prior=old.has(id)?geometry(before,id,old.get(id)):null;
+      const {arms,vertical,a,b,branch,bend,fork,rise,gradeBreak,height,centre}=geometry(after,id,links);
+      const warn=(code,no,en)=>rows.push({level:'warning',id,code,detail:tr(no,en)});
+      if(vertical){
+        rows.push({level:'error',id,code:'vertical:'+vertical.segment,detail:tr(
+          vertical.segment+' har ingen horisontal lengde. Flytt endepunktene fra hverandre i kartet.',
+          vertical.segment+' has no horizontal length. Move its endpoints apart on the map.')});
+        continue;
+      }
+      // These are review thresholds for the straight preview, not game limits.
+      if(bend>30){
+        warn('bend','Sjekk sporvinklene. Selv det retteste sporparet bøyer '+number(bend)+'°. Sjekk hovedsporet i spillet.',
+          'Check the track angles. Even the straightest pair bends by '+number(bend)+'°. Verify the through route in game.');
+        continue;
+      }
+      if(fork<1||fork>45)
+        warn('fork:'+branch.segment,'Grenen '+branch.segment+' danner en vinkel på '+number(fork)+'° med hovedsporet. Sjekk kurven i spillet.',
+          'The branch angle at '+branch.segment+' is '+number(fork)+'°. Check the curve in game.');
+      angles(id,centre,prior?.centre,warn);
+      if(height>.02&&(!prior?.branch||prior.height<=.02||gradeBreak>prior.gradeBreak+.0001))
+        warn('height','Sjekk høyden på vekselen. Den avviker '+mm(height)+' fra linjen mellom '+a.to+' og '+b.to+'.',
+          'Check the turnout elevation. It is '+mm(height)+' off the line between '+a.to+' and '+b.to+'.');
+      const branchChanged=moved.has(id)||moved.has(a.to)||moved.has(b.to)||moved.has(branch.to)||branch.to!==prior?.branch?.to;
+      if(rise>.02&&(!prior?.branch||prior.rise<=.02||branchChanged&&rise>prior.rise+.001))
+        warn('rise:'+branch.to,'Sjekk høyden i grenen. '+branch.to+' avviker '+mm(rise)+' fra stigningsplanet til hovedsporet.',
+          'Check the branch elevation. '+branch.to+' is '+mm(rise)+' off the grade plane of the through track.');
+      for(const arm of arms){
+        // Joining tracks may replace a through ID without changing the
+        // approach. Compare the previous tangent on the same side.
+        let prev=prior?.arms.find(item=>item.segment===arm.segment);
+        if(!prev&&prior?.branch&&arm!==branch)
+          prev=[prior.a,prior.b].find(item=>!after.segments[item.segment]&&
+            Math.cos(item.yaw-arm.yaw)>Math.cos(3*rad)&&Math.abs(item.slope-arm.slope)<.0001);
+        angles(arm.to,arm.tangent,prev?.tangent,warn);
+        if(!prev)continue;
+        const delta=Math.abs(arm.slope-prev.slope);
+        if(delta>.02)warn('grade:'+arm.segment,'Stigningen på '+arm.segment+' er endret med '+number(delta*100)+' prosentpoeng. Sjekk høydene.',
+          'The grade on '+arm.segment+' changed by '+number(delta*100)+' percentage points. Check both elevations.');
+      }
+    }
+    return rows;
+  }
+  globalThis.TurnoutReview={check};
+})();
+// Local, read-only review of the active map and of the optional merged file.
+(() => {
+  'use strict';
+  const make=(tag,text,id)=>{
+    const el=document.createElement(tag);
+    if(text!=null)el.textContent=text;
+    if(id)el.id=id;
+    return el;
+  };
+  const cache=new WeakMap();
+  function layout(s){
+    if(!s.host||!s.peer||s.demo||(!s.host.script&&!s.peer.script))return;
+    if(s.fileMap)return {scriptReview:{rows:[{status:'manual',pack:s.beforeName||'Map.json',
+      message:L('Komplett kart valgt. Ingen skriptendringer er lagt oppå sporene.',
+        'Using the complete map. No script changes were applied on top of its tracks.') }]}};
+    if(s.rail)return s.rail.meta;
+    // Scenery opens before the track editor is constructed.
+    const key=[s.host,s.peer,s.base,s.auto,s.layer,s.layerStack,document.documentElement.lang];
+    const last=cache.get(s);
+    if(last&&key.every((part,i)=>part===last.key[i]))return last.meta;
+    try{
+      const meta=ResolveTrack.fromPacks(s.host,s.peer,MapLayers.stack(s,'track').layers,s.base);
+      cache.set(s,{key,meta});
+      return meta;
+    }catch{return;}
+  }
+  function markers(s,lists){
+    const meta=layout(s);
+    if(!meta?.before||!meta.scriptReview?.rows.some(r=>['route','integrated','literal'].includes(r.status)))return lists;
+    const edges=meta.before.graph.segments;
+    return lists.map(list=>list.filter(m=>{
+      if(m.kind!=='segments')return true;
+      const e=edges[m.id];
+      return e&&m.a===e.a&&m.b===e.b;
+    }));
+  }
+  function sources(rows){
+    const box=document.getElementById('scriptSources');
+    box.hidden=!rows.length;
+    if(!rows.length)return;
+    const summary=box.querySelector('summary'),detail=box.querySelector('div');
+    const attention=rows.some(r=>r.status==='unknown');
+    const applied=rows.some(r=>r.status==='integrated');
+    box.classList.toggle('uncertain',attention);
+    summary.textContent=attention?L('Kontroller kartskript','Check map scripts'):
+      applied?L('Eksisterende rettelse funnet','Existing fix detected'):
+      L('Spor fra kartskript','Map script review');
+    detail.replaceChildren();
+    for(const row of rows){
+      detail.append(make('strong',row.pack),make('p',row.message));
+      if(row.ids?.length&&row.status!=='route'){
+        const more=make('details');
+        more.append(make('summary',L('Berørte ID-er','Affected IDs')+' · '+row.ids.length),
+          make('p',row.ids.join(', ')));
+        detail.append(more);
+      }
+    }
+    detail.append(make('small',L('Bare støttede sporendringer vises. Ingen modskript kjøres.',
+      'Only supported track changes are shown. Mod scripts never run here.')));
+  }
+  function inspect(s){
+    const rows=layout(s)?.scriptReview?.rows||[];
+    sources(rows);
+    const issues=s.diff?TurnoutReview.check(s.rail.before.graph,s.rail.graph,s.diff):[];
+    return {rows,issues,error:issues.filter(r=>r.level==='error').map(r=>r.id+' · '+r.detail).join('\n')};
+  }
+  function annotate(draft,s,{rows,issues}){
+    const facts=[];
+    for(const row of rows){
+      const text=row.pack+' · '+row.message;
+      if(['unknown','integrated','legacy'].includes(row.status))draft.warnings.push(text);
+      facts.push(text);
+    }
+    if(rows.length)draft.entries['README.txt']+='\nMap script review\n'+facts.join('\n')+'\n';
+    if(issues.length){
+      const details=issues.map(r=>r.id+' · '+r.detail);
+      draft.warnings.push(...details);
+      draft.entries['README.txt']+='\nTurnout geometry\n'+details.join('\n')+'\n';
+    }
+    const overlaps=[];
+    for(const p of [s.host,s.peer]){
+      const a=MapScripts.analysis(p);
+      if(!a)continue;
+      const applied=new Set(rows.filter(r=>r.pack===a.id&&['literal','integrated','route'].includes(r.status))
+        .flatMap(r=>r.ids));
+      const certain=[],possible=[];
+      for(const id of draft.touched){
+        if(applied.has(id))certain.push(id);
+        else if(MapScripts.supplies(p,id))possible.push(id);
+      }
+      if(certain.length)overlaps.push(a.id+' · '+L('Endret i kartskript','Edited by map script')+' · '+certain.join(', '));
+      if(possible.length)overlaps.push(a.id+' · '+L('Mulig overlapp','Possible overlap')+' · '+possible.join(', '));
+    }
+    if(overlaps.length){
+      const warning=L('Sjekk om rettelsen allerede finnes. ','Check for duplicate fixes. ')+overlaps.join(' / ');
+      draft.warnings.push(warning);draft.entries['README.txt']+='\n'+warning+'\n';
+    }
+    draft.overlaps=overlaps;
+  }
+  function exportOptions(s,draft,files,detail,list){
+    if(!draft.partial||s.demo)return;
+    const panel=make('section',null,'mergePreview');
+    detail.append(panel);
+    panel.append(make('h3',L('Flett inn i Data.rl','Merge into Data.rl')));
+    const overlaps=draft.overlaps;
+    const plan=overlaps.length?{reason:L('Sjekk ID-ene før du fletter. ','Review these IDs before merging. ')+overlaps.join(' / ')}:
+      draft.overlapCount?{reason:L('Data.rl nevner ID-er i utkastet. Kontroller dem før du fletter.',
+        'Data.rl mentions IDs in the draft. Review them before merging.')}:
+      RelayMerge.plan(s.host.script,draft.code);
+    if(!plan.ok){
+      const note=plan.reason+' '+L('ZIP-filen inneholder Relay-helpers.txt for manuell gjennomgang.',
+        'The ZIP includes Relay-helpers.txt for manual review.');
+      panel.append(make('p',note,'mergeBlocked'));
+      files['README.txt']+='\n'+note+'\n';
+      return;
+    }
+    const readme=files['README.txt'];
+    panel.append(make('p',L('Se hvor koden legges til. Originalen blir liggende urørt.',
+      'Review the insertions below. Your original file stays untouched.')),make('pre',plan.diff,'mergeDiff'));
+    const full=make('details');
+    full.append(make('summary',L('Vis hele skriptet','View complete script')),make('pre',plan.code,'mergedCode'));
+    const label=make('label'),check=make('input',null,'includeMerged');
+    check.type='checkbox';
+    label.append(check,make('span',L('Ta med Data.merged.rl.txt i stedet for hjelpefilen',
+      'Include Data.merged.rl.txt in place of the helper file')));
+    panel.append(full,label,make('small',L('Inneholder eget skript. Hold ZIP-filen privat.',
+      'Includes your existing script. Keep this ZIP private.')));
+    check.onchange=()=>{
+      if(check.checked){
+        delete files['Relay-helpers.txt'];
+        files['Data.merged.rl.txt']=plan.code;
+        files['README.txt']=readme.replace(draft.mergeInstructions,
+          'Compare Data.merged.rl.txt with your original Scripts/Data.rl. Check each addition and test a separate copy.\nThe proposed file already includes the helpers. Do not add them twice. Keep this draft private.');
+      }else{
+        delete files['Data.merged.rl.txt'];files['Relay-helpers.txt']=draft.code;
+        files['README.txt']=readme;
+      }
+      list();
+    };
+  }
+  globalThis.ScriptReview={markers,inspect,annotate,exportOptions};
+})();
 // Check the editor's straight track preview. Only graph errors are conclusive.
 (() => {
   'use strict';
@@ -7158,16 +8235,23 @@ func bmrIndustryConflict(data) {
     if(b.category==='prop')return propRoad(b,a);
     return roadPair(a,b);
   }
-  function scan({graph,owners,items=[]}){
+  function scan({graph,owners,items=[],moving}){
     const rows=items.map(shape).filter(Boolean),findings=[];
     if(!rows.length)return findings;
     const host=rows.filter(r=>r.side==='host'),peer=rows.filter(r=>r.side==='peer');
     const byHost=index(host),byPeer=index(peer);
     const add=hit=>{if(hit)findings.push(hit);};
     for(const a of host)byPeer(a.box,b=>add(pair(a,b)));
+    // A proposal must also clear its own mod, even though the regular
+    // conflict list deliberately skips pairs within one mod.
+    const moved=moving&&rows.find(r=>r.id===moving);
+    if(moved){
+      const own=moved.side==='host'?byHost:byPeer;
+      own(moved.box,b=>{if(b!==moved)add(pair(moved,b));});
+    }
     for(const [id,edge] of Object.entries(graph?.segments||{})){
-      const moved=owners?.nodes?.[edge?.a]==='edit'||owners?.nodes?.[edge?.b]==='edit';
-      const side=moved||owners?.rewired?.has(id)?'edit':owners?.segments?.[id];
+      const edited=owners?.nodes?.[edge?.a]==='edit'||owners?.nodes?.[edge?.b]==='edit';
+      const side=edited||owners?.rewired?.has(id)?'edit':owners?.segments?.[id];
       if(!['host','peer','base','layer','edit'].includes(side))continue;
       const start=graph.nodes?.[edge?.a]?.position,end=graph.nodes?.[edge?.b]?.position;
       if(!point(start)||!point(end)||!distance(start,end))continue;
@@ -7176,6 +8260,8 @@ func bmrIndustryConflict(data) {
       const box=bounds(b.samples),check=a=>add(pair(a,b));
       if(side!=='host')byHost(box,check);
       if(side!=='peer')byPeer(box,check);
+      if(moved&&side===moved.side&&moved.box.left<=box.right&&box.left<=moved.box.right&&
+         moved.box.bottom<=box.top&&box.bottom<=moved.box.top)check(moved);
     }
     return findings;
   }
@@ -7596,7 +8682,7 @@ func bmrIndustryConflict(data) {
   }
   const failure=(key,title,detail)=>({key:'source:'+key,level:'error',title,detail,
     fix:tr('Sjekk kartlagene og åpne kartet på nytt.','Check the map layers and reopen the map.')});
-  function scan(s,marks,original){
+  function scan(s,marks,original,moving){
     const rows=new Map();
     const add=row=>rows.set(row.key,row);
     const track=MapLayers.stack(s,'track'),scenery=MapLayers.stack(s,'prop');
@@ -7626,7 +8712,7 @@ func bmrIndustryConflict(data) {
     }
     const items=original?s.items.map(item=>({...item,after:item.p,position:item.p.position,rotation:item.p.rotation})):s.items;
     const input={graph,owners:ownership(s,graph,meta,original),host:s.host,peer:s.peer,items,areas:areas||{},
-      markers:marks,layers,referenceLayers:track.layers,base:s.base,fileMap:s.fileMap,issues,missing:meta.missing||[]};
+      markers:marks,layers,referenceLayers:track.layers,base:s.base,fileMap:s.fileMap,issues,missing:meta.missing||[],moving};
     for(const [name,check] of [['track',ConflictTrack],['scenery',ConflictScenery],['data',ConflictData]]){
       try{
         let source=name==='track'?{...input,layers:track.layers}:input;
@@ -7643,9 +8729,18 @@ func bmrIndustryConflict(data) {
         add(failure(name,tr('Ufullstendig kontroll','Incomplete check'),tr('Prøv igjen. Se prosjektloggen.','Try again. See the project log.')));
       }
     }
+    if(!original&&s.diff&&globalThis.TurnoutReview){
+      const geometry=TurnoutReview.check(s.rail.before.graph,graph,s.diff);
+      for(const r of geometry){
+        add({...r,key:'geometry:'+r.id+':'+r.code,mode:'track',ids:[r.id],at:graph.nodes[r.id]?.position,
+          title:tr('Kontroller sporveksel ','Check turnout ')+r.id,
+          fix:tr('Kontroller høyde, stigning og retning på alle tre spor.','Check the height, grade and direction of all three tracks.')});
+      }
+    }
     return rows;
   }
   class ConflictScan{
+    static current(s,marks,moving){return scan(s,marks,false,moving);}
     static background(s){
       const meta=s.rail?.meta||(s.fileMap?{}:ResolveTrack.fromPacks(s.host,s.peer,MapLayers.stack(s,'track').layers,s.base));
       return backdrop(s,s.rail?.after?.graph||s.fileMap?.graph||meta.before?.graph,meta);
@@ -7678,14 +8773,852 @@ func bmrIndustryConflict(data) {
   }
   globalThis.ConflictScan=ConflictScan;
 })();
+// Plan on the current track index. Rebuild the plan on the editor that
+// receives it so a preview never holds live track objects or undo records.
+(() => {
+  'use strict';
+  const tr=(no,en)=>globalThis.L?L(no,en):en;
+  const distance=(a,b)=>Math.hypot(a[0]-b[0],a[2]-b[2]);
+  const grade=(a,b)=>(b[1]-a[1])/distance(a,b);
+  const round=n=>+n.toFixed(7);
+  const rad=Math.PI/180;
+  const angle=(a,b)=>Math.atan2(b[0]-a[0],b[2]-a[2]);
+  const degrees=a=>round((a/rad+360)%360);
+  const metres=v=>tr(v.toFixed(2).replace('.',','),v.toFixed(2))+' m';
+  const other=(edge,id)=>edge.ids.find(k=>k!==id);
+  const shifted=(p,d)=>p.map((x,i)=>d[i]===0?x:round(x+d[i]));
+  const position=(ed,id)=>ed.graph.nodes[id].position;
+  const at=(ed,edge)=>edge.ids.map(id=>position(ed,id));
+  const stale=()=>tr('Sporene har endret seg. Kontroller konflikten på nytt.',
+    'The tracks have changed. Check the conflict again.');
+
+  function project([a,b],p){
+    const x=b[0]-a[0],z=b[2]-a[2];
+    const t=((p[0]-a[0])*x+(p[2]-a[2])*z)/(x*x+z*z);
+    if(t>0&&t<1)return a.map((v,i)=>round(v+(b[i]-v)*t));
+  }
+
+  // These are limits for drafting a small change on the straight preview.
+  // Four metres between centre lines is a review target, not a game rule.
+  const spacing=4,maxShift=8;
+  function normal([a,b]){
+    const len=distance(a,b),x=(b[2]-a[2])/len,z=(a[0]-b[0])/len;
+    return {x,z,offset:p=>(p[0]-a[0])*x+(p[2]-a[2])*z};
+  }
+  function separate(ed,edge,target,offer){
+    if(edge.ids.some(id=>ed.nodes.get(id).links.length!==1))return;
+    const {x,z,offset}=normal(at(ed,target));
+    const offsets=at(ed,edge).map(offset);
+    for(const sign of [1,-1]){
+      const gap=Math.min(...offsets.map(value=>sign*value)),amount=spacing-gap;
+      if(gap<-.25||amount<=0)continue;
+      const d=[sign*amount*x,0,sign*amount*z];
+      const nodes={};
+      for(const id of edge.ids){
+        const record=ed.graph.nodes[id];
+        nodes[id]={...record,position:shifted(record.position,d)};
+      }
+      offer({delta:{nodes},key:edge.key,
+        label:tr('Flytt ','Move ')+edge.id+' · '+metres(amount)+' ('+(Math.abs(d[0])>Math.abs(d[2])?
+          (d[0]>0?'+X':'−X'):(d[2]>0?'+Z':'−Z'))+')',
+        reason:tr('Behold høyde og retning. Sjekk klaringen mot '+target.id+' i spillet.',
+          'Keep the elevation and heading. Check clearance from '+target.id+' in game.')});
+    }
+  }
+
+  function shorten(ed,end,target,offer){
+    if(end.links.length!==1)return;
+    const edge=end.links[0],p=position(ed,end.id),q=position(ed,other(edge,end.id));
+    const {offset}=normal(at(ed,target)),side=Math.sign(offset(q));
+    const t=(side*spacing-offset(p))/(offset(q)-offset(p));
+    if(!(t>0&&t<=.5))return;
+    const point=p.map((v,i)=>round(v+t*(q[i]-v))),amount=distance(p,point);
+    if(amount>maxShift||distance(point,q)<5)return;
+    const node={...ed.graph.nodes[end.id],position:point};
+    offer({delta:{nodes:{[end.id]:node}},key:end.key,
+      label:tr('Forkort ','Shorten ')+edge.id+' · '+metres(amount),
+      reason:tr('Trekk den frie sporenden tilbake langs sporet. Kontroller at det er nok plass til vognene.',
+        'Pull the free end back along the track. Check that enough room remains for cars.')});
+  }
+
+  const supported=edge=>Object.keys(edge).every(k=>['a','b','speedLimit','flags','priority','groupId'].includes(k));
+  function insert(ed,end,target,offer){
+    if(end.links.length!==1||target.ids.includes(end.id))return;
+    const source=ed.graph.segments[target.id],record=ed.graph.nodes[end.id];
+    const [a,b]=at(ed,target),p=project([a,b],record.position);
+    if(!p||distance(p,record.position)>.5||Math.abs(p[1]-record.position[1])>=.5)return;
+    const far=other(end.links[0],end.id),q=position(ed,far),yaw=angle(a,b);
+    const spread=Math.abs(Math.sin(angle(p,q)-yaw));
+    if(spread<Math.sin(5*rad)||spread>Math.sin(45*rad)||target.ids.includes(far))return;
+    if(!supported(source))throw Error(tr('Kontroller ukjente sporfelt på ','Check unsupported track fields on ')+target.id+'.');
+    for(const id of ed.nodes.keys()){
+      if(id===end.id)continue;
+      const otherPoint=position(ed,id);
+      if(distance(p,otherPoint)<.25&&Math.abs(p[1]-otherPoint[1])<.25)
+        throw Error(tr('Sjekk punkt '+id+' på samme sted.','Check point '+id+' at the same location.'));
+    }
+    const conflict=Topology.routeConflict(ed,end.id,far,p,q,{target,ignore:end.id});
+    if(conflict)throw Error(conflict);
+    const flip=record.rotation&&Math.cos(record.rotation[1]*rad-yaw)<0;
+    const pitch=Math.atan2((flip?1:-1)*(b[1]-a[1]),distance(a,b))/rad;
+    const rotation=[round(pitch),degrees(yaw+(flip?Math.PI:0)),record.rotation?.[2]||0];
+    const tail=Topology.nextId(ed,'S','Split',target.id);
+    const nodes={[end.id]:{...record,position:p,rotation}};
+    const segments={[target.id]:{...source,b:end.id},[tail]:{...source,a:end.id}};
+    offer({delta:{nodes,segments},key:end.key,inherited:{[tail]:Topology.settingSources(ed,target.id)},
+      label:tr('Lag sporveksel ved ','Insert turnout at ')+end.id,
+      reason:tr('Del '+target.id+' ved sporenden. Kontroller gren, stigning og vekselretning i spillet.',
+        'Split '+target.id+' at the track end. Check the branch, grade and switch direction in game.')});
+  }
+
+  function closeGap(ed,keep,drop,offer){
+    if(keep.links.length!==1||drop.links.length!==1)return;
+    const segment=drop.links[0],a=other(keep.links[0],keep.id),b=other(segment,drop.id);
+    const p=position(ed,keep.id),q=position(ed,drop.id),start=position(ed,a),end=position(ed,b);
+    if(distance(p,q)>1||Math.abs(p[1]-q[1])>=.5||a===b||
+        Math.cos(angle(p,start)-angle(p,end))>-.965||Math.cos(angle(q,end)-angle(p,end))<.99)return;
+    const record=ed.graph.segments[segment.id];
+    if(Object.keys(ed.graph.nodes[drop.id]).some(k=>!['position','rotation'].includes(k))||
+        !supported(record))
+      throw Error(tr('Kontroller de ekstra feltene før du slår sammen sporendene.',
+        'Check the extra fields before merging track ends.'));
+    const conflict=Topology.routeConflict(ed,keep.id,b,p,end,{ignore:drop.id});
+    if(conflict)throw Error(conflict);
+    const next={...record,[record.a===drop.id?'a':'b']:keep.id};
+    offer({delta:{nodes:{[drop.id]:null},segments:{[segment.id]:next}},key:keep.key,
+      guard:[keep.id,keep.links[0].id],
+      label:tr('Felles endepunkt ','Share endpoint ')+keep.id,
+      reason:tr('Koble '+segment.id+' til '+keep.id+' og fjern '+drop.id+'. Kontroller at sporene skal møtes.',
+        'Connect '+segment.id+' to '+keep.id+' and remove '+drop.id+'. Check that the tracks should meet.')});
+  }
+
+  function align(ed,item,offer){
+    const record=ed.graph.nodes[item.id],p=record.position;
+    if(item.type!=='turnout'||!record.rotation)return;
+    // The recorded yaw is suspect. Infer the through route from the arms alone.
+    const arms=item.links.map(link=>position(ed,other(link,item.id)));
+    const pairs=arms.map((a,i)=>{
+      const b=arms[(i+1)%3],c=arms[(i+2)%3];
+      return {a,b,c,bend:Math.acos(-Math.cos(angle(p,a)-angle(p,b)))};
+    }).sort((a,b)=>a.bend-b.bend);
+    const {a,b,c,bend}=pairs[0];
+    if(bend>12*rad||pairs[1].bend-bend<2*rad||
+        ![a,b].some(q=>Math.cos(angle(p,c)-angle(p,q))>.5))return;
+    const [pitch,yaw,roll]=record.rotation;
+    const arrow=t=>[[p,[p[0]+8*Math.sin(t),p[1],p[2]+8*Math.cos(t)]]];
+    for(const t of [angle(a,b),angle(b,a)]){
+      if(Math.cos(yaw*rad-t)<-1e-6)continue;
+      const node={...record,rotation:[pitch,degrees(t),roll]};
+      offer({delta:{nodes:{[item.id]:node}},key:item.key,before:arrow(yaw*rad),after:arrow(t),
+        label:tr('Rett inn sporveksel ','Align turnout ')+item.id+' · '+degrees(t)+'°',
+        reason:tr('Følg det retteste sporparet. Sjekk vekselretningen i spillet. Alle forbindelser beholdes.',
+          'Follow the straightest pair of tracks. Check the switch direction in game. All connections stay in place.')});
+    }
+  }
+
+  // A crossing can be on the branch itself or just beyond its first bend.
+  // Leave a joint at the old switch. Preserve the branch in plan view but
+  // keep the switch legs in the same grade plane through the first bend.
+  function movedBend(record,centre,p,[a,b]){
+    const position=shifted(record.position,p.map((x,i)=>x-centre[i]));
+    const length=distance(a,b),dx=(b[0]-a[0])/length,dz=(b[2]-a[2])/length;
+    const slope=grade(a,b);
+    position[1]=round(a[1]+slope*((position[0]-a[0])*dx+(position[2]-a[2])*dz));
+    const next={...record,position};
+    if(record.rotation){
+      const [,yaw,roll]=record.rotation;
+      const rise=slope*(dx*Math.sin(yaw*rad)+dz*Math.cos(yaw*rad));
+      next.rotation=[round(-Math.atan(rise)/rad),yaw,roll];
+    }
+    return next;
+  }
+
+  function reconnect(ed,edge,target,offer){
+    for(const start of edge.ids){
+      const end=ed.nodes.get(start);
+      const bend=end.links.length===2;
+      const lead=bend?end.links.find(e=>e!==edge):edge;
+      const node=bend?ed.nodes.get(other(lead,start)):end;
+      if(node.type!=='turnout'||target.ids.includes(node.id))continue;
+      const centre=position(ed,node.id),p=project(at(ed,target),centre);
+      if(!p||distance(p,centre)>maxShift||Math.abs(p[1]-centre[1])>1)continue;
+      const branch=ed.branches?.get(node.id)||Turnouts.suggest(ed,node);
+      if(branch!==lead.id)continue;
+      const move={item:node,centre,start:ed.snapshot(node)};
+      const plan=Turnouts.find(ed,move,p,10,branch);
+      if(plan?.error)throw Error(plan.error);
+      if(!plan||plan.edge!==target)continue;
+      const {end:delta,inherited}=Turnouts.operation(ed,move,plan);
+      if(bend)delta.nodes[start]=movedBend(ed.graph.nodes[start],centre,plan.p,at(ed,target));
+      offer({delta,inherited,key:node.key,splice:node.id,
+        label:tr('Flytt sporveksel ','Move turnout ')+node.id,
+        reason:tr('Koble grenen '+branch+' til '+target.id+(bend?' og tilpass skjøten '+start+' til stigningen på det nye sporet':'')+
+          '. Det gamle sporet beholder en skjøt. Kontroller begge rutene i spillet.',
+          'Connect branch '+branch+' to '+target.id+(bend?' and move joint '+start+' to match the new track grade':'')+
+          '. A joint remains on the old track. Check both routes in game.')});
+    }
+  }
+
+  function blocked(s){
+    if(s.sourceProblem)return s.sourceProblem;
+    if(!s.rail)return tr('Åpne sporvisningen og last inn hele kartet.','Open the track view and load the complete map.');
+    const {missing,omitted}=s.rail.meta;
+    if(s.rail.meta.scriptReview?.uncertain&&!s.fileMap)return tr(
+      'Skriptet kan endre sporene. Åpne et komplett kart for å få forslag.',
+      'The script may change the tracks. Open a complete map to see suggestions.');
+    if(missing?.length||omitted?.length)return tr('Last inn manglende kartlag og kontroller spor-ID-en ',
+      'Load missing map layers and check the track data for ')+(missing?.[0]||omitted[0].id)+'.';
+    const issue=globalThis.MapLayers?.stack(s,'track').issues[0];
+    if(issue)return MapLayers.describe(issue);
+  }
+
+  function plans(s,{key,ids,fix}){
+    const options=[],problem=blocked(s);
+    if(problem)return {options,reason:problem};
+    const ed=s.rail,graph=ed.graph,kind=key.split('|')[0];
+    const refs=ed.refs||Turnouts.references(ed.before,ed.original,s.host?.map,s.peer?.map,
+      s.fileMap||s.base?.map,...(globalThis.MapLayers?.stack(s,'track').layers||[]).map(pack=>pack.map));
+    const addedRefs=Turnouts.references({areas:s.industry?.areas});
+    let reason;
+    function offer(choice){
+      const {nodes={},segments={}}=choice.delta;
+      const touched=new Set(Object.keys(segments));
+      for(const id of Object.keys(nodes))for(const link of ed.nodes.get(id)?.links||[])touched.add(link.id);
+      const before=[],after=[];
+      for(const id of [...Object.keys(nodes),...touched,...(choice.guard||[])]){
+        const item=ed.edges.get(id)||ed.nodes.get(id),lock=ed.lock(item);
+        if(lock)throw Error(lock);
+        if(refs.has(id)||addedRefs.has(id))throw Error(tr('Kontroller sporområder og objekter som viser til ',
+          'Check track spans and objects referring to ')+id+'.');
+      }
+      for(const id of touched){
+        const edge=ed.edges.get(id);
+        if(edge)before.push(at(ed,edge));
+        const next=Object.hasOwn(segments,id)?segments[id]:graph.segments[id];
+        if(!next)continue;
+        const path=[next.a,next.b].map(end=>(nodes[end]||graph.nodes[end]).position);
+        if(!(distance(...path)>=1))throw Error(tr('Sporsegmentet blir kortere enn 1 m.','The segment would be shorter than 1 m.'));
+        // Compare each changed approach with its own slope, even on steep maps.
+        if(edge&&Math.abs(grade(...path)-grade(...at(ed,edge)))>.02)
+          throw Error(tr('Stigningen endres med mer enn to prosentpoeng. Kontroller høydene på ',
+            'The grade changes by more than two percentage points. Check elevations on ')+id+'.');
+        after.push(path);
+      }
+      // A heading-only preview overlays arrows on the existing rails.
+      const replaced=choice.before?[]:[...touched].filter(id=>ed.edges.has(id));
+      options.push({before,after,replaced,...choice});
+    }
+    const tryPlan=(fn,...args)=>{
+      try{fn(ed,...args,offer);}
+      catch(error){reason??=error.message;}
+    };
+    const edges=ids?.map(id=>ed.edges.get(id)),points=ids?.map(id=>ed.nodes.get(id));
+    const pair=items=>items?.length===2&&items.every(Boolean);
+    if(kind==='track:crossing'&&pair(edges)){
+      for(const [edge,target] of [edges,edges.slice().reverse()]){
+        tryPlan(reconnect,edge,target);
+        for(const id of edge.ids)tryPlan(shorten,ed.nodes.get(id),target);
+      }
+      reason??=tr('Kontroller krysset i spillet. Velg gren og målspor manuelt hvis en veksel skal flyttes.',
+        'Check the crossing in game. Choose the branch and destination track manually if a turnout should move.');
+    }else if(kind==='track:end'&&edges?.some(Boolean)&&points.some(Boolean)){
+      const node=points.find(Boolean),target=edges.find(Boolean);
+      tryPlan(insert,node,target);
+      tryPlan(shorten,node,target);
+      reason??=tr('Sjekk grenens vinkel og tilgjengelig sporlengde før du kobler til eller forkorter sporet.',
+        'Check the branch angle and available length before connecting or shortening the track.');
+    }else if(['track:parallel','track:overlap'].includes(kind)&&pair(edges)){
+      tryPlan(separate,...edges);
+      tryPlan(separate,...edges.reverse());
+      reason??=tr('Sjekk tilstøtende spor. Bare selvstendige segmenter kan flyttes her.',
+        'Check adjacent tracks. Only independent segments can be shifted here.');
+    }else if(kind==='track:gap'&&pair(points)){
+      tryPlan(closeGap,...points);
+      tryPlan(closeGap,...points.reverse());
+      reason??=tr('Kontroller skjøten manuelt. To frie sporender må vende mot hverandre.',
+        'Inspect the joint manually. Two free ends must face each other.');
+    }else if(kind==='track:turnout'&&points?.[0]){
+      tryPlan(align,points[0]);
+      reason??=tr('Sjekk grenen og retningen manuelt. Hovedsporet må være tydelig.',
+        'Review the branch and heading manually. The through route must be clear.');
+    }
+    return options.length?{options}:{options,reason:reason||fix||stale()};
+  }
+
+  function suggest(s,row){
+    if(!row?.key?.startsWith('track:')||row.level&&row.level!=='warning'||!Array.isArray(row.ids)||
+        row.key.slice(row.key.indexOf('|')+1)!==row.ids.join('|'))return {options:[],reason:stale()};
+    const input={key:row.key,ids:row.ids?.slice(),fix:row.fix};
+    const {options,reason}=plans(s,input);
+    return {reason,options:options.map(plan=>{
+      const expected=JSON.stringify(plan);
+      const {label,reason,before,after,replaced}=plan;
+      return {label,reason,replaced,before:structuredClone(before),after:structuredClone(after),apply(state){
+        const fresh=plans(state,input);
+        const match=fresh.options.find(option=>JSON.stringify(option)===expected);
+        if(!match)throw Error(fresh.reason||stale());
+        const ed=state.rail,item=ed.nodes.get(match.splice);
+        if(!ed.commitGraph(match.delta,match.key,match.inherited))throw Error(stale());
+        if(item){
+          // Keep the same splice marker used by RailEdit and project replay.
+          Object.assign(ed.past.at(-1),{splice:true,item,wasJoined:ed.joined.has(item.id)});
+          ed.joined.add(item.id);
+        }
+        return true;
+      }};
+    })};
+  }
+  globalThis.AssistTrack={suggest};
+})();
+(() => {
+  'use strict';
+  const tr=(no,en)=>globalThis.L?L(no,en):en;
+  const blocked=reason=>({options:[],reason});
+  const stale=()=>tr('Kartet er endret eller elementet er låst. Kontroller konflikten på nytt.',
+    'The map changed or the item is locked. Check the conflict again.');
+  const metres=n=>n.toFixed(2).replace('.',tr(',','.'))+' m';
+  const round=n=>Math.round(n*1e8)/1e8;
+  const distance=(a,b)=>Math.hypot(b[0]-a[0],b[2]-a[2]);
+  const offset=(x,d)=>Math.abs(d)<1e-9?x:round(x+d);
+  const shift=([x,y,z],[u,w],d)=>[offset(x,u*d),y,offset(z,w*d)];
+  const dot=([x,,z],[u,w])=>x*u+z*w;
+  const reverse=([u,w])=>[-u,-w];
+  const normal=([u,w])=>[-w,u];
+  function unit(a,b){
+    const len=distance(a,b);
+    return len>1e-7?[(b[0]-a[0])/len,(b[2]-a[2])/len]:[1,0];
+  }
+  function nearest(p,path){
+    let best=Infinity,hit;
+    for(let i=1;i<path.length;i++){
+      const a=path[i-1],b=path[i],len=distance(a,b);
+      if(len<1e-7)continue;
+      const axis=unit(a,b),t=Math.min(1,Math.max(0,(dot(p,axis)-dot(a,axis))/len));
+      const q=a.map((n,j)=>n+(b[j]-n)*t),d=distance(p,q);
+      if(d<best){best=d;hit={q,d,axis:normal(axis)};}
+    }
+    return hit;
+  }
+  function extent(path,axis){
+    return path.reduce((m,p)=>Math.max(m,dot(p,axis)),-Infinity);
+  }
+  function radius(v){
+    const scale=Math.max(Math.abs(v.scale[0]),Math.abs(v.scale[2]));
+    if(v.kind==='CurveMask')return v.radius*scale;
+    if(v.kind!=='Builtin')return 0;
+    const width=Number.isFinite(v.params.width)?v.params.width:5.4;
+    return Object.values(v.params.points).reduce((w,p)=>Math.max(w,p.width??width),0)*scale/2;
+  }
+  function linked(s,a,otherId){
+    const own=SceneryView.geometry(a.after).path;
+    const joins=(line,path)=>[line[0],line.at(-1)].some(p=>{
+      const hit=nearest(p,path);
+      return hit&&hit.d<.5&&Math.abs(hit.q[1]-p[1])<.5;
+    });
+    const match=v=>{
+      if(v?.builtinId!=='road'||!Scenery.valid(v))return false;
+      const {path}=SceneryView.geometry(v);
+      return joins(own,path)||joins(path,own);
+    };
+    for(const m of s.items)if(m.id!==a.id&&m.id!==otherId&&match(m.after))return true;
+    for(const layer of new Set([s.base,...MapLayers.stack(s,'prop').layers,...MapLayers.stack(s,'track').layers])){
+      if(Object.values(layer?.map?.objects||{}).some(match))return true;
+    }
+    return false;
+  }
+
+  // A preview can be replayed on a disposable editor. Keep only value snapshots
+  // and bind the edit to that editor's own row after rechecking both inputs.
+  function read(s,id,side,category,moving=false){
+    const matches=s.items.filter(m=>m.id===id);
+    const m=matches[0];
+    if(matches.length!==1||m.side!==side||m.category!==category||!s.editor.items.has(m)||
+       !Scenery.valid(m.after)||!Scenery.valid(m.p)||RelayDraft.sceneryPatch(id,m.p,m.after).type!==category)return;
+    if(moving&&(m.locked||m.p.locked||m.after.locked))return;
+    const other=side==='host'?'peer':'host';
+    if(s[side]&&!Scenery.same(s[side].map?.objects?.[id],m.p))return;
+    const layers=[s[other],s.base,...(s.auto?.layers||[]),...MapLayers.stack(s,'prop').layers,...MapLayers.stack(s,'track').layers];
+    if(layers.some(p=>Object.hasOwn(p?.map?.objects||{},id)))return;
+    return {id,side,category,p:m.p,after:m.after};
+  }
+  function pair(s,{id,side,category,otherId,otherType}){
+    if(!s.editor||s.editor.active)return;
+    if(s.sourceProblem)throw Error(s.sourceProblem);
+    const issue=MapLayers.stack(s,'prop').issues[0]||MapLayers.stack(s,'track').issues[0];
+    if(issue)throw Error(MapLayers.describe(issue));
+    const a=read(s,id,side,category,true);
+    if(!a)return;
+    if(category==='road')a.linked=linked(s,a,otherType==='road'?otherId:null);
+    if(otherType==='track'){
+      const graph=ConflictScan.background(s).graph,edge=graph?.segments?.[otherId];
+      const path=[graph?.nodes?.[edge?.a]?.position,graph?.nodes?.[edge?.b]?.position];
+      if(!edge||!path.every(RelayDraft.vector)||distance(...path)<1e-7)return;
+      return {a,b:{category:'track',id:otherId,ends:[edge.a,edge.b],path}};
+    }
+    const b=read(s,otherId,side==='host'?'peer':'host',otherType);
+    if(b)return {a,b};
+  }
+
+  // Reuse the detector for the minimum useful pivot separation. The full
+  // project scan follows separately, including actual layer ownership.
+  function contact(a,b){
+    if(b.category!=='track')return ConflictScenery.scan({items:[a,b]})[0];
+    const [start,end]=b.path;
+    const graph={nodes:{start:{position:start},end:{position:end}},segments:{[b.id]:{a:'start',b:'end'}}};
+    return ConflictScenery.scan({items:[a],graph,owners:{segments:{[b.id]:'edit'}}})[0];
+  }
+  function preview(v){
+    if(v.kind==='Prop')return [[v.position.slice()]];
+    const {path,closed}=SceneryView.geometry(v);
+    if(closed&&!Scenery.same(path[0],path.at(-1)))path.push(path[0].slice());
+    return [path];
+  }
+  function proposal(ref,inputs,next,label,reason){
+    return {label,reason,before:preview(inputs.a.after),after:preview(next),apply(state){
+      if(!Scenery.same(inputs,pair(state,ref)))throw Error(stale());
+      const item=state.items.find(m=>m.id===ref.id&&m.side===ref.side&&m.category===ref.category);
+      RelayDraft.sceneryPatch(item.id,item.p,next);
+      return state.editor.edit([item],()=>{item.after=structuredClone(next);});
+    }};
+  }
+
+  function moveLabel(what,axis,d){
+    const [x,z]=axis;
+    const direction=Math.abs(x)>Math.abs(z)?(x>0?'+X':'−X'):(z>0?'+Z':'−Z');
+    return what+' · '+metres(d)+' '+tr('mot ','toward ')+direction;
+  }
+  function props({a,b},offer){
+    const p=a.after.position,track=b.category==='track',road=b.category==='road';
+    const hit=road&&nearest(p,SceneryView.geometry(b.after).path);
+    if(road&&!hit)return;
+    const q=track?b.path[0]:road?hit.q:b.after.position;
+    const axis=track?normal(unit(...b.path)):road?hit.axis:unit(q,p);
+    const axes=[axis,reverse(axis)];
+    if(!track&&!road&&distance(q,p)<.01)axes.push(normal(axis),reverse(normal(axis)));
+    const margins=track?[2.5,4.5]:road?[radius(b.after)+.5]:[1,3.5];
+    for(const dir of axes){
+      for(const margin of margins){
+        const d=margin+dot(q,dir)-dot(p,dir);
+        if(d<=0||d>8)continue;
+        const next={...a.after,position:shift(p,dir,d)};
+        const reason=tr('Flytter festepunktet bort fra ','Moves the pivot away from ')+b.id+'. '+
+          tr('Kontroller modellens klaring i spillet.','Check model clearance in the game.');
+        if(offer(next,moveLabel(tr('Flytt objekt','Move object'),dir,d),reason,d))break;
+      }
+    }
+  }
+
+  function roads({a,b},at,offer){
+    const v=a.after,points=Scenery.handles(v),path=SceneryView.geometry(v).path;
+    const other=b.path||SceneryView.geometry(b.after).path;
+    const hit=nearest(at,other);
+    if(!hit)return;
+    const gap=radius(v)+(b.path?2:radius(b.after))+.5;
+    const length=path.reduce((d,p,i)=>d+(i?distance(path[i-1],p):0),0);
+    const index=points.reduce((i,h,j)=>distance(h.position,at)<distance(points[i].position,at)?j:i,0);
+    for(const dir of [hit.axis,reverse(hit.axis)]){
+      const limit=extent(other,dir)+gap;
+      const d=limit+extent(path,reverse(dir));
+      if(!(d>0&&d<=8))continue;
+      // Moving an interior point must leave both ends fixed. Avoid sharp
+      // deflections and changing the slope of a pitched road by accident.
+      if(index>0&&index<points.length-1&&!v.rotation[0]&&!v.rotation[2]){
+        const {position:p,key}=points[index],left=points[index-1],right=points[index+1];
+        const span=Math.min(distance(p,left.position),distance(p,right.position));
+        if(d<=span/4&&[left,points[index],right].every(h=>!v.params.points[h.key].rotation[0])){
+          const next=structuredClone(v),pt=next.params.points[key];
+          const local=Scenery.local(v,shift(p,dir,d));
+          pt.position=[round(local[0]),pt.position[1],round(local[2])];
+          if(extent(SceneryView.geometry(next).path,reverse(dir))<=-limit+.1)
+            offer(next,moveLabel(tr('Flytt veipunkt ','Move road point ')+key,dir,d),
+              tr('Beholder begge endepunktene. Kontroller kurven i spillet.',
+                'Keeps both ends fixed. Check the bend in the game.'),d);
+        }
+      }
+      if(length<=200)offer({...v,position:shift(v.position,dir,d)},
+        moveLabel(tr('Flytt hele veien','Move entire road'),dir,d),
+        tr('Beholder veiens form. Sjekk tilkoblingene i begge ender.',
+          'Preserves the road shape. Check the connections at both ends.'),d);
+    }
+  }
+
+  function masks({a,b},at,offer){
+    const v=a.after,path=preview(v)[0],other=b.path||preview(b.after)[0];
+    const gap=radius(v)+(b.path?0:radius(b.after))+.25;
+    // Try each local rectangle axis first so trimming one edge keeps the
+    // opposite edge fixed, including on rotated and mirrored masks.
+    const axes=[];
+    function add(axis,dim){
+      if(axis&&!axes.some(({dir})=>Math.abs(dir[0]*axis[1]-dir[1]*axis[0])<.01))axes.push({dir:axis,dim});
+    }
+    if(v.kind==='RectangleMask'){
+      add(unit(v.position,Scenery.world(v,[1,0,0])),0);
+      add(unit(v.position,Scenery.world(v,[0,0,1])),2);
+    }
+    if(v.kind==='CurveMask')add(nearest(at,path)?.axis);
+    if(b.path||b.category==='road'||b.after.kind==='CurveMask')add(nearest(at,other)?.axis);
+    else{
+      const axis=unit(b.after.position,v.position);
+      add(axis);
+      if(distance(b.after.position,v.position)<.01)add(normal(axis));
+    }
+    for(const {dir:axis,dim} of axes)for(const dir of [axis,reverse(axis)]){
+      const near=extent(path,reverse(dir)),d=near+extent(other,dir)+gap;
+      if(!(d>0&&d<=8))continue;
+      if(dim!=null&&!v.rotation[0]&&!v.rotation[2]){
+        const field=dim?'sizeZ':'sizeX',size=round(v[field]-d/Math.abs(v.scale[dim]));
+        if(size>=Math.max(v[field]/2,.01,2*(v.radius||0)))
+          offer({...v,[field]:size,position:shift(v.position,dir,d/2)},
+            moveLabel(tr('Trekk inn maskekanten','Trim mask edge'),dir,d),
+            tr('Motsatt kant blir stående. Kontroller terrenget langs den nye kanten.',
+              'Keeps the opposite edge fixed. Check the terrain along the new edge.'),d);
+      }else if(v.kind==='CircleMask'){
+        const reach=near+dot(v.position,dir);
+        const r=round(v.radius*(1-d/reach));
+        if(r>=Math.max(v.radius/2,.01)&&r<v.radius)
+          offer({...v,radius:r},tr('Reduser radius','Reduce radius')+' · '+metres(v.radius)+' → '+metres(r),
+            tr('Beholder sentrum og høyde. Kontroller terrenget rundt masken.',
+              'Keeps the centre and elevation fixed. Check the terrain around the mask.'),d);
+      }
+      offer({...v,position:shift(v.position,dir,d)},moveLabel(tr('Flytt masken','Move mask'),dir,d),
+        tr('Beholder størrelse og høyde. Kontroller terrenget ved den nye grensen.',
+          'Keeps the size and elevation. Check the terrain at the new boundary.'),d);
+    }
+  }
+
+  function suggest(s,row){
+    if(!row?.key?.startsWith('scenery:')||!['host','peer'].includes(row.side)||
+       !['warning','info'].includes(row.level))return blocked(stale());
+    let ref,inputs;
+    try{
+      const [category,id,otherType,otherId]=JSON.parse(row.key.slice(8));
+      if(row.itemId!==id||row.mode!==category||!Scenery.same(row.ids,[id,otherId]))return blocked(stale());
+      ref={id,side:row.side,category,otherId,otherType};
+      inputs=structuredClone(pair(s,ref));
+    }catch(error){return blocked(error instanceof SyntaxError?stale():error.message||stale());}
+    if(!inputs)return blocked(stale());
+    const {a,b}=inputs,hit=contact(a,b);
+    if(hit?.key!==row.key)return blocked(stale());
+    const choices=[];
+    function offer(next,label,reason,cost){
+      if(!Scenery.valid(next)||Scenery.same(a.after,next)||!preview(next)[0].every(RelayDraft.vector)||
+          contact({...a,after:next},b))return false;
+      choices.push({cost,option:proposal(ref,inputs,next,label,reason)});
+      return true;
+    }
+    if(a.category==='prop')props(inputs,offer);
+    if(a.category==='mask')masks(inputs,hit.at,offer);
+    if(a.category==='road'){
+      if(hit.level==='info')return blocked(tr('Dette kan være en planovergang. Sjekk høyden ved skinnene i spillet.',
+        'This may be a level crossing. Check the road height at the rails in the game.'));
+      if(a.linked)return blocked(tr('Veien har en tilkobling. Juster veipunktene manuelt.',
+        'The road has a connection. Adjust its points manually.'));
+      roads(inputs,hit.at,offer);
+    }
+    const options=choices.sort((x,y)=>x.cost-y.cost).slice(0,4).map(c=>c.option);
+    return options.length?{options}:blocked(tr('Ingen liten flytting gir klaring. Juster plasseringen manuelt.',
+      'No small move clears the overlap. Adjust the placement manually.'));
+  }
+  globalThis.AssistScenery={suggest};
+})();
+// Preview edits against the live collection of layers without changing the editor.
+(() => {
+  'use strict';
+  const tr=(no,en)=>globalThis.L?L(no,en):en;
+  const stale=()=>tr('Kartet er endret. Åpne forslaget på nytt.','The map changed. Open the suggestion again.');
+  const advisory=row=>['warning','info','intentional'].includes(row?.level)&&
+    /^(track|scenery):/.test(row.key)&&row.key.length<=2048&&Array.isArray(row.ids)&&row.ids.length>0;
+  // Local change detector, never an authority for locks, errors or export.
+  function stamp(s,row,graph){
+    const objects=[],tracks=[];
+    for(const id of row.ids){
+      if(row.key.startsWith('scenery:')){
+        for(const m of s.items)if(m.id===id)objects.push([m.side,m.after]);
+      }
+      const g=graph||{},e=g.segments?.[id],n=g.nodes?.[id];
+      if(e)tracks.push([id,e,g.nodes[e.a],g.nodes[e.b]]);
+      if(n){
+        tracks.push([id,n]);
+        for(const [name,link] of Object.entries(g.segments))if(link.a===id||link.b===id)
+          tracks.push([name,link,g.nodes[link.a],g.nodes[link.b]]);
+      }
+    }
+    const data=JSON.stringify([s.host.info.identifier,s.host.info.version,s.peer.info.identifier,s.peer.info.version,
+      row.key,row.originalLevel||row.level,row.at,tracks,objects]);
+    let a=2166136261,b=5381;
+    for(let i=0;i<data.length;i++){
+      const code=data.charCodeAt(i);
+      a=Math.imul(a^code,16777619);b=Math.imul(b,33)^code;
+    }
+    return [a,b].map(n=>(n>>>0).toString(16).padStart(8,'0')).join('');
+  }
+  function toggle(s,row){
+    if(!advisory(row))throw Error(stale());
+    const map=new Map(s.intentional);
+    if(row.level==='intentional')map.delete(row.key);
+    else{
+      if(map.size>=2000&&!map.has(row.key))throw Error(tr('Åpne en tidligere vurdering først.','Reopen an earlier exception first.'));
+      map.set(row.key,stamp(s,row,ConflictScan.background(s).graph));
+    }
+    s.intentional=map;
+  }
+  const cache=new WeakMap();
+  function references(pack){
+    if(!pack?.script)return;
+    let entry=cache.get(pack);
+    if(!entry||entry.script!==pack.script){
+      entry={script:pack.script,...RelayDraft.scriptReferences(pack.script)};
+      cache.set(pack,entry);
+    }
+    return entry.handler?entry.strings:null;
+  }
+  function decorate(s,rows){
+    const packs=[s.host,s.peer].map(pack=>[pack?.info.identifier,references(pack)]);
+    let graph;
+    return rows.map(row=>{
+      if(!advisory(row)&&!(row.level==='resolved'&&Array.isArray(row.ids)))return row;
+      const ids=[...new Set(row.ids)];
+      const scripts=packs.filter(([,refs])=>refs&&ids.filter(id=>refs.has(id)).length>=2).map(([name])=>name);
+      if(row.level==='resolved')return {...row,scripts};
+      const saved=s.intentional?.get(row.key);
+      if(saved&&saved===stamp(s,row,graph??=ConflictScan.background(s).graph))
+        return {...row,scripts,originalLevel:row.level,level:'intentional'};
+      return {...row,scripts};
+    });
+  }
+  // Copy mutable geometry and indexes only. File handles, source maps and the
+  // actual undo stack must never be copied to a saved suggestion.
+  function trial(s,track){
+    const state={...s};
+    if(track){
+      const ed=s.rail;
+      if(!ed||s.sourceProblem)throw Error(s.sourceProblem||stale());
+      const after=structuredClone(ed.after);
+      state.rail=Object.assign(Object.create(RailEdit.prototype),ed,{after,graph:after.graph,
+        inherited:structuredClone(ed.inherited),joined:new Set(ed.joined),changed:new Set(),
+        past:[],future:[],checkpointMoves:new Map()});
+      state.rail.reindex(ed.selected?.key);
+      state.after=after;
+    }else{
+      state.items=s.items.map(item=>({...item,after:structuredClone(item.after),
+        get position(){return this.after.position;},get rotation(){return this.after.rotation;}}));
+      state.editor=new Scenery.Editor(state.items.filter((_,i)=>s.editor.items.has(s.items[i])));
+      state.current=state.items[s.items.indexOf(s.current)];
+      state.selection=new Set([...(s.selection||[])].map(m=>state.items[s.items.indexOf(m)]));
+    }
+    return state;
+  }
+  function revision(s,marks){
+    return [s,s.host,s.peer,s.base,s.layer,s.context,s.fileMap,s.auto,s.layerStack,s.contextStack,
+      s.rail,s.rail?.idPrefix,s.rail?.past.at(-1),s.rail?.future.at(-1),s.editor,s.editor?.past.at(-1),
+      s.editor?.future.at(-1),s.industry?.areas,s.intentional,...marks];
+  }
+  function preview(s,row,option,marks){
+    const result={ok:false,row,option,added:[],revision:revision(s,marks)};
+    try{
+      const track=row.mode==='track',moving=track?undefined:row.itemId;
+      const before=ConflictScan.current(s,marks,moving);
+      const original=before.get(row.key);
+      if(!advisory(original)||row.level==='intentional'||s.editor?.active)throw Error(stale());
+      const state=trial(s,track);
+      option.apply(state);
+      const editor=track?state.rail:state.editor;
+      if(editor.past.length!==1)throw Error(stale());
+      if(track){
+        // Also validate inherited settings and references against export rules.
+        state.diff=state.rail.diff;
+        const freight=s.industry&&Object.create(s.industry).review(state.rail.graph);
+        if(freight?.error)throw Error(freight.error);
+      }else{
+        const edits=state.items.filter(Scenery.changed);
+        if(edits.length>40)throw Error(tr('Maks 40 endrede elementer per utkast.','A draft supports up to 40 changed items.'));
+        for(const m of edits)RelayDraft.sceneryPatch(m.id,m.p,m.after);
+      }
+      const after=ConflictScan.current(state,marks,moving);
+      const rank={error:3,warning:2,info:1,intentional:0};
+      const prior=new Map(decorate(s,[...before.values()]).map(r=>[r.key,rank[r.level]]));
+      result.added=decorate(state,[...after.values()]).filter(r=>rank[r.level]>(prior.get(r.key)||0));
+      if([...after.keys()].some(k=>k.startsWith('source:')&&after.get(k).level==='error'))
+        result.reason=tr('Kartkontrollen er ufullstendig. Sjekk kartlagene.','The scan is incomplete. Check map layers.');
+      else if(after.has(row.key))result.reason=tr('Forslaget fjerner ikke funnet.','This change leaves the finding in place.');
+      else if(result.added.some(r=>r.level!=='info'))result.reason=tr('Endringen gir nye advarsler eller feil. Prøv et annet forslag.',
+        'This change introduces a warning or error. Try another suggestion.');
+      else result.ok=true;
+      result.delta=JSON.stringify(track?editor.past[0].end:editor.past[0].map(e=>[e.item.id,e.after]));
+    }catch(error){result.reason=error.message||stale();}
+    return result;
+  }
+  function apply(s,check,marks){
+    const now=revision(s,marks);
+    if(!check?.ok||now.length!==check.revision.length||!now.every((v,i)=>v===check.revision[i]))throw Error(stale());
+    const next=preview(s,check.row,check.option,marks);
+    if(!next.ok||next.delta!==check.delta)throw Error(next.reason||stale());
+    return check.option.apply(s);
+  }
+  globalThis.Assistance={advisory,toggle,decorate,preview,apply};
+})();
+// A local plan view of the proposal. No pointer edits or game scripts run here.
+(() => {
+  'use strict';
+  const make=(tag,text,cls)=>{
+    const el=document.createElement(tag);
+    if(text)el.textContent=text;
+    if(cls)el.className=cls;
+    if(tag==='button')el.type='button';
+    return el;
+  };
+  function draw(canvas,s,row,option,view,zoom){
+    const ctx=canvas.getContext('2d'),w=canvas.width=1120,h=canvas.height=474;
+    const points=[row.at,...option.before.flat(),...option.after.flat()].filter(Boolean);
+    let left=Infinity,right=-Infinity,bottom=Infinity,top=-Infinity;
+    for(const [x,,z] of points){
+      left=Math.min(x,left);right=Math.max(x,right);bottom=Math.min(z,bottom);top=Math.max(z,top);
+    }
+    const k=Math.min((w-152)/Math.max(right-left,6),(h-130)/Math.max(top-bottom,3))*(zoom?3:1);
+    const cx=zoom?row.at[0]:(left+right)/2,cz=zoom?row.at[2]:(top+bottom)/2;
+    const xy=p=>[w/2+(p[0]-cx)*k,h/2-(p[2]-cz)*k];
+    ctx.fillStyle='#f8f6eb';ctx.fillRect(0,0,w,h);
+    ctx.lineCap='round';ctx.lineJoin='round';
+    const step=10**Math.floor(Math.log10(110/k)),px=step*k;
+    ctx.beginPath();
+    for(let x=w/2%px;x<w;x+=px){ctx.moveTo(x,0);ctx.lineTo(x,h);}
+    for(let y=h/2%px;y<h;y+=px){ctx.moveTo(0,y);ctx.lineTo(w,y);}
+    ctx.strokeStyle='#e1e3d7';ctx.lineWidth=1;ctx.stroke();
+    function line(path,color,width,dash=[]){
+      if(!path?.length)return;
+      ctx.setLineDash(dash);ctx.beginPath();
+      if(path.length===1){
+        ctx.arc(...xy(path[0]),width+5,0,2*Math.PI);ctx.fillStyle='#fffdf6';ctx.fill();
+      }else for(const p of path)ctx.lineTo(...xy(p));
+      ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();ctx.setLineDash([]);
+    }
+    const graph=ConflictScan.background(s).graph;
+    for(const [id,e] of Object.entries(graph?.segments||{})){
+      if(option.replaced?.includes(id))continue;
+      const a=graph.nodes[e.a]?.position,b=graph.nodes[e.b]?.position;
+      if(!a||!b||Math.min(a[0],b[0])>cx+w/k||Math.max(a[0],b[0])<cx-w/k||
+          Math.min(a[2],b[2])>cz+h/k||Math.max(a[2],b[2])<cz-h/k)continue;
+      line([a,b],row.ids.includes(id)?'#586961':'#b2bcb1',7);
+      line([a,b],'#fffcf1',2);
+    }
+    for(const m of s.items){
+      if(!row.ids.includes(m.id)||m.id===row.itemId)continue;
+      if(m.category==='prop')line([m.position],'#7b887a',5);
+      else{
+        const {path,closed}=SceneryView.geometry(m.after);
+        line(closed?[...path,path[0]]:path,'#778476',5);
+      }
+    }
+    if(row.at){
+      ctx.beginPath();ctx.arc(...xy(row.at),24,0,Math.PI*2);
+      ctx.fillStyle='#f7ae3666';ctx.fill();ctx.strokeStyle='#b88424';ctx.lineWidth=2;ctx.stroke();
+    }
+    if(view!=='before')for(const p of option.after)line(p,'#087250',9);
+    if(view!=='after')for(const p of option.before)line(p,'#bd392f',6,p.length>1?[16,12]:[]);
+    if(view==='both'&&option.before[0]?.length===1&&option.after[0]?.length===1)
+      line([option.before[0][0],option.after[0][0]],'#374e45',3,[4,9]);
+    const distance=step*(px<60?5:1);
+    ctx.fillStyle='#fffcf1ec';ctx.fillRect(12,h-55,distance*k+162,44);
+    ctx.fillStyle='#29463e';ctx.fillRect(28,h-33,distance*k,4);
+    ctx.font='600 23px Segoe UI, sans-serif';
+    ctx.fillText(Number(distance.toPrecision(3)).toLocaleString(document.documentElement.lang)+' m',42+distance*k,h-24);
+    ctx.fillText('N',w-48,54);
+    ctx.beginPath();ctx.moveTo(w-40,14);ctx.lineTo(w-48,30);ctx.lineTo(w-32,30);ctx.fill();
+  }
+  function open(s,row,marks,events,warning){
+    const box=make('div');box.id='solutionPreview';
+    const title=L('Løsningsforslag','Preview solutions');
+    const issue=make('p',row.title+' · '+row.ids.join(' / '),'solutionIssue');
+    box.append(issue);
+    if(warning)box.append(make('p',warning,'scriptEvidence'));
+    const close=make('button',L('Avbryt','Cancel'));
+    close.id='cancelSolution';
+    close.onclick=()=>document.getElementById('dlg').close();
+    let proposals;
+    try{proposals=(row.mode==='track'?AssistTrack:AssistScenery).suggest(s,row);}
+    catch(error){proposals={options:[],reason:error.message};}
+    if(!proposals.options.length){
+      box.append(make('p',proposals.reason||row.fix,'solutionBlocked'));
+      if(proposals.reason&&proposals.reason!==row.fix)box.append(make('p',row.fix));
+      close.textContent=L('Lukk','Close');box.append(close);
+      events.modal(title,box);return;
+    }
+    const label=make('label',L('Velg en endring','Choose a change'));
+    const select=make('select');select.id='solutionChoice';label.htmlFor=select.id;
+    const proposalsList=proposals.options;
+    proposalsList.forEach((o,i)=>select.add(new Option(o.label,String(i))));
+    const reason=make('p'),canvas=make('canvas'),tabs=make('div',null,'solutionTabs');
+    canvas.id='solutionMap';canvas.setAttribute('role','img');
+    const result=make('div');result.id='solutionCheck';result.setAttribute('role','status');
+    const apply=make('button',L('Bruk løsning','Apply solution'),'confirm');
+    apply.id='applySolution';
+    const footer=make('div',null,'solutionFooter');
+    footer.append(close,apply);
+    box.append(label,select,reason,canvas,tabs,result,footer);
+    let check,view='both',zoom=false;
+    const detail=make('button',L('Nærbilde','Close-up'));
+    detail.id='solutionZoom';detail.hidden=!row.at;
+    detail.onclick=()=>{zoom=!zoom;redraw();};
+    function redraw(){
+      for(const button of tabs.children)button.setAttribute('aria-pressed',String(button===detail?zoom:view===button.dataset.view));
+      const option=proposalsList[select.selectedIndex];
+      draw(canvas,s,row,option,view,zoom);
+      canvas.setAttribute('aria-label',option.label+'. '+option.reason);
+    }
+    for(const [key,text] of [['both',L('Begge','Both')],['before',L('Før','Before')],['after',L('Etter','After')]]){
+      const btn=make('button',text);btn.dataset.view=key;btn.onclick=()=>{view=key;redraw();};tabs.append(btn);
+    }
+    tabs.append(detail);
+    function choose(){
+      apply.disabled=true;
+      zoom=false;
+      const option=proposalsList[select.selectedIndex];
+      reason.textContent=option.reason;
+      check=Assistance.preview(s,row,option,marks);
+      redraw();
+      result.className=check.ok?'solutionClear':'solutionBlocked';
+      result.replaceChildren(make('strong',check.ok?L('Funnet forsvinner uten nye feil eller advarsler.',
+        'Finding cleared with no new errors or warnings.'):check.reason));
+      if(check.added.length){
+        const details=make('details');
+        details.append(make('summary',L('Nye funn','New findings')+' · '+check.added.length));
+        for(const r of check.added.slice(0,20))details.append(make('p',r.title+' · '+r.detail));
+        result.append(details);
+      }
+      result.append(make('div',L('Kartet viser forenklet geometri. Kontroller resultatet i Railroader.',
+        'The map uses simplified geometry. Check the result in Railroader.')));
+      apply.disabled=!check.ok;
+      Diagnostics.info('conflict.preview',{mode:row.mode,added:check.added.length,allowed:check.ok});
+    }
+    select.onchange=choose;
+    apply.onclick=()=>{
+      if(apply.disabled||!check.ok)return;
+      close.click();
+      try{
+        if(!events.ready()||!events.current(s))throw Error(L('Åpne forslaget på nytt.','Reopen the suggestion.'));
+        Assistance.apply(s,check,marks);
+      }catch(error){events.notice(error.message);return;}
+      Diagnostics.info('conflict.applied',{mode:row.mode});
+      events.changed(true);
+      events.notice(L('Løsningen er brukt. Angre med Ctrl+Z.','Solution applied. Press Ctrl+Z to undo.'));
+    };
+    choose();
+    events.modal(title,box);
+    select.focus({preventScroll:true});
+  }
+  globalThis.SolutionPreview={open};
+})();
 (() => {
   'use strict';
   const $=id=>document.getElementById(id);
   const panel=$('conflictPanel'),toggle=$('conflictToggle'),search=$('conflictSearch'),list=$('conflictRows');
-  const levels=['error','warning','info','resolved'];
-  const color={error:'#c53830',warning:'#d2620b',info:'#f3c843',resolved:'#168258'};
-  const symbol={error:'!',warning:'!',info:'i',resolved:'✓'};
-  const label=level=>({error:L('Feil','Error'),warning:L('Advarsel','Warning'),info:L('Informasjon','Information'),resolved:L('Løst','Resolved')})[level];
+  const levels=['error','warning','info','resolved','intentional'];
+  const color={error:'#c53830',warning:'#d2620b',info:'#f3c843',resolved:'#168258',intentional:'#556681'};
+  const symbol={error:'!',warning:'!',info:'i',resolved:'✓',intentional:'≈'};
+  const label=level=>({error:L('Feil','Error'),warning:L('Advarsel','Warning'),info:L('Informasjon','Information'),resolved:L('Løst','Resolved'),intentional:L('Tilsiktet','Intentional')})[level];
+  const unresolved=row=>row.level!=='resolved'&&row.level!=='intentional';
+  const evidence=row=>row.scripts?.length?L('Sjekk om Data.rl allerede løser dette. Begge ID-ene finnes i ',
+    'Check for an existing fix. Data.rl mentions both IDs in ')+row.scripts.join(', ')+'.':'';
   const title=()=>L('Konflikter','Conflicts');
   const make=(tag,text,cls)=>{
     const el=document.createElement(tag);
@@ -7697,7 +9630,7 @@ func bmrIndustryConflict(data) {
   const expanded=()=>$('stage').classList.contains('expanded');
   const mobile=()=>matchMedia('(max-width:880px)').matches;
   let scan=new ConflictScan();
-  let current,rows=[],filtered=[],selected,level='',limit=40,counts={},navigate;
+  let current,rows=[],filtered=[],selected,level='',limit=40,counts={},navigate,raw,decisions,markers,events;
   function layout(){
     if(expanded())$('stage').append(panel);
     else $('inspector').prepend(panel);
@@ -7722,26 +9655,29 @@ func bmrIndustryConflict(data) {
     else open(false);
     e.stopPropagation();e.preventDefault();
   },true);
-  function update(state,marks,jump){
+  function update(state,marks,jump,hooks){
     if(current!==state||!state.host||!state.peer){
       scan=new ConflictScan();
+      raw=null;
+      $('conflictActions').replaceChildren();$('conflictActions').hidden=true;
       current=state;rows=[];filtered=[];selected=null;level='';limit=40;search.value='';
       panel.hidden=true;toggle.setAttribute('aria-expanded','false');list.replaceChildren();
     }
     toggle.hidden=!state.host||!state.peer;
     if(toggle.hidden)return;
-    navigate=jump;
+    navigate=jump;markers=marks;events=hooks;
     const next=scan.update(state,marks);
-    if(rows===next)return;
-    rows=next;
+    if(raw===next&&decisions===state.intentional)return;
+    raw=next;decisions=state.intentional;
+    rows=Assistance.decorate(state,next);
     if(!rows.some(r=>r.key===selected))selected=null;
     counts=Object.fromEntries(levels.map(k=>[k,0]));
     for(const row of rows)counts[row.level]++;
-    const active=rows.length-counts.resolved;
+    const active=rows.length-counts.resolved-counts.intentional;
     const text=title()+' · '+active;
     toggle.querySelector('span').textContent=title();
     toggle.querySelector('b').textContent=active;
-    toggle.dataset.level=rows[0]?.level||'resolved';
+    toggle.dataset.level=rows.find(unresolved)?.level||(counts.intentional?'intentional':'resolved');
     toggle.setAttribute('aria-label',text);
     toggle.title=text+' · '+summary();
     if(!panel.hidden){render();requestAnimationFrame(()=>Plot.draw());}
@@ -7753,6 +9689,38 @@ func bmrIndustryConflict(data) {
   function badge(row){
     const el=make('span',symbol[row.level],'conflictBadge');
     el.dataset.level=row.level;el.setAttribute('aria-hidden','true');return el;
+  }
+  function actions(){
+    const bar=$('conflictActions'),row=filtered.find(r=>r.key===selected);
+    bar.replaceChildren();
+    bar.hidden=!Assistance.advisory(row);
+    if(bar.hidden)return;
+    const accepted=row.level==='intentional';
+    bar.append(make('strong',row.ids.join(' · ')));
+    if(!accepted){
+      const preview=make('button',L('Vis løsningsforslag','Preview solutions'));
+      preview.type='button';preview.id='openSolutions';
+      preview.onclick=()=>{
+        if(!events.ready())return;
+        navigate(row);
+        const active=rows.find(r=>r.key===row.key);
+        if(Assistance.advisory(active)&&active.level!=='intentional')
+          SolutionPreview.open(current,active,markers,events,evidence(active));
+      };
+      bar.append(preview);
+    }
+    const mark=make('button',accepted?L('Åpne funnet igjen','Reopen finding'):L('Merk som tilsiktet','Mark as intentional'));
+    mark.id='toggleIntentional';mark.type='button';
+    mark.onclick=()=>{
+      if(!events.ready())return;
+      try{Assistance.toggle(current,row);}catch(error){events.notice(error.message);return;}
+      Diagnostics.info(accepted?'conflict.reopened':'conflict.intentional',{mode:row.mode});
+      level='';events.changed(false);
+      events.notice(accepted?L('Funnet er åpnet igjen.','Finding reopened.'):
+        L('Merket som tilsiktet. Lagre prosjektet for å beholde valget.','Marked as intentional. Save your project to keep this decision.'));
+      $('toggleIntentional')?.focus({preventScroll:true});
+    };
+    bar.append(mark);
   }
   function render(){
     $('conflictHeading').textContent=title();
@@ -7770,11 +9738,13 @@ func bmrIndustryConflict(data) {
       const k=b.dataset.level;
       b.querySelector('span:not(.conflictBadge)').textContent=label(k);
       b.querySelector('b').textContent=counts[k];
+      b.hidden=k==='intentional'&&!counts[k]&&level!==k;
       b.setAttribute('aria-pressed',String(level===k));
       b.title=level===k?L('Vis alle','Show all'):L('Vis bare denne typen','Show only this level');
     }
     const query=search.value.trim().toLocaleLowerCase();
     filtered=rows.filter(r=>(!level||r.level===level)&&(!query||(r.title+' '+r.detail+' '+r.fix).toLocaleLowerCase().includes(query)));
+    actions();
     $('conflictSummary').textContent=!rows.length?summary():!filtered.length?
       L('Ingen treff. Fjern søket eller klikk på valgt filter igjen.','No matches. Clear the search or select the active filter again.'):
       L('Velg et funn for å se hvor det er. Kartet viser rette spor og omtrentlige avstander.',
@@ -7791,14 +9761,19 @@ func bmrIndustryConflict(data) {
       else if(row.sources)top.append(make('small',L('Vis modder','Show mods')));
       const earlier=row.level==='resolved'?L('Tidligere funn · ','Previous finding · '):'';
       b.append(top,make('strong',row.title),make('span',earlier+row.detail));
+      if(evidence(row))b.append(make('span',evidence(row),'scriptEvidence'));
       b.append(make('span',row.level==='resolved'?
-        L('Ikke lenger funnet i kartet. Kontroller endringen i spillet.','No longer detected. Check the change in the game.'):row.fix,'conflictFix'));
+        L('Ikke lenger funnet i kartet. Kontroller endringen i spillet.','No longer detected. Check the change in the game.'):
+        row.level==='intentional'?L('Godkjent i prosjektet. Kartet er uendret.','Accepted in this project. Map unchanged.'):row.fix,'conflictFix'));
       b.onclick=()=>{
         if(Plot.isDragging())return;
         selected=row.key;
         for(const btn of list.children)btn.setAttribute('aria-pressed',String(btn===b));
         if((mobile()&&expanded())||row.markerIndex!=null)open(false,false);
         navigate(row);
+        actions();
+        if(!panel.hidden&&!$('conflictActions').hidden&&mobile()&&!expanded())
+          $('conflictActions').scrollIntoView({block:'nearest'});
       };
       frag.append(b);
     }
@@ -7844,7 +9819,19 @@ func bmrIndustryConflict(data) {
     if(!rows.length)return;
     const block=make('div');block.id='conflictReview';
     block.append(make('strong',title()),make('p',summary()));
-    const active=rows.filter(r=>r.level!=='resolved');
+    const active=rows.filter(unresolved);
+    const scripts=[...new Set(rows.flatMap(r=>r.scripts||[]))];
+    if(scripts.length){
+      const warn=L('Sjekk om Data.rl allerede retter konflikten for ','Check whether Data.rl already fixes the conflict for ')+scripts.join(', ')+'.';
+      block.append(make('p',warn,'scriptEvidence'));
+      files['README.txt']+='\n'+warn+'\n';
+    }
+    if(counts.intentional){
+      const accepted=make('details');
+      accepted.append(make('summary',label('intentional')+' · '+counts.intentional));
+      for(const row of rows.filter(r=>r.level==='intentional'))accepted.append(make('p',row.title+' · '+row.ids.join(', ')));
+      block.append(accepted);
+    }
     if(active.length){
       const more=make('details');
       more.open=!!counts.error;
@@ -9089,6 +11076,74 @@ func bmrIndustryConflict(data) {
     if(s.handle)setAxis(3,((target(s.current,s.current.after)[3]+90)%360+360)%360);
     else transform('rotate',90,true);
   }
+  const groundLabel=()=>L('Sett til bakkehøyde','Set to ground level');
+  const propsOnly=()=>s.selection.size>0&&[...s.selection].every(m=>m.category==='prop');
+  function groundTable(rows){
+    const body=node('div'),box=node('div'),table=node('table');
+    box.id='groundPreview';
+    body.append(node('p',L('Kun Y ved festepunktet til hvert objekt endres. Masker i kartet kan endre bakken i spillet.',
+      'Only Y changes at each object’s pivot. Map masks can change the ground level in the game.')),box);
+    box.append(table);
+    const head=table.createTHead().insertRow();
+    for(const label of [L('Objekt-ID','Object ID'),L('Y nå (m)','Current Y (m)'),L('Bakke (m)','Ground (m)')]){
+      const cell=node('th',label);cell.scope='col';head.append(cell);
+    }
+    const list=table.createTBody();
+    const format=digits=>new Intl.NumberFormat(document.documentElement.lang,{maximumFractionDigits:digits,useGrouping:false});
+    const short=format(3),full=format(8);
+    for(const {item,before,height} of rows){
+      const row=list.insertRow(),label=node('th',item.id);
+      label.scope='row';
+      row.append(label);
+      const y=before.position[1];
+      const metres=y!==height&&short.format(y)===short.format(height)?full:short;
+      for(const value of [y,height]){
+        const cell=row.insertCell();
+        cell.textContent=metres.format(value);cell.title=full.format(value);
+      }
+    }
+    return body;
+  }
+  async function ground(){
+    const action=$('sceneGround');
+    if(!action||action.disabled||!propsOnly()||!events.ready())return;
+    if(!Basegame.hasTerrain(s))return events.notice(Basegame.ownsTerrain?
+      L('Åpne egne modder med grunnkartet for å bruke terrenget.','Open your own mods with the base map to use terrain heights.'):
+      L('Velg Terreng i kartet og åpne Terrain-mappen fra Railroader.','Choose Terrain on the map and open the Railroader Terrain folder.'));
+    const {editor,current}=s,items=[...s.selection],revision=Terrain.revision;
+    // A new selection, project or edit rebuilds the inspector. Never reuse its old preview.
+    const active=()=>action.isConnected&&!$('propselect').hidden&&s.mode==='prop'&&events.ready()&&
+      s.editor===editor&&!editor.active&&s.current===current&&items.length===s.selection.size&&items.every(m=>s.selection.has(m));
+    function ready(){
+      if(!active())return false;
+      if(revision!==Terrain.revision||!Basegame.hasTerrain(s)){
+        events.notice(L('Terrenget er endret. Sjekk høydene på nytt.','Terrain changed. Check the heights again.'));
+        return false;
+      }
+      const layers=events.backgrounds();
+      const duplicate=items.find(m=>layers.some(p=>Object.hasOwn(p.map?.objects||{},m.id)));
+      if(duplicate){
+        events.notice(L('Flere kartlag bruker objekt-ID ','Multiple layers use object ID ')+duplicate.id+'.');
+        return false;
+      }
+      return true;
+    }
+    if(!ready())return;
+    action.disabled=true;action.textContent=L('Leser høyder …','Reading heights…');
+    try{
+      const rows=await editor.groundPreview(items,(x,z)=>action.isConnected&&revision===Terrain.revision?Terrain.heightAt(x,z):null);
+      if(!ready())return;
+      if(rows.every(row=>row.before.position[1]===row.height))
+        return events.notice(L('Alle valgte objekter står allerede i bakkehøyde.','All selected objects are already at ground level.'));
+      events.modal(groundLabel(),groundTable(rows),L('Bruk høydene','Apply heights'),()=>{
+        if(ready())change('ground',()=>editor.applyGround(rows));
+      });
+    }catch(error){
+      if(ready())events.notice(error.message);
+    }finally{
+      action.disabled=false;action.textContent=groundLabel();
+    }
+  }
   function coordinates(m){
     const box=$('coords'),before=target(m,m.p),after=target(m,m.after);
     const head=node('div',null,'field head');
@@ -9141,7 +11196,7 @@ func bmrIndustryConflict(data) {
     $('title').textContent=m?name(m):'';
     $('reset').title=L('Tilbakestill valget','Reset selection');
     $('edit').querySelector('h2').textContent=group?s.selection.size+L(' valgt',' selected'):L('Plassering','Placement');
-    tools.hidden=!m||!group&&m.category==='prop';
+    tools.hidden=!m;
     if(!m)return;
     if(group){
       const groupList=node('div',null,'groupList');
@@ -9152,7 +11207,11 @@ func bmrIndustryConflict(data) {
       }
       tools.append(groupList,node('p',L('Koordinatene viser det du valgte sist. Hele gruppen flytter seg sammen og roterer rundt sitt eget midtpunkt.','Coordinates show the last item you selected. The group moves together and rotates around its centre.')));
     }else controls(m,tools);
-    if(!tools.hidden){
+    if(propsOnly()){
+      const row=node('div',null,'line');
+      row.append(button('sceneGround',groundLabel(),ground));tools.append(row);
+    }
+    if(group||m.category!=='prop'){
       const row=node('div',null,'line');
       row.append(button('sceneRotate',turnLabel(),rotate),
         button('scenePrecise',L('Koordinater','Coordinates'),()=>reveal(0)));
@@ -9189,6 +11248,8 @@ func bmrIndustryConflict(data) {
       add('coords','coords',s.handle?L('Rediger punkt','Edit point'):L('Rediger plassering','Edit placement'),
         L('Åpne koordinater og vinkel.','Open coordinates and heading.'),()=>reveal(0));
       add('height','height',L('Juster høyde','Adjust height'),L('Angi Y i meter.','Enter Y in metres.'),()=>reveal(1));
+      if(propsOnly())add('ground','height',groundLabel(),
+        L('Sjekk høyden i terrengfilene ved hvert objekt.','Preview the terrain height at each object.'),ground);
       if(item.category==='mask'&&!group)add('size','split',L('Endre størrelse','Resize mask'),
         L('Rediger størrelsen i meter.','Edit dimensions in metres.'),()=>{
           if($('stage').classList.contains('expanded'))$('enlarge').click();
@@ -9509,12 +11570,24 @@ func bmrIndustryConflict(data) {
       for(const key of ['version','name'])check(p.info[key]==null||string(p.info[key]));
     }
     check(p.script==null||string(p.script));
+    check(p.dataMap===undefined||typeof p.dataMap==='boolean');
     check(p.defs==null||dict(p.defs));
     check(p.source==null||string(p.source));
     check(p.mapId==null||label(p.mapId));
   }
   function validateWorkspace(w){
     check(dict(w)&&dict(w.view)&&typeof w.snap==='boolean'&&dict(w.scenery));
+    if(w.intentional!==undefined){
+      check(Array.isArray(w.intentional)&&w.intentional.length<=2000);
+      const seen=new Set();
+      for(const pair of w.intentional){
+        check(Array.isArray(pair)&&pair.length===2);
+        const [key,stamp]=pair;
+        check(string(key)&&key.length<=2048&&/^(track|scenery):/.test(key)&&!seen.has(key));
+        check(string(stamp)&&/^[0-9a-f]{16}$/.test(stamp));
+        seen.add(key);
+      }
+    }
     const v=w.view;
     check([v.x,v.z,v.zoom].every(Number.isFinite)&&v.zoom>=.000001&&v.zoom<=70);
     check(['atlas','lines'].includes(v.style)&&typeof v.terrain==='boolean');
@@ -9528,7 +11601,7 @@ func bmrIndustryConflict(data) {
     if(!p)return null;
     const {info,defs,map,mapId,hasScript}=p;
     return {info,defs,map,mapId,hasScript,source:primary?'Project':filename(p.source),
-      script:primary?p.script:undefined};
+      script:primary?p.script:undefined,dataMap:primary?p.dataMap:undefined};
   }
   function encode(s,workspace){
     validateWorkspace(workspace);
@@ -9551,7 +11624,9 @@ func bmrIndustryConflict(data) {
       context:pack(s.context),contextStack:stack(s.contextStack,s.context),
       fileMap:s.fileMap,beforeName:filename(s.beforeName),proposal:s.proposal,
       lines:s.demo?s.lines:undefined,millFix:s.demo==='mill'?s.millFix:undefined};
-    const data=JSON.stringify({format,version:workspace.industry?2:version,demo:s.demo||'',mode:s.mode,sources,workspace});
+    const policy=[s.host,s.peer].map(p=>globalThis.MapScripts?.policy(p));
+    if(policy.some(Boolean))sources.trackPolicy=policy;
+    const data=JSON.stringify({format,version:sources.trackPolicy?3:workspace.industry?2:version,demo:s.demo||'',mode:s.mode,sources,workspace});
     checkSize(new Blob([data]).size);
     return data;
   }
@@ -9585,7 +11660,7 @@ func bmrIndustryConflict(data) {
     let input;
     try{input=JSON.parse(text);}catch{check(false);}
     check(dict(input)&&input.format===format);
-    if(input.version!==version&&!(input.version===2&&dict(input.workspace?.industry)))problem(tr('Prosjektet bruker et annet filformat. Sjekk versjonen av Relay Patch Builder.',
+    if(input.version!==version&&input.version!==3&&!(input.version===2&&dict(input.workspace?.industry)))problem(tr('Prosjektet bruker et annet filformat. Sjekk versjonen av Relay Patch Builder.',
       'Unsupported project version. Check your version of Relay Patch Builder.'));
     const {demo,mode,sources:a,workspace}=input;
     check(['','truck','mill','scene','industry'].includes(demo)&&['prop','track','industry'].includes(mode)&&dict(a));
@@ -9629,6 +11704,16 @@ func bmrIndustryConflict(data) {
         if(!manual)continue;
         validatePack(manual,true);
         state[name+'Stack']=await resolve(state,pool,saved,manual);
+      }
+    }
+    if(input.version===3)check(!demo&&!!globalThis.MapScripts&&Array.isArray(a.trackPolicy)&&a.trackPolicy.length===2);
+    if(!demo&&globalThis.MapScripts){
+      // Recompute recognition from the saved source. Never trust a saved
+      // route decision or silently replay old edits on a different graph.
+      await Promise.all([host,peer].map(p=>MapScripts.prepare(p,input.version!==3)));
+      if(input.version===3){
+        const actual=[host,peer].map(MapScripts.policy);
+        check(actual.some(Boolean)&&actual.every((v,i)=>v===a.trackPolicy[i]));
       }
     }
     return {state,workspace};
@@ -9905,12 +11990,12 @@ func bmrIndustryConflict(data) {
     if(draft?.warnings.length)log.warn('draft.review',{count:draft.warnings.length,existingScript:draft.partial,
       peerScript:RelayDraft.hasScript(s.peer),overlap:draft.overlapCount,conflicts:draft.conflictCount});
   }
-  function exporting(s,draft){
+  function exporting(s,draft,merged=false){
     // Repeat the active inputs in case a long edit session trimmed older events.
     base(s);mod(s,'host');mod(s,'peer');
     check(s,draft,draft.review,null,true);
     const {mode,moves}=draft.review;
-    log.info('draft.export',{mode,script:draft.partial?'helpers':'first',
+    log.info('draft.export',{mode,script:merged?'merged':draft.partial?'helpers':'first',
       nodes:s.diff?.nodeIds.length,segments:s.diff?.affectedSegmentIds.length,
       industries:s.industry?.changes.length||null,objects:moves.length||null,
       roads:moves.length?moves.filter(m=>m.category==='road').length:null,
@@ -9998,6 +12083,7 @@ func bmrIndustryConflict(data) {
       return m?{id:m.id,kind:m.kind,area:m.area}:null;
     });
     return ProjectFile.encode(s,{markers,view:Plot.capture(),snap:$('snap').checked,
+      intentional:s.intentional?.size?[...s.intentional]:undefined,
       track:s.rail&&!s.sourceProblem?TrackProject.capture(s.rail):null,scenery:SceneryProject.capture(s),
       industry:s.industry?.capture()});
   }
@@ -10044,7 +12130,7 @@ func bmrIndustryConflict(data) {
     }finally{projectBusy(false);}
   };
   function stageProject({state,workspace},name){
-    const next={...makeState(),...state,project:true,projectName:name};
+    const next={...makeState(),...state,project:true,projectName:name,intentional:new Map(workspace.intentional)};
     SceneryUI.prepare(next);
     SceneryProject.restore(next,workspace.scenery);
     if(workspace.track){
@@ -10063,7 +12149,9 @@ func bmrIndustryConflict(data) {
       if(lists[i].some(matches))continue;
       // Older projects checked only the active background. Keep their edits,
       // but never silently substitute a different marker in a combined patch.
-      if(m&&!markerLists(next,[next.mode])[i].some(matches))throw Error('Invalid project marker');
+      const unsafe=m?.kind==='segments'&&MapScripts.supplies(i?next.host:next.peer,m.id)&&
+        Object.hasOwn((i?next.peer:next.host).map.graph?.segments||{},m.id);
+      if(m&&!unsafe&&!markerLists(next,[next.mode])[i].some(matches))throw Error('Invalid project marker');
       if(m||lists[i].length)next.markerRequired.add(i);
     }
     next.savedMarkers=workspace.markers;
@@ -10284,7 +12372,8 @@ func bmrIndustryConflict(data) {
   }
   function markerLists(state,modes){
     const background=backgrounds(state,modes);
-    return [RelayDraft.markers(state.host,state.peer,background),RelayDraft.markers(state.peer,state.host,background)];
+    const lists=[RelayDraft.markers(state.host,state.peer,background),RelayDraft.markers(state.peer,state.host,background)];
+    return ScriptReview.markers(state,lists);
   }
   function setMarkers(){
     const last=s.savedMarkers||s.marks.map((options,i)=>options[$('m'+i).value]);
@@ -10405,12 +12494,22 @@ func bmrIndustryConflict(data) {
         return;
       }
       const p=key===null?await PackIO.read(files):await InstalledMods.select(key,id);
+      await MapScripts.prepare(p);
       if(state!==s)return;
       if(!s.demo&&p.info.identifier===(id==='host'?s.peer:s.host)?.info.identifier)throw Error(L('Velg to ulike kartmodder.','Choose two different map mods.'));
       if(!p.map.graph&&!p.map.objects&&!p.map.ops?.areas)throw Error(L('Kartet har ingen spor eller objekter.','This map has no tracks or objects.'));
       const t=makeState();
       if(!s.demo){t.host=s.host;t.peer=s.peer;}
       t[id]=p;
+      // A new selection refreshes an old project's other layer without
+      // modifying the open project if the user cancels replacement.
+      for(const role of ['host','peer']){
+        if(MapScripts.analysis(t[role])?.legacy){
+          t[role]={...t[role]};
+          await MapScripts.prepare(t[role]);
+        }
+      }
+      if(state!==s)return;
       if(t.host&&t.peer){
         const finding=L('Finner kartlag …','Finding map layers…');
         $('status').textContent=finding;
@@ -10506,7 +12605,7 @@ func bmrIndustryConflict(data) {
     }else{
       // Reopened scenery projects may contain track edits before Track is ever shown.
       if(s.rail&&!s.sourceProblem)RailUI.recalc(s);
-      SceneryUI.view(s,{preview:update,map:()=>{if(tab!=='map')setTab('map');},notice:showNotice,changed:()=>{edited=true;}});
+      SceneryUI.view(s,{modal,ready:projectReady,backgrounds,preview:update,map:()=>{if(tab!=='map')setTab('map');},notice:showNotice,changed:()=>{edited=true;}});
     }
     setTab(keep?tab:'map');refreshBackground(keep);
   }
@@ -10642,11 +12741,20 @@ func bmrIndustryConflict(data) {
   function update(){
     const prop=s.mode==='prop',m=s.current,moves=s.items.filter(Scenery.changed),box=$('feedback');
     const review=MapLayers.review(s,moves);
+    const scripts=ScriptReview.inspect(s);
     const industries=s.industry?.changes||[];
     const freight=s.industry?.review(s.rail?.after?.graph);
     box.replaceChildren();draft=null;let error='',info='',markerError=false;
     const marks=s.marks.map((arr,i)=>arr[$('m'+i).value]);
-    ConflictPanel.update(s,marks,locateConflict);
+    ConflictPanel.update(s,marks,locateConflict,{
+      modal,ready:projectReady,notice:showNotice,
+      current:state=>state===s,
+      changed:geometry=>{
+        edited=true;
+        if(geometry)render(true);
+        else {update();Plot.draw();}
+      }
+    });
     if(prop&&m){
       const len=Math.hypot(...m.position.map((n,i)=>n-m.p.position[i]));
       $('distance').textContent=(len>0?fmt(+len.toFixed(2))+L(' m flytting · ',' m moved · '):'')+moves.length+L(' endret',' edited');
@@ -10656,6 +12764,7 @@ func bmrIndustryConflict(data) {
       if(review.blocked)throw Error(MapLayers.describe(review.blocked));
       info=RelayDraft.manifest(s.host,s.peer);
       if(s.problem)throw Error(s.problem);
+      if(scripts.error)throw Error(scripts.error);
       if(freight?.error)throw Error(freight.error);
       if(s.mode==='industry'&&!industries.length&&!moves.length&&!s.diff)throw Error(L('Rediger en industri for å lage et utkast.','Edit an industry to create a draft.'));
       if(!prop&&!s.diff&&!moves.length&&!industries.length)throw Error(!s.rail.edges.size?
@@ -10676,6 +12785,7 @@ func bmrIndustryConflict(data) {
       markerError=marks.some(m=>!m);
       if(s.mode!=='industry'&&$('coords').querySelector(':invalid')||prop&&$('sceneTools').querySelector(':invalid'))throw Error(L('Fyll ut alle koordinater med gyldige tall.','Enter valid numbers for all coordinates.'));
       draft=RelayDraft.generate(s.host,s.peer,marks,moves,s.diff,backgrounds(),industries,s.rail?.after?.graph);
+      ScriptReview.annotate(draft,s,scripts);
       if(freight?.warnings.length){
         draft.warnings.push(...freight.warnings);
         draft.entries['README.txt']+='\nIndustry checks\n'+freight.warnings.join('\n')+'\n';
@@ -10692,9 +12802,13 @@ func bmrIndustryConflict(data) {
     if(!opening)ProjectLog.check(s,draft,review,validate?error:null);
     for(const issue of showLayers(review))box.append(node('p',issue,'warn'));
     for(const warning of review.warnings)box.append(node('p',warning,'warn'));
-    $('status').textContent=[s.diff?.summary,industries.length===1?L('1 industri endret','1 industry edited'):industries.length?industries.length+L(' industrier endret',' industries edited'):'',moves.length?moves.length+L(' elementer endret',' items edited'):''].filter(Boolean).join(' · ');
+    const count=(n,one,many)=>n===1?one:n?n+' '+many:'';
+    $('status').textContent=[s.diff?.summary,
+      count(industries.length,L('1 industri endret','1 industry edited'),L('industrier endret','industries edited')),
+      count(moves.length,L('1 element endret','1 item edited'),L('elementer endret','items edited'))
+    ].filter(Boolean).join(' · ');
     $('status').title=$('status').textContent;
-    if(!s.project&&!s.projectName&&s.demo==='mill'&&!s.proposal&&!s.rail?.idPrefix&&!s.rail?.changed.size&&!s.rail?.past.length)edited=false;
+    if(!s.project&&!s.projectName&&s.demo==='mill'&&!s.proposal&&!s.rail?.idPrefix&&!s.rail?.changed.size&&!s.rail?.past.length&&!s.intentional?.size)edited=false;
     $('export').disabled=!draft;
     $('export').title=error||L('Last ned et utkast som ZIP. Originalene forblir urørt.','Download a ZIP draft. Your originals stay untouched.');
     Guidance.update(s,{tab,draft,error,moves,markerError,switchMap});
@@ -10732,7 +12846,10 @@ func bmrIndustryConflict(data) {
     const files={...draft.entries,'Diagnostics.log':''};
     files['README.txt']+='\nDiagnostics.log lists project events, mod IDs and versions. Review it before sharing. Keep the log with this draft, outside the installed mod.\n';
     const detail=node('div');detail.append(node('p',s.demo?L('Forkortet eksempel. Ikke installer det i spillet.','Incomplete example. Do not install it in the game.'):L('ZIP-filen inneholder et utkast til gjennomgang. Den skal ikke installeres som en mod.','The ZIP contains a draft for review. Do not install it as a mod.')));
-    for(const k of Object.keys(files))detail.append(node('div',k));
+    const contents=node('div');
+    detail.append(contents);
+    const list=()=>contents.replaceChildren(...Object.keys(files).map(k=>node('div',k)));
+    list();
     detail.append(node('p',L('Loggen viser mod-ID-er, versjoner og hendelser. Se gjennom den før deling.','The log lists mod IDs, versions and events. Review it before sharing.')));
     const {moves:items,issues,warnings,mode}=draft.review;
     if(draft.industryCount){
@@ -10748,9 +12865,10 @@ func bmrIndustryConflict(data) {
     for(const w of [...draft.warnings,...issues.map(MapLayers.describe),...warnings])detail.append(node('p',w));
     detail.append(node('p',L('Test i en separat spillprofil. Originalfilene forblir urørt.','Test in an isolated game profile. The originals stay untouched.')));
     ConflictPanel.review(detail,files);
+    ScriptReview.exportOptions(s,draft,files,detail,list);
     modal(L('Eksporter utkast','Export draft'),detail,L('Last ned ZIP','Download ZIP'),()=>{
       try{
-        files['Diagnostics.log']=ProjectLog.exporting(s,draft);
+        files['Diagnostics.log']=ProjectLog.exporting(s,draft,Object.hasOwn(files,'Data.merged.rl.txt'));
         const kind=mode==='prop'&&items.some(m=>m.category!=='prop')?'scenery':mode;
         const name='Relay-'+(s.demo?'EXAMPLE-':'')+s.host.info.identifier.replace(/[^A-Za-z0-9_.-]/g,'-').slice(0,80)+'-'+kind+'-draft.zip';
         saveFile(name,PackIO.zip(files),'application/zip');
