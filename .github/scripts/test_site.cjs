@@ -48,6 +48,8 @@ async function open(t, route, reports = []) {
 for (const [route, visible] of [
   ['/#assets', '#asset-view'],
   ['/guide/#map-04-b', '#map-04 .view-links [aria-current]'],
+  ['/manuals/#page=5', 'section[id="page=5"]'],
+  ['/manuals/reader.html#page=9', '.manual-page[href$="#page=9"]'],
   ['/railroader-news/#story=sample', '#reader article'],
   ['/railroader-news/#edition=2026-12-30', '#lead a']
 ]) {
@@ -57,6 +59,7 @@ for (const [route, visible] of [
     await page.focus('.skip');
     await page.keyboard.press('Enter');
     assert.equal(page.url(), site + route);
+    assert.ok(await page.locator(visible).first().isVisible());
     assert.equal(await page.evaluate(() => document.activeElement.id),
       route === '/#assets' ? 'asset-view' : 'content');
     await page.keyboard.press('Tab');
@@ -95,10 +98,14 @@ for (const [id, edition, edit] of [['2073', 'MoW'], ['1728', 'Pre-MoW'], ['1728'
   });
 }
 
-test('The home link includes the visible brand in its accessible name', async t => {
-  const page = await open(t, '/');
-  assert.equal(await page.getByRole('link', {name: /Bear Mountain Railway/}).and(page.locator('a.brand')).count(), 1);
-});
+for (const route of ['/', '/manuals/', '/manuals/reader.html']) {
+  test('The home link includes the visible brand in its accessible name on ' + route, async t => {
+    const page = await open(t, route);
+    const home = page.getByRole('link', {name: /Bear Mountain Railway/}).and(page.locator('a.brand'));
+    assert.equal(await home.count(), 1);
+    assert.equal(await home.evaluate(a => a.href), site + '/');
+  });
+}
 
 test('A failed map has a PDF and can be retried without losing the selected panel', async t => {
   const page = await open(t, '/guide/#map-04-b');

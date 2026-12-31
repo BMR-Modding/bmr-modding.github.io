@@ -41,7 +41,9 @@ For a private review, an external preview tool can inject a JSON script named `p
 
 ## Switching guide
 
-The [switching guide](https://bmr-modding.com/guide/) opens on Whittier Lumber Company. The ten published sheets retain the original numbers 03–10 and 12–13. Each includes track notes, a full-size PNG and a printable A2 PDF. Sheet 09 pairs the WLC 0.1.34 manual’s PNG with the matching Revision 4 A2 track map. The PDF and PNG links and notes work without JavaScript.
+The [switching guide](https://bmr-modding.com/guide/) opens on Whittier Lumber Company. The ten published sheets retain the original numbers 03–10 and 12–13. Each includes track notes, a full-size PNG and a printable A2 PDF. The PDF and PNG links and notes work without JavaScript.
+
+Sheets 08, 09 and 13 use WLC 0.1.34 and East Whittier WLC Yard 0.0.16. Manual pages 5, 15 and 13 link to those sheets respectively. Sheet 09 pairs the manual’s PNG with the matching Revision 4 A2 track map. Sheet 13 uses Scott × WLC Integration 0.1.8. Include the WLC and Yard versions in its filenames when updating the route, even if the integration version stays the same.
 
 Link to a sheet with `/guide/#map-04`, its overview with `/guide/#map-04-overview` or a detail with `/guide/#map-04-b`. Preserve the original `#whittier` and `#sylva` links to sheets 05 and 12. Whittier Central 2.0.11 has a new repair parts siding at O4. The former O4 track now serves O1b. The game calls both O1a and O1b “Stenzel Mfg O1”. Vanilla-ish 1.2.3 still uses O1 for repair parts.
 
@@ -53,7 +55,7 @@ The [map patch guide](https://bmr-modding.com/manuals/map-patch/) is a standalon
 
 The [Whittier Lumber Company operations manual](https://bmr-modding.com/manuals/) covers WLC 0.1.34 beta and East Whittier WLC Yard 0.0.16 on Railroader 0.6.3 (Revision 11, 15 pages). Each HTML section keeps its original PDF page as an anchor, so `/manuals/#page=9` opens the warehouse map without JavaScript. The [page view](manuals/reader.html) shows the original pages one at a time. The [track map](https://bmr-modding.com/manuals/#page=15) links to the interactive sheet, the full-size PNG and the A2 PDF. Both guides share `manuals/guide.css`.
 
-When changing editions, update the web text, table headings and mobile labels, annotated images, page view and PDF together. Regenerate the page previews with `pdftoppm -jpeg -jpegopt quality=90,optimize=y,progressive=y -scale-to 1690 manuals/Whittier-Lumber-Company-Operations-Manual.pdf manuals/whittier-lumber/page`. Check every link and page number against the PDF.
+When changing editions, update the web text, table headings and mobile labels, annotated images, page view and PDF together. Regenerate the page previews with `pdftoppm -jpeg -jpegopt quality=90,optimize=y,progressive=y -scale-to 1690 manuals/Whittier-Lumber-Company-Operations-Manual.pdf manuals/whittier-lumber/page`. Check every link and page number against the PDF. Keep the shared `navigation.js` on both manual pages so the skip link moves focus without replacing the page number in the URL.
 
 ## Hourly Nexus updates
 
