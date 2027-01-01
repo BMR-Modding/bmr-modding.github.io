@@ -191,5 +191,9 @@
       "digest": "26d896b49037392b0ef826642fa93034d0d6002fd38a69d72cd1f02ed1767fd0",
       "checksum": "18b5edca036e048186adaab07fa469383a04a228601341b138aabf44aa770a93"
     }
-  ]
+  ],
+  "download": {
+    "key": "6-1-publish",
+    "file": "BMR-Blueprint-Library-0.1.0-6-1-publish.zip"
+  }
 }
