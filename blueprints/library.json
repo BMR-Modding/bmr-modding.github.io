@@ -155,6 +155,41 @@
           ]
         }
       ]
+    },
+    {
+      "name": "Community",
+      "author": "BMR Modding",
+      "requires": "Building Assets 0.1.99b or later · Industrial Utilities 0.1.1b or later · Placeable Lights 0.1.16b or later",
+      "blueprints": [
+        {
+          "title": "18 m Brick Hall with Covered Loading Dock",
+          "summary": "Two 9 m timber platforms form a continuous dock along the brick hall. A 9 m canopy shelters the loading doors, and a 6 m ramp leads down to the yard.",
+          "placement": "Paste on level ground. Leave 6 m of clear space beyond the dock for the ramp and keep the steps at the gable end clear.",
+          "parts": [
+            [
+              "BA-H-18-B Brick Hall",
+              1
+            ],
+            [
+              "BA-D-9-T Timber Platform",
+              2
+            ],
+            [
+              "BA-K-9-N Loading Canopy",
+              1
+            ],
+            [
+              "BA-RP-6-N Loading Ramp",
+              1
+            ]
+          ],
+          "id": "community-6-1",
+          "size": "#6",
+          "tip": ""
+        }
+      ],
+      "digest": "26d896b49037392b0ef826642fa93034d0d6002fd38a69d72cd1f02ed1767fd0",
+      "checksum": "18b5edca036e048186adaab07fa469383a04a228601341b138aabf44aa770a93"
     }
   ]
 }
