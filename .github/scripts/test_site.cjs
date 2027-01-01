@@ -21,6 +21,15 @@ async function open(t, route, reports = []) {
   const page = await browser.newPage({viewport: {width: 390, height: 844}});
   t.after(() => page.close());
   page.setDefaultTimeout(5000);
+  // Never write test layouts to the player's system clipboard.
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', {value: {
+      async writeText(text) {
+        if (window.blockClipboard) throw new DOMException('Blocked', 'NotAllowedError');
+        window.copiedText = text;
+      }
+    }});
+  });
   await page.route('**/*', request => {
     const url = new URL(request.request().url());
     if (url.hostname === 'raw.githubusercontent.com') {
@@ -28,7 +37,7 @@ async function open(t, route, reports = []) {
     }
     if (url.hostname === 'challenges.cloudflare.com') {
       return request.fulfill({contentType: 'application/javascript',
-        body: 'window.turnstile = {render(el, options) { options.callback("test"); }, remove() {}};'});
+        body: 'window.turnstile = {render(el, o) { window.testAction = o.action; o.callback("test"); return "mock"; }, remove() {}};'});
     }
     if (url.hostname.endsWith('.workers.dev')) {
       const headers = {'Access-Control-Allow-Origin': site, 'Access-Control-Allow-Headers': 'Content-Type',
@@ -306,3 +315,164 @@ test('Each portal card has a dedicated, loadable illustration', async t => {
   }
   assert.equal(illustrations.size, 8);
 });
+
+const blueprintsPath = '/#assets/blueprints';
+const plans = require('../../blueprints/library.json').collections.flatMap(group => group.blueprints);
+const layout = id => require(path.join(root, 'blueprints/layouts', id + '.json'));
+
+test('Assets switches between the catalogue and blueprints on a small screen', async t => {
+  const page = await open(t, '/#assets');
+  await page.setViewportSize({width: 320, height: 760});
+  await page.locator('#blueprints-link').click();
+  await page.waitForURL(site + blueprintsPath);
+  const gallery = page.locator('main#blueprints');
+  await gallery.locator('article').first().waitFor();
+  assert.equal(await page.locator('#asset-view').isVisible(), false);
+  assert.equal(await page.locator('#blueprints-link').getAttribute('aria-current'), 'page');
+  await page.locator('.skip').press('Enter');
+  assert.ok(await gallery.evaluate(node => node === document.activeElement));
+  assert.equal(page.url(), site + blueprintsPath);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await gallery.locator('article .plate').first().click();
+  const details = page.locator('dialog[open]');
+  await details.waitFor();
+  assert.ok((await details.innerText()).includes(plans[0].placement));
+  assert.ok(await details.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
+  await page.keyboard.press('Escape');
+  await page.locator('#catalogue-link').click();
+  await page.locator('#asset-view').waitFor();
+  assert.equal(await gallery.isVisible(), false);
+  await page.goBack();
+  await gallery.waitFor();
+  assert.equal(page.url(), site + blueprintsPath);
+});
+
+test('Each blueprint preview loads and copies the matching native Map Editor selection', async t => {
+  const page = await open(t, blueprintsPath);
+  await page.setViewportSize({width: 1440, height: 900});
+  const cards = page.locator('#blueprints article');
+  await cards.nth(plans.length - 1).waitFor();
+  assert.equal(await cards.count(), plans.length);
+  for (const [i, plan] of plans.entries()) {
+    const card = cards.nth(i);
+    const expected = layout(plan.id);
+    assert.equal(Object.keys(expected.objects).length, plan.parts.reduce((n, [, qty]) => n + qty, 0));
+    assert.ok((await card.innerText()).includes(plan.title));
+    await card.scrollIntoViewIfNeeded();
+    await card.locator('.plate img').evaluate(img => img.decode());
+    await page.evaluate(() => { window.copiedText = null; });
+    await card.locator('button.copy').click();
+    await page.waitForFunction(() => !!window.copiedText);
+    assert.deepEqual(JSON.parse(await page.evaluate(() => window.copiedText)), expected, plan.id);
+  }
+});
+
+test('Blocked clipboard access leaves all the layout text selected for manual copying', async t => {
+  const page = await open(t, blueprintsPath);
+  await page.evaluate(() => { window.blockClipboard = true; });
+  await page.locator('#blueprints article button.copy').first().click();
+  const fallback = page.locator('dialog[open] textarea[readonly]');
+  await fallback.waitFor();
+  assert.deepEqual(JSON.parse(await fallback.inputValue()), layout(plans[0].id));
+  assert.ok(await fallback.evaluate(el => document.activeElement === el &&
+    el.selectionStart === 0 && el.selectionEnd === el.value.length));
+});
+
+const contributor = {
+  title: 'Visitor depot', author: 'Railfan42', packs: 'Railway Facilities and Placeable Lights',
+  description: 'Align the entrance with the approach track.'
+};
+
+async function startSubmission(page) {
+  await page.locator('#blueprints article').first().waitFor();
+  await page.locator('#submit-blueprint').click();
+  const form = page.locator('dialog#submission');
+  for (const [name, text] of Object.entries(contributor)) await form.locator('[name=' + name + ']').fill(text);
+  return form;
+}
+
+test('Blueprint review requires consent and rejects malformed JSON, maps, non-props and oversized groups', async t => {
+  const requests = [];
+  const page = await open(t, blueprintsPath, requests);
+  const form = await startSubmission(page);
+  const review = form.locator('button[type=submit]');
+  const valid = layout('engine-shed-24m');
+  const prop = Object.values(valid.objects)[0];
+  const many = Object.fromEntries(Array.from({length: 201}, (_, i) => ['id-' + i, prop]));
+  for (const [i, input] of [
+    JSON.stringify(valid), '{', '{"objects":{}}',
+    JSON.stringify({...valid, objects: {track: {...prop, kind: 'Track'}}}),
+    JSON.stringify({...valid, objects: many})
+  ].entries()) {
+    if (i === 1) await form.locator('[name=consent]').check();
+    await form.locator('[name=layout]').fill(input);
+    if (await review.isEnabled()) await review.click();
+    assert.ok(await review.isVisible());
+    assert.equal(await page.locator('#send-blueprint').isVisible(), false);
+  }
+  assert.equal(requests.length, 0);
+});
+
+test('A rate-limited blueprint keeps its draft and requires fresh verification', async t => {
+  const requests = [];
+  const page = await open(t, blueprintsPath, requests);
+  const form = await startSubmission(page);
+  await page.route('**/blueprint', request => request.fulfill({
+    status: 429, headers: {'Access-Control-Allow-Origin':site}, json:{}
+  }));
+  const raw = JSON.stringify(layout('engine-shed-24m'));
+  await form.locator('[name=layout]').fill(raw);
+  await form.locator('[name=consent]').check();
+  await form.locator('button[type=submit]').click();
+  await form.locator('#send-blueprint').click();
+  await form.locator('#bp-retry').waitFor();
+  assert.equal(await form.locator('#send-blueprint').isDisabled(), true);
+  assert.match(await form.locator('#bp-feedback').innerText(), /wait a minute/i);
+  assert.equal(await form.locator('#blueprint-receipt').isVisible(), false);
+  await form.locator('#bp-edit').click();
+  assert.equal(await form.locator('[name=layout]').inputValue(), raw);
+  assert.equal(await form.locator('[name=author]').inputValue(), contributor.author);
+});
+
+for (const source of ['clipboard', 'file']) {
+  test('Review keeps the ' + source + ' blueprint local until the player sends it for moderation', async t => {
+    const requests = [];
+    const page = await open(t, blueprintsPath, requests);
+    const posts = [];
+    page.on('request', req => {
+      if (req.method() === 'POST') posts.push(new URL(req.url()).pathname);
+    });
+    const form = await startSubmission(page);
+    const blueprint = structuredClone(layout('roundhouse-full'));
+    if (source === 'file') {
+      await form.locator('input[type=file]').setInputFiles({
+        name: 'private-file-name.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(blueprint))
+      });
+      await page.waitForFunction(() => !!document.querySelector('#submission [name=layout]').value);
+    } else {
+      Object.assign(Object.values(blueprint.objects)[0], {
+        folder: 'Depot', enabled: true, styles: {'Renderer.body': {color: '#E1020C'}}
+      });
+      await form.locator('[name=layout]').fill(JSON.stringify(blueprint));
+    }
+    await form.locator('[name=consent]').check();
+    await form.locator('button[type=submit]').click();
+    await form.locator('#send-blueprint').waitFor();
+    assert.deepEqual(posts, []);
+    assert.ok((await form.innerText()).includes(contributor.title));
+    if (source === 'clipboard') {
+      await form.locator('#bp-edit').click();
+      assert.deepEqual(JSON.parse(await form.locator('[name=layout]').inputValue()), blueprint);
+      await form.locator('[name=consent]').check();
+      await form.locator('button[type=submit]').click();
+      assert.deepEqual(posts, []);
+    }
+    await form.locator('#send-blueprint').click();
+    const receipt = page.locator('#blueprint-receipt');
+    await receipt.waitFor();
+    assert.match(await receipt.innerText(), /#42/);
+    assert.equal(await page.evaluate(() => window.testAction), 'blueprint');
+    assert.deepEqual(posts, ['/blueprint']);
+    assert.deepEqual(requests, [{...contributor, blueprint, website: '', consent: true, token: 'test'}]);
+  });
+}

@@ -1,0 +1,474 @@
+{
+  "railroaderMapObjects": 1,
+  "objects": {
+    "rf-roundhouse-full-01": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-bay-36m",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 0.0, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-02": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-concrete-apron",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 0.0, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-03": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-bay-36m",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 11.25, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-04": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-concrete-apron",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 11.25, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-05": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-bay-36m",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 22.5, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-06": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-concrete-apron",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 22.5, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-07": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-bay-36m",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 33.75, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-08": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-concrete-apron",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 33.75, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-09": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-bay-36m",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 45.0, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-10": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-concrete-apron",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 45.0, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-11": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-bay-36m",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 56.25, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-12": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-concrete-apron",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 56.25, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-13": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-bay-36m",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 67.5, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-14": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-concrete-apron",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 67.5, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-15": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-bay-36m",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 78.75, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-16": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-concrete-apron",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 78.75, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-17": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-bay-36m",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 90.0, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-18": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-concrete-apron",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 90.0, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-19": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-bay-36m",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 101.25, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-20": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-concrete-apron",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 101.25, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-21": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-bay-36m",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 112.5, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-22": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-concrete-apron",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 112.5, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-23": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-bay-36m",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 123.75, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-24": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-concrete-apron",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 123.75, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-25": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-bay-36m",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 135.0, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-26": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-concrete-apron",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 135.0, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-27": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-bay-36m",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 146.25, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-28": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-concrete-apron",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 146.25, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-29": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-bay-36m",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 157.5, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-30": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-concrete-apron",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 157.5, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-31": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-bay-36m",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 168.75, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-32": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-concrete-apron",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 168.75, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-33": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-bay-through-service-pit-high-rear-36m",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 180.0, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-34": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-concrete-apron",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 180.0, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-35": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-bay-36m",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 191.25, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-36": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-concrete-apron",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 191.25, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-37": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-bay-36m",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 202.5, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-38": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-concrete-apron",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 202.5, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-39": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-bay-36m",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 213.75, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-40": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-concrete-apron",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 213.75, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-41": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-bay-36m",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 225.0, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-42": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-concrete-apron",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 225.0, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-43": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-bay-36m",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 236.25, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-44": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-concrete-apron",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 236.25, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-45": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-bay-36m",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 247.5, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-46": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-concrete-apron",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 247.5, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-47": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-bay-36m",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 258.75, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-48": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-concrete-apron",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 258.75, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-49": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-bay-36m",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 270.0, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-50": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-concrete-apron",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 270.0, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-51": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-bay-36m",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 281.25, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-52": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-concrete-apron",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 281.25, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-53": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-bay-36m",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 292.5, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-54": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-concrete-apron",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 292.5, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-55": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-bay-36m",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 303.75, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-56": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-concrete-apron",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 303.75, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-57": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-bay-36m",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 315.0, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-58": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-concrete-apron",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 315.0, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-59": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-bay-36m",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 326.25, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-60": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-concrete-apron",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 326.25, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-61": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-bay-36m",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 337.5, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-62": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-concrete-apron",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 337.5, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-63": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-bay-36m",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 348.75, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-64": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-concrete-apron",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 348.75, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-65": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-centre-canopy",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 0, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-66": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-roof-transition-left-36m",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 180, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-full-67": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-roof-transition-right-36m",
+      "position": [0, 0.25, 0],
+      "rotation": [0, 180, 0],
+      "scale": [1, 1, 1]
+    }
+  }
+}

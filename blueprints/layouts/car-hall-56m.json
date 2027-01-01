@@ -1,0 +1,54 @@
+{
+  "railroaderMapObjects": 1,
+  "objects": {
+    "rf-car-hall-56m-01": {
+      "kind": "Prop",
+      "identifier": "bmr/car-hall-portal-gable",
+      "position": [0, 0.25, -22.775],
+      "rotation": [0, 0, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-car-hall-56m-02": {
+      "kind": "Prop",
+      "identifier": "bmr/car-hall-bay-16m",
+      "position": [0, 0.25, -22.775],
+      "rotation": [0, 0, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-car-hall-56m-03": {
+      "kind": "Prop",
+      "identifier": "bmr/car-hall-bay-8m",
+      "position": [0, 0.25, -6.775],
+      "rotation": [0, 0, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-car-hall-56m-04": {
+      "kind": "Prop",
+      "identifier": "bmr/car-hall-adapter-double-single-left-8m",
+      "position": [0, 0.25, 1.225],
+      "rotation": [0, 0, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-car-hall-56m-05": {
+      "kind": "Prop",
+      "identifier": "bmr/car-hall-single-bay-16m",
+      "position": [-3.65, 0.25, 9.225],
+      "rotation": [0, 0, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-car-hall-56m-06": {
+      "kind": "Prop",
+      "identifier": "bmr/car-hall-single-bay-8m",
+      "position": [-3.65, 0.25, 25.225],
+      "rotation": [0, 0, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-car-hall-56m-07": {
+      "kind": "Prop",
+      "identifier": "bmr/car-hall-single-window-gable",
+      "position": [-3.65, 0.25, 33.225],
+      "rotation": [0, 180, 0],
+      "scale": [1, 1, 1]
+    }
+  }
+}

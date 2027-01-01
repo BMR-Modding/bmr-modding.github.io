@@ -9,6 +9,10 @@
   if (!frame) return;
 
   const home = document.getElementById('content');
+  const tabs = document.getElementById('asset-tabs');
+  const blueprints = document.getElementById('blueprints');
+  const homeTitle = document.title;
+  let library;
   const assetsLink = document.querySelector('nav a[data-assets-link]');
   const homeLink = document.querySelector('.brand');
   const fallback = document.createElement('a');
@@ -22,8 +26,8 @@
   for (const link of links) {
     link.addEventListener('click', event => {
       if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      if (frame.hidden) opener = link;
-      else frame.focus({preventScroll: true});
+      if (!home.hidden) opener = link;
+      else if (!frame.hidden) frame.focus({preventScroll: true});
     });
   }
 
@@ -48,15 +52,34 @@
       return;
     }
 
-    const showAssets = location.hash === '#assets' || location.hash.startsWith('#assets/prop=');
-    const entering = showAssets && frame.hidden;
+    const catalogue = location.hash === '#assets' || location.hash.startsWith('#assets/prop=');
+    const layouts = location.hash === '#assets/blueprints';
+    const showAssets = catalogue || layouts;
+    const entering = catalogue && frame.hidden;
     home.hidden = showAssets;
-    frame.hidden = !showAssets;
+    tabs.hidden = !showAssets;
+    frame.hidden = !catalogue;
+    blueprints.hidden = !layouts;
+    document.title = layouts ? 'Blueprint Library | BMR Modding' : homeTitle;
+    for (const tab of tabs.querySelectorAll('a')) {
+      if (tab.hash === (layouts ? '#assets/blueprints' : '#assets')) tab.setAttribute('aria-current', 'page');
+      else tab.removeAttribute('aria-current');
+    }
     (showAssets ? assetsLink : homeLink).setAttribute('aria-current', 'page');
     (showAssets ? homeLink : assetsLink).removeAttribute('aria-current');
     clearTimeout(timer);
     fallback.remove();
-    if (showAssets) {
+    if (layouts) {
+      if (!library) {
+        library = import('./blueprints/library.js').catch(() => {
+          document.getElementById('bp-collections').textContent = 'The library could not load. Refresh the page to try again.';
+        });
+      }
+      window.scrollTo(0, 0);
+    } else {
+      for (const modal of blueprints.querySelectorAll('dialog[open]')) modal.close();
+    }
+    if (catalogue) {
       if (!frame.hasAttribute('src')) frame.src = './catalogue/?embed=1';
       if (ready) openCatalogue();
       else timer = setTimeout(showFallback, 8000);
@@ -65,7 +88,7 @@
       const fromSite = document.referrer.startsWith(location.origin + '/') &&
         performance.getEntriesByType('navigation')[0]?.type === 'navigate';
       if (entering && (opener || fromSite)) frame.focus({preventScroll: true});
-    } else if (opener) {
+    } else if (!showAssets && opener) {
       opener.focus({preventScroll: true});
       opener = null;
     }

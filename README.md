@@ -12,6 +12,18 @@ The [asset catalogue](https://bmr-modding.com/catalogue/) is a separate developm
 
 The Assets link opens the catalogue within the home page at #assets. When refreshing the generated standalone catalogue, keep its Mods link pointing to /mods/. The homepage also preserves old #mod-<ID> links by sending them to /mods/#mod-<ID>. The standalone /catalogue/ address remains available. Each card loads its main image and requests the side, rear or top view when selected. The catalogue stores a content hash for each additional WebP image. Keep the preview labels and source versions on each prop when updating the snapshot. Verify that each image path resolves, that direct links such as `#prop=bmr%2Ftank-access-ladder-8m` open the correct card and that saved lists export as CSV.
 
+## Blueprint Library
+
+Under Assets, choose [Blueprint Library](https://bmr-modding.com/#assets/blueprints) to copy a complete Map Editor selection. The first collection includes a 24 m engine shed, a 56 m car hall, a three-bay roundhouse and a full 32-bay ring. The buildings use Railway Facilities 0.1.4b and Placeable Lights 0.1.11a or compatible later versions. Place the tracks and turntable separately.
+
+Select **Submit a blueprint** to paste a prop selection copied with Ctrl+C or choose a JSON file containing that selection. The browser checks the layout locally and shows the credit, pack requirements, notes and part counts. **Send for review** submits the selection to the BMR team. The private review queue accepts up to 200 props and 55,000 bytes of compact JSON. The author receives a reference number. A submission never appears in the public gallery automatically.
+
+The site reads the existing public service settings in `report/service.json`. It checks readiness and uses the Turnstile action `blueprint` with `POST /blueprint`. Keep the browser and service copies of `blueprint.js` identical. The service validates submissions independently.
+
+To add an approved layout, check permission, public credit, dependencies and placement in a clean map. Remove private information. Save the native clipboard JSON in `blueprints/layouts/` and a cleared WebP preview in `blueprints/previews/` with the same lowercase slug. In `blueprints/library.json`, add the layout under the correct collection, author and pack requirements. Include each distinct part label and quantity. Use a new collection for different credits or dependencies. Keep review records, raw submissions and private source files out of Pages.
+
+The initial layouts and previews come from BMR Blueprint Library 0.1.0. The previews use Blender renders and may differ in finish from the installed packs. Run the browser suite below before publishing. It checks the gallery, clipboard fallback, file selection, review and delivery against simulated services.
+
 ## Publishing
 
 GitHub Pages serves the root of the main branch. Changes to the site go live after a successful Pages deployment. Keep the Pages domain setting and the CNAME file in sync when a custom domain is enabled.

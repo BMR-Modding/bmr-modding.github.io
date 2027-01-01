@@ -17,10 +17,10 @@
   <meta property="og:image:alt" content="Bear Mountain Railway steam locomotives in the yard">
   <link rel="icon" type="image/png" href="./assets/bmr-round.png">
   <link rel="stylesheet" href="./site.css?v=compact-1">
-  <script src="./assets-view.js?v=portal-2" defer></script>
+  <link rel="stylesheet" href="./blueprints/library.css?v=1">
+  <script src="./assets-view.js?v=blueprints-1" defer></script>
   <link rel="stylesheet" href="./portal.css?v=compact-1">
-  <script src="navigation.js?v=1" defer></script>
-  <style>#asset-view{width:100%;border:0;display:block;height:calc(100dvh - 7rem);min-height:520px}body:has(#asset-view:not([hidden]))>footer{display:none}</style>
+  <script src="navigation.js?v=2" defer></script>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -45,7 +45,70 @@
       </nav>
     </div>
   </header>
+  <div id="asset-tabs" role="navigation" aria-label="Assets" hidden>
+    <div class="wrap">
+      <a href="#assets" id="catalogue-link"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Asset Catalogue</a>
+      <a href="#assets/blueprints" id="blueprints-link"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 5 7-2 6 2 7-2v16l-7 2-6-2-7 2zM9 3v16M15 5v16"/></svg>Blueprint Library</a>
+    </div>
+  </div>
   <iframe id="asset-view" title="Asset Catalogue" hidden></iframe>
+  <main id="blueprints" class="wrap" tabindex="-1" hidden>
+    <div class="bp-intro">
+      <div><h1>Blueprint Library</h1><p>Paste a complete layout into Railroader Map Editor. Edit each part separately.</p></div>
+      <div class="bp-actions">
+        <button id="bp-guide" class="secondary"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 0 1 6 0c0 2-3 2.5-3 4.5M12 17h.01"/></svg>How to paste</button>
+        <button id="submit-blueprint"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6"/></svg>Submit a blueprint</button>
+      </div>
+    </div>
+    <div id="bp-collections" aria-live="polite">Loading blueprints…</div>
+    <div id="bp-status" role="status"></div>
+    <dialog id="bp-detail" aria-labelledby="bp-heading">
+      <button class="close secondary" aria-label="Close">×</button>
+      <h2 id="bp-heading"></h2>
+      <div id="bp-body"></div>
+    </dialog>
+    <template id="bp-instructions">
+      <ol>
+        <li>Enable the listed packs and their dependencies, including DLL mods where needed. Open your map in Map Editor.</li>
+        <li>Choose <strong>Copy layout</strong>. If the browser blocks copying, press <kbd>Ctrl</kbd> + <kbd>C</kbd> on the selected text.</li>
+        <li>Point at the terrain outside any text field and press <kbd>Ctrl</kbd> + <kbd>V</kbd>. All pasted parts start selected.</li>
+        <li>Press <kbd>Y</kbd> to move the selection or <kbd>U</kbd> to rotate it. Check the floor height against the rails. Use <strong>Move to Folder</strong> to keep the parts together.</li>
+        <li>Press <kbd>O</kbd> to clear the selection and pick one part to edit. To undo the entire insertion, press <kbd>Ctrl</kbd> + <kbd>Z</kbd> immediately after pasting.</li>
+      </ol>
+    </template>
+    <dialog id="submission" aria-labelledby="submission-heading">
+      <button class="close secondary" aria-label="Close submission">×</button>
+      <h2 id="submission-heading">Submit a blueprint</h2>
+      <form id="bp-form" method="dialog">
+        <p>Select the props in Map Editor and press <kbd>Ctrl</kbd> + <kbd>C</kbd>. Paste the selection below or choose a saved JSON selection.</p>
+        <label class="file-row">Map Editor selection <span class="file-control">Choose JSON<input type="file" accept=".json,application/json" aria-label="Choose JSON file"></span></label>
+        <textarea name="layout" aria-label="Map Editor selection" aria-describedby="bp-check" required spellcheck="false" rows="4" maxlength="262144" placeholder="Paste your props here with Ctrl+V"></textarea>
+        <small id="bp-check" role="status">Up to 200 props and 55,000 bytes of compact JSON. Leave out tracks, saves and full map files.</small>
+        <div class="bp-pair">
+          <label>Blueprint name<input name="title" required minlength="3" maxlength="80" placeholder="Two-track repair shop"></label>
+          <label>Creator credit<input name="author" required minlength="2" maxlength="48" autocomplete="off" placeholder="Your public alias"></label>
+        </div>
+        <label>Required packs and versions<input name="packs" required minlength="2" maxlength="300" placeholder="List the packs or enter Base game"></label>
+        <label>Description and placement notes<textarea name="description" required minlength="10" maxlength="1000" rows="3" placeholder="What did you build? Where should the player place it?"></textarea></label>
+        <input type="text" name="website" tabindex="-1" hidden autocomplete="off">
+        <label class="permission"><input type="checkbox" name="consent" required><span>I have permission to share this layout and agree that BMR may publish it with the credit and notes above.</span></label>
+        <p class="fine">BMR reviews submissions in a private GitHub issue. Remove personal details from your text and JSON before sending.</p>
+        <button type="submit">Review submission</button>
+      </form>
+      <section id="bp-review" hidden>
+        <div id="bp-summary"></div>
+        <p class="fine">Only BMR reviewers receive your submission. They decide which layouts to publish.</p>
+        <div id="bp-challenge"></div>
+        <p id="bp-feedback" role="status"></p>
+        <div class="bp-actions">
+          <button id="bp-edit" class="secondary">Edit</button>
+          <button id="bp-retry" class="secondary" hidden>Retry verification</button>
+          <button id="send-blueprint" disabled>Send for review</button>
+        </div>
+      </section>
+      <p id="blueprint-receipt" role="status" hidden></p>
+    </dialog>
+  </main>
   <main id="content">
     <aside class="wrap team-message" id="new-year-2027" aria-labelledby="new-year-title">
       <div class="announcement-copy">
@@ -84,7 +147,7 @@
           </span>
           <div class="portal-card-copy">
             <h2>Asset Catalogue</h2>
-            <p>Preview buildings, machinery and scenery. Save a parts list for the Map Editor.</p>
+            <p>Browse individual props or copy complete layouts from the Blueprint Library.</p>
             <span class="portal-cta">Browse assets <span aria-hidden="true">&#8594;</span></span>
           </div>
         </a>

@@ -1,0 +1,160 @@
+{
+  "game": "0.6.3",
+  "collections": [
+    {
+      "name": "Railway Facilities",
+      "author": "BMR Modding",
+      "requires": "Railway Facilities 0.1.4b or later · Placeable Lights 0.1.11a or later",
+      "blueprints": [
+        {
+          "id": "engine-shed-24m",
+          "title": "Engine shed",
+          "size": "24 m",
+          "summary": "Two tracks, three 8 m bays and a windowed end wall.",
+          "placement": "The pointer lands 9.6 m behind the entrance. Align both doorways with the tracks before you clear the selection.",
+          "tip": "For a 32 m shed, move the rear wall back 8 m. Copy the last bay into the gap and keep the wall rotated 180°.",
+          "parts": [
+            [
+              "RF-EE-NA-P Portal End",
+              1
+            ],
+            [
+              "RF-EB-8-F Flat Floor Bay",
+              3
+            ],
+            [
+              "RF-EE-NA-W Window End",
+              1
+            ]
+          ]
+        },
+        {
+          "id": "car-hall-56m",
+          "title": "Car hall",
+          "size": "56 m",
+          "summary": "A two-track entrance narrows to one track on the left.",
+          "placement": "Looking in from the double portal, the left track continues into the narrow section. Check the floor height against the railheads.",
+          "tip": "The adapter spans 8 m. Keep it between the double and single bays when changing the length of the hall.",
+          "parts": [
+            [
+              "RF-CHE-NA-D Door End",
+              1
+            ],
+            [
+              "RF-CHB-16-N Bay",
+              1
+            ],
+            [
+              "RF-CHB-8-N Bay",
+              1
+            ],
+            [
+              "RF-CHA-8/8-N/SL Adapter",
+              1
+            ],
+            [
+              "RF-CHB-16-S Bay",
+              1
+            ],
+            [
+              "RF-CHB-8-S Bay",
+              1
+            ],
+            [
+              "RF-CHE-NA-SW Window End",
+              1
+            ]
+          ]
+        },
+        {
+          "id": "roundhouse",
+          "title": "Roundhouse",
+          "size": "3 bays",
+          "summary": "A three-bay fan with a side wing, ash pit and five aprons.",
+          "placement": "Point at the turntable centre. The three bay axes are 11.25° apart. Align the middle bay first, then check the two outer tracks.",
+          "tip": "The middle bay has a raised rear roof and an inspection pit. Check the wall and roof transitions if you replace a bay.",
+          "parts": [
+            [
+              "RF-RHB-36-N Bay",
+              1
+            ],
+            [
+              "RF-RHB-36-PH Pit Bay",
+              1
+            ],
+            [
+              "RF-RHB-30-N Bay",
+              1
+            ],
+            [
+              "RF-RHER-30-N End Right",
+              1
+            ],
+            [
+              "RF-RHWL-36-N Wing Wall L",
+              1
+            ],
+            [
+              "RF-RHF-12-L Workshop",
+              1
+            ],
+            [
+              "RF-RHRL-36/36-H/N Roof Join",
+              1
+            ],
+            [
+              "RF-RHWRA-36/30-H/N Adapter",
+              1
+            ],
+            [
+              "RF-RHA-36-N Ash Pit",
+              1
+            ],
+            [
+              "RF-RHS-36-N Parking Slab",
+              1
+            ],
+            [
+              "RF-RHC-NA-R15 Apron",
+              5
+            ]
+          ]
+        },
+        {
+          "id": "roundhouse-full",
+          "title": "Full roundhouse",
+          "size": "32 bays",
+          "summary": "A complete ring of 36 m bays with a covered centre and one through bay.",
+          "placement": "Point at the turntable centre. Rotate the whole ring until the rear doors of the through bay face your approach track. The through bay starts at 180°.",
+          "tip": "The 32 bays and 32 aprons share the same centre. Space the tracks 11.25° apart. Two roof transitions flank the raised through bay. For an open yard, remove the centre canopy from the outline.",
+          "parts": [
+            [
+              "RF-RHB-36-N Bay",
+              31
+            ],
+            [
+              "RF-RHC-NA-R15 Apron",
+              32
+            ],
+            [
+              "RF-RHB-36-TPH Through Bay",
+              1
+            ],
+            [
+              "RF-RHCP-NA-R15 Canopy",
+              1
+            ],
+            [
+              "RF-RHRL-36/36-H/N Roof Join",
+              1
+            ],
+            [
+              "RF-RHRR-36/36-H/N Roof Join",
+              1
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

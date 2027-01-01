@@ -1,0 +1,110 @@
+{
+  "railroaderMapObjects": 1,
+  "objects": {
+    "rf-roundhouse-01": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-bay-36m",
+      "position": [0, 0.25, -43.0],
+      "rotation": [0, -11.25, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-02": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-bay-service-pit-high-rear-36m",
+      "position": [0, 0.25, -43.0],
+      "rotation": [0, 0, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-03": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-bay",
+      "position": [0, 0.25, -43.0],
+      "rotation": [0, 11.25, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-04": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-end-right",
+      "position": [0, 0.25, -43.0],
+      "rotation": [0, 11.25, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-05": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-end-left-with-wing-36m",
+      "position": [0, 0.25, -43.0],
+      "rotation": [0, -11.25, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-06": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-wing-left",
+      "position": [0, 0.25, -43.0],
+      "rotation": [0, -11.25, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-07": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-roof-transition-left-36m",
+      "position": [0, 0.25, -43.0],
+      "rotation": [0, 0, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-08": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-depth-transition-right-36m-high-to-30m-standard",
+      "position": [0, 0.25, -43.0],
+      "rotation": [0, 0, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-09": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-parking-ash-pit-36m",
+      "position": [0, 0.25, -43.0],
+      "rotation": [0, 22.5, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-10": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-parking-deck-36m",
+      "position": [0, 0.25, -43.0],
+      "rotation": [0, 33.75, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-11": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-concrete-apron",
+      "position": [0, 0.25, -43.0],
+      "rotation": [0, -11.25, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-12": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-concrete-apron",
+      "position": [0, 0.25, -43.0],
+      "rotation": [0, 0, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-13": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-concrete-apron",
+      "position": [0, 0.25, -43.0],
+      "rotation": [0, 11.25, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-14": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-concrete-apron",
+      "position": [0, 0.25, -43.0],
+      "rotation": [0, 22.5, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-roundhouse-15": {
+      "kind": "Prop",
+      "identifier": "bmr/roundhouse-concrete-apron",
+      "position": [0, 0.25, -43.0],
+      "rotation": [0, 33.75, 0],
+      "scale": [1, 1, 1]
+    }
+  }
+}

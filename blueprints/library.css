@@ -1,0 +1,133 @@
+/* The catalogue stays mounted while the player browses assembled layouts. */
+#asset-view { width:100%; border:0; display:block; height:calc(100dvh - 10rem); min-height:520px }
+body:has(#asset-view:not([hidden])) > footer { display:none }
+#asset-tabs { border-bottom:1px solid var(--rule); background:var(--surface) }
+#asset-tabs > div { display:flex; gap:1.8rem }
+#asset-tabs a {
+  display:inline-flex; align-items:center; gap:.5rem; padding:.85rem .15rem;
+  font-weight:600; font-size:.96rem; line-height:1.25;
+  text-decoration:none; color:var(--dim); border-bottom:3px solid transparent;
+}
+#asset-tabs a:hover, #asset-tabs a[aria-current] { color:var(--heading); border-color:var(--gold) }
+#asset-tabs svg, #blueprints svg {
+  width:1.2rem; height:1.2rem; stroke:currentColor; fill:none;
+  stroke-linecap:round; stroke-linejoin:round; stroke-width:1.75; flex:none;
+}
+#blueprints { padding-block:clamp(1.5rem,3vw,3rem) 1rem; --grid-line:#24503b0c }
+#blueprints:focus { outline:none }
+#blueprints h1 { font-size:clamp(2.1rem,3.7vw,3.6rem); font-weight:500 }
+#blueprints p, #blueprints li { color:var(--copy) }
+#blueprints button { gap:.5rem }
+#blueprints .secondary {
+  background:transparent; border-color:var(--field-border); color:var(--leaf);
+}
+#blueprints .secondary:hover:enabled { background:var(--badge); color:var(--heading) }
+.bp-intro, .bp-actions, .bp-row, .bp-label, #blueprints .file-row {
+  display:flex; align-items:center; justify-content:space-between; gap:1rem;
+}
+.bp-intro { flex-wrap:wrap; margin-bottom:clamp(1.6rem,3vw,2.4rem) }
+.bp-intro p { margin-top:.6rem; font-size:1.06rem }
+.bp-actions { gap:.65rem; flex-wrap:wrap }
+.bp-label { justify-content:start; flex-wrap:wrap; gap:.45rem .9rem; color:var(--dim); font-size:.9rem; margin-bottom:1rem }
+.bp-label::after { content:""; flex:1; height:1px; background:var(--rule) }
+.bp-label h2 { font:700 .88rem/1.4 "Segoe UI",sans-serif; letter-spacing:.105em; text-transform:uppercase }
+.bp-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(.9rem,1.3vw,1.35rem) }
+.bp-grid article { display:flex; flex-direction:column; overflow:hidden }
+.bp-grid article:hover, .bp-grid article:focus-within { border-color:var(--field-border); box-shadow:0 5px 18px #17341812 }
+#blueprints .plate, #blueprints button.plate:hover {
+  display:grid; place-items:center; position:relative; padding:0; width:100%; aspect-ratio:1.55;
+  background-color:#eef0e9;
+  background-image:linear-gradient(var(--grid-line) 1px, transparent 1px),linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size:24px 24px; background-position:center; color:#224433;
+  border-radius:0; border:0; border-bottom:1px solid var(--rule); overflow:hidden;
+}
+#blueprints .plate:focus-visible { outline-offset:-4px }
+#blueprints .plate img { position:absolute; height:100%; object-fit:contain; filter:drop-shadow(0 4px 3px #08150926) }
+.plate > span { position:absolute; left:1rem; top:.87rem; font:600 .8rem var(--mono); letter-spacing:.1em }
+#blueprints .plate svg {
+  position:absolute; right:.75rem; top:.75rem; border-radius:5px; background:#fff9;
+  border:1px solid #22443340; padding:.35rem; width:2rem; height:2rem;
+}
+#blueprints .plate:hover svg { background:white }
+.bp-caption { padding:clamp(.9rem,1.35vw,1.35rem); display:flex; flex-direction:column; flex:1; gap:.65rem }
+.bp-row h3 { font:500 clamp(1.35rem,1.8vw,1.8rem)/1.15 var(--serif); letter-spacing:-.035em; color:var(--heading) }
+.bp-row span { flex:none; font:600 .9rem var(--mono); color:var(--leaf) }
+.bp-caption p { margin-bottom:.7rem; font-size:.97rem }
+.bp-caption .bp-actions { margin-top:auto; flex-wrap:nowrap }
+.bp-caption button { padding:.55rem .7rem; flex:1; white-space:nowrap }
+.bp-caption button.copy { flex-grow:1.6 }
+#blueprints .requirements { font-size:.92rem; margin:1.1rem 0 .5rem }
+#blueprints .requirements strong { color:var(--ink); margin-right:.7rem }
+#blueprints .fine, #blueprints small { color:var(--dim); font-size:.9rem; line-height:1.5 }
+#bp-collections section+section { margin-top:2.5rem }
+#bp-status:not(:empty) {
+  position:fixed; bottom:1.5rem; left:50%; transform:translateX(-50%); width:max-content;
+  max-width:90vw; padding:.85rem 1.2rem; background:var(--pine); color:white;
+  border:1px solid var(--gold); border-radius:.5rem; z-index:3;
+}
+body:has(#blueprints dialog[open]) { overflow:hidden }
+#blueprints dialog {
+  width:min(42rem,96vw); max-width:96vw; max-height:92dvh; padding:clamp(1rem,2.2vw,2rem);
+  border:1px solid var(--rule); border-radius:12px; background:var(--surface); color:var(--ink);
+  box-shadow:0 12px 44px #00190840; overscroll-behavior:contain; overflow-wrap:anywhere;
+}
+#blueprints dialog::backdrop { background:#041d16b5 }
+#blueprints dialog h2 { padding-right:2.7rem; margin-bottom:1.1rem }
+#blueprints dialog .close { position:absolute; right:.85rem; top:.85rem; min-height:2.5rem; width:2.5rem; font-size:1.6rem; line-height:1 }
+#blueprints dialog :is(p,li,h3,.bp-actions) { margin-top:.8rem }
+#blueprints dialog .plate { aspect-ratio:auto; height:clamp(10rem,36vh,21rem); border-radius:6px }
+#blueprints dialog ol { padding-left:1.35rem }
+#blueprints dialog .bp-actions { justify-content:start }
+#blueprints ul { padding:0; list-style:none }
+#blueprints ul li { padding-top:.55rem; border-top:1px solid var(--rule); display:flex; justify-content:space-between; gap:.6rem }
+#blueprints li b { white-space:nowrap; font-family:var(--mono) }
+#blueprints :is(textarea,input:not([type=checkbox],[type=file],[hidden])) {
+  width:100%; display:block; font:400 1rem/1.4 "Segoe UI",sans-serif;
+  padding:.6rem .75rem; background:var(--paper); color:var(--ink); margin-top:.3rem;
+  border-radius:.4rem; border:1px solid var(--field-border); resize:vertical;
+}
+#blueprints textarea[name=layout], #blueprints textarea[readonly] { font:400 .9rem/1.45 var(--mono) }
+#blueprints label, .bp-pair { display:block; margin-top:1rem }
+#blueprints .file-row { display:flex; flex-wrap:wrap; gap:.5rem }
+#blueprints .file-control {
+  position:relative; overflow:hidden; color:var(--leaf); border:1px solid var(--field-border);
+  padding:.45rem .8rem; border-radius:.4rem; font-size:.9rem;
+}
+#blueprints .file-control:focus-within { outline:3px solid var(--gold) }
+#blueprints input[type=file] { position:absolute; inset:0; opacity:0; width:100%; cursor:pointer }
+#blueprints .bp-pair { display:grid; grid-template-columns:1fr 1fr; gap:.85rem }
+#blueprints .bp-pair label { margin:0 }
+#blueprints .permission { display:flex; gap:.65rem; font-weight:400 }
+#blueprints input[type=checkbox] { flex:none; margin:.22rem 0 0; width:1.1rem; height:1.1rem; accent-color:var(--leaf) }
+#blueprints #bp-check { display:block; margin-top:.35rem }
+#blueprints #bp-check[data-error], #bp-feedback[data-error] { color:var(--danger) }
+#bp-form button, #bp-challenge { margin-top:1rem }
+#bp-summary dl { display:block; margin:.7rem 0 }
+#bp-summary dt { border:0; font-family:inherit; padding:.55rem 0 .2rem }
+#bp-summary dd { white-space:pre-wrap; padding-top:0 }
+@media (prefers-color-scheme:dark) {
+  #blueprints { --grid-line:#b7d2b315 }
+  #blueprints .plate, #blueprints button.plate:hover { background-color:#34453c; color:var(--ink) }
+  #blueprints .plate svg { color:var(--pine) }
+}
+@media (max-width:76rem) {
+  .bp-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .bp-caption { padding:1.15rem }
+  .bp-row h3 { font-size:1.6rem }
+}
+@media (max-width:44rem) {
+  #blueprints, #asset-tabs > div { width:92% }
+  .bp-grid { grid-template-columns:1fr; gap:1.3rem }
+  .bp-intro p { font-size:1rem }
+  #blueprints .bp-pair { grid-template-columns:1fr }
+  #asset-tabs > div { gap:0; justify-content:space-around }
+  #asset-tabs a { font-size:.9rem; gap:.35rem; padding-block:.8rem }
+  #blueprints button { padding-inline:.7rem; font-size:.91rem }
+  .bp-caption .bp-row { gap:.5rem }
+}
+@media (max-width:24rem) {
+  #asset-tabs svg, #blueprints .bp-intro svg { display:none }
+  .bp-caption { padding:.9rem }
+  .bp-caption .bp-row h3 { font-size:1.38rem }
+  #blueprints .bp-intro button { padding-inline:.55rem }
+}

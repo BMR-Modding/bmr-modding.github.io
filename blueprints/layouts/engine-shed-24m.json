@@ -1,0 +1,40 @@
+{
+  "railroaderMapObjects": 1,
+  "objects": {
+    "rf-engine-shed-24m-01": {
+      "kind": "Prop",
+      "identifier": "bmr/engine-shed-portal",
+      "position": [0, 0, -10.9214],
+      "rotation": [0, 0, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-engine-shed-24m-02": {
+      "kind": "Prop",
+      "identifier": "bmr/engine-shed-bay-8m",
+      "position": [0, 0, -10.9214],
+      "rotation": [0, 0, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-engine-shed-24m-03": {
+      "kind": "Prop",
+      "identifier": "bmr/engine-shed-bay-8m",
+      "position": [0, 0, -2.9214],
+      "rotation": [0, 0, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-engine-shed-24m-04": {
+      "kind": "Prop",
+      "identifier": "bmr/engine-shed-bay-8m",
+      "position": [0, 0, 5.0786],
+      "rotation": [0, 0, 0],
+      "scale": [1, 1, 1]
+    },
+    "rf-engine-shed-24m-05": {
+      "kind": "Prop",
+      "identifier": "bmr/engine-shed-window-end",
+      "position": [0, 0, 13.0786],
+      "rotation": [0, 180, 0],
+      "scale": [1, 1, 1]
+    }
+  }
+}
