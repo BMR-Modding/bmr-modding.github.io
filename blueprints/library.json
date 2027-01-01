@@ -217,10 +217,41 @@
       ],
       "digest": "5d6c3ce7ac193aa7f667198205e0e95a8f4eb5bb9c93ed48828467ba4e574f20",
       "checksum": "403a7ad0f37b5f4f97f19b9695f6ee3a55b77f7bf269770d0ac0188a67df7e39"
+    },
+    {
+      "name": "Community",
+      "author": "BMR Modding",
+      "requires": "Building Assets 0.1.99b or later · Industrial Utilities 0.1.1b or later · Placeable Lights 0.1.16b or later",
+      "blueprints": [
+        {
+          "title": "Fabrication Shop with 36 m Loading Dock",
+          "summary": "Four 9 m timber platforms form the front of the dock. Two shorter sections connect it to the workshop, with a wide ramp at one end.",
+          "placement": "Face the loading bay toward the siding. Allow 6 m beyond the end of the platform for the ramp and leave room to approach it from the yard.",
+          "parts": [
+            [
+              "BA-H-NA-F Fabrication Complex",
+              1
+            ],
+            [
+              "BA-D-4.5-T Timber Platform",
+              2
+            ],
+            [
+              "BA-D-9-T Timber Platform",
+              4
+            ],
+            [
+              "BA-R-NA-W Wide Timber Ramp",
+              1
+            ]
+          ],
+          "id": "community-8-1",
+          "size": "#8",
+          "tip": ""
+        }
+      ],
+      "digest": "b5f618f59bf681b825d025b6769ed40c349418c44da6525a392017baeaead3c9",
+      "checksum": "dfa4f1f9d9d7bb5e9e068c6915563882d5e8889e7058bd5e08fc299edd9c13d1"
     }
-  ],
-  "download": {
-    "key": "7-1-publish",
-    "file": "BMR-Blueprint-Library-0.1.0-7-1-publish.zip"
-  }
+  ]
 }
