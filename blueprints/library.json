@@ -314,10 +314,33 @@
       ],
       "digest": "7a7a3a415c55e7a995a0a05d499b3355212fdb14d829a095b9a59872a161bfc8",
       "checksum": "bde40ae43f1304333516ec7401da1d873137a21ea52a8105864f7bec8a8f4f6a"
+    },
+    {
+      "name": "Community",
+      "author": "BMR Modding",
+      "requires": "Building Assets 0.1.99b or later · Industrial Utilities 0.1.1b or later · Placeable Lights 0.1.16b or later · Timber Industry 0.1.9b or later",
+      "blueprints": [
+        {
+          "title": "21.6 m Canopy with Six Tie Saws",
+          "summary": "Six parallel tie saws sit under one timber canopy. Each machine has its own feed bed and can be moved separately.",
+          "placement": "Use flat ground and keep the ends of the saw beds clear. The saw bases sit about 7 cm below the canopy pivot. Keep that offset when adjusting the group.",
+          "parts": [
+            [
+              "BA-K-21.6-OL Saw Canopy",
+              1
+            ],
+            [
+              "TI-SA-13-C Circular Tie Saw",
+              6
+            ]
+          ],
+          "id": "community-11-1",
+          "size": "#11",
+          "tip": ""
+        }
+      ],
+      "digest": "39a5313448c44d5eb5f81577641f8d6354e23e112eaff47b25422e5243cb79fa",
+      "checksum": "908b1edd896eba5c7d025ea37765a875d76fbdd91bf0095da902edffb6dd5c7b"
     }
-  ],
-  "download": {
-    "key": "10-1-publish",
-    "file": "BMR-Blueprint-Library-0.1.0-10-1-publish.zip"
-  }
+  ]
 }
