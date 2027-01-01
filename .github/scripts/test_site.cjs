@@ -347,6 +347,40 @@ test('Assets switches between the catalogue and blueprints on a small screen', a
   assert.equal(page.url(), site + blueprintsPath);
 });
 
+test('Community shares one grid but each card keeps its own credit and required packs', async t => {
+  const page = await open(t, '/#assets');
+  const official = require('../../blueprints/library.json').collections[0];
+  const submission = (item, author, requires) => ({
+    name: 'Community', author, requires, blueprints: [item]
+  });
+  const collections = [
+    {...official, blueprints: [plans[0]]},
+    submission(plans[1], 'Mira', 'Depot Kit 1.2'),
+    {...official, name: 'Engine service', blueprints: [plans[2]]},
+    submission(plans[3], 'Sam', 'Roundhouse Kit 2.0')
+  ];
+  await page.route('**/blueprints/library.json', r => r.fulfill({json: {game: '0.6.3', collections}}));
+  await page.locator('#blueprints-link').click();
+  const gallery = page.locator('#bp-collections');
+  await gallery.locator('article').first().waitFor();
+  assert.deepEqual(await gallery.locator('h2').allTextContents(), [official.name, 'Community', 'Engine service']);
+  const community = gallery.locator('section').filter({has: page.getByRole('heading', {name: 'Community', exact: true})});
+  assert.equal(await community.locator('.bp-grid').count(), 1);
+  assert.match(await community.locator('.bp-label').innerText(), /2 layouts/);
+  assert.equal(await community.locator('article').count(), 2);
+  for (const [i, group] of [collections[1], collections[3]].entries()) {
+    const card = community.locator('article').nth(i);
+    assert.equal(await card.locator('h3').textContent(), group.blueprints[0].title);
+    assert.ok((await card.innerText()).includes(group.author));
+    await card.getByText('Required packs', {exact: true}).click();
+    assert.ok((await card.innerText()).includes(group.requires));
+    await card.locator('.plate').click();
+    const details = await page.locator('#bp-detail').innerText();
+    assert.ok(details.includes(group.author) && details.includes(group.requires));
+    await page.keyboard.press('Escape');
+  }
+});
+
 test('Only link to a matching Blueprint Library ZIP on the website repository', async t => {
   const page = await open(t, '/#assets');
   const file = 'BMR-Blueprint-Library-0.1.0-12-1-publish.zip';

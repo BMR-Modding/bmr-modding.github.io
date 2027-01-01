@@ -71,7 +71,7 @@
     fallback.remove();
     if (layouts) {
       if (!library) {
-        library = import('./blueprints/library.js?v=2').catch(() => {
+        library = import('./blueprints/library.js?v=3').catch(() => {
           document.getElementById('bp-collections').textContent = 'The library could not load. Refresh the page to try again.';
         });
       }

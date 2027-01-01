@@ -107,7 +107,15 @@ function card(item, pack, number) {
   parts.setAttribute('aria-label', item.count + ' parts and placement for ' + item.title);
   parts.onclick = picture.onclick = () => details(item, pack);
   actions.append(copyButton(item), parts);
-  caption.append(row, make('p', '', item.summary), actions);
+  caption.append(row);
+  if (pack.name === 'Community') caption.append(make('small', '', 'By ' + pack.author));
+  caption.append(make('p', '', item.summary));
+  if (pack.name === 'Community') {
+    const packs = make('details', 'bp-packs');
+    packs.append(make('summary', '', 'Required packs'), pack.requires);
+    caption.append(packs);
+  }
+  caption.append(actions);
   article.append(picture, caption);
   return article;
 }
@@ -116,6 +124,19 @@ async function read(url) {
   const response = await fetch(url, {signal: AbortSignal.timeout(15000)});
   if (!response.ok) throw Error('Blueprint unavailable');
   return response.text();
+}
+
+// Each submission has its own approval record. Share a grid while keeping its credit and pack list.
+function gallerySections(collections) {
+  const sections = [];
+  const community = [];
+  for (const pack of collections) {
+    if (!pack.blueprints.length) continue;
+    const entries = pack.name === 'Community' ? community : [];
+    if (!entries.length) sections.push(entries);
+    for (const item of pack.blueprints) entries.push({item, pack});
+  }
+  return sections;
 }
 
 async function load() {
@@ -133,14 +154,16 @@ async function load() {
       content.append(offline);
     }
     let number = 0;
-    for (const pack of library.collections) {
+    for (const entries of gallerySections(library.collections)) {
+      const {pack} = entries[0];
+      const community = pack.name === 'Community';
       const section = make('section');
       const heading = make('div', 'bp-label');
-      const count = pack.blueprints.length;
-      heading.append(make('h2', '', pack.name), make('span', '', count + (count === 1 ? ' layout · ' : ' layouts · ') + pack.author));
+      const count = entries.length + (entries.length === 1 ? ' layout' : ' layouts');
+      heading.append(make('h2', '', pack.name), make('span', '', community ? count : count + ' · ' + pack.author));
       const grid = make('div', 'bp-grid');
       // Load the small selections before a click to preserve clipboard activation.
-      await Promise.all(pack.blueprints.map(async item => {
+      await Promise.all(entries.map(async ({item}) => {
         if (!/^[a-z0-9-]+$/.test(item.id)) throw Error('Invalid ID');
         item.url = '/blueprints/layouts/' + item.id + '.json';
         item.preview = '/blueprints/previews/' + item.id + '.webp';
@@ -149,10 +172,13 @@ async function load() {
         if (validateBlueprint(layout)) throw Error('Invalid clipboard format');
         item.count = Object.keys(layout.objects).length;
       }));
-      for (const item of pack.blueprints) grid.append(card(item, pack, ++number));
-      const requirements = make('p', 'requirements');
-      requirements.append(make('strong', '', 'Required packs'), pack.requires);
-      section.append(heading, grid, requirements);
+      for (const entry of entries) grid.append(card(entry.item, entry.pack, ++number));
+      section.append(heading, grid);
+      if (!community) {
+        const requirements = make('p', 'requirements');
+        requirements.append(make('strong', '', 'Required packs'), pack.requires);
+        section.append(requirements);
+      }
       content.append(section);
     }
     content.append(make('p', 'fine', 'Railroader ' + library.game + ' · Add tracks and turntables separately. Building finishes may vary by pack version.'));
