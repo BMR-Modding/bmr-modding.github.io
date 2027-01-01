@@ -476,3 +476,68 @@ for (const source of ['clipboard', 'file']) {
     assert.deepEqual(requests, [{...contributor, blueprint, website: '', consent: true, token: 'test'}]);
   });
 }
+
+const secret = 'ab'.repeat(32);
+const statusPath = '/blueprints/status/#42.' + secret;
+
+test('Private receipt opens review feedback and verifies a requested correction', async t => {
+  const requests = [];
+  const page = await open(t, blueprintsPath, requests);
+  const headers = {'Access-Control-Allow-Origin':site};
+  const urls = [];
+  page.on('request', req => urls.push(req.url()));
+  await page.route('**/blueprint', route => route.fulfill({headers, status:201, json:{number:42, receipt:secret}}));
+  const blueprint = layout('engine-shed-24m');
+  async function submit(form) {
+    await form.locator('[name=layout]').fill(JSON.stringify(blueprint));
+    await form.locator('[name=consent]').check();
+    await form.locator('button[type=submit]').click();
+    await form.locator('#send-blueprint').click();
+    await form.locator('#blueprint-receipt').waitFor();
+  }
+  await submit(await startSubmission(page));
+  const link = page.locator('#blueprint-receipt a');
+  assert.equal(await link.evaluate(a => a.href), site + statusPath);
+  await page.unroute('**/blueprint');
+  let status = 'review';
+  const feedback = 'Move <img src=x> north.';
+  await page.route('**/blueprint/status', route => {
+    requests.push(route.request().postDataJSON());
+    return route.fulfill({headers, json:{status, revision:2, feedback}});
+  });
+  await link.click();
+  await page.getByText(feedback, {exact:true}).waitFor();
+  assert.equal(await page.locator('#submit-blueprint').isVisible(), false);
+  status = 'changes';
+  await page.reload();
+  await page.locator('#submit-blueprint').click();
+  const form = page.locator('#submission');
+  for (const [name, text] of Object.entries(contributor)) await form.locator('[name=' + name + ']').fill(text);
+  assert.equal(page.url(), site + '/blueprints/status/');
+  await submit(form);
+  assert.equal(await page.evaluate(() => window.testAction), 'blueprint');
+  assert.deepEqual(requests[0], {number:42, receipt:secret});
+  assert.deepEqual(requests.at(-1), {...contributor, blueprint, consent:true, website:'', number:42, receipt:secret, revision:2, token:'test'});
+  assert.equal(await page.locator('#submit-blueprint').isVisible(), false);
+  assert.ok(urls.every(url => !url.includes(secret)));
+});
+
+test('An issue number alone never queries the review service', async t => {
+  const requests = [];
+  const page = await open(t, '/blueprints/status/#42', requests);
+  await page.getByText(/complete private link/i).waitFor();
+  assert.deepEqual(requests, []);
+  assert.equal(await page.locator('#submit-blueprint').isVisible(), false);
+});
+
+test('Expired private links show no correction form or private details', async t => {
+  const page = await open(t, blueprintsPath);
+  await page.route('**/blueprint/status', route => route.fulfill({
+    headers:{'Access-Control-Allow-Origin':site}, status:404, json:{feedback:'Private note'}
+  }));
+  await page.goto(site + statusPath);
+  await page.getByText(/invalid or has expired/i).waitFor();
+  assert.doesNotMatch(await page.locator('body').innerText(), /Private note/);
+  assert.equal(await page.locator('#submit-blueprint').isVisible(), false);
+  assert.equal(await page.locator('#submission').count(), 0);
+});

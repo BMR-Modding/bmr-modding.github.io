@@ -1,3 +1,4 @@
+import { service } from './service.js';
 import { validateBlueprint } from './blueprint.js';
 
 const modal = document.querySelector('#submission');
@@ -15,6 +16,13 @@ const edit = $('#bp-edit');
 const receipt = $('#blueprint-receipt');
 const file = $('input[type=file]');
 const labels = {title: 'Blueprint name', author: 'Creator credit', packs: 'Required packs', description: 'Placement notes'};
+let correction, onCorrected;
+export function enableCorrection(details, complete) {
+  correction = details;
+  onCorrected = complete;
+  editing();
+}
+
 let draft, token, endpoint, widget, scriptLoad;
 let generation = 0;
 let posting = false;
@@ -124,9 +132,7 @@ async function verify() {
   message('Waiting for verification…');
   try {
     const get = url => fetch(url, {cache:'no-store', redirect:'error', signal:AbortSignal.timeout(12000)});
-    const config = await (await get('/report/service.json')).json();
-    if (!/^https:\/\/bmr-bug-reports\.[a-z0-9-]+\.workers\.dev\/report$/.test(config.endpoint) ||
-        !config.sitekey) throw Error('Configuration unavailable');
+    const config = await service();
     if ((await get(new URL('/ready', config.endpoint))).status !== 204) throw Error('Service unavailable');
     if (current !== generation) return;
     await loadScript();
@@ -184,11 +190,13 @@ function summarize() {
 function editing() {
   clearChallenge();
   draft = null;
-  show(form, 'Submit a blueprint');
+  show(form, correction ? 'Correct blueprint #' + correction.number : 'Submit a blueprint');
 }
 
 document.querySelector('#submit-blueprint').onclick = () => {
   if (!posting && !receipt.hidden) editing();
+  // Hide the private fragment before loading third-party verification.
+  if (correction) history.replaceState(null, '', location.pathname);
   modal.showModal();
   modal.scrollTop = 0;
 };
@@ -227,7 +235,7 @@ retry.onclick = verify;
 
 send.onclick = async () => {
   if (!token || !draft || posting) return;
-  const payload = JSON.stringify({...draft, token});
+  const payload = JSON.stringify({...draft, token, ...correction});
   posting = true;
   clearChallenge();
   edit.disabled = true;
@@ -241,25 +249,36 @@ send.onclick = async () => {
       const errors = {
         400:'Check your text and Map Editor selection before sending again.',
         403:'Verification failed. Please verify again.',
+        409:'The review changed. Reopen your saved link to check the latest revision.',
         413:'The selection is too large. Try a smaller group of props.',
         429:'Too many submissions. Wait a minute before trying again.'
       };
       return failed(errors[res.status] || 'The submission service is unavailable. Your draft is still here.');
     }
-    const {number} = await res.json();
+    const {number, receipt:secret} = await res.json();
     if (!Number.isSafeInteger(number) || number < 1) throw Error('No receipt');
-    receipt.textContent = 'Thanks, ' + draft.author + '! BMR received your blueprint for private review. Keep reference #' + number + ' for follow-up.';
-    show(receipt, 'Blueprint received');
+    if (correction) {
+      if (number !== correction.number) throw Error('Unexpected reference');
+      onCorrected();
+      receipt.textContent = 'BMR received your correction for #' + number + '. Keep your original private link to check for updates.';
+    } else {
+      receipt.textContent = 'Thanks, ' + draft.author + '! BMR received blueprint #' + number + ' for private review. ';
+      if (typeof secret === 'string' && /^[a-f0-9]{64}$/.test(secret)) {
+        const link = document.createElement('a');
+        link.href = '/blueprints/status/#' + number + '.' + secret;
+        link.rel = 'noreferrer';
+        link.textContent = 'Check review status';
+        receipt.append('Save this private link and check back for feedback. Anyone with it can view feedback and submit requested corrections. ', link);
+      } else {
+        receipt.append('Keep this reference. To make corrections without a private link, submit a new blueprint.');
+      }
+    }
+    show(receipt, correction ? 'Correction received' : 'Blueprint received');
     form.reset();
     validate();
     draft = null;
     $('#bp-summary').replaceChildren();
-    if (!modal.open) {
-      const status = document.querySelector('#bp-status');
-      const notice = receipt.textContent;
-      status.textContent = notice;
-      setTimeout(() => { if (status.textContent === notice) status.textContent = ''; }, 12000);
-    }
+    if (!modal.open && !correction) modal.showModal();
   } catch {
     failed('Delivery could not be confirmed. Your draft is still here. Check with BMR before sending a second copy.');
   } finally {
