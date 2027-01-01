@@ -279,10 +279,41 @@
       ],
       "digest": "f2ac031493b79700f32b363578a80451afe5e8f03283152fb3f813b3742d3f8f",
       "checksum": "8f5267aa2763e174ad8600b1ebf4774ccfa6d6c8d7e74fcef2fb792393b132bb"
+    },
+    {
+      "name": "Community",
+      "author": "BMR Modding",
+      "requires": "Industrial Utilities 0.1.1b or later · Placeable Lights 0.1.16b or later · Scenery & Props 0.1.7b or later · Timber Industry 0.1.9b or later",
+      "blueprints": [
+        {
+          "title": "40 m Timber Treatment Shed with Retort and Tanks",
+          "summary": "A 30 m treatment vessel and three timber stacks fit under the shed roof. A pair of tanks stands outside on a separate pad.",
+          "placement": "Place on level ground with the tanks on the service side. Move the shed, vessel, pad and stacks together to keep the pipe aligned with the wall.",
+          "parts": [
+            [
+              "TI-H-40-TR Timber Treatment Shed",
+              1
+            ],
+            [
+              "TI-RT-30-T Timber Retort",
+              1
+            ],
+            [
+              "IU-P-8.5-DU Creosote Tanks",
+              1
+            ],
+            [
+              "SC-TS-11.6-U6 Heavy Timber Stack",
+              3
+            ]
+          ],
+          "id": "community-10-1",
+          "size": "#10",
+          "tip": ""
+        }
+      ],
+      "digest": "7a7a3a415c55e7a995a0a05d499b3355212fdb14d829a095b9a59872a161bfc8",
+      "checksum": "bde40ae43f1304333516ec7401da1d873137a21ea52a8105864f7bec8a8f4f6a"
     }
-  ],
-  "download": {
-    "key": "9-1-publish",
-    "file": "BMR-Blueprint-Library-0.1.0-9-1-publish.zip"
-  }
+  ]
 }
