@@ -347,6 +347,25 @@ test('Assets switches between the catalogue and blueprints on a small screen', a
   assert.equal(page.url(), site + blueprintsPath);
 });
 
+test('Only link to a matching Blueprint Library ZIP on the website repository', async t => {
+  const page = await open(t, '/#assets');
+  const file = 'BMR-Blueprint-Library-0.1.0-12-1-publish.zip';
+  const download = {key: '12-1-publish', file};
+  await page.route('**/blueprints/library.json', route => route.fulfill({
+    json: {...require('../../blueprints/library.json'), download}
+  }));
+  await page.locator('#blueprints-link').click();
+  await page.locator('#blueprints article').first().waitFor();
+  const link = page.getByRole('link', {name: 'Download library ZIP'});
+  assert.equal(await link.count(), 1);
+  assert.equal(await link.getAttribute('href'),
+    'https://github.com/BMR-Modding/bmr-modding.github.io/releases/download/blueprints-12-1-publish/' + file);
+  download.key = '12-1-withdraw';
+  await page.reload();
+  await page.locator('#blueprints article').first().waitFor();
+  assert.equal(await link.count(), 0);
+});
+
 test('Each blueprint preview loads and copies the matching native Map Editor selection', async t => {
   const page = await open(t, blueprintsPath);
   await page.setViewportSize({width: 1440, height: 900});

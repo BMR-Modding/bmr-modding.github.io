@@ -1,5 +1,5 @@
 import { validateBlueprint } from './blueprint.js';
-import './submit.js';
+import './submit.js?v=2';
 
 const $ = selector => document.querySelector(selector);
 const dialog = $('#bp-detail');
@@ -123,11 +123,21 @@ async function load() {
   try {
     const library = JSON.parse(await read('/blueprints/library.json'));
     const content = document.createDocumentFragment();
+    const {key, file} = library.download || {};
+    const match = /^BMR-Blueprint-Library-\d+\.\d+\.\d+-(\d+-\d+-(?:publish|withdraw))\.zip$/.exec(file);
+    if (match && match[1] === key) {
+      const link = make('a', '', 'Download library ZIP');
+      link.href = 'https://github.com/BMR-Modding/bmr-modding.github.io/releases/download/blueprints-' + key + '/' + file;
+      const offline = make('p', 'fine');
+      offline.append(link, ' · Extract the ZIP and open index.html to copy layouts offline.');
+      content.append(offline);
+    }
     let number = 0;
     for (const pack of library.collections) {
       const section = make('section');
       const heading = make('div', 'bp-label');
-      heading.append(make('h2', '', pack.name), make('span', '', pack.blueprints.length + ' layouts · ' + pack.author));
+      const count = pack.blueprints.length;
+      heading.append(make('h2', '', pack.name), make('span', '', count + (count === 1 ? ' layout · ' : ' layouts · ') + pack.author));
       const grid = make('div', 'bp-grid');
       // Load the small selections before a click to preserve clipboard activation.
       await Promise.all(pack.blueprints.map(async item => {
