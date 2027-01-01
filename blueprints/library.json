@@ -341,10 +341,33 @@
       ],
       "digest": "39a5313448c44d5eb5f81577641f8d6354e23e112eaff47b25422e5243cb79fa",
       "checksum": "908b1edd896eba5c7d025ea37765a875d76fbdd91bf0095da902edffb6dd5c7b"
+    },
+    {
+      "name": "Community",
+      "author": "BMR Modding",
+      "requires": "Building Assets 0.1.99b or later · Industrial Utilities 0.1.1b or later · Placeable Lights 0.1.16b or later",
+      "blueprints": [
+        {
+          "title": "Brick Interlocking Tower with Slope Stair",
+          "summary": "A brick interlocking tower overlooks the junction. A separate staircase runs from the landing down to the yard.",
+          "placement": "Face the windows toward the junction. On flat ground, raise both parts together about 2.59 m after pasting. On a slope, keep the stairs aligned with the landing and adjust both parts until the bottom step meets the ground.",
+          "parts": [
+            [
+              "BA-T-5.7-B Interlocking Tower",
+              1
+            ],
+            [
+              "BA-ST-2.47-S Slope Stair",
+              1
+            ]
+          ],
+          "id": "community-12-2",
+          "size": "#12",
+          "tip": ""
+        }
+      ],
+      "digest": "b8288407de2e7229bacf8f9f36a0e41a3d04fbd8e1fa48218c603dbd4d57fb33",
+      "checksum": "abef3114be983a403c596b61de87ae4d36282f15ea994092f67ff77b3793e9c1"
     }
-  ],
-  "download": {
-    "key": "11-1-publish",
-    "file": "BMR-Blueprint-Library-0.1.1-11-1-publish.zip"
-  }
+  ]
 }
