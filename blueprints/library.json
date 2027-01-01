@@ -252,10 +252,33 @@
       ],
       "digest": "b5f618f59bf681b825d025b6769ed40c349418c44da6525a392017baeaead3c9",
       "checksum": "dfa4f1f9d9d7bb5e9e068c6915563882d5e8889e7058bd5e08fc299edd9c13d1"
+    },
+    {
+      "name": "Community",
+      "author": "BMR Modding",
+      "requires": "Industrial Utilities 0.1.1b or later · Placeable Lights 0.1.16b or later · Timber Industry 0.1.9b or later",
+      "blueprints": [
+        {
+          "title": "48 m Planing Mill with 44 m Receiving Dock",
+          "summary": "A 44 m covered receiving dock serves the long side of a 48 m timber mill. Stairs at both ends give access from the yard.",
+          "placement": "Set the mill on level ground with the receiving dock parallel to the siding. Leave room at both ends for the stairs.",
+          "parts": [
+            [
+              "TI-H-48-PL Planing Mill",
+              1
+            ],
+            [
+              "TI-D-44-CR Lumber Receiving Dock",
+              1
+            ]
+          ],
+          "id": "community-9-1",
+          "size": "#9",
+          "tip": ""
+        }
+      ],
+      "digest": "f2ac031493b79700f32b363578a80451afe5e8f03283152fb3f813b3742d3f8f",
+      "checksum": "8f5267aa2763e174ad8600b1ebf4774ccfa6d6c8d7e74fcef2fb792393b132bb"
     }
-  ],
-  "download": {
-    "key": "8-1-publish",
-    "file": "BMR-Blueprint-Library-0.1.0-8-1-publish.zip"
-  }
+  ]
 }
