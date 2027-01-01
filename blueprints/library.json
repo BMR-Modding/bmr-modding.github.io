@@ -342,5 +342,9 @@
       "digest": "39a5313448c44d5eb5f81577641f8d6354e23e112eaff47b25422e5243cb79fa",
       "checksum": "908b1edd896eba5c7d025ea37765a875d76fbdd91bf0095da902edffb6dd5c7b"
     }
-  ]
+  ],
+  "download": {
+    "key": "11-1-publish",
+    "file": "BMR-Blueprint-Library-0.1.0-11-1-publish.zip"
+  }
 }
