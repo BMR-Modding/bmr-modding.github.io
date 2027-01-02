@@ -17,8 +17,8 @@
   <meta property="og:image:alt" content="Bear Mountain Railway steam locomotives in the yard">
   <link rel="icon" type="image/png" href="./assets/bmr-round.png">
   <link rel="stylesheet" href="./site.css?v=compact-1">
-  <link rel="stylesheet" href="./blueprints/library.css?v=2">
-  <script src="./assets-view.js?v=blueprints-3" defer></script>
+  <link rel="stylesheet" href="./blueprints/library.css?v=3">
+  <script src="./assets-view.js?v=blueprints-4" defer></script>
   <link rel="stylesheet" href="./portal.css?v=compact-1">
   <script src="navigation.js?v=2" defer></script>
 </head>
@@ -69,7 +69,7 @@
     </dialog>
     <template id="bp-instructions">
       <ol>
-        <li>Enable the listed packs and their dependencies, including DLL mods where needed. Open your map in Map Editor.</li>
+        <li>Basegame Only layouts need no mods. For other layouts, enable the listed packs and their dependencies, including DLL mods where needed. Open your map in Map Editor.</li>
         <li>Choose <strong>Copy layout</strong>. If the browser blocks copying, press <kbd>Ctrl</kbd> + <kbd>C</kbd> on the selected text.</li>
         <li>Point at the terrain outside any text field and press <kbd>Ctrl</kbd> + <kbd>V</kbd>. All pasted parts start selected.</li>
         <li>Press <kbd>Y</kbd> to move the selection or <kbd>U</kbd> to rotate it. Check the floor height against the rails. Use <strong>Move to Folder</strong> to keep the parts together.</li>
@@ -88,7 +88,7 @@
           <label>Blueprint name<input name="title" required minlength="3" maxlength="80" placeholder="Two-track repair shop"></label>
           <label>Creator credit<input name="author" required minlength="2" maxlength="48" autocomplete="off" placeholder="Your public alias"></label>
         </div>
-        <label>Required packs and versions<input name="packs" required minlength="2" maxlength="300" placeholder="List the packs or enter Base game"></label>
+        <label>Required packs and versions<input name="packs" required minlength="2" maxlength="300" placeholder="List the packs or enter Basegame Only"></label>
         <label>Description and placement notes<textarea name="description" required minlength="10" maxlength="1000" rows="3" placeholder="What did you build? Where should the player place it?"></textarea></label>
         <input type="text" name="website" tabindex="-1" hidden autocomplete="off">
         <label class="permission"><input type="checkbox" name="consent" required><span>I have permission to share this layout and agree that BMR may publish it with the credit and notes above.</span></label>

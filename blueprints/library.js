@@ -92,7 +92,7 @@ function details(item, pack) {
   show(item.title + ' · ' + item.size,
     preview(item), actions, make('h3', '', 'Placement'),
     make('p', '', item.placement), make('p', '', item.tip),
-    make('p', 'fine', 'By ' + pack.author + ' · Requires ' + pack.requires),
+    make('p', 'fine', 'By ' + pack.author + ' · ' + (pack.requires === 'Basegame Only' ? 'Basegame Only' : 'Requires ' + pack.requires)),
     make('h3', '', item.count + ' editable parts'), rows);
 }
 
@@ -110,7 +110,9 @@ function card(item, pack, number) {
   caption.append(row);
   if (pack.name === 'Community') caption.append(make('small', '', 'By ' + pack.author));
   caption.append(make('p', '', item.summary));
-  if (pack.name === 'Community') {
+  if (pack.requires === 'Basegame Only') {
+    caption.append(make('strong', 'bp-packs bp-stock', 'Basegame Only · No mods required'));
+  } else if (pack.name === 'Community') {
     const packs = make('details', 'bp-packs');
     packs.append(make('summary', '', 'Required packs'), pack.requires);
     caption.append(packs);
@@ -139,6 +141,41 @@ function gallerySections(collections) {
   return sections;
 }
 
+function layoutSource(item, pack) {
+  const ids = Object.values(JSON.parse(item.raw).objects).map(prop => prop.identifier);
+  if (pack.requires === 'Basegame Only' && ids.every(id => id.startsWith('rr/'))) return 'Basegame Only';
+  if (ids.some(id => !id.startsWith('rr/')) && ids.every(id => /^(bmr|malidene|rr)\//.test(id))) return 'BMR Only';
+  return '';
+}
+
+function layoutFilter(bar, groups) {
+  const status = make('p');
+  status.setAttribute('role', 'status');
+  const buttons = ['All blueprints', 'Basegame Only', 'BMR Only'].map(label => make('button', 'secondary', label));
+  bar.setAttribute('role', 'group');
+  bar.setAttribute('aria-label', 'Filter blueprints by required packs');
+  buttons[2].title = 'Needs BMR packs and may include Basegame parts';
+  bar.append(...buttons, status);
+  function select(active) {
+    for (const button of buttons) button.setAttribute('aria-pressed', String(button === active));
+    let total = 0;
+    for (const {section, entries, count} of groups) {
+      let visible = 0;
+      for (const entry of entries) {
+        entry.card.hidden = active !== buttons[0] && entry.source !== active.textContent;
+        if (!entry.card.hidden) visible++;
+      }
+      section.hidden = !visible;
+      if (count) count.textContent = visible + (visible === 1 ? ' layout' : ' layouts');
+      total += visible;
+    }
+    status.textContent = total ? total + (total === 1 ? ' layout' : ' layouts') :
+      active === buttons[0] ? 'No blueprints yet.' : 'No ' + active.textContent + ' layouts yet.';
+  }
+  for (const button of buttons) button.onclick = () => select(button);
+  select(buttons[0]);
+}
+
 async function load() {
   gallery.textContent = 'Loading blueprints…';
   try {
@@ -153,6 +190,9 @@ async function load() {
       offline.append(link, ' · Extract the ZIP and open index.html to copy layouts offline.');
       content.append(offline);
     }
+    const bar = make('div', 'bp-filter');
+    const groups = [];
+    content.append(bar);
     let number = 0;
     for (const entries of gallerySections(library.collections)) {
       const {pack} = entries[0];
@@ -160,7 +200,8 @@ async function load() {
       const section = make('section');
       const heading = make('div', 'bp-label');
       const count = entries.length + (entries.length === 1 ? ' layout' : ' layouts');
-      heading.append(make('h2', '', pack.name), make('span', '', community ? count : count + ' · ' + pack.author));
+      const label = make('span', '', community ? count : count + ' · ' + pack.author);
+      heading.append(make('h2', '', pack.name), label);
       const grid = make('div', 'bp-grid');
       // Load the small selections before a click to preserve clipboard activation.
       await Promise.all(entries.map(async ({item}) => {
@@ -172,9 +213,14 @@ async function load() {
         if (validateBlueprint(layout)) throw Error('Invalid clipboard format');
         item.count = Object.keys(layout.objects).length;
       }));
-      for (const entry of entries) grid.append(card(entry.item, entry.pack, ++number));
+      for (const entry of entries) {
+        entry.card = card(entry.item, entry.pack, ++number);
+        entry.source = layoutSource(entry.item, entry.pack);
+        grid.append(entry.card);
+      }
+      groups.push({section, entries, count: community ? label : null});
       section.append(heading, grid);
-      if (!community) {
+      if (!community && pack.requires !== 'Basegame Only') {
         const requirements = make('p', 'requirements');
         requirements.append(make('strong', '', 'Required packs'), pack.requires);
         section.append(requirements);
@@ -182,6 +228,7 @@ async function load() {
       content.append(section);
     }
     content.append(make('p', 'fine', 'Railroader ' + library.game + ' · Add tracks and turntables separately. Building finishes may vary by pack version.'));
+    layoutFilter(bar, groups);
     gallery.replaceChildren(content);
   } catch {
     const retry = make('button', 'secondary', 'Reload layouts');

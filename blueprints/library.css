@@ -58,6 +58,12 @@ body:has(#asset-view:not([hidden])) > footer { display:none }
 .bp-packs { margin-top:auto; font-size:.9rem; color:var(--copy); line-height:1.5 }
 .bp-packs summary { color:var(--leaf); font-weight:600; cursor:pointer; padding:.25rem 0 }
 .bp-packs summary:hover { text-decoration:underline }
+.bp-stock { color:var(--leaf); padding:.25rem 0 }
+.bp-filter { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin:1.3rem 0 1.6rem }
+#blueprints .bp-filter button { font-size:.94rem; padding:.45rem .85rem }
+#blueprints .bp-filter button[aria-pressed=true] { color:var(--surface); background:var(--heading); border-color:var(--heading) }
+#blueprints .bp-filter p { margin:0 0 0 .4rem; color:var(--dim); font-size:.92rem }
+#bp-collections [hidden] { display:none }
 .bp-packs + .bp-actions { margin-top:0 }
 .bp-caption button { padding:.55rem .7rem; flex:1; white-space:nowrap }
 .bp-caption button.copy { flex-grow:1.6 }
