@@ -395,10 +395,153 @@
       ],
       "digest": "2827e93c9be204f80a3db06d24825952e80e8dd8c4c23e4d6a7ea70965820427",
       "checksum": "fddc209ab17b9bb9b5a2dc6892be008b5da729c0efccaf3e570a612d53d300d5"
+    },
+    {
+      "name": "Community",
+      "author": "BMR Modding",
+      "requires": "Industrial Utilities 0.1.1b or later · Placeable Lights 0.1.16b or later · Timber Industry 0.1.9b or later",
+      "blueprints": [
+        {
+          "title": "36 m Sawmill with 21 m Roller Outfeed",
+          "summary": "A 21 m roller table carries sawn timber out through the end of the mill.",
+          "placement": "Place the mill on level ground. Leave 21 m clear beyond the outfeed gable for the roller table and room at the far end to collect timber.",
+          "parts": [
+            [
+              "TI-H-36-M Sawmill Hall",
+              1
+            ],
+            [
+              "TI-O-21-R Roller Outfeed",
+              1
+            ]
+          ],
+          "id": "community-14-1",
+          "size": "#14.1",
+          "tip": ""
+        }
+      ],
+      "digest": "00c2ef4f7f470c389c6c5e0fddd227996bf596fd913da565c523e7afe86c8a7b",
+      "checksum": "50c2df4906bf8bb2eb9c89b3aec6412edff2b1dc46f01f508869cfe102a82b9f"
+    },
+    {
+      "name": "Community",
+      "author": "BMR Modding",
+      "requires": "Industrial Utilities 0.1.1b or later · Placeable Lights 0.1.16b or later · Timber Industry 0.1.9b or later",
+      "blueprints": [
+        {
+          "title": "54 m Plywood Works with Log Canopy and Resin Tanks",
+          "summary": "A 10 m canopy shelters the log intake at one end of the mill. The resin tanks sit on a separate pad near the opposite end.",
+          "placement": "Face the canopy toward the log yard. Keep the ground level along the side of the hall so the tank pad sits flat and leave a clear approach for deliveries.",
+          "parts": [
+            [
+              "TI-H-54-PW Plywood Works",
+              1
+            ],
+            [
+              "TI-K-10-L Log Receiving",
+              1
+            ],
+            [
+              "IU-P-5.52-DUR Resin Tanks",
+              1
+            ]
+          ],
+          "id": "community-14-2",
+          "size": "#14.2",
+          "tip": ""
+        }
+      ],
+      "digest": "86f467c05498e3bb9c789a3a9a27d66132d31a09c5ac7fafe42d44977db7c171",
+      "checksum": "5936a7d81a02dd042b80c6495164740ab2dc7c78fdf283818a1c3c225d55f45e"
+    },
+    {
+      "name": "Community",
+      "author": "BMR Modding",
+      "requires": "Industrial Utilities 0.1.1b or later · Placeable Lights 0.1.16b or later · Timber Industry 0.1.9b or later",
+      "blueprints": [
+        {
+          "title": "30 m Wood Products Shop with Lumber Dock",
+          "summary": "A 16 m receiving dock serves the side of this 30 m workshop, leaving both ends of the building clear.",
+          "placement": "Place the dock parallel to the siding on level ground. Leave room for passing freight cars and keep the steps at both ends accessible.",
+          "parts": [
+            [
+              "TI-H-30-W Wood Products Shop",
+              1
+            ],
+            [
+              "TI-D-16-CR Lumber Receiving Dock",
+              1
+            ]
+          ],
+          "id": "community-14-3",
+          "size": "#14.3",
+          "tip": ""
+        }
+      ],
+      "digest": "a42834546a3e1797773e671b5ce965870e059b011ce2e4d7f1f94df4ee358857",
+      "checksum": "63faf28dc1e18900f26fcc353d6d239f18bcf936d42356cfa2c10e6f00b4aa47"
+    },
+    {
+      "name": "Community",
+      "author": "BMR Modding",
+      "requires": "Building Assets 0.1.99b or later · Distillery Works 0.2.19b or later · Industrial Utilities 0.1.1b or later · Placeable Lights 0.1.16b or later",
+      "blueprints": [
+        {
+          "title": "Brick Stillhouse with Two Steel Tanks",
+          "summary": "An upright tank and a horizontal tank stand beside the 22.5 m brick stillhouse. Each tank can be moved separately.",
+          "placement": "Place all three parts on a flat pad with the tanks facing the service yard. Leave a clear route around the tank bases.",
+          "parts": [
+            [
+              "STH-H-22.5-T Brick Stillhouse",
+              1
+            ],
+            [
+              "IU-T-6.8-VP Upright Steel Tank",
+              1
+            ],
+            [
+              "IU-T-5.8-HP Horizontal Steel Tank",
+              1
+            ]
+          ],
+          "id": "community-14-4",
+          "size": "#14.4",
+          "tip": ""
+        }
+      ],
+      "digest": "c021fc437b477352353b106fd5e936518b4c263e952517b5596ad0a4b4e5eef6",
+      "checksum": "1d5729c9b10166b178bbc67bf3eb550c186735e74bbb814498abaede8637b9a4"
+    },
+    {
+      "name": "Community",
+      "author": "BMR Modding",
+      "requires": "Building Assets 0.1.99b or later · Distillery Works 0.2.19b or later · Industrial Utilities 0.1.1b or later · Placeable Lights 0.1.16b or later",
+      "blueprints": [
+        {
+          "title": "36 m Brick Hall with 24 m Covered Dock",
+          "summary": "A 24 m covered platform runs along the centre of the brick hall. Steps at both ends lead down to the yard.",
+          "placement": "Place the hall on level ground with the covered dock facing the siding. Keep the outer posts clear of passing cars.",
+          "parts": [
+            [
+              "DW-H-36-N Brick Hall",
+              1
+            ],
+            [
+              "DW-D-24-C Covered Dock",
+              1
+            ]
+          ],
+          "id": "community-14-5",
+          "size": "#14.5",
+          "tip": ""
+        }
+      ],
+      "digest": "e512bb35aa97c6967699ccf3f3e724bb8d4e71cd35313f4da6d0bce34dc2afaf",
+      "checksum": "773d8b25bbd7d145598b91ebd47ca7ae3b3f6228df3ef62eaee7d0ce276fd906"
     }
   ],
   "download": {
-    "key": "13-1-publish",
-    "file": "BMR-Blueprint-Library-0.1.1-13-1-publish.zip"
+    "key": "14-1-publish",
+    "file": "BMR-Blueprint-Library-0.1.1-14-1-publish.zip"
   }
 }
