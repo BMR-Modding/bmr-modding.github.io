@@ -64,11 +64,13 @@ function copyButton(item) {
   return button;
 }
 
-function preview(item, number) {
+function preview(item, number, pack) {
   const plate = make(number ? 'button' : 'div', 'plate');
   const image = make('img');
   image.src = item.preview;
-  image.alt = item.title + ' layout, ' + item.size;
+  const screenshot = pack.previewType === 'screenshot';
+  if (screenshot) plate.classList.add('bp-shot');
+  image.alt = item.title + (screenshot ? ' in Railroader, ' : ' layout, ') + item.size;
   plate.append(image);
   if (number) {
     plate.setAttribute('aria-label', 'Preview ' + item.title);
@@ -90,15 +92,17 @@ function details(item, pack) {
   download.download = item.id + '.json';
   actions.append(copyButton(item), download);
   show(item.title + ' · ' + item.size,
-    preview(item), actions, make('h3', '', 'Placement'),
+    preview(item, null, pack), actions, make('h3', '', 'Placement'),
     make('p', '', item.placement), make('p', '', item.tip),
-    make('p', 'fine', 'By ' + pack.author + ' · ' + (pack.requires === 'Basegame Only' ? 'Basegame Only' : 'Requires ' + pack.requires)),
+    make('p', 'fine', 'By ' + pack.author + (nexusFiles(pack).length ? ' · In-game screenshot' :
+      ' · ' + (pack.requires === 'Basegame Only' ? 'Basegame Only' : 'Requires ' + pack.requires))),
+    ...(nexusFiles(pack).length ? [make('h3', '', 'Required packs'), requiredPacks(pack)] : []),
     make('h3', '', item.count + ' editable parts'), rows);
 }
 
 function card(item, pack, number) {
   const article = make('article');
-  const picture = preview(item, number);
+  const picture = preview(item, number, pack);
   const caption = make('div', 'bp-caption');
   const row = make('div', 'bp-row');
   row.append(make('h3', '', item.title), make('span', '', item.size));
@@ -114,7 +118,9 @@ function card(item, pack, number) {
     caption.append(make('strong', 'bp-packs bp-stock', 'Basegame Only · No mods required'));
   } else if (pack.name === 'Community') {
     const packs = make('details', 'bp-packs');
-    packs.append(make('summary', '', 'Required packs'), pack.requires);
+    const external = nexusFiles(pack).length > 0;
+    packs.append(make('summary', '', external ? 'Required packs · Nexus' : 'Required packs'),
+      external ? requiredPacks(pack) : pack.requires);
     caption.append(packs);
   }
   caption.append(actions);
@@ -141,7 +147,30 @@ function gallerySections(collections) {
   return sections;
 }
 
+function nexusFiles(pack) {
+  if (pack.previewType !== 'screenshot' || !Array.isArray(pack.nexus)) return [];
+  return pack.nexus.filter(file => Number.isSafeInteger(file?.mod) && file.mod > 0 && file.mod <= 999999999 &&
+    typeof file.name === 'string' && typeof file.version === 'string');
+}
+
+function requiredPacks(pack) {
+  const box = make('div', 'bp-downloads');
+  const remaining = new Set(pack.requires.split(' · '));
+  for (const file of nexusFiles(pack)) {
+    const label = file.name + ' ' + file.version;
+    const link = make('a', '', label + ' · Nexus ↗');
+    link.href = 'https://www.nexusmods.com/railroader/mods/' + file.mod;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    box.append(link);
+    remaining.delete(label);
+  }
+  if (remaining.size) box.append(make('span', '', [...remaining].join(' · ')));
+  return box;
+}
+
 function layoutSource(item, pack) {
+  if (nexusFiles(pack).length) return 'Third-party';
   const ids = Object.values(JSON.parse(item.raw).objects).map(prop => prop.identifier);
   if (pack.requires === 'Basegame Only' && ids.every(id => id.startsWith('rr/'))) return 'Basegame Only';
   if (ids.some(id => !id.startsWith('rr/')) && ids.every(id => /^(bmr|malidene|rr)\//.test(id))) return 'BMR Only';
@@ -151,10 +180,11 @@ function layoutSource(item, pack) {
 function layoutFilter(bar, groups) {
   const status = make('p');
   status.setAttribute('role', 'status');
-  const buttons = ['All blueprints', 'Basegame Only', 'BMR Only'].map(label => make('button', 'secondary', label));
+  const buttons = ['All blueprints', 'Basegame Only', 'BMR Only', 'Third-party'].map(label => make('button', 'secondary', label));
   bar.setAttribute('role', 'group');
   bar.setAttribute('aria-label', 'Filter blueprints by required packs');
   buttons[2].title = 'Needs BMR packs and may include Basegame parts';
+  buttons[3].title = 'Needs a third-party pack and may include Basegame and BMR parts';
   bar.append(...buttons, status);
   function select(active) {
     for (const button of buttons) button.setAttribute('aria-pressed', String(button === active));

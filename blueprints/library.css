@@ -58,6 +58,10 @@ body:has(#asset-view:not([hidden])) > footer { display:none }
 .bp-packs { margin-top:auto; font-size:.9rem; color:var(--copy); line-height:1.5 }
 .bp-packs summary { color:var(--leaf); font-weight:600; cursor:pointer; padding:.25rem 0 }
 .bp-packs summary:hover { text-decoration:underline }
+.bp-downloads { display:grid; gap:.4rem; overflow-wrap:anywhere; font-size:.94rem }
+.bp-downloads a { color:var(--leaf); text-decoration:underline; text-underline-offset:3px }
+#blueprints .plate.bp-shot img { width:100%; filter:none; background:#14291f }
+#blueprints .plate.bp-shot > span { color:white; background:#0a2915db; border-radius:4px; padding:3px 6px }
 .bp-stock { color:var(--leaf); padding:.25rem 0 }
 .bp-filter { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin:1.3rem 0 1.6rem }
 #blueprints .bp-filter button { font-size:.94rem; padding:.45rem .85rem }
