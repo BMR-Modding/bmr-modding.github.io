@@ -538,10 +538,37 @@
       ],
       "digest": "e512bb35aa97c6967699ccf3f3e724bb8d4e71cd35313f4da6d0bce34dc2afaf",
       "checksum": "773d8b25bbd7d145598b91ebd47ca7ae3b3f6228df3ef62eaee7d0ce276fd906"
+    },
+    {
+      "name": "Community",
+      "author": "BMR Modding",
+      "requires": "Basegame Only",
+      "blueprints": [
+        {
+          "title": "Depot and Telegraph Office",
+          "summary": "A timber depot with a raised platform stands beside a separate telegraph office. Both buildings face the same direction.",
+          "placement": "Paste on level ground. The depot is the anchor, with the telegraph office 18 m to one side. Rotate the pair to suit your track and check the platform and steps against the terrain. You can move either building separately.",
+          "parts": [
+            [
+              "Ridgeville Depot",
+              1
+            ],
+            [
+              "Telegraph Office",
+              1
+            ]
+          ],
+          "id": "community-15-1",
+          "size": "#15.1",
+          "tip": ""
+        }
+      ],
+      "digest": "42bc25069db044cea173624e7ba89b827672d2c9a670d5365491f0698e935276",
+      "checksum": "104a5d0d100882654aebf016f2445cd1c0097cc86682016cea5f9d9e409eceb7"
     }
   ],
   "download": {
-    "key": "14-1-publish",
-    "file": "BMR-Blueprint-Library-0.1.1-14-1-publish.zip"
+    "key": "15-1-publish",
+    "file": "BMR-Blueprint-Library-0.1.1-15-1-publish.zip"
   }
 }
